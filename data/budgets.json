@@ -1,0 +1,68 @@
+{
+  "updatedAt": "2026-09-24",
+  "items": [
+    {
+      "cityId": "kasukabe",
+      "budgetType": "当初予算・会計総額",
+      "title": "令和8年度一般会計当初予算総額931億円（個別事業費は要明細確認）",
+      "amount": "一般会計総額931億円",
+      "dept": "資産管理課・道路管理課"
+    },
+    {
+      "cityId": "ageo",
+      "budgetType": "現行性未確認",
+      "title": "上尾市令和8年度予算書（PDF取得エラー・現行性未確認）",
+      "amount": "UNKNOWN",
+      "dept": "財政課・下水道課・情報政策課"
+    },
+    {
+      "cityId": "iruma",
+      "budgetType": "当初予算",
+      "title": "新庁舎・学校再整備・都市計画マスタープラン改定事業費",
+      "amount": "18,400千円（都市マス改定）",
+      "dept": "都市計画課・公共施設マネジメント課"
+    },
+    {
+      "cityId": "tokorozawa",
+      "budgetType": "当初予算",
+      "title": "中核市移行準備・下水道施設耐震化・点検関連費",
+      "amount": "65,000千円（当初）",
+      "dept": "企画総務課・下水道維持課"
+    },
+    {
+      "cityId": "hanno",
+      "budgetType": "市全体予算編成方針のみ",
+      "title": "市全体予算編成方針のみ確認（個別GIS予算要求はUNKNOWN）",
+      "amount": "UNKNOWN",
+      "dept": "財政課（個別課未確認）"
+    },
+    {
+      "cityId": "sayama",
+      "budgetType": "当初予算",
+      "title": "道路・橋梁点検、路面下空洞調査、公共施設再編関連費",
+      "amount": "29,800千円（当初）",
+      "dept": "道路建設課・資産経営課"
+    },
+    {
+      "cityId": "tsurugashima",
+      "budgetType": "当初予算（候補）",
+      "title": "DX推進関連経費（次期計画策定費は未確認）",
+      "amount": "12,100千円（候補）",
+      "dept": "政策推進課"
+    },
+    {
+      "cityId": "hidaka",
+      "budgetType": "当初予算",
+      "title": "旧高麗小学校活用事業費（基本設計計上／地区計画・現地測量は後続分離）",
+      "amount": "24,600千円（基本設計）",
+      "dept": "政策秘書課・都市計画課"
+    },
+    {
+      "cityId": "kawajima",
+      "budgetType": "9月補正予算",
+      "title": "水防拠点整備・公共施設整理関連費（9月補正増額）",
+      "amount": "15,800千円（補正額）",
+      "dept": "総務課・建設課"
+    }
+  ]
+}

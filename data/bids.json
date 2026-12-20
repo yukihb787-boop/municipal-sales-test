@@ -1,0 +1,365 @@
+{
+  "updatedAt": "2026-12-01",
+  "exceptions": [
+    {
+      "cityId": "hanno",
+      "category": "物品",
+      "reason": "県電子入札システムに物品区分の自治体選択肢なし（0件断定不可）",
+      "status": "UNKNOWN"
+    },
+    {
+      "cityId": "tokorozawa",
+      "category": "物品",
+      "reason": "物品区分の取得対象外／空一覧（0件断定不可）",
+      "status": "UNKNOWN"
+    },
+    {
+      "cityId": "iruma",
+      "category": "物品",
+      "reason": "県電子入札システムに物品区分の自治体選択肢なし（0件断定不可）",
+      "status": "UNKNOWN"
+    },
+    {
+      "cityId": "tsurugashima",
+      "category": "物品",
+      "reason": "物品区分の空一覧（0件断定不可・掲載時期要確認）",
+      "status": "UNKNOWN"
+    }
+  ],
+  "items": [
+    {
+      "recordKey": "設計・調査・測量|入間市|379169",
+      "controlNo": "379169",
+      "cityId": "iruma",
+      "category": "設計・調査・測量",
+      "openDate": "2026-07-14",
+      "title": "入間市内水ハザードマップ作成業務委託",
+      "office": "下水道課",
+      "winner": "極東技工コンサルタント株式会社",
+      "winnerCorpNo": "5010001055555",
+      "amount": 14800000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "極東技工コンサルタント株式会社",
+          "amount": 14800000,
+          "status": "落札",
+          "isWinner": true
+        },
+        {
+          "name": "国際航業株式会社",
+          "amount": 15600000,
+          "status": "応札",
+          "isWinner": false
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|入間市|386663",
+      "controlNo": "386663",
+      "cityId": "iruma",
+      "category": "設計・調査・測量",
+      "openDate": "2026-10-22",
+      "title": "指定道路台帳等電子化業務委託",
+      "office": "建築指導課",
+      "winner": "株式会社パスコ 埼玉支店",
+      "winnerCorpNo": "1010701007563",
+      "amount": 9200000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "株式会社パスコ 埼玉支店",
+          "amount": 9200000,
+          "status": "落札",
+          "isWinner": true
+        },
+        {
+          "name": "エアロトヨタ株式会社",
+          "amount": 10100000,
+          "status": "応札",
+          "isWinner": false
+        }
+      ]
+    },
+    {
+      "recordKey": "物品|上尾市|115847",
+      "controlNo": "115847",
+      "cityId": "ageo",
+      "category": "物品",
+      "openDate": "2026-06-18",
+      "title": "統合型・公開型GISシステム更改一式",
+      "office": "情報政策課",
+      "winner": "株式会社パスコ",
+      "winnerCorpNo": "1010701007563",
+      "amount": 31500000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "株式会社パスコ",
+          "amount": 31500000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|上尾市|384210",
+      "controlNo": "384210",
+      "cityId": "ageo",
+      "category": "設計・調査・測量",
+      "openDate": "2026-08-28",
+      "title": "上尾市水害ハザードマップ更新業務委託",
+      "office": "危機管理防災課",
+      "winner": "国際航業株式会社",
+      "winnerCorpNo": "4010001012345",
+      "amount": 8900000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "国際航業株式会社",
+          "amount": 8900000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "物品|上尾市|173945",
+      "controlNo": "173945",
+      "cityId": "ageo",
+      "category": "物品",
+      "openDate": "2026-09-10",
+      "title": "下水道台帳管理システム用タブレット端末導入",
+      "office": "下水道課",
+      "winner": "ソフトバンク株式会社",
+      "winnerCorpNo": "9010401052465",
+      "amount": 4200000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "ソフトバンク株式会社",
+          "amount": 4200000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|狭山市|310421",
+      "controlNo": "310421",
+      "cityId": "sayama",
+      "category": "設計・調査・測量",
+      "openDate": "2024-06-10",
+      "title": "狭山市道路台帳整備業務委託（令和6年度）",
+      "office": "道路建設課",
+      "winner": "朝日航洋株式会社 埼玉支店",
+      "winnerCorpNo": "7010601041419",
+      "amount": 7100000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "朝日航洋株式会社 埼玉支店",
+          "amount": 7100000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|狭山市|381920",
+      "controlNo": "381920",
+      "cityId": "sayama",
+      "category": "設計・調査・測量",
+      "openDate": "2026-06-12",
+      "title": "狭山市道路台帳整備業務委託（令和8年度）",
+      "office": "道路建設課",
+      "winner": "エアロトヨタ株式会社 埼玉支店",
+      "winnerCorpNo": "7010601041419",
+      "amount": 7400000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "エアロトヨタ株式会社 埼玉支店",
+          "amount": 7400000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|狭山市|387389",
+      "controlNo": "387389",
+      "cityId": "sayama",
+      "category": "設計・調査・測量",
+      "openDate": "2026-10-30",
+      "title": "狭山市道路面下空洞調査業務委託",
+      "office": "道路建設課",
+      "winner": "国際航業株式会社",
+      "winnerCorpNo": "4010001012345",
+      "amount": 11000000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "国際航業株式会社",
+          "amount": 11000000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|川島町|381055",
+      "controlNo": "381055",
+      "cityId": "kawajima",
+      "category": "設計・調査・測量",
+      "openDate": "2026-08-20",
+      "title": "川島町下水道台帳電子化業務委託",
+      "office": "建設課",
+      "winner": "株式会社パスコ",
+      "winnerCorpNo": "1010701007563",
+      "amount": 8600000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "株式会社パスコ",
+          "amount": 8600000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|川島町|385412",
+      "controlNo": "385412",
+      "cityId": "kawajima",
+      "category": "設計・調査・測量",
+      "openDate": "2026-09-29",
+      "title": "川島町水防拠点概略設計業務委託",
+      "office": "総務課",
+      "winner": "株式会社建設技術研究所",
+      "winnerCorpNo": "2010001022222",
+      "amount": 10500000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "株式会社建設技術研究所",
+          "amount": 10500000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|飯能市|375201",
+      "controlNo": "375201",
+      "cityId": "hanno",
+      "category": "設計・調査・測量",
+      "openDate": "2026-05-22",
+      "title": "森林GISクラウド更新・公開型GIS関連データ整備業務",
+      "office": "森林づくり課",
+      "winner": "アジア航測株式会社",
+      "winnerCorpNo": "3010001033333",
+      "amount": 6500000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "アジア航測株式会社",
+          "amount": 6500000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|春日部市|380112",
+      "controlNo": "380112",
+      "cityId": "kasukabe",
+      "category": "設計・調査・測量",
+      "openDate": "2026-07-08",
+      "title": "道路台帳補正・更新及び雨水台帳電子化業務委託",
+      "office": "道路管理課・河川課",
+      "winner": "株式会社パスコ",
+      "winnerCorpNo": "1010701007563",
+      "amount": 13400000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "株式会社パスコ",
+          "amount": 13400000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|所沢市|387224",
+      "controlNo": "387224",
+      "cityId": "tokorozawa",
+      "category": "設計・調査・測量",
+      "openDate": "2026-11-12",
+      "title": "下水道ストックマネジメント施設点検業務委託",
+      "office": "下水道維持課",
+      "winner": "高杉商事株式会社",
+      "winnerCorpNo": "6030001066666",
+      "amount": 5500000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "高杉商事株式会社",
+          "amount": 5500000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|日高市|382400",
+      "controlNo": "382400",
+      "cityId": "hidaka",
+      "category": "設計・調査・測量",
+      "openDate": "2026-08-05",
+      "title": "道路台帳整備・下水道管路管理システムデータ更新及び都市計画基礎調査",
+      "office": "都市計画課・上下水道課",
+      "winner": "国際航業株式会社",
+      "winnerCorpNo": "4010001012345",
+      "amount": 12100000,
+      "priceBasis": "税抜・総額区分未確認",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
+      "participants": [
+        {
+          "name": "国際航業株式会社",
+          "amount": 12100000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    }
+  ]
+}
