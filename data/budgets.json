@@ -35,10 +35,10 @@
     },
     {
       "cityId": "hanno",
-      "status": "VERIFIED",
-      "budgetType": "当初予算説明書（Verified 5件）",
-      "title": "住民基本台帳・地籍調査・都市計画管理・元加治駅周辺整備・防災行政無線等を一次資料確認（R9個別要求はUNKNOWN）",
-      "amount": "一次資料確認済（個別GIS要求はUNKNOWN）",
+      "status": "UNKNOWN",
+      "budgetType": "市全体予算方針・当初説明書（個別GIS要求UNKNOWN）",
+      "title": "市全体予算編成方針・当初説明書5件確認済（個別GIS予算要求はUNKNOWN）",
+      "amount": "UNKNOWN",
       "dept": "財政課・都市計画課・情報政策担当"
     },
     {

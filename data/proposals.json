@@ -413,6 +413,107 @@
         "PPP",
         "GISオープンデータ"
       ]
+    },
+    {
+      "id": "iruma_hazard_ordered",
+      "cityId": "iruma",
+      "aiState": "ordered_follow",
+      "isAlreadyOrdered": true,
+      "title": "入間市内水ハザードマップ作成業務（379169・既発注フォロー）",
+      "targetDept": "下水道課",
+      "services": [
+        "内水ハザードマップ更新",
+        "防災GIS連携"
+      ],
+      "policyBasis": {
+        "status": "CONFIRMED",
+        "policySummary": "道路・上下水道の整備・更新および防災DXを推進。",
+        "connectionNote": "内水ハザードマップ作成業務(379169・極東技工コンサルタント落札済)は既発注のため新規推薦から除外し、成果公開後のGIS連携フォローへ切替。"
+      },
+      "whyNow": {
+        "planDx": "入間市DX推進計画（防災DX）",
+        "budgetBid": "379169（極東技工コンサルタント落札済・既発注除外）"
+      },
+      "checkQuestions": [
+        "内水ハザードマップ(379169)の納品後、公開型GISへの重畳・更新予定は？"
+      ],
+      "unknowns": [
+        "次期更新時期"
+      ],
+      "officialUrl": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
+      "keywords": [
+        "内水ハザード",
+        "379169",
+        "既発注"
+      ]
+    },
+    {
+      "id": "ageo_hazard_ordered",
+      "cityId": "ageo",
+      "aiState": "ordered_follow",
+      "isAlreadyOrdered": true,
+      "title": "上尾市水害ハザードマップ・防災ガイドブック更新（384210／174153・既発注フォロー）",
+      "targetDept": "危機管理防災課",
+      "services": [
+        "防災GIS連携",
+        "ハザードマップ公開支援"
+      ],
+      "policyBasis": {
+        "status": "CONFIRMED",
+        "policySummary": "自然災害・内水ハザード対策および行政DXを推進。",
+        "connectionNote": "水害ハザードマップ更新(384210・国際航業落札済)および防災ガイドブック更新(174153・武揚堂落札済)は既発注のため新規推薦から除外。"
+      },
+      "whyNow": {
+        "planDx": "第6次上尾市総合計画（防災強化）",
+        "budgetBid": "384210（国際航業落札済）・174153（武揚堂落札済・既発注除外）"
+      },
+      "checkQuestions": [
+        "更新版水害ハザードマップの公開型GISへの反映スケジュールは？"
+      ],
+      "unknowns": [
+        "公開型GIS反映の委託範囲"
+      ],
+      "officialUrl": "https://www.city.ageo.lg.jp/page/414562.html",
+      "keywords": [
+        "水害ハザード",
+        "384210",
+        "174153",
+        "既発注"
+      ]
+    },
+    {
+      "id": "kawajima_ordered_follow",
+      "cityId": "kawajima",
+      "aiState": "ordered_follow",
+      "isAlreadyOrdered": true,
+      "title": "下水道台帳電子化(381055)＆水防拠点概略造成設計(387217)（既発注フォロー）",
+      "targetDept": "政策推進課・建設課",
+      "services": [
+        "下水道台帳保守・更新",
+        "水防拠点後続設計"
+      ],
+      "policyBasis": {
+        "status": "CONFIRMED",
+        "policySummary": "公共施設・道路・水防拠点整備およびインフラデータ管理を推進。",
+        "connectionNote": "下水道台帳電子化(381055・パスコ落札済)および水防拠点概略造成設計(387217・大日コンサル落札済)は既発注のため新規推薦から分離し、次工程フォローとして管理。"
+      },
+      "whyNow": {
+        "planDx": "第6次川島町総合振興計画（水防拠点・インフラ整備）",
+        "budgetBid": "381055（パスコ落札済）・387217（大日コンサル落札済・既発注分離）"
+      },
+      "checkQuestions": [
+        "下水道台帳電子化(381055)納品後の次年度更新・維持管理体制は？"
+      ],
+      "unknowns": [
+        "次年度台帳更新予算"
+      ],
+      "officialUrl": "https://www.town.kawajima.saitama.jp/secure/1772/reiwa8siseihousinn.pdf",
+      "keywords": [
+        "下水道台帳",
+        "381055",
+        "387217",
+        "既発注"
+      ]
     }
   ]
 }

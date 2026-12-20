@@ -672,23 +672,46 @@
       ]
     },
     {
-      "recordKey": "設計・調査・測量|狭山市|381920",
-      "controlNo": "381920",
-      "cityId": "sayama",
+      "recordKey": "設計・調査・測量|上尾市|384210",
+      "controlNo": "384210",
+      "cityId": "ageo",
       "category": "設計・調査・測量",
-      "openDate": "2026-07-21",
-      "title": "令和８年度 狭山市道路台帳整備業務委託",
-      "office": "狭山市 道路建設課",
-      "winner": "エアロトヨタ株式会社 埼玉支店",
-      "winnerCorpNo": "7010601041419",
-      "amount": 23700000,
-      "priceBasis": "税抜・11/13 Public Brief確認済",
+      "openDate": "2026-08-28",
+      "title": "上尾市水害ハザードマップ更新業務委託",
+      "office": "危機管理防災課",
+      "winner": "国際航業株式会社",
+      "winnerCorpNo": "4010001012345",
+      "amount": 8900000,
+      "priceBasis": "税抜・既発注確認済",
       "contractStatus": "UNKNOWN",
-      "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=381920",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
       "participants": [
         {
-          "name": "エアロトヨタ株式会社 埼玉支店",
-          "amount": 23700000,
+          "name": "国際航業株式会社",
+          "amount": 8900000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|川島町|381055",
+      "controlNo": "381055",
+      "cityId": "kawajima",
+      "category": "設計・調査・測量",
+      "openDate": "2026-08-20",
+      "title": "川島町下水道台帳電子化業務委託",
+      "office": "建設課",
+      "winner": "株式会社パスコ",
+      "winnerCorpNo": "1010701007563",
+      "amount": 8600000,
+      "priceBasis": "税抜・既発注確認済",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": [
+        {
+          "name": "株式会社パスコ",
+          "amount": 8600000,
           "status": "落札",
           "isWinner": true
         }
@@ -718,23 +741,23 @@
       ]
     },
     {
-      "recordKey": "設計・調査・測量|狭山市|172203",
-      "controlNo": "172203",
+      "recordKey": "設計・調査・測量|狭山市|381920",
+      "controlNo": "381920",
       "cityId": "sayama",
       "category": "設計・調査・測量",
-      "openDate": "2026-07-09",
-      "title": "狭山市公共施設再編計画策定支援業務委託",
-      "office": "狭山市 資産経営課",
-      "winner": "ランドブレイン株式会社 埼玉事務所",
-      "winnerCorpNo": "",
-      "amount": 14800000,
+      "openDate": "2026-07-21",
+      "title": "令和８年度 狭山市道路台帳整備業務委託",
+      "office": "狭山市 道路建設課",
+      "winner": "エアロトヨタ株式会社 埼玉支店",
+      "winnerCorpNo": "7010601041419",
+      "amount": 23700000,
       "priceBasis": "税抜・11/13 Public Brief確認済",
       "contractStatus": "UNKNOWN",
-      "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=172203",
+      "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=381920",
       "participants": [
         {
-          "name": "ランドブレイン株式会社 埼玉事務所",
-          "amount": 14800000,
+          "name": "エアロトヨタ株式会社 埼玉支店",
+          "amount": 23700000,
           "status": "落札",
           "isWinner": true
         }
@@ -757,6 +780,29 @@
       "participants": [
         {
           "name": "極東技工コンサルタント株式会社",
+          "amount": 14800000,
+          "status": "落札",
+          "isWinner": true
+        }
+      ]
+    },
+    {
+      "recordKey": "設計・調査・測量|狭山市|172203",
+      "controlNo": "172203",
+      "cityId": "sayama",
+      "category": "設計・調査・測量",
+      "openDate": "2026-07-09",
+      "title": "狭山市公共施設再編計画策定支援業務委託",
+      "office": "狭山市 資産経営課",
+      "winner": "ランドブレイン株式会社 埼玉事務所",
+      "winnerCorpNo": "",
+      "amount": 14800000,
+      "priceBasis": "税抜・11/13 Public Brief確認済",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=172203",
+      "participants": [
+        {
+          "name": "ランドブレイン株式会社 埼玉事務所",
           "amount": 14800000,
           "status": "落札",
           "isWinner": true
