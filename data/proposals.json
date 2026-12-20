@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-05",
   "items": [
     {
       "id": "kasukabe_2027_infra",
@@ -9,27 +9,27 @@
       "title": "2027計画終期を見据えた道路・公共施設・防災データ活用",
       "targetDept": "資産管理課・道路管理課・危機管理防災課",
       "services": [
-        "道路台帳＋MMS/3D",
-        "公共施設GIS",
+        "道路・橋梁台帳＋MMS/3D",
+        "公共施設一元管理GIS",
         "公開型GIS"
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "連続立体交差・東西連絡道路・区画整理、Park-PFI、内水ハザードマップ、LINEスマートシティ窓口・AI業務効率化を重点推進。",
-        "connectionNote": "2027年度総合振興計画終期と大型施策が重なるため、道路・公共施設・公開型GISの横断整理を今期ヒアリングすべき根拠。"
+        "policySummary": "「地域」「安全・安心」「活気ある春日部」を掲げ、連続立体交差・東西連絡道路・中央通り線・北春日部区画整理、Park-PFI、内水ハザード、公共施設再エネ、LINEスマートシティ・AI効率化を推進。",
+        "connectionNote": "2027年度総合振興計画終期（公共施設延床面積5%縮減KPI）と大型都市基盤施策が重なるため、台帳・施設管理の横断整理を今期ヒアリングすべき根拠。"
       },
       "whyNow": {
-        "planDx": "第2次総合振興計画（2023〜2027）終期＋DX推進計画",
-        "budgetBid": "一般会計当初予算総額931億円／道路台帳補正(380112)実績あり"
+        "planDx": "第2次総合振興計画（2023〜2027年度）終期＋DX推進計画",
+        "budgetBid": "一般会計総額931億円／道路台帳補正・雨水台帳(380112)実績あり、統合基盤は未確認"
       },
       "checkQuestions": [
         "2027年度計画終期に向けた道路・公共施設台帳の統合検討状況は？",
         "内水ハザードマップやPark-PFI等での公開型GIS連携ニーズは？",
-        "AI業務効率化と空間データの連携予定は？"
+        "第525号データ化・第513号用地測量の結果と後続予定は？"
       ],
       "unknowns": [
         "次期総合計画策定委託時期",
-        "個別事業予算明細"
+        "個別事業ごとの予算明細"
       ],
       "officialUrl": "https://www.city.kasukabe.lg.jp/shiseijoho/shinogaiyo/shichoshitsuheyokoso/14511.html",
       "keywords": [
@@ -43,167 +43,102 @@
       "cityId": "ageo",
       "aiState": "ordered_follow",
       "isAlreadyOrdered": true,
-      "title": "統合型・公開型GIS更改・保守契約フォロー（物品115847 既発注）",
-      "targetDept": "情報政策課",
+      "title": "統合型・公開型GISシステム更改＆道路維持管理支援システム（既発注フォロー）",
+      "targetDept": "情報政策課・道路河川課",
       "services": [
-        "統合型/公開型GIS保守",
-        "追加レイヤ連携"
+        "統合型・公開型GIS保守",
+        "道路維持管理連携"
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "老朽公共施設の更新再編、内水ハザード対策、AI-OCR/RPA等の行政DXを明記。",
-        "connectionNote": "GIS本体更改(115847)は既発注のため除外。公共施設・防災DXに沿った追加レイヤ連携のフォロー根拠。"
+        "policySummary": "老朽化する公共施設（学校・図書館等）の更新・再編、防災対策、AI-OCR/RPA等の行政DXを推進。",
+        "connectionNote": "統合型GIS更改(115847・パスコ落札)および道路維持管理支援システム(173946・NiX JAPAN 6,103千円落札)は既発注のため新規推薦から除外し、保守・データ連携フォローへ切替。"
       },
       "whyNow": {
-        "planDx": "第6次総合計画＋上尾市DX推進計画",
-        "budgetBid": "予算書PDF現行性未確認／物品115847でパスコ落札済"
+        "planDx": "上尾市DX推進計画（庁内GIS刷新）",
+        "budgetBid": "115847（パスコ落札済）・173946（NiX JAPAN落札済・12/1詳細確認）"
       },
       "checkQuestions": [
-        "更改後の追加レイヤ連携ニーズは？",
-        "次年度の運用保守・庁内研修の要望は？",
-        "公共施設再編検討でのGIS活用予定は？"
+        "統合型GIS更改後の次年度データ更新・保守範囲は？",
+        "NiX JAPAN導入の道路維持管理支援システム(173946)と統合型GISの連携方針は？"
       ],
       "unknowns": [
-        "契約締結・履行完了日",
-        "令和8年度予算書明細"
+        "173946の仕様詳細・保守契約範囲"
       ],
       "officialUrl": "https://www.city.ageo.lg.jp/page/414562.html",
       "keywords": [
-        "統合型",
-        "GIS更改"
+        "統合型GIS",
+        "既発注",
+        "NiX JAPAN"
       ]
     },
     {
-      "id": "ageo_hazard_ordered",
+      "id": "ageo_sewer_tablet_link",
       "cityId": "ageo",
-      "aiState": "ordered_follow",
-      "isAlreadyOrdered": true,
-      "title": "水害ハザードマップ更新・公開連携フォロー（384210 既発注）",
-      "targetDept": "危機管理防災課",
-      "services": [
-        "防災公開GIS連携"
-      ],
-      "policyBasis": {
-        "status": "CONFIRMED",
-        "policySummary": "自然災害・内水ハザード対策を市政運営の基本方針として位置づけ。",
-        "connectionNote": "水害ハザードマップ更新(384210)は国際航業落札済のため既発注除外。Web公開連携のフォローに限定。"
-      },
-      "whyNow": {
-        "planDx": "第6次総合計画（防災強化）",
-        "budgetBid": "設計384210にて国際航業落札済"
-      },
-      "checkQuestions": [
-        "更新後の公開型GISへの反映スケジュールは？",
-        "内水ハザード対策の追加シミュレーション予定は？",
-        "避難所情報との一体表示ニーズは？"
-      ],
-      "unknowns": [
-        "契約締結・履行完了日"
-      ],
-      "officialUrl": "https://www.city.ageo.lg.jp/page/414562.html",
-      "keywords": [
-        "水害ハザード"
-      ]
-    },
-    {
-      "id": "ageo_sewer_camera",
-      "cityId": "ageo",
-      "aiState": "nurture",
+      "aiState": "urgent",
       "isAlreadyOrdered": false,
-      "title": "下水道整備・点検データと既存下水道台帳の連携",
+      "title": "下水道台帳タブレット導入後の点検データ・既存台帳連携",
       "targetDept": "下水道課",
       "services": [
         "下水道台帳GIS連携",
-        "点検データ管理"
+        "点検データ電子化"
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "上下水道整備およびAI-OCR/RPA等の行政DXを重点方針として掲出。",
-        "connectionNote": "タブレット導入(173945)に続く現場点検データと台帳GIS連携ニーズの仕込み根拠。"
+        "policySummary": "自然災害・内水ハザード対策・上下水道整備と行政DXを推進。",
+        "connectionNote": "10/30開札でタブレット端末導入(173945・ソフトバンク4,067,560円)が落札済み。端末導入後の現場点検データと既存下水道台帳の連携・更新業務を確認するタイミング。"
       },
       "whyNow": {
         "planDx": "上尾市DX推進計画（下水道台帳タブレット運用）",
-        "budgetBid": "タブレット導入(173945)実施済。点検結果連携は未確認"
+        "budgetBid": "173945（ソフトバンク落札・12/1詳細確認）／台帳連携業務の発注は未確認"
       },
       "checkQuestions": [
-        "タブレット導入後の現場点検データ取り込み運用は？",
-        "管口カメラ点検結果と台帳GISの紐付け課題は？",
-        "次年度ストックマネジメント更新計画は？"
+        "173945タブレット導入に伴う既存下水道台帳システム側のデータ連携・改修予定は？",
+        "管口カメラ等の点検成果を台帳へ反映する運用フローは固まっているか？"
       ],
       "unknowns": [
-        "現行下水道台帳の保守満了日",
-        "予算書明細"
+        "既存保守契約範囲",
+        "令和9年度下水道台帳関連予算"
       ],
       "officialUrl": "https://www.city.ageo.lg.jp/page/414562.html",
       "keywords": [
-        "下水道台帳"
+        "下水道台帳",
+        "タブレット",
+        "173945"
       ]
     },
     {
-      "id": "iruma_masterplan",
+      "id": "iruma_master_plan",
       "cityId": "iruma",
       "aiState": "urgent",
       "isAlreadyOrdered": false,
-      "title": "都市計画マスタープラン改定の要求・競合確認",
-      "targetDept": "都市計画課",
+      "title": "都市計画マスタープラン改定（2027〜2028）＆駅北口区画整理データ連携",
+      "targetDept": "都市計画課・区画整理担当",
       "services": [
-        "都市計画GIS",
-        "3D都市データ・航空写真"
+        "都市計画基礎調査・GIS",
+        "区画整理台帳更新"
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "駅北口整備・次期基本構想・都市基盤整備を令和8年度施政方針の主要柱として明記。",
-        "connectionNote": "都市マス改定（目標年次2028年度・長期展望2038年・改定作業2027〜2028年度）と直結し早期確認が必要。"
+        "policySummary": "新庁舎等整備、学校・公共施設の一元管理、駅北口整備・次期基本構想・都市基盤整備を重点推進。",
+        "connectionNote": "12/5監視で駅北口特別会計第2号補正（雨水工事+17,400千円等）を確認。2027〜2028年度の都市マス改定作業とあわせ、基礎データ・台帳更新需要を早期確認。"
       },
       "whyNow": {
-        "planDx": "第6次総合計画（目標年次2028/長期展望2038/改定作業2027〜2028を分離管理）",
-        "budgetBid": "都市マス改定事業費 18,400千円（当初）"
+        "planDx": "都市計画マスタープラン（目標2028・改定作業2027〜2028年度）＋次期基本構想",
+        "budgetBid": "一般会計第5号補正・駅北口特別会計第2号補正（11/25提出）／扇台物件調査(387413)は別業務"
       },
       "checkQuestions": [
-        "2027〜2028年度改定作業での基礎調査データ整備・競合状況は？",
-        "目標年次2028年度・長期展望2038年に向けた可視化要件は？",
-        "駅北口整備での公開型GIS活用ニーズは？"
+        "2027〜2028年度の都市マス改定に向けた基礎調査・GISデータ整備の調達時期は？",
+        "駅北口土地区画整理の雨水・汚水工事変更に伴う台帳更新範囲は？"
       ],
       "unknowns": [
-        "改定支援委託の公告時期",
-        "物品区分の発注実績"
+        "令和9年度当初予算での都市マス改定計上額"
       ],
       "officialUrl": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
       "keywords": [
         "都市計画マスタープラン",
-        "都市マス"
-      ]
-    },
-    {
-      "id": "iruma_inland_ordered",
-      "cityId": "iruma",
-      "aiState": "ordered_follow",
-      "isAlreadyOrdered": true,
-      "title": "内水ハザードマップ作成（379169 既発注除外回帰）",
-      "targetDept": "下水道課",
-      "services": [
-        "公開型GIS連携"
-      ],
-      "policyBasis": {
-        "status": "CONFIRMED",
-        "policySummary": "道路・上下水道の整備更新および防災基盤の強化を明記。",
-        "connectionNote": "内水ハザードマップ作成(379169)は極東技工コンサルタント落札済のため既発注除外。"
-      },
-      "whyNow": {
-        "planDx": "第6次総合計画（防災DX）",
-        "budgetBid": "設計379169にて極東技工コンサルタント落札済"
-      },
-      "checkQuestions": [
-        "作成完了後のWeb公開・公開型GIS掲載予定は？",
-        "次年度の防災情報更新フローは？",
-        "他課とのデータ連携予定は？"
-      ],
-      "unknowns": [
-        "契約締結・履行完了日"
-      ],
-      "officialUrl": "https://www.city.iruma.saitama.jp/",
-      "keywords": [
-        "内水ハザード"
+        "駅北口",
+        "区画整理"
       ]
     },
     {
@@ -211,139 +146,135 @@
       "cityId": "iruma",
       "aiState": "ordered_follow",
       "isAlreadyOrdered": true,
-      "title": "指定道路台帳等電子化（386663 既発注除外）",
-      "targetDept": "建築指導課",
+      "title": "指定道路台帳等電子化業務（既発注・パスコ落札済フォロー）",
+      "targetDept": "建築指導課・管財課",
       "services": [
-        "建築・道路公開GIS保守"
+        "指定道路台帳更新",
+        "公開型GIS展開"
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "道路・上下水道の整備更新および都市基盤整備を明記。",
-        "connectionNote": "指定道路台帳等電子化(386663)はパスコ埼玉支店落札済のため既発注除外。"
+        "policySummary": "道路・上下水道の整備・更新および都市基盤のデジタル管理を推進。",
+        "connectionNote": "指定道路台帳等電子化(386663)は11/5開札でパスコ落札済みのため新規候補から除外。履行後の次年度更新・公開型GIS展開へ繋ぐフォロー枠。"
       },
       "whyNow": {
-        "planDx": "入間市DX推進計画（道路/上下水道台帳一体管理）",
-        "budgetBid": "設計386663にてパスコ埼玉支店落札済"
+        "planDx": "入間市DX推進計画（地理空間データ整備）",
+        "budgetBid": "386663（パスコ落札済・既発注除外）"
       },
       "checkQuestions": [
-        "電子化後の窓口公開・随時更新メンテナンス体制は？",
-        "道路・橋梁LCC管理とのデータ連携予定は？",
-        "統合型GIS側へのレイヤ反映スケジュールは？"
+        "指定道路台帳電子化の納品後、次年度以降の更新・公開型GIS掲載予定は？"
       ],
       "unknowns": [
-        "契約締結・履行完了日"
-      ],
-      "officialUrl": "https://www.city.iruma.saitama.jp/",
-      "keywords": [
-        "指定道路台帳"
-      ]
-    },
-    {
-      "id": "iruma_facility_fm",
-      "cityId": "iruma",
-      "aiState": "urgent",
-      "isAlreadyOrdered": false,
-      "title": "新庁舎・学校・地域センターの公共施設一元管理",
-      "targetDept": "公共施設マネジメント課・管財課",
-      "services": [
-        "公共施設マネジメントGIS",
-        "資産台帳・LCC管理"
-      ],
-      "policyBasis": {
-        "status": "CONFIRMED",
-        "policySummary": "新庁舎等整備、学校・地域センター・公共施設の一元管理・更新を重点柱として明記。",
-        "connectionNote": "「公共施設の一元管理・更新」が明確に打ち出されており、台帳・GIS統合ヒアリングの最強根拠。"
-      },
-      "whyNow": {
-        "planDx": "第6次総合計画＋入間市DX推進計画",
-        "budgetBid": "令和8年度当初予算（施設再整備）／統合管理システム新規発注は未確認"
-      },
-      "checkQuestions": [
-        "新庁舎・学校・地域センターの現行台帳の一元管理状況は？",
-        "LCC試算と地図情報の連携ニーズは？",
-        "今後の施設統廃合シミュレーションの要望は？"
-      ],
-      "unknowns": [
-        "物品区分の発注実績"
+        "次年度更新予算"
       ],
       "officialUrl": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
       "keywords": [
-        "新庁舎",
-        "地域センター",
-        "公共施設"
+        "指定道路台帳",
+        "既発注",
+        "パスコ"
       ]
     },
     {
-      "id": "tokorozawa_corecity",
+      "id": "tokorozawa_core_city_gis",
       "cityId": "tokorozawa",
       "aiState": "nurture",
       "isAlreadyOrdered": false,
-      "title": "中核市移行に伴う地理空間データ・上下水道基盤整備",
-      "targetDept": "企画総務課・都市計画課・下水道維持課",
+      "title": "中核市移行準備・上下水道耐震化に向けた庁内横断GIS整備",
+      "targetDept": "企画総務課・上下水道局",
       "services": [
-        "庁内横断GIS整備",
-        "上下水道GIS"
+        "庁内横断GIS",
+        "上下水道ストックマネジメント支援"
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "中核市移行、中心市街地・産業用地、道路整備、水道管更新・下水道耐震化、防災DXを明記。",
-        "connectionNote": "中核市移行に伴う移譲事務の許認可・台帳整備と上下水道DXの長期仕込み根拠。"
+        "policySummary": "中核市移行に向けた体制・基盤整備、水道管更新・下水道耐震化・防災・DX推進を掲げる。",
+        "connectionNote": "下水道ストックマネジメント点検(387224等)は継続発注中。中核市移行に伴う許認可・台帳業務増を見据えた庁内GIS基盤の仕込み。"
       },
       "whyNow": {
-        "planDx": "第6次総合計画＋所沢市DX推進計画",
-        "budgetBid": "中核市移行準備・下水道点検関連 65,000千円／点検(387224)は高杉商事落札済"
+        "planDx": "第6次総合計画＋DX推進計画（中核市移行準備）",
+        "budgetBid": "補正予算（跡地調査費・証明書システム債務負担91,720千円）／物品区分は取得例外UNKNOWN"
       },
       "checkQuestions": [
-        "中核市移行で県から移譲される許認可・台帳業務の範囲は？",
-        "中心市街地・産業用地でのGIS活用ニーズは？",
-        "庁内横断GIS基盤の更改スケジュールは？"
+        "中核市移行に伴い移譲される業務（建築・環境等）のGIS・台帳整備計画は？",
+        "旧新所沢パルコ跡地等のまちづくり検討で空間データ活用ニーズはあるか？"
       ],
       "unknowns": [
-        "移譲事務システム改修予算額",
-        "物品区分空一覧"
+        "中核市移行に伴うシステム改修スケジュール"
       ],
       "officialUrl": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.html",
       "keywords": [
         "中核市",
-        "下水道施設"
+        "下水道",
+        "GIS"
       ]
     },
     {
-      "id": "hanno_gis",
+      "id": "hanno_gis_3d_forest",
       "cityId": "hanno",
       "aiState": "nurture",
       "isAlreadyOrdered": false,
-      "budgetEvidenceStatus": "UNKNOWN",
-      "title": "既存GIS・森林情報・老朽施設台帳の活用拡充仮説",
-      "targetDept": "森林づくり課・政策推進課（推定）",
+      "title": "第3次地域情報化推進計画（統合型・公開型GIS／3D都市モデル）の具現化確認",
+      "targetDept": "情報政策担当・都市計画課・森林づくり課",
       "services": [
-        "既存GIS・森林情報活用拡充",
-        "公共施設台帳"
+        "統合型・公開型GIS",
+        "3D都市モデル",
+        "森林・インフラ台帳"
       ],
       "policyBasis": {
         "status": "ACCEPTED_ALTERNATIVE",
-        "policySummary": "市長あいさつ（代替資料）にて林業振興・農地集約・土地利用計画見直し、老朽公共施設・上下水道修繕更新を掲出。",
-        "connectionNote": "独立施政方針は未確認のため代替資料記載範囲に限定。既存森林GIS(375201)の横展開を仕込む仮説（個別GIS予算はUNKNOWN）。"
+        "policySummary": "代替資料（市長あいさつ）で久下六道線・道の駅（防災・安全）、林業振興・土地利用計画見直し、老朽公共施設・上下水道の修繕・更新に言及。",
+        "connectionNote": "代替資料の記載範囲＋第3次地域情報化推進計画（2026〜2030）の統合型/公開型GIS・3D都市モデル記載を根拠に、令和9年度以降の予算化を仕込む。"
       },
       "whyNow": {
-        "planDx": "第5次総合振興計画＋飯能市DX推進指針",
-        "budgetBid": "市全体予算編成方針のみ（個別GIS要求はUNKNOWN）／森林GIS(375201)はアジア航測実績"
+        "planDx": "第6次総合振興計画（2026〜2035）＋第3次地域情報化推進計画（2026〜2030）",
+        "budgetBid": "森林GIS更新(375201・アジア航測)実績あり／物品区分は取得例外UNKNOWN"
       },
       "checkQuestions": [
-        "森林GISクラウド(375201)の現行運用課題と林業・農地集約への拡充ニーズは？",
-        "市全体予算編成方針の中で個別GIS要求が検討されているか？",
-        "老朽公共施設の修繕更新における台帳整備ニーズは？"
+        "第3次地域情報化推進計画にある統合型GIS・公開型GIS拡充や3D都市モデルの具体化時期は？",
+        "土地利用計画見直し・老朽インフラ更新に向けたデータ整備予定は？"
       ],
       "unknowns": [
-        "個別GIS予算要求の有無",
-        "独立した令和8年度施政方針",
-        "物品区分選択肢なし"
+        "令和9年度個別GIS予算要求状況"
       ],
       "officialUrl": "https://www.city.hanno.lg.jp/shiseijoho/shichoshitsu/shichoshitsuheyokoso/5105.html",
       "keywords": [
-        "森林GIS",
-        "森林",
-        "GIS"
+        "飯能市GIS",
+        "3D都市モデル",
+        "森林GIS"
+      ]
+    },
+    {
+      "id": "sayama_sewer_handover",
+      "cityId": "sayama",
+      "aiState": "nurture",
+      "isAlreadyOrdered": false,
+      "title": "下水道管路設計成果の台帳反映＆道路維持調査の競合フォロー",
+      "targetDept": "上下水道部経営課・道路建設課",
+      "services": [
+        "下水道台帳更新",
+        "道路面下空洞・路面点検"
+      ],
+      "policyBasis": {
+        "status": "CONFIRMED",
+        "policySummary": "道路・橋梁・漏水管路等の上下水道対策、公共施設再編、台帳業務・生成AI活用を含む業務効率化を推進。",
+        "connectionNote": "11/18管路詳細設計(387432)や10/30道路面下空洞調査(387389・国際航業11,000千円落札)が進行。設計成果の台帳引継ぎと次期空洞調査・航空写真(386636)を監視。"
+      },
+      "whyNow": {
+        "planDx": "第5次総合計画（2026〜2035）＋DX推進計画（令和8〜12年度）",
+        "budgetBid": "387389（国際航業落札・12/1詳細確認）／387432（ファースト設計落札）／386636（航空写真・結果未確認）"
+      },
+      "checkQuestions": [
+        "管路布設替え設計成果の下水道台帳への反映・運用引継ぎフローは？",
+        "令和8年度航空写真・家屋図更新(386636)および下水道背面空洞調査(386566)の進捗は？"
+      ],
+      "unknowns": [
+        "386636・386566の落札結果詳細"
+      ],
+      "officialUrl": "https://www.city.sayama.saitama.jp/shisei/shicho/shiseihoushin/R8_shiseihoushin.html",
+      "keywords": [
+        "下水道管路",
+        "空洞調査",
+        "航空写真"
       ]
     },
     {
@@ -351,141 +282,136 @@
       "cityId": "sayama",
       "aiState": "ordered_follow",
       "isAlreadyOrdered": true,
-      "title": "道路台帳整備の継続受注・参入条件監査（同一法人統合）",
+      "title": "狭山市道路台帳整備業務（既発注・エアロトヨタ継続受注フォロー）",
       "targetDept": "道路建設課",
       "services": [
-        "路面性状・MMS/3D",
-        "台帳連携AI活用"
+        "道路台帳整備・MMS"
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "道路・橋梁・漏水管路対策、公共施設再編、台帳業務・生成AI活用を含む業務効率化を明記。",
-        "connectionNote": "道路台帳は同一法人(7010601041419: 朝日航洋→エアロトヨタ)が継続受注中。急ぎへ誤昇格させず台帳効率化を切り口にフォロー。"
+        "policySummary": "道路・橋梁対策および台帳業務の効率化を掲げる。",
+        "connectionNote": "R6(朝日航洋)・R8(エアロトヨタ・23,700千円)と同一法人による継続受注が確認済み。急ぎへ昇格させず参入条件監査としてフォロー。"
       },
       "whyNow": {
-        "planDx": "狭山市総合振興計画＋狭山市DX推進計画",
-        "budgetBid": "道路維持・空洞調査関連 29,800千円／道路台帳は同一法人継続受注中"
+        "planDx": "狭山市DX推進計画（台帳業務効率化）",
+        "budgetBid": "381920（エアロトヨタ落札済・既発注除外）"
       },
       "checkQuestions": [
-        "道路台帳の次期調達における仕様見直し・MMS/3D活用の関心は？",
-        "路面下空洞調査(387389)結果の台帳GIS反映運用は？",
-        "生成AI・台帳業務効率化に関する庁内検討テーマは？"
+        "次期道路台帳整備の入札方式・仕様見直し予定はあるか？"
       ],
       "unknowns": [
-        "次期道路台帳仕様変更有無"
+        "次年度発注方式"
       ],
       "officialUrl": "https://www.city.sayama.saitama.jp/shisei/shicho/shiseihoushin/R8_shiseihoushin.html",
       "keywords": [
         "道路台帳",
-        "空洞調査"
+        "エアロトヨタ",
+        "朝日航洋"
       ]
     },
     {
-      "id": "tsurugashima_dx",
+      "id": "tsurugashima_next_dx",
       "cityId": "tsurugashima",
       "aiState": "nurture",
       "isAlreadyOrdered": false,
-      "title": "DX計画2026終期・次期データ活用方針と現職市長方針の確認",
-      "targetDept": "政策推進課",
+      "title": "現行DX計画（2026終期）後継検討とGIS・台帳環境ヒアリング",
+      "targetDept": "政策推進課・道路管理担当",
       "services": [
-        "統合型GISコンサル",
-        "公共施設・台帳棚卸し"
+        "DX後継計画支援",
+        "統合型GIS・道路台帳"
       ],
       "policyBasis": {
         "status": "UNACQUIRED",
-        "policySummary": "現職市長（交代後）の令和8年度施政方針は未取得（UNACQUIRED / UNKNOWN）。前市長の令和7年度資料は厳密除外。",
-        "connectionNote": "施政方針未確認のため総合計画・DX計画(2026終期)・予算候補を根拠とし、訪問時に現職市長の重点方針を直接確認。"
+        "policySummary": "現職市長による令和8年度施政方針は未取得（UNACQUIRED / UNKNOWN）。前市長の令和7年度資料は除外。",
+        "connectionNote": "施政方針未確認のため、第6次総合計画および現行DX推進計画（2026年度終期）を根拠とした情報収集・仕込み枠として管理。"
       },
       "whyNow": {
-        "planDx": "第6次総合計画＋鶴ヶ島市DX推進計画（2026年度終期）",
-        "budgetBid": "DX推進関連 12,100千円（候補）／物品区分空一覧（UNKNOWN）"
+        "planDx": "鶴ヶ島市DX推進計画（2026年度終期）",
+        "budgetBid": "予算PDF未特定・12/1入札は設計/物品とも空一覧（UNKNOWN）"
       },
       "checkQuestions": [
-        "現職市長のもとでの令和8年度重点方針・後継DX計画の方向性は？",
-        "2026年度終期に向けた庁内GIS・公共施設台帳の課題は？",
-        "次年度当初予算に向けたデータ活用検討テーマは？"
+        "2026年度終期の現行DX推進計画について、後継計画の策定スケジュールは？",
+        "現行のGIS・道路台帳の運用課題と今後の更新予定は？"
       ],
       "unknowns": [
-        "現職市長の令和8年度施政方針",
-        "物品区分入札実績"
+        "現職市長の重点方針",
+        "後継DX計画の予算措置"
       ],
-      "officialUrl": "https://www.city.tsurugashima.lg.jp/gyousei/mayors-room/hatsugen/page012048.html",
+      "officialUrl": "https://www.city.tsurugashima.lg.jp/",
       "keywords": [
-        "DX推進計画"
+        "DX計画終期",
+        "UNACQUIRED",
+        "GIS"
       ]
     },
     {
-      "id": "hidaka_komasho",
+      "id": "hidaka_komasho_gis",
       "cityId": "hidaka",
-      "aiState": "urgent",
+      "aiState": "nurture",
       "isAlreadyOrdered": false,
-      "phaseSeparation": {
-        "basicDesign": "令和8年度計上済（基本設計）",
-        "districtPlan": "後続工程・未発注（地区計画）",
-        "fieldSurvey": "後続工程・未発注（現地測量）"
-      },
-      "title": "旧高麗小学校活用の後続工程確認（地区計画・現地測量）",
-      "targetDept": "政策秘書課・都市計画課",
+      "title": "旧高麗小学校跡地活用（後続測量・地区計画）＆地籍・固定資産データ更新",
+      "targetDept": "政策秘書課・都市計画課・税務課",
       "services": [
-        "現地測量・UAV/3D計測",
-        "地区計画策定支援",
-        "公開型GIS"
+        "現地測量・地区計画支援",
+        "地籍・固定資産GIS"
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "旧高麗小学校活用、学校・公民館再編、GX・DX推進、防災・都市づくりを明記。",
-        "connectionNote": "基本設計は計上済だが後続の地区計画・現地測量は工程分離されており、発注前の仕様確認を急ぐ根拠。"
+        "policySummary": "旧高麗小学校活用、学校・公民館・公共施設再編、GX・DX推進、防災・都市づくりを掲げる。",
+        "connectionNote": "基本設計と地区計画・現地測量の工程分離に留意。10/29地籍調査電算システム賃貸借(173811)ではパスコ辞退・FLCS落札を確認済み。"
       },
       "whyNow": {
         "planDx": "第6次総合計画＋日高市DX推進計画",
-        "budgetBid": "基本設計24,600千円計上。地区計画・現地測量は後続分離（未発注）"
+        "budgetBid": "旧高麗小基本設計24,600千円／173811（FLCS落札・パスコ辞退・12/1詳細確認）／386639固定資産調査は結果未確認"
       },
       "checkQuestions": [
-        "基本設計の完了時期と後続の地区計画・現地測量の発注予定は？",
-        "現況測量でのUAV/3D点群計測や公開型GIS活用ニーズは？",
-        "学校・公民館再編における施設台帳共通化の課題は？"
+        "旧高麗小学校活用の基本設計後に予定される地区計画・現地測量のスケジュールは？",
+        "固定資産調査(386639)や地籍調査データの庁内GIS活用方針は？"
       ],
       "unknowns": [
-        "地区計画・現地測量の公告時期"
+        "386639の落札詳細",
+        "旧高麗小後続工程の発注時期"
       ],
       "officialUrl": "https://www.city.hidaka.lg.jp/information/43/67/34720.html",
       "keywords": [
-        "旧高麗小",
-        "跡地活用"
+        "旧高麗小学校",
+        "地籍調査",
+        "固定資産"
       ]
     },
     {
-      "id": "kawajima_sewer_ordered",
+      "id": "kawajima_flood_base_ppp",
       "cityId": "kawajima",
-      "aiState": "ordered_follow",
-      "isAlreadyOrdered": true,
-      "title": "下水道台帳電子化・水防拠点の継続フォロー（既発注）",
-      "targetDept": "建設課・総務課",
+      "aiState": "urgent",
+      "isAlreadyOrdered": false,
+      "title": "水防拠点（三保谷宿地区）次段階設計・測量＆実施計画GISオープンデータ連携",
+      "targetDept": "政策推進課・建設課",
       "services": [
-        "下水道台帳保守",
-        "PPP計画策定支援・公共施設台帳"
+        "水防拠点詳細設計・測量",
+        "都市計画GIS・オープンデータ"
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "公民連携（PPP）推進、川島IC南側産業用地、閉校施設再利用、水防拠点整備・文化資産管理を明記。",
-        "connectionNote": "下水道台帳(381055)・水防拠点概略設計(385412)は既発注除外。PPP・閉校施設再利用への横展開フォロー根拠。"
+        "policySummary": "公民連携（PPP）推進、川島IC南側・産業用地、閉校施設再利用、公共施設・道路・水防拠点整備を推進。",
+        "connectionNote": "水防拠点補正13,750千円を確認、概略造成設計(387217・大日コンサル8,600千円)が落札済み。物件調査(386747)後の次段階設計・測量と実施計画p.45のGIS施策を確認。"
       },
       "whyNow": {
-        "planDx": "第6次川島町総合振興計画（PPP・閉校施設再利用）",
-        "budgetBid": "水防拠点整備 15,800千円（9月補正）／下水道台帳・概略設計は既発注"
+        "planDx": "第6次総合振興計画・実施計画（2026〜2028：p.45都市計画GISデータ）",
+        "budgetBid": "水防拠点補正13,750千円／387217（大日コンサル落札済）／386747物件調査は詳細未確認"
       },
       "checkQuestions": [
-        "下水道台帳電子化(381055)完了後の保守・更新体制は？",
-        "川島IC南側産業用地や閉校施設再利用でのPPP・GIS支援ニーズは？",
-        "公園・道路・文化資産管理への台帳横展開検討は？"
+        "水防拠点（三保谷宿地区）の概略造成設計・物件調査に続く詳細設計・測量の時期は？",
+        "実施計画p.45にある都市計画情報オープンデータ・GISデータの整備計画は？"
       ],
       "unknowns": [
-        "契約締結・履行完了日"
+        "386747の落札結果",
+        "12月補正議案の内容"
       ],
       "officialUrl": "https://www.town.kawajima.saitama.jp/secure/1772/reiwa8siseihousinn.pdf",
       "keywords": [
-        "下水道台帳",
-        "水防拠点"
+        "水防拠点",
+        "PPP",
+        "GISオープンデータ"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "2.5.4",
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-20",
   "layers": {
     "plans": {
       "updatedAt": "2026-11-13",
@@ -8,19 +8,19 @@
       "count": 9
     },
     "budgets": {
-      "updatedAt": "2026-09-24",
+      "updatedAt": "2026-12-05",
       "frequency": "年4回",
       "count": 9
     },
     "bids": {
       "updatedAt": "2026-12-01",
       "frequency": "月2回",
-      "count": 14
+      "count": 24
     },
     "proposals": {
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-05",
       "frequency": "月1回・随時",
-      "count": 14
+      "count": 12
     }
   }
 }
