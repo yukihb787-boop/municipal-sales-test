@@ -1,40 +1,74 @@
 {
+  "manifest": {
+    "version": "2.5.5",
+    "generatedAt": "2026-12-20",
+    "layers": {
+      "plans": {
+        "updatedAt": "2026-11-13",
+        "frequency": "年1回〜数年",
+        "count": 9
+      },
+      "budgets": {
+        "updatedAt": "2026-12-05",
+        "frequency": "年4回",
+        "count": 9
+      },
+      "bids": {
+        "updatedAt": "2026-12-01",
+        "frequency": "月2回",
+        "count": 39
+      },
+      "proposals": {
+        "updatedAt": "2026-12-05",
+        "frequency": "月1回・随時",
+        "count": 15
+      }
+    }
+  },
   "updatedAt": "2026-12-01",
+  "reconciledAt": "2026-12-20",
+  "sourceRunId": "saitama-weekly-20261201-v1.2",
   "exceptions": [
     {
       "cityId": "hanno",
       "category": "物品",
-      "reason": "県電子入札システムに物品区分の自治体選択肢なし（継続未解決・0件断定不可）",
-      "status": "UNKNOWN"
-    },
-    {
-      "cityId": "tokorozawa",
-      "category": "物品",
-      "reason": "物品区分の空一覧・0件明示なし（継続未解決・0件断定不可）",
+      "reason": "調達機関選択肢なし・未検索（継続未解決／9/16〜12/1）",
       "status": "UNKNOWN"
     },
     {
       "cityId": "iruma",
       "category": "物品",
-      "reason": "県電子入札システムに物品区分の自治体選択肢なし（継続未解決・0件断定不可）",
+      "reason": "調達機関選択肢なし・未検索（継続未解決／9/16〜12/1）",
+      "status": "UNKNOWN"
+    },
+    {
+      "cityId": "tokorozawa",
+      "category": "物品",
+      "reason": "空一覧・0件未確定（継続未解決／9/16〜12/1）",
       "status": "UNKNOWN"
     },
     {
       "cityId": "tsurugashima",
       "category": "物品",
-      "reason": "物品区分の空一覧・0件明示なし（継続未解決・0件断定不可）",
+      "reason": "空一覧・0件未確定（継続未解決／9/16〜12/1）",
       "status": "UNKNOWN"
     },
     {
       "cityId": "kasukabe",
       "category": "物品",
-      "reason": "2026-10-27〜12-01検索で空一覧・0件明示なし（12/1新規例外）",
+      "reason": "空一覧・0件未確定（12/1新規例外／10/27〜12/1）",
       "status": "UNKNOWN"
     },
     {
       "cityId": "tsurugashima",
       "category": "設計・調査・測量",
-      "reason": "2026-10-27〜12-01検索で空一覧・0件明示なし（12/1新規例外）",
+      "reason": "空一覧・0件未確定（12/1新規例外／10/27〜12/1）",
+      "status": "UNKNOWN"
+    },
+    {
+      "cityId": "tsurugashima",
+      "category": "建設工事",
+      "reason": "12/1週次対象外・未確認（0件断定不可）",
       "status": "UNKNOWN"
     }
   ],
@@ -100,62 +134,7 @@
       "priceBasis": "税抜（予定価格2,089,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "株式会社二和 本店",
-          "amount": 1950000,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "株式会社宮原設計測量 上尾支店",
-          "amount": 1980000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社東亜測量設計 上尾支店",
-          "amount": 2000000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社アドバンス 本店",
-          "amount": 2000000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "ランドサーベイ株式会社 本店",
-          "amount": 2005000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社共英測量設計 本店",
-          "amount": 2010000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "埼玉コンサルタント株式会社 上尾支社",
-          "amount": 2020000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社オカマツエンヂニアリング 上尾支店",
-          "amount": 2020000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "中央航業株式会社 本店",
-          "amount": 2020000,
-          "status": "応札",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|上尾市|387499",
@@ -171,38 +150,7 @@
       "priceBasis": "税抜（予定価格2,315,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "ＡＳＵＮＯ設計株式会社 本店",
-          "amount": 969000,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "株式会社サイボウ 上尾営業所",
-          "amount": 1200000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社古田設計 本店",
-          "amount": 2100000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社はが建築社 本店",
-          "amount": 2100000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社菅野建築設計事務所 本店",
-          "amount": 0,
-          "status": "辞退",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|入間市|387413",
@@ -218,56 +166,7 @@
       "priceBasis": "税抜（予定価格5,001,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "株式会社エムツウ補償構造設計 入間支店",
-          "amount": 4740000,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "株式会社ミカミ・アイエヌジー 入間営業所",
-          "amount": 4790000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "高瀬測量設計株式会社 入間営業所",
-          "amount": 4790000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "日南技術株式会社 入間営業所",
-          "amount": 4790000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社大成 本店",
-          "amount": 4800000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "司測量設計調査株式会社 入間営業所",
-          "amount": 4800000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "平成都市技研株式会社 入間営業所",
-          "amount": 4850000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "三協測量設計株式会社 入間支店",
-          "amount": 4900000,
-          "status": "応札",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|狭山市|387432",
@@ -283,38 +182,7 @@
       "priceBasis": "税抜（予定価格4,366,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "株式会社ファースト設計 本店",
-          "amount": 4200000,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "有限会社宇賀神測量 本店",
-          "amount": 4300000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "平和フィールド株式会社 本店",
-          "amount": 4350000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "山晃測量設計株式会社 本店",
-          "amount": 4400000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社アイコンサルタント 本店",
-          "amount": 4500000,
-          "status": "応札",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|狭山市|387431",
@@ -330,38 +198,7 @@
       "priceBasis": "税抜（予定価格4,503,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "株式会社ファースト設計 本店",
-          "amount": 4200000,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "山晃測量設計株式会社 本店",
-          "amount": 4250000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "有限会社宇賀神測量 本店",
-          "amount": 4350000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "平和フィールド株式会社 本店",
-          "amount": 4350000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社アイコンサルタント 本店",
-          "amount": 4400000,
-          "status": "応札",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "物品|狭山市|174341",
@@ -377,32 +214,7 @@
       "priceBasis": "税抜（予定価格4,260,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "矢澤フェロマイト株式会社",
-          "amount": 4100000,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "アクアイースト株式会社",
-          "amount": 4140000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "三協工業株式会社 北関東営業所",
-          "amount": 4200000,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "荏原実業株式会社 関東支社",
-          "amount": 4550000,
-          "status": "応札",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|所沢市|387224",
@@ -418,14 +230,7 @@
       "priceBasis": "税抜・総額区分未確認",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "高杉商事株式会社",
-          "amount": 5500000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "物品|上尾市|174153",
@@ -441,14 +246,7 @@
       "priceBasis": "一覧落札確認済・詳細金額未確認",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "株式会社武揚堂 埼玉営業所",
-          "amount": 0,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "物品|川島町|173983",
@@ -464,32 +262,7 @@
       "priceBasis": "税抜（予定価格1,450,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "株式会社アサヒコミュニケーションズ",
-          "amount": 1148000,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "たつみ印刷株式会社",
-          "amount": 1162500,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "有限会社小高印刷",
-          "amount": 1432500,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "朝日印刷工業株式会社 埼玉営業所",
-          "amount": 1575000,
-          "status": "応札",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|川島町|387217",
@@ -505,14 +278,7 @@
       "priceBasis": "税抜・11/13 Public Brief確認済",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "大日コンサルタント株式会社",
-          "amount": 8600000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|入間市|386663",
@@ -528,14 +294,7 @@
       "priceBasis": "税抜・既発注確認済",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "株式会社パスコ 埼玉支店",
-          "amount": 9200000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|狭山市|387389",
@@ -551,32 +310,7 @@
       "priceBasis": "税抜（予定価格11,485,000円・最低制限9,234,000円）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "国際航業株式会社 埼玉支店",
-          "amount": 11000000,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "株式会社日さく 東日本支社",
-          "amount": 9800000,
-          "status": "失格",
-          "isWinner": false
-        },
-        {
-          "name": "ジオ・サーチ株式会社 埼玉事務所",
-          "amount": 9000000,
-          "status": "失格",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社地研コンサルタンツ 狭山営業所",
-          "amount": 0,
-          "status": "辞退",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "物品|上尾市|173946",
@@ -592,20 +326,7 @@
       "priceBasis": "税抜（予定価格10,936,960円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "ＮｉＸ ＪＡＰＡＮ株式会社 埼玉営業所",
-          "amount": 6103000,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "日本工営株式会社 北関東事務所",
-          "amount": 8781560,
-          "status": "応札",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "物品|上尾市|173945",
@@ -621,14 +342,7 @@
       "priceBasis": "税抜（予定価格5,315,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "ソフトバンク株式会社",
-          "amount": 4067560,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "物品|日高市|173811",
@@ -644,32 +358,7 @@
       "priceBasis": "税抜・長期継続賃貸借（単価/月額区分未確認・総額ではない）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "ＦＬＣＳ株式会社 関東信越支店",
-          "amount": 20650,
-          "status": "落札",
-          "isWinner": true
-        },
-        {
-          "name": "東京センチュリー株式会社",
-          "amount": 21800,
-          "status": "応札",
-          "isWinner": false
-        },
-        {
-          "name": "株式会社パスコ さいたま支店",
-          "amount": 0,
-          "status": "辞退",
-          "isWinner": false
-        },
-        {
-          "name": "ＮＥＣキャピタルソリューション株式会社 関東支店",
-          "amount": 0,
-          "status": "辞退",
-          "isWinner": false
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|上尾市|384210",
@@ -685,14 +374,7 @@
       "priceBasis": "税抜・既発注確認済",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "国際航業株式会社",
-          "amount": 8900000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|川島町|381055",
@@ -708,14 +390,7 @@
       "priceBasis": "税抜・既発注確認済",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
-      "participants": [
-        {
-          "name": "株式会社パスコ",
-          "amount": 8600000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|狭山市|382170",
@@ -731,14 +406,7 @@
       "priceBasis": "税抜・11/13 Public Brief確認済",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=382170",
-      "participants": [
-        {
-          "name": "昭和株式会社 埼玉支社",
-          "amount": 10949000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|狭山市|381920",
@@ -754,14 +422,7 @@
       "priceBasis": "税抜・11/13 Public Brief確認済",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=381920",
-      "participants": [
-        {
-          "name": "エアロトヨタ株式会社 埼玉支店",
-          "amount": 23700000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|入間市|379169",
@@ -777,14 +438,7 @@
       "priceBasis": "税抜・総額区分未確認",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
-      "participants": [
-        {
-          "name": "極東技工コンサルタント株式会社",
-          "amount": 14800000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|狭山市|172203",
@@ -800,14 +454,7 @@
       "priceBasis": "税抜・11/13 Public Brief確認済",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=172203",
-      "participants": [
-        {
-          "name": "ランドブレイン株式会社 埼玉事務所",
-          "amount": 14800000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|春日部市|380112",
@@ -823,14 +470,7 @@
       "priceBasis": "税抜・総額区分未確認",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
-      "participants": [
-        {
-          "name": "株式会社パスコ",
-          "amount": 13400000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "物品|上尾市|115847",
@@ -846,14 +486,7 @@
       "priceBasis": "税抜・既発注確認済",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
-      "participants": [
-        {
-          "name": "株式会社パスコ",
-          "amount": 31500000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|飯能市|375201",
@@ -869,14 +502,7 @@
       "priceBasis": "税抜・総額区分未確認",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
-      "participants": [
-        {
-          "name": "アジア航測株式会社",
-          "amount": 6500000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
     },
     {
       "recordKey": "設計・調査・測量|狭山市|310421",
@@ -892,14 +518,215 @@
       "priceBasis": "税抜・同一法人名寄せ対象（旧社名）",
       "contractStatus": "UNKNOWN",
       "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/",
-      "participants": [
-        {
-          "name": "朝日航洋株式会社 埼玉支店",
-          "amount": 7100000,
-          "status": "落札",
-          "isWinner": true
-        }
-      ]
+      "participants": []
+    },
+    {
+      "recordKey": "設計・調査・測量|鶴ヶ島市|380944",
+      "controlNo": "380944",
+      "cityId": "tsurugashima",
+      "category": "設計・調査・測量",
+      "openDate": "2026-01-01",
+      "title": "鶴ヶ島市入札結果（PublicBrief BID-001／要日付照合）",
+      "office": "鶴ヶ島市",
+      "winner": "未確認（PublicBrief参照）",
+      "winnerCorpNo": "",
+      "amount": 0,
+      "priceBasis": "Drive PublicBrief 20261113 確認済（要照合）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=380944",
+      "participants": []
+    },
+    {
+      "recordKey": "設計・調査・測量|鶴ヶ島市|378609",
+      "controlNo": "378609",
+      "cityId": "tsurugashima",
+      "category": "設計・調査・測量",
+      "openDate": "2026-01-01",
+      "title": "道路台帳補正業務",
+      "office": "鶴ヶ島市",
+      "winner": "西武測量設計株式会社 鶴ヶ島支店",
+      "winnerCorpNo": "",
+      "amount": 5580000,
+      "priceBasis": "Drive PublicBrief 20261113 確認済",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=378609",
+      "participants": []
+    },
+    {
+      "recordKey": "設計・調査・測量|鶴ヶ島市|375487",
+      "controlNo": "375487",
+      "cityId": "tsurugashima",
+      "category": "設計・調査・測量",
+      "openDate": "2026-01-01",
+      "title": "公園施設長寿命化計画策定業務",
+      "office": "鶴ヶ島市",
+      "winner": "東日本総合計画株式会社 本店",
+      "winnerCorpNo": "",
+      "amount": 16150000,
+      "priceBasis": "Drive PublicBrief 20261113 確認済",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=375487",
+      "participants": []
+    },
+    {
+      "recordKey": "設計・調査・測量|鶴ヶ島市|375481",
+      "controlNo": "375481",
+      "cityId": "tsurugashima",
+      "category": "設計・調査・測量",
+      "openDate": "2026-01-01",
+      "title": "旧ふれあいセンター用地等測量業務",
+      "office": "鶴ヶ島市",
+      "winner": "測技テラノ株式会社 本店",
+      "winnerCorpNo": "",
+      "amount": 3540000,
+      "priceBasis": "Drive PublicBrief 20261113 確認済",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KK402ShowAction?control_no=375481",
+      "participants": []
+    },
+    {
+      "recordKey": "設計・調査・測量|鶴ヶ島市|20260100049",
+      "controlNo": "20260100049",
+      "cityId": "tsurugashima",
+      "category": "設計・調査・測量",
+      "openDate": "2026-10-26",
+      "title": "用地測量業務",
+      "office": "鶴ヶ島市 総合政策部 財政課",
+      "winner": "日南技術株式会社 本店",
+      "winnerCorpNo": "",
+      "amount": 4290000,
+      "priceBasis": "税抜（予定価格4,618,000円・10/29再現確認）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": []
+    },
+    {
+      "recordKey": "物品|上尾市|173826",
+      "controlNo": "173826",
+      "cityId": "ageo",
+      "category": "物品",
+      "openDate": "2026-10-30",
+      "title": "西貝塚汚水マンホールポンプ予備機",
+      "office": "上尾市 総務部 契約検査課",
+      "winner": "株式会社前島建設工業",
+      "winnerCorpNo": "2030001041699",
+      "amount": 1245000,
+      "priceBasis": "税抜（予定価格1,490,361円・12/1詳細確認済）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": []
+    },
+    {
+      "recordKey": "物品|上尾市|173827",
+      "controlNo": "173827",
+      "cityId": "ageo",
+      "category": "物品",
+      "openDate": "2026-10-30",
+      "title": "災害用浄水機保守点検業務",
+      "office": "上尾市 総務部 契約検査課",
+      "winner": "株式会社サイボウ 上尾営業所",
+      "winnerCorpNo": "3030001003582",
+      "amount": 1518000,
+      "priceBasis": "税抜（予定価格1,788,000円・12/1詳細確認済）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": []
+    },
+    {
+      "recordKey": "物品|上尾市|173947",
+      "controlNo": "173947",
+      "cityId": "ageo",
+      "category": "物品",
+      "openDate": "2026-10-30",
+      "title": "新規採用消防職員被服一式（単価契約）",
+      "office": "上尾市 総務部 契約検査課",
+      "winner": "有限会社宇井縫製",
+      "winnerCorpNo": "1030002053208",
+      "amount": 23209500,
+      "priceBasis": "税抜・単価契約注意（予定価格24,755,250円・12/1詳細確認済）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": []
+    },
+    {
+      "recordKey": "物品|上尾市|173968",
+      "controlNo": "173968",
+      "cityId": "ageo",
+      "category": "物品",
+      "openDate": "2026-11-06",
+      "title": "Trend Microウイルス対策製品ライセンス",
+      "office": "上尾市 総務部 契約検査課",
+      "winner": "リコージャパン株式会社 デジタルサービス営業本部 埼玉支社 公共文教営業部",
+      "winnerCorpNo": "1010001110829",
+      "amount": 2500500,
+      "priceBasis": "税抜（予定価格3,920,000円・12/1詳細確認済）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": []
+    },
+    {
+      "recordKey": "物品|上尾市|173969",
+      "controlNo": "173969",
+      "cityId": "ageo",
+      "category": "物品",
+      "openDate": "2026-11-06",
+      "title": "小学校ウイルス対策ソフト",
+      "office": "上尾市 総務部 契約検査課",
+      "winner": "リコージャパン株式会社 デジタルサービス営業本部 埼玉支社 公共文教営業部",
+      "winnerCorpNo": "1010001110829",
+      "amount": 1500400,
+      "priceBasis": "税抜（予定価格1,958,000円・12/1詳細確認済）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": []
+    },
+    {
+      "recordKey": "物品|上尾市|174067",
+      "controlNo": "174067",
+      "cityId": "ageo",
+      "category": "物品",
+      "openDate": "2026-11-06",
+      "title": "上尾市こども保健センター・平日夜間及び休日急患診療所内電話設備賃貸借（長期継続契約）",
+      "office": "上尾市 総務部 契約検査課",
+      "winner": "ＮＥＣキャピタルソリューション株式会社 関東支店",
+      "winnerCorpNo": "8010401021784",
+      "amount": 29990,
+      "priceBasis": "税抜・長期継続賃貸借（総額ではない・12/1詳細確認済）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": []
+    },
+    {
+      "recordKey": "物品|上尾市|174143",
+      "controlNo": "174143",
+      "cityId": "ageo",
+      "category": "物品",
+      "openDate": "2026-11-13",
+      "title": "上尾市健康カレンダー作成業務",
+      "office": "上尾市 総務部 契約検査課",
+      "winner": "株式会社ヒラノ",
+      "winnerCorpNo": "5030001041911",
+      "amount": 2870000,
+      "priceBasis": "税抜（予定価格3,680,000円・12/1詳細確認済）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": []
+    },
+    {
+      "recordKey": "物品|日高市|173916",
+      "controlNo": "173916",
+      "cityId": "hidaka",
+      "category": "物品",
+      "openDate": "2026-10-29",
+      "title": "自動体外式除細動器（AED）賃貸借（長期継続契約）",
+      "office": "日高市 総合政策部 管財課",
+      "winner": "東京センチュリー株式会社",
+      "winnerCorpNo": "6010401015821",
+      "amount": 28500,
+      "priceBasis": "税抜・長期継続賃貸借（総額ではない・12/1詳細確認済）",
+      "contractStatus": "UNKNOWN",
+      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "participants": []
     }
   ]
 }
