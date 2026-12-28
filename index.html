@@ -33,6 +33,12 @@
     </div>
   </header>
 
+  <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
+    <div class="offline-banner-inner">
+      <strong>オフライン表示中</strong>：保存済みキャッシュを利用しています（外部リンク・未保存データは利用不可）
+    </div>
+  </div>
+
   <main id="main-content" class="main-content" tabindex="-1">
     <div id="load-error-banner" class="alert-box alert-error hidden" role="alert"></div>
     <div id="loading-indicator" class="loading-card" role="status" aria-live="polite">
@@ -47,6 +53,12 @@
       </div>
 
       <div id="home-summary" class="summary-grid" aria-label="全体サマリー"></div>
+      <div id="home-offline-strip" class="offline-save-strip" aria-label="オフライン保存">
+        <div class="offline-save-info">
+          <span class="offline-save-status" id="home-offline-status">未保存（議会詳細は閲覧時に取得）</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-offline-save" id="btn-home-offline-save" data-offline-save-all="1">全自治体をオフライン保存（約1.8MB）</button>
+      </div>
       <div id="home-status-legend" class="info-card hidden"></div>
       <div id="home-layers-strip" class="info-card hidden"></div>
 
@@ -234,6 +246,17 @@
         <p class="page-lead">レイヤー別更新状況、議会カバレッジ、自己診断、訪問メモのバックアップ・復元を行えます。</p>
       </div>
 
+      <section class="panel-block" aria-labelledby="maint-offline-title">
+        <div class="panel-head-row">
+          <h2 id="maint-offline-title" class="section-title">オフライン保存（圏外・地下駐車場対策）</h2>
+          <span class="meta-pill" id="maint-offline-badge">未保存</span>
+        </div>
+        <p class="muted-text mb-8" id="maint-offline-status">出発前に全自治体の議会詳細（答弁者・確認事実・出典URL）を端末キャッシュへ保存できます。</p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-maint-offline-save" data-offline-save-all="1">全自治体をオフライン保存（約1.8MB）</button>
+        </div>
+      </section>
+
       <section class="panel-block" aria-labelledby="maint-layers-title">
         <h2 id="maint-layers-title" class="section-title">レイヤー別ステータス（manifest照合）</h2>
         <div id="maint-layers-meta" class="muted-text mb-8"></div>
@@ -283,8 +306,11 @@
           <button type="button" class="btn btn-secondary" id="btn-notes-dl-json">JSONバックアップDL</button>
         </div>
         <div class="import-box">
-          <label for="input-notes-import" class="field-label">JSONインポート復元（既存メモを上書きします）</label>
+          <label for="input-notes-import" class="field-label">JSONインポート復元（読込後に件数確認・マージ／上書きを選択）</label>
           <input type="file" id="input-notes-import" class="file-input" accept=".json,application/json">
+          <div id="notes-import-error" class="alert-box alert-error hidden mt-8" role="alert"></div>
+          <div id="notes-import-confirm" class="import-confirm-box hidden mt-8" role="region" aria-label="インポート確認"></div>
+          <div id="notes-import-undo-box" class="import-undo-box hidden mt-12"></div>
         </div>
       </section>
     </section>

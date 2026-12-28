@@ -1810,3 +1810,211 @@ textarea {
   color: var(--text-sub);
   overflow-wrap: anywhere;
 }
+
+/* ==========================================================================
+   C-1: Pre-visit Brief (Anchor Chips, Question Preview, Accordion Evidence)
+   ========================================================================== */
+.city-anchor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.city-anchor-chip {
+  min-height: 48px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+}
+
+.city-sec {
+  scroll-margin-top: calc(var(--header-h, 56px) + 64px);
+}
+
+.city-plan-budget-disclosure {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.city-plan-budget-summary {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.city-plan-budget-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+}
+
+.city-budget-subblock {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.city-card-highlights {
+  margin-top: -2px;
+}
+
+.proposal-question-preview {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.proposal-question-label {
+  margin: 0 0 3px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--info-fg);
+}
+
+.proposal-question-first {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  line-height: 1.45;
+}
+
+.evidence-accordion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.evidence-disclosure {
+  background: var(--surface-subtle);
+  padding: 4px 10px;
+}
+
+.evidence-disclosure-summary {
+  min-height: 48px;
+  font-size: 0.9rem;
+}
+
+.modal-section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.modal-section-head-row .modal-section-title {
+  margin-bottom: 0;
+}
+
+.autosave-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ok-fg);
+}
+
+.autosave-status.is-saving {
+  color: var(--warn-fg);
+}
+
+/* ==========================================================================
+   C-4: Offline Persistent Banner & Offline Save Controls
+   ========================================================================== */
+.offline-banner {
+  background: #78350f;
+  color: #fef3c7;
+  border-bottom: 2px solid #f59e0b;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.offline-banner-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 12px;
+}
+
+.offline-save-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.offline-save-info {
+  font-size: 0.84rem;
+  color: var(--text-sub);
+  flex: 1 1 160px;
+}
+
+.btn-offline-save {
+  min-height: 48px;
+  font-size: 0.86rem;
+}
+
+.meta-pill-ok {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  border: 1px solid var(--ok-bd);
+}
+
+/* ==========================================================================
+   C-5: Import Confirmation UI & Undo Snapshot Box
+   ========================================================================== */
+.import-confirm-box {
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.import-confirm-title {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+}
+
+.import-confirm-summary {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.import-mode-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.import-mode-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.import-mode-option input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
