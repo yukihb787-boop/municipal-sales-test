@@ -61,6 +61,7 @@
     <section id="view-city" class="view-section hidden" aria-labelledby="heading-city">
       <div class="back-bar">
         <button type="button" class="btn btn-secondary" id="btn-city-back" aria-label="自治体一覧へ戻る">← 自治体一覧へ</button>
+        <span class="back-bar-title" id="city-back-title"></span>
       </div>
       <div id="city-detail-root"></div>
     </section>
@@ -72,22 +73,19 @@
         <p class="page-lead">一般質問・答弁の公開記録を横断検索できます。詳細を開くと自治体別の根拠・出典URLを遅延読み込みします。</p>
       </div>
 
-      <div class="notice-card" id="council-legend-box">
-        <p class="notice-title">確認状況（status）の見方と12月会期の注意</p>
-        <ul class="legend-list">
-          <li><span class="badge badge-confirmed">答弁確認済 (confirmed)</span> 答弁本文を確認済み</li>
-          <li><span class="badge badge-provisional">質問まで確認 (provisional)</span> 質問内容まで確認、答弁未確認</li>
-          <li><span class="badge badge-unknown">題名のみ確認 (unknown)</span> 質問タイトルまで確認</li>
-          <li><span class="badge badge-closed">答弁なし（取り下げ等）</span> 質問が取り下げ・取り消し・取り止めとなり、答弁が存在しないもの。未確認には数えません</li>
-        </ul>
-        <p class="notice-note">※ 12月会期は会議録未公表等により答弁未確認（provisional / unknown）を含みます。必ず status バッジで確度を確認してください。また「検討」は実施決定を意味しません。</p>
-      </div>
+      <details class="disclosure notice-disclosure mb-12" id="council-legend-box">
+        <summary>確認状況（status）の見方と12月会期の注意</summary>
+        <div class="disclosure-body">
+          <ul class="legend-list">
+            <li><span class="badge badge-confirmed">答弁確認済 (confirmed)</span> 答弁本文を確認済み</li>
+            <li><span class="badge badge-provisional">質問まで確認 (provisional)</span> 質問内容まで確認、答弁未確認</li>
+            <li><span class="badge badge-unknown">題名のみ確認 (unknown)</span> 質問タイトルまで確認</li>
+            <li><span class="badge badge-closed">答弁なし（取り下げ等）</span> 質問が取り下げ・取り消し・取り止めとなり、答弁が存在しないもの。未確認には数えません</li>
+          </ul>
+          <p class="notice-note">※ 12月会期は会議録未公表等により答弁未確認（provisional / unknown）を含みます。必ず status バッジで確度を確認してください。また「検討」は実施決定を意味しません。</p>
+        </div>
+      </details>
 
-      <div class="chip-row" aria-label="よく使う絞り込み">
-        <button type="button" class="chip" data-council-preset="confirmed">答弁確認済みだけ</button>
-        <button type="button" class="chip" data-council-preset="latest">直近会期だけ</button>
-        <button type="button" class="chip" data-council-preset="clear">条件をすべて外す</button>
-      </div>
       <form id="council-filter-form" class="filter-panel" aria-label="議会絞り込み条件">
         <div class="filter-row filter-row-search">
           <label for="council-q" class="field-label">キーワード（スペース区切りAND：テーマ・質問要約・答弁要約）</label>
@@ -96,40 +94,56 @@
             <button type="submit" class="btn btn-primary" aria-label="議会を検索">検索</button>
           </div>
         </div>
-        <div class="filter-grid">
-          <div class="filter-field">
-            <label for="council-city" class="field-label">自治体</label>
-            <select id="council-city" class="select-input"></select>
-          </div>
-          <div class="filter-field">
-            <label for="council-session" class="field-label">会期</label>
-            <select id="council-session" class="select-input"></select>
-          </div>
-          <div class="filter-field">
-            <label for="council-status" class="field-label">確認状況</label>
-            <select id="council-status" class="select-input">
-              <option value="">すべて</option>
-              <option value="confirmed">答弁確認済 (confirmed)</option>
-              <option value="provisional">質問まで確認 (provisional)</option>
-              <option value="unknown">題名のみ確認 (unknown)</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label for="council-field" class="field-label">分野</label>
-            <select id="council-field" class="select-input"></select>
-          </div>
-          <div class="filter-field">
-            <label for="council-progress" class="field-label">進捗区分</label>
-            <select id="council-progress" class="select-input"></select>
-          </div>
-          <div class="filter-field filter-actions">
-            <button type="button" class="btn btn-secondary btn-block" id="btn-council-reset">条件をクリア</button>
-          </div>
+        <div class="chip-row" aria-label="よく使う絞り込み">
+          <button type="button" class="chip" data-council-preset="confirmed" aria-pressed="false">答弁確認済みだけ</button>
+          <button type="button" class="chip" data-council-preset="latest" aria-pressed="false">答弁確認済みの最新会期</button>
+          <button type="button" class="chip chip-clear" data-council-preset="clear">条件をすべて外す</button>
         </div>
+        <details class="disclosure filter-disclosure" id="council-filter-accordion">
+          <summary class="filter-disclosure-summary">
+            <span>絞り込み（自治体・会期・確認状況・分野・進捗）</span>
+            <span class="filter-active-badge hidden" id="council-active-filter-count"></span>
+          </summary>
+          <div class="filter-grid mt-12">
+            <div class="filter-field">
+              <label for="council-city" class="field-label">自治体</label>
+              <select id="council-city" class="select-input"></select>
+            </div>
+            <div class="filter-field">
+              <label for="council-session" class="field-label">会期</label>
+              <select id="council-session" class="select-input"></select>
+            </div>
+            <div class="filter-field">
+              <label for="council-status" class="field-label">確認状況</label>
+              <select id="council-status" class="select-input">
+                <option value="">すべて</option>
+                <option value="confirmed">答弁確認済 (confirmed)</option>
+                <option value="provisional">質問まで確認 (provisional)</option>
+                <option value="unknown">題名のみ確認 (unknown)</option>
+                <option value="withdrawn">答弁なし（取り下げ等）</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="council-field" class="field-label">分野</label>
+              <select id="council-field" class="select-input"></select>
+            </div>
+            <div class="filter-field">
+              <label for="council-progress" class="field-label">進捗区分</label>
+              <select id="council-progress" class="select-input"></select>
+            </div>
+            <div class="filter-field filter-actions">
+              <button type="button" class="btn btn-secondary btn-block" id="btn-council-reset">条件をクリア</button>
+            </div>
+          </div>
+        </details>
       </form>
 
       <div class="results-bar">
         <p id="council-result-meta" class="results-meta" aria-live="polite"></p>
+        <div class="sort-toggle" id="council-sort-group" role="group" aria-label="議会の並び順">
+          <button type="button" class="sort-btn" data-council-sort="confirmed_first" aria-pressed="true">答弁確認済み優先</button>
+          <button type="button" class="sort-btn" data-council-sort="newest" aria-pressed="false">新着順</button>
+        </div>
       </div>
       <div id="council-list" class="card-stack"></div>
       <div id="council-more-wrap" class="more-wrap hidden">
@@ -286,7 +300,7 @@
         <button type="button" class="btn-icon-close" id="btn-modal-close" aria-label="詳細モーダルを閉じる">×</button>
       </div>
       <div class="modal-body" id="modal-body"></div>
-      <div class="modal-footer hidden" id="modal-footer"></div>
+      <div class="modal-footer" id="modal-footer"></div>
     </div>
   </div>
 

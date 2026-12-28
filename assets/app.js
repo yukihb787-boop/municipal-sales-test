@@ -42,6 +42,7 @@
   ];
 
   const COUNCIL_STATUS_ORDER = ["confirmed", "provisional", "unknown"];
+  const COUNCIL_SORT_DEFAULT = "confirmed_first";
 
   const COUNCIL_STATUS_META = {
     confirmed: {
@@ -168,12 +169,22 @@
     cityNameMap: new Map(CITY_ORDER.map(function (c) { return [c.cityId, c.name]; })),
     councilDetails: {}, // cityId -> { status, data, map, error }
     route: { view: "home", cityId: "", params: {} },
-    councilFilter: { city: "", session: "", status: "", field: "", progress: "", q: "" },
+    councilFilter: { city: "", session: "", status: "", field: "", progress: "", q: "", sort: COUNCIL_SORT_DEFAULT },
     councilLimit: COUNCIL_PAGE_SIZE,
     councilFilterKey: "",
     proposalFilter: { city: "", state: "" },
     bidFilter: { city: "", category: "", q: "" },
     notes: loadJsonStorage(STORAGE_KEYS.notes, {}),
+    nav: {
+      seq: 0,
+      currentId: 0,
+      currentHash: "",
+      prevHash: "",
+      prevView: "",
+      scrollByNavId: {},
+      scrollByRoute: {},
+      isRestoringScroll: false
+    },
     modal: {
       open: false,
       type: "",
@@ -280,6 +291,98 @@
     return Boolean(p && (p.isAlreadyOrdered === true || p.aiState === "ordered_follow"));
   }
 
+  function isWithdrawnCouncil(item) {
+    return Boolean(item && item.closed === "withdrawn");
+  }
+
+  function getEffectiveCouncilStatus(item) {
+    if (isWithdrawnCouncil(item)) return "withdrawn";
+    return item && item.status ? item.status : "unknown";
+  }
+
+  function getCouncilStatusPriority(item) {
+    const eff = getEffectiveCouncilStatus(item);
+    if (eff === "confirmed") return 0;
+    if (eff === "provisional") return 1;
+    if (eff === "unknown") return 2;
+    if (eff === "withdrawn") return 3;
+    return 4;
+  }
+
+  function compareCouncilByDateDesc(a, b) {
+    const ska = String((a && a.sessionKey) || "");
+    const skb = String((b && b.sessionKey) || "");
+    if (ska !== skb) {
+      if (ska && skb) return skb.localeCompare(ska);
+      return ska ? -1 : 1;
+    }
+    const da = String((a && a.meetingDate) || "");
+    const db = String((b && b.meetingDate) || "");
+    if (da !== db) {
+      if (da && db) return db.localeCompare(da);
+      return da ? -1 : 1;
+    }
+    return String((a && a.id) || "").localeCompare(String((b && b.id) || ""));
+  }
+
+  function sortCouncilByDateDesc(items) {
+    return items.slice().sort(compareCouncilByDateDesc);
+  }
+
+  function sortCouncilItems(items, sortMode) {
+    const mode = sortMode === "newest" ? "newest" : COUNCIL_SORT_DEFAULT;
+    return items.slice().sort(function (a, b) {
+      if (mode === "newest") {
+        const byDate = compareCouncilByDateDesc(a, b);
+        if (byDate !== 0) return byDate;
+        return getCouncilStatusPriority(a) - getCouncilStatusPriority(b);
+      }
+      const pDiff = getCouncilStatusPriority(a) - getCouncilStatusPriority(b);
+      if (pDiff !== 0) return pDiff;
+      return compareCouncilByDateDesc(a, b);
+    });
+  }
+
+  function getLatestConfirmedSessionKey(cityId) {
+    const items = (state.data.councilIndex && state.data.councilIndex.items) || [];
+    let best = "";
+    items.forEach(function (it) {
+      if (cityId && it.cityId !== cityId) return;
+      if (getEffectiveCouncilStatus(it) !== "confirmed") return;
+      if (it.sessionKey && it.sessionKey > best) {
+        best = it.sessionKey;
+      }
+    });
+    if (!best && cityId) {
+      return getLatestConfirmedSessionKey("");
+    }
+    return best;
+  }
+
+  function parseOpenDateSortKey(val) {
+    if (typeof val !== "string") return "";
+    const trimmed = val.trim();
+    const m = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(trimmed);
+    if (!m) return "";
+    return m[1] + "-" + m[2].padStart(2, "0") + "-" + m[3].padStart(2, "0");
+  }
+
+  function sortBidsByOpenDateDesc(items) {
+    return items.slice().sort(function (a, b) {
+      const da = parseOpenDateSortKey(a && a.openDate);
+      const db = parseOpenDateSortKey(b && b.openDate);
+      if (da && db) {
+        if (da !== db) return db.localeCompare(da);
+      } else if (da) {
+        return -1;
+      } else if (db) {
+        return 1;
+      }
+      return String((a && (a.recordKey || a.controlNo || a.title)) || "")
+        .localeCompare(String((b && (b.recordKey || b.controlNo || b.title)) || ""));
+    });
+  }
+
   function normalizeDecisionId(val) {
     if (!val) return "";
     const byId = DECISION_OPTIONS.find(function (d) { return d.id === val; });
@@ -366,15 +469,40 @@
     return '<span class="badge ' + escapeHtml(meta.cls) + '">' + escapeHtml(meta.label) + '</span>';
   }
 
-  function showToast(msg) {
+  function showToast(msg, options) {
     const el = document.getElementById("app-toast");
     if (!el) return;
-    el.textContent = msg;
-    el.classList.remove("hidden");
+    const opts = options || {};
     if (state.toastTimer) window.clearTimeout(state.toastTimer);
+
+    if (opts.undoLabel && typeof opts.onUndo === "function") {
+      el.innerHTML =
+        '<span>' + escapeHtml(msg) + '</span>' +
+        '<button type="button" class="toast-undo-btn" id="btn-toast-undo">' + escapeHtml(opts.undoLabel) + '</button>';
+      const undoBtn = document.getElementById("btn-toast-undo");
+      if (undoBtn) {
+        undoBtn.addEventListener("click", function () {
+          if (state.toastTimer) window.clearTimeout(state.toastTimer);
+          el.classList.add("hidden");
+          opts.onUndo();
+        });
+      }
+    } else {
+      el.textContent = msg;
+    }
+
+    el.classList.remove("hidden");
+    const duration = typeof opts.duration === "number" ? opts.duration : (opts.undoLabel ? 6500 : 2800);
     state.toastTimer = window.setTimeout(function () {
       el.classList.add("hidden");
-    }, 2800);
+    }, duration);
+  }
+
+  function updateHeaderHeightVar() {
+    const header = document.querySelector(".app-header");
+    if (header) {
+      document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    }
   }
 
   function copyToClipboard(text, successMsg) {
@@ -476,7 +604,7 @@
     populateStaticFilterOptions();
     renderHeaderMeta();
     renderLoadErrorBanner();
-    syncRouteFromHash(false);
+    syncRouteFromHash({ scrollMode: "keep" });
   }
 
   function renderLoadErrorBanner() {
@@ -655,8 +783,61 @@
   }
 
   /* ==========================================================================
-     7. Hash Routing
+     7. Hash Routing & Scroll Position Restoration
      ========================================================================== */
+  function getNormalizedHash(rawHash) {
+    const s = String(rawHash || "").trim();
+    return s && s !== "#" ? s : "#home";
+  }
+
+  function recordCurrentScroll() {
+    if (state.modal.open || state.nav.isRestoringScroll) return;
+    const y = window.scrollY || window.pageYOffset || 0;
+    if (state.nav.currentId) {
+      state.nav.scrollByNavId[state.nav.currentId] = y;
+    }
+    if (state.nav.currentHash) {
+      state.nav.scrollByRoute[state.nav.currentHash] = y;
+    }
+  }
+
+  function initHistoryState() {
+    if (window.history && "scrollRestoration" in window.history) {
+      try {
+        window.history.scrollRestoration = "manual";
+      } catch (e) {
+        // ignore
+      }
+    }
+    const initialHash = getNormalizedHash(window.location.hash);
+    state.nav.seq = 1;
+    state.nav.currentId = 1;
+    state.nav.currentHash = initialHash;
+    if (window.history && window.history.replaceState) {
+      try {
+        window.history.replaceState({ navId: 1, hash: initialHash }, "", window.location.hash || initialHash);
+      } catch (e) {
+        // ignore
+      }
+    }
+  }
+
+  function replaceCurrentHashState(hashStr) {
+    const targetHash = getNormalizedHash(hashStr);
+    state.nav.currentHash = targetHash;
+    if (window.location.hash !== targetHash) {
+      if (window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState({ navId: state.nav.currentId, hash: targetHash }, "", targetHash);
+        } catch (e) {
+          window.location.hash = targetHash;
+        }
+      } else {
+        window.location.hash = targetHash;
+      }
+    }
+  }
+
   function parseHash(rawHash) {
     const cleaned = String(rawHash || "").replace(/^#/, "");
     if (!cleaned) return { view: "home", cityId: "", params: {} };
@@ -692,25 +873,62 @@
     if (!params) return base;
     const sp = new URLSearchParams();
     Object.keys(params).forEach(function (k) {
+      if (k === "sort" && (!params[k] || params[k] === COUNCIL_SORT_DEFAULT)) return;
       if (params[k]) sp.set(k, params[k]);
     });
     const qs = sp.toString();
     return qs ? base + "?" + qs : base;
   }
 
-  function navigateToHash(hashStr, replace) {
-    if (replace && window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", hashStr);
-    } else if (window.location.hash !== hashStr) {
-      window.location.hash = hashStr;
+  function navigateToHash(hashStr, replace, navOptions) {
+    const targetHash = getNormalizedHash(hashStr);
+    const opts = navOptions || {};
+    recordCurrentScroll();
+
+    if (replace) {
+      replaceCurrentHashState(targetHash);
+      syncRouteFromHash({ scrollMode: opts.scrollMode || "keep", scrollY: opts.scrollY || 0 });
       return;
     }
-    syncRouteFromHash(false);
+
+    if (targetHash !== state.nav.currentHash) {
+      state.nav.prevHash = state.nav.currentHash;
+      state.nav.prevView = state.route.view;
+      state.nav.seq += 1;
+      state.nav.currentId = state.nav.seq;
+      state.nav.currentHash = targetHash;
+      if (window.history && window.history.pushState) {
+        try {
+          window.history.pushState({ navId: state.nav.currentId, hash: targetHash }, "", targetHash);
+        } catch (e) {
+          window.location.hash = targetHash;
+          return;
+        }
+      } else {
+        window.location.hash = targetHash;
+        return;
+      }
+      syncRouteFromHash({
+        scrollMode: opts.scrollMode || "top",
+        scrollY: typeof opts.scrollY === "number" ? opts.scrollY : 0
+      });
+      return;
+    }
+
+    syncRouteFromHash({
+      scrollMode: opts.scrollMode || "top",
+      scrollY: typeof opts.scrollY === "number" ? opts.scrollY : 0
+    });
   }
 
-  function syncRouteFromHash(scrollTop) {
+  function syncRouteFromHash(scrollOpts) {
+    const opts = typeof scrollOpts === "boolean"
+      ? { scrollMode: scrollOpts ? "top" : "keep", scrollY: 0 }
+      : (scrollOpts || { scrollMode: "keep", scrollY: 0 });
     const parsed = parseHash(window.location.hash);
     state.route = parsed;
+    state.nav.currentHash = getNormalizedHash(window.location.hash);
+    state.nav.isRestoringScroll = true;
 
     // Sync view visibility & active tabs
     const viewIds = ["home", "city", "council", "proposals", "bids", "maintenance"];
@@ -742,8 +960,20 @@
       renderMaintenance();
     }
 
-    if (scrollTop) {
-      window.scrollTo({ top: 0, behavior: "auto" });
+    updateHeaderHeightVar();
+
+    if (opts.scrollMode === "restore") {
+      const targetY = Math.max(0, Number(opts.scrollY) || 0);
+      window.scrollTo(0, targetY);
+      window.requestAnimationFrame(function () {
+        window.scrollTo(0, targetY);
+        state.nav.isRestoringScroll = false;
+      });
+    } else if (opts.scrollMode === "top") {
+      window.scrollTo(0, 0);
+      state.nav.isRestoringScroll = false;
+    } else {
+      state.nav.isRestoringScroll = false;
     }
   }
 
@@ -751,12 +981,38 @@
      8. View 1: Home (自治体一覧)
      ========================================================================== */
   function countCouncilStatuses(items) {
-    const counts = { total: items.length, confirmed: 0, provisional: 0, unknown: 0, other: 0 };
+    const counts = {
+      total: items.length,
+      confirmed: 0,
+      provisional: 0,
+      unknown: 0,
+      withdrawn: 0,
+      other: 0,
+      rawConfirmed: 0,
+      rawProvisional: 0,
+      rawUnknown: 0,
+      withdrawnByRawStatus: { confirmed: 0, provisional: 0, unknown: 0, other: 0 }
+    };
     items.forEach(function (it) {
-      if (it.status === "confirmed") counts.confirmed += 1;
-      else if (it.status === "provisional") counts.provisional += 1;
-      else if (it.status === "unknown") counts.unknown += 1;
-      else counts.other += 1;
+      if (it.status === "confirmed") counts.rawConfirmed += 1;
+      else if (it.status === "provisional") counts.rawProvisional += 1;
+      else if (it.status === "unknown") counts.rawUnknown += 1;
+
+      if (isWithdrawnCouncil(it)) {
+        counts.withdrawn += 1;
+        if (it.status === "confirmed") counts.withdrawnByRawStatus.confirmed += 1;
+        else if (it.status === "provisional") counts.withdrawnByRawStatus.provisional += 1;
+        else if (it.status === "unknown") counts.withdrawnByRawStatus.unknown += 1;
+        else counts.withdrawnByRawStatus.other += 1;
+      } else if (it.status === "confirmed") {
+        counts.confirmed += 1;
+      } else if (it.status === "provisional") {
+        counts.provisional += 1;
+      } else if (it.status === "unknown") {
+        counts.unknown += 1;
+      } else {
+        counts.other += 1;
+      }
     });
     return counts;
   }
@@ -782,6 +1038,7 @@
     const confPct = cStat.total ? (cStat.confirmed / cStat.total) * 100 : 0;
     const provPct = cStat.total ? (cStat.provisional / cStat.total) * 100 : 0;
     const unkPct = cStat.total ? (cStat.unknown / cStat.total) * 100 : 0;
+    const wdPct = cStat.total ? (cStat.withdrawn / cStat.total) * 100 : 0;
 
     if (summaryEl) {
       const mLayers0 = (manifest && manifest.layers) || {};
@@ -805,11 +1062,13 @@
             '<span class="status-seg-confirmed" style="width:' + confPct.toFixed(2) + '%"></span>' +
             '<span class="status-seg-provisional" style="width:' + provPct.toFixed(2) + '%"></span>' +
             '<span class="status-seg-unknown" style="width:' + unkPct.toFixed(2) + '%"></span>' +
+            (cStat.withdrawn > 0 ? '<span class="status-seg-withdrawn" style="width:' + wdPct.toFixed(2) + '%"></span>' : "") +
           '</div>' +
           '<div class="compact-status-breakdown">' +
             '<span><span class="status-dot status-seg-confirmed" aria-hidden="true"></span>答弁確認済 ' + escapeHtml(String(cStat.confirmed)) + '</span>' +
             '<span><span class="status-dot status-seg-provisional" aria-hidden="true"></span>質問まで ' + escapeHtml(String(cStat.provisional)) + '</span>' +
             '<span><span class="status-dot status-seg-unknown" aria-hidden="true"></span>題名のみ ' + escapeHtml(String(cStat.unknown)) + '</span>' +
+            (cStat.withdrawn > 0 ? '<span><span class="status-dot status-seg-withdrawn" aria-hidden="true"></span>答弁なし（取下等） ' + escapeHtml(String(cStat.withdrawn)) + '</span>' : "") +
           '</div>' +
           '<p class="compact-status-sub">更新: ' + escapeHtml(layerLine) +
           '　※「検討」は実施決定ではない／既発注は分離表示</p>' +
@@ -830,7 +1089,7 @@
       gridEl.innerHTML = CITY_ORDER.map(function (city) {
         const cid = city.cityId;
         const cItems = councilItems.filter(function (x) { return x.cityId === cid; });
-        const cConfirmed = cItems.filter(function (x) { return x.status === "confirmed"; }).length;
+        const cityCStat = countCouncilStatuses(cItems);
         const pItems = proposalItems.filter(function (x) { return x.cityId === cid; });
         const pNew = pItems.filter(function (x) { return !isOrderedProposal(x); }).length;
         const pOrd = pItems.length - pNew;
@@ -850,6 +1109,10 @@
           ? budget.title
           : "予算データ未確認";
 
+        const councilSubText =
+          "確認済 " + cityCStat.confirmed + "件 (" + formatPercent(cityCStat.confirmed, cityCStat.total) + ")" +
+          (cityCStat.withdrawn > 0 ? "・取下" + cityCStat.withdrawn : "");
+
         return '<article class="city-card">' +
           '<div class="city-card-head">' +
             '<h3 class="city-card-name">' + escapeHtml(getCityName(cid)) + '</h3>' +
@@ -858,8 +1121,8 @@
           '<div class="city-metrics">' +
             '<div class="metric-box">' +
               '<span class="metric-box-label">議会</span>' +
-              '<span class="metric-box-val">' + escapeHtml(String(cItems.length)) + '件</span>' +
-              '<span class="metric-box-sub">確認済 ' + escapeHtml(String(cConfirmed)) + '件 (' + escapeHtml(formatPercent(cConfirmed, cItems.length)) + ')</span>' +
+              '<span class="metric-box-val">' + escapeHtml(String(cityCStat.total)) + '件</span>' +
+              '<span class="metric-box-sub">' + escapeHtml(councilSubText) + '</span>' +
             '</div>' +
             '<div class="metric-box">' +
               '<span class="metric-box-label">営業仮説</span>' +
@@ -887,22 +1150,13 @@
   /* ==========================================================================
      9. View 2: City Detail (自治体詳細)
      ========================================================================== */
-  function sortCouncilByDateDesc(items) {
-    return items.slice().sort(function (a, b) {
-      const da = a.meetingDate || "";
-      const db = b.meetingDate || "";
-      if (da && db) return db.localeCompare(da);
-      if (da) return -1;
-      if (db) return 1;
-      return String(b.sessionKey || "").localeCompare(String(a.sessionKey || ""));
-    });
-  }
-
   function renderCityDetail(cityId) {
     const root = document.getElementById("city-detail-root");
+    const backTitleEl = document.getElementById("city-back-title");
     if (!root) return;
 
     if (!CITY_ID_SET.has(cityId)) {
+      if (backTitleEl) backTitleEl.textContent = "";
       root.innerHTML =
         '<div class="empty-state">' +
           '<p>指定された自治体（' + escapeHtml(cityId || "未指定") + '）は見つかりません。</p>' +
@@ -912,25 +1166,49 @@
     }
 
     const cityName = getCityName(cityId);
+    if (backTitleEl) backTitleEl.textContent = cityName;
+
     const plan = ((state.data.plans && state.data.plans.items) || []).find(function (p) { return p.cityId === cityId; });
     const budget = ((state.data.budgets && state.data.budgets.items) || []).find(function (b) { return b.cityId === cityId; });
     const proposals = ((state.data.proposals && state.data.proposals.items) || []).filter(function (p) { return p.cityId === cityId; });
     const newProposals = proposals.filter(function (p) { return !isOrderedProposal(p); });
     const orderedProposals = proposals.filter(function (p) { return isOrderedProposal(p); });
-    const bids = ((state.data.bids && state.data.bids.items) || [])
-      .filter(function (b) { return b.cityId === cityId; })
-      .sort(function (a, b) { return String(b.openDate || "").localeCompare(String(a.openDate || "")); });
+    const bids = sortBidsByOpenDateDesc(
+      ((state.data.bids && state.data.bids.items) || []).filter(function (b) { return b.cityId === cityId; })
+    );
     const bidExceptions = ((state.data.bids && state.data.bids.exceptions) || []).filter(function (ex) { return ex.cityId === cityId; });
     const councilAll = ((state.data.councilIndex && state.data.councilIndex.items) || []).filter(function (c) { return c.cityId === cityId; });
     const cStat = countCouncilStatuses(councilAll);
-    const recentCouncil = sortCouncilByDateDesc(councilAll).slice(0, 8);
+    const confirmedCouncil = sortCouncilByDateDesc(
+      councilAll.filter(function (c) { return getEffectiveCouncilStatus(c) === "confirmed"; })
+    );
+    const recentConfirmed = confirmedCouncil.slice(0, 5);
+
+    // Group sessions to separate answer-pending sessions (e.g., 12月会期) dynamically from data
+    const sessionGroups = {};
+    councilAll.forEach(function (it) {
+      const sk = it.sessionKey || "不明";
+      if (!sessionGroups[sk]) sessionGroups[sk] = [];
+      sessionGroups[sk].push(it);
+    });
+    const pendingSessionKeys = Object.keys(sessionGroups).sort().reverse().filter(function (sk) {
+      const st = countCouncilStatuses(sessionGroups[sk]);
+      return st.confirmed === 0 && (st.provisional + st.unknown) > 0;
+    });
+    const pendingSessionKeySet = new Set(pendingSessionKeys);
+    const otherUnconfirmed = sortCouncilByDateDesc(
+      councilAll.filter(function (c) {
+        const eff = getEffectiveCouncilStatus(c);
+        return (eff === "provisional" || eff === "unknown") && !pendingSessionKeySet.has(c.sessionKey || "不明");
+      })
+    );
 
     // 1. Hero
     let html =
       '<div class="city-hero">' +
         '<h1 id="heading-city">' + escapeHtml(cityName) + '</h1>' +
         '<div class="city-hero-meta">' +
-          '<span>議会: ' + escapeHtml(String(cStat.total)) + '件（確認済 ' + escapeHtml(String(cStat.confirmed)) + '件・' + escapeHtml(formatPercent(cStat.confirmed, cStat.total)) + '）</span>' +
+          '<span>議会: ' + escapeHtml(String(cStat.total)) + '件（確認済 ' + escapeHtml(String(cStat.confirmed)) + '件・' + escapeHtml(formatPercent(cStat.confirmed, cStat.total)) + (cStat.withdrawn > 0 ? '・答弁なし ' + escapeHtml(String(cStat.withdrawn)) + '件' : '') + '）</span>' +
           '<span>営業仮説: 新規' + escapeHtml(String(newProposals.length)) + '件 / 既発注フォロー' + escapeHtml(String(orderedProposals.length)) + '件</span>' +
           '<span>入札: ' + escapeHtml(String(bids.length)) + '件</span>' +
         '</div>' +
@@ -1035,22 +1313,56 @@
     }
     html += '</section>';
 
-    // 6. Council recent items + link
+    // 6. Council recent confirmed items (latest 5) + separated pending sessions (collapsible)
     html += '<section class="panel-block" aria-label="この自治体の議会">' +
       '<div class="panel-head-row">' +
-        '<h2 class="section-title">議会記録（全' + escapeHtml(String(cStat.total)) + '件・直近' + escapeHtml(String(recentCouncil.length)) + '件表示）</h2>' +
+        '<h2 class="section-title">議会記録（全' + escapeHtml(String(cStat.total)) + '件・答弁確認済みの最新' + escapeHtml(String(recentConfirmed.length)) + '件表示）</h2>' +
         '<button type="button" class="btn btn-primary" data-nav-hash="' + escapeHtml(buildHash("council", { city: cityId })) + '">議会で絞り込む</button>' +
       '</div>' +
       '<div class="badge-row mb-12">' +
         '<span class="badge badge-confirmed">答弁確認済: ' + escapeHtml(String(cStat.confirmed)) + '件</span>' +
         '<span class="badge badge-provisional">質問まで確認: ' + escapeHtml(String(cStat.provisional)) + '件</span>' +
         '<span class="badge badge-unknown">題名のみ確認: ' + escapeHtml(String(cStat.unknown)) + '件</span>' +
+        '<span class="badge badge-closed">答弁なし（取り下げ等）: ' + escapeHtml(String(cStat.withdrawn)) + '件</span>' +
       '</div>';
-    if (recentCouncil.length) {
-      html += '<div class="card-stack">' + recentCouncil.map(renderCouncilCardHtml).join("") + '</div>';
+    if (recentConfirmed.length) {
+      html += '<div class="card-stack" id="city-confirmed-council-list">' + recentConfirmed.map(renderCouncilCardHtml).join("") + '</div>';
     } else {
-      html += '<div class="empty-state"><p>議会記録が読み込まれていません。</p></div>';
+      html += '<div class="empty-state"><p>答弁確認済みの議会記録はまだありません。</p></div>';
     }
+
+    pendingSessionKeys.forEach(function (sk) {
+      const pItems = sortCouncilByDateDesc(sessionGroups[sk]);
+      const pStat = countCouncilStatuses(pItems);
+      const preview = pItems.slice(0, 10);
+      html +=
+        '<details class="disclosure mt-12" data-pending-session="' + escapeHtml(sk) + '">' +
+          '<summary>' + escapeHtml(formatSessionKey(sk)) + '（答弁待ち：' + escapeHtml(String(pItems.length)) + '件）を見る</summary>' +
+          '<div class="disclosure-body">' +
+            '<p class="notice-note mb-8">会議録未公表等により答弁未確認の会期です（質問まで確認: ' + escapeHtml(String(pStat.provisional)) + '件 / 題名のみ確認: ' + escapeHtml(String(pStat.unknown)) + '件）。</p>' +
+            '<div class="mb-12">' +
+              '<button type="button" class="btn btn-secondary" data-nav-hash="' + escapeHtml(buildHash("council", { city: cityId, session: sk, sort: "newest" })) + '">' + escapeHtml(formatSessionKey(sk)) + 'の全' + escapeHtml(String(pItems.length)) + '件を議会検索で見る</button>' +
+            '</div>' +
+            '<div class="card-stack">' + preview.map(renderCouncilCardHtml).join("") + '</div>' +
+            (pItems.length > preview.length ? '<p class="muted-text mt-8">※ 先頭' + escapeHtml(String(preview.length)) + '件を表示しています。残りは上のボタンから議会検索で確認できます。</p>' : "") +
+          '</div>' +
+        '</details>';
+    });
+
+    if (otherUnconfirmed.length > 0) {
+      const otherPreview = otherUnconfirmed.slice(0, 5);
+      html +=
+        '<details class="disclosure mt-12" data-pending-other="true">' +
+          '<summary>他会期の答弁待ち・未確認（' + escapeHtml(String(otherUnconfirmed.length)) + '件）を見る</summary>' +
+          '<div class="disclosure-body">' +
+            '<div class="mb-12">' +
+              '<button type="button" class="btn btn-secondary" data-nav-hash="' + escapeHtml(buildHash("council", { city: cityId, status: "provisional" })) + '">未確認項目を議会検索で見る</button>' +
+            '</div>' +
+            '<div class="card-stack">' + otherPreview.map(renderCouncilCardHtml).join("") + '</div>' +
+          '</div>' +
+        '</details>';
+    }
+
     html += '</section>';
 
     root.innerHTML = html;
@@ -1067,7 +1379,8 @@
       status: p.status || "",
       field: p.field || "",
       progress: p.progress || "",
-      q: p.q || ""
+      q: p.q || "",
+      sort: p.sort === "newest" ? "newest" : COUNCIL_SORT_DEFAULT
     };
 
     const setVal = function (id, val) {
@@ -1096,18 +1409,45 @@
       status: getVal("council-status"),
       field: getVal("council-field"),
       progress: getVal("council-progress"),
-      q: getVal("council-q").trim()
+      q: getVal("council-q").trim(),
+      sort: state.councilFilter.sort === "newest" ? "newest" : COUNCIL_SORT_DEFAULT
     };
 
     const hash = buildHash("council", state.councilFilter);
-    if (window.location.hash !== hash) {
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", hash);
+    replaceCurrentHashState(hash);
+    renderCouncilResults();
+  }
+
+  function syncCouncilUiControls() {
+    const f = state.councilFilter;
+    const latestConfirmedSk = getLatestConfirmedSessionKey(f.city);
+
+    const confirmedBtn = document.querySelector('[data-council-preset="confirmed"]');
+    if (confirmedBtn) {
+      confirmedBtn.setAttribute("aria-pressed", f.status === "confirmed" ? "true" : "false");
+    }
+    const latestBtn = document.querySelector('[data-council-preset="latest"]');
+    if (latestBtn) {
+      const isLatestActive = Boolean(latestConfirmedSk) && f.session === latestConfirmedSk;
+      latestBtn.setAttribute("aria-pressed", isLatestActive ? "true" : "false");
+    }
+
+    document.querySelectorAll("[data-council-sort]").forEach(function (btn) {
+      const isAct = btn.getAttribute("data-council-sort") === f.sort;
+      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+    });
+
+    const activeCount = [f.city, f.session, f.status, f.field, f.progress].filter(Boolean).length;
+    const badgeEl = document.getElementById("council-active-filter-count");
+    if (badgeEl) {
+      if (activeCount > 0) {
+        badgeEl.textContent = "適用中 " + activeCount + "件";
+        badgeEl.classList.remove("hidden");
       } else {
-        window.location.hash = hash;
+        badgeEl.textContent = "";
+        badgeEl.classList.add("hidden");
       }
     }
-    renderCouncilResults();
   }
 
   function filterCouncilItems() {
@@ -1118,7 +1458,14 @@
     return all.filter(function (it) {
       if (f.city && it.cityId !== f.city) return false;
       if (f.session && it.sessionKey !== f.session) return false;
-      if (f.status && it.status !== f.status) return false;
+      if (f.status) {
+        if (f.status === "withdrawn") {
+          if (!isWithdrawnCouncil(it)) return false;
+        } else {
+          if (isWithdrawnCouncil(it)) return false;
+          if (it.status !== f.status) return false;
+        }
+      }
       if (f.field) {
         if (!Array.isArray(it.pascoFields) || it.pascoFields.indexOf(f.field) === -1) return false;
       }
@@ -1171,6 +1518,8 @@
     const moreWrap = document.getElementById("council-more-wrap");
     const moreBtn = document.getElementById("btn-council-more");
 
+    syncCouncilUiControls();
+
     const all = (state.data.councilIndex && state.data.councilIndex.items) || [];
     const filterKey = JSON.stringify(state.councilFilter);
     if (filterKey !== state.councilFilterKey) {
@@ -1178,7 +1527,7 @@
       state.councilLimit = COUNCIL_PAGE_SIZE;
     }
 
-    const filtered = filterCouncilItems();
+    const filtered = sortCouncilItems(filterCouncilItems(), state.councilFilter.sort);
     const visible = filtered.slice(0, state.councilLimit);
 
     if (metaEl) {
@@ -1232,9 +1581,7 @@
       state: stateSel ? stateSel.value : ""
     };
     const hash = buildHash("proposals", state.proposalFilter);
-    if (window.location.hash !== hash && window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", hash);
-    }
+    replaceCurrentHashState(hash);
     renderProposals();
   }
 
@@ -1362,9 +1709,7 @@
       q: qEl ? qEl.value.trim() : ""
     };
     const hash = buildHash("bids", state.bidFilter);
-    if (window.location.hash !== hash && window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", hash);
-    }
+    replaceCurrentHashState(hash);
     renderBids();
   }
 
@@ -1402,7 +1747,7 @@
     const f = state.bidFilter;
     const tokens = splitQueryTokens(f.q);
 
-    const filtered = all.filter(function (b) {
+    const filtered = sortBidsByOpenDateDesc(all.filter(function (b) {
       if (f.city && b.cityId !== f.city) return false;
       if (f.category && b.category !== f.category) return false;
       if (tokens.length > 0) {
@@ -1419,7 +1764,7 @@
         }
       }
       return true;
-    });
+    }));
 
     if (exBox) {
       const relevantEx = f.city
@@ -1530,13 +1875,37 @@
     const cStat = countCouncilStatuses(councilItems);
 
     if (statusBox) {
+      const mByStatus = (manifest && manifest.layers && manifest.layers.council && manifest.layers.council.byStatus) || null;
+      let diffNoticeHtml = "";
+      if (cStat.withdrawn > 0) {
+        const wdParts = [];
+        if (cStat.withdrawnByRawStatus.provisional > 0) wdParts.push("provisional " + cStat.withdrawnByRawStatus.provisional + "件");
+        if (cStat.withdrawnByRawStatus.unknown > 0) wdParts.push("unknown " + cStat.withdrawnByRawStatus.unknown + "件");
+        if (cStat.withdrawnByRawStatus.confirmed > 0) wdParts.push("confirmed " + cStat.withdrawnByRawStatus.confirmed + "件");
+        const manifestSummary = mByStatus
+          ? "manifest.json の byStatus（元 status 値そのまま）は confirmed " + (mByStatus.confirmed || 0) + "件・provisional " + (mByStatus.provisional || 0) + "件・unknown " + (mByStatus.unknown || 0) + "件です。"
+          : "";
+        diffNoticeHtml =
+          '<div class="notice-card mt-12" id="maint-manifest-diff-note">' +
+            '<p class="notice-title">manifest.json との集計差異について（取り下げ分離）</p>' +
+            '<p class="notice-note">' +
+              escapeHtml(manifestSummary) +
+              '画面集計では <code>closed === "withdrawn"</code>（答弁なし・取り下げ等）の <strong>' + escapeHtml(String(cStat.withdrawn)) + '件</strong>' +
+              (wdParts.length ? '（元 status 内訳: ' + escapeHtml(wdParts.join("・")) + '）' : '') +
+              'を未確認カウントから分離しているため、表示上の未確認件数（provisional ' + escapeHtml(String(cStat.provisional)) + '件・unknown ' + escapeHtml(String(cStat.unknown)) + '件）と manifest の byStatus 値に差が生じます（総件数 ' + escapeHtml(String(cStat.total)) + '件は一致）。' +
+            '</p>' +
+          '</div>';
+      }
+
       statusBox.innerHTML =
         '<div class="badge-row">' +
           '<span class="badge badge-info">合計: ' + escapeHtml(String(cStat.total)) + '件</span>' +
           '<span class="badge badge-confirmed">confirmed (答弁確認済): ' + escapeHtml(String(cStat.confirmed)) + '件 (' + escapeHtml(formatPercent(cStat.confirmed, cStat.total)) + ')</span>' +
-          '<span class="badge badge-provisional">provisional (質問まで): ' + escapeHtml(String(cStat.provisional)) + '件 (' + escapeHtml(formatPercent(cStat.provisional, cStat.total)) + ')</span>' +
-          '<span class="badge badge-unknown">unknown (題名まで): ' + escapeHtml(String(cStat.unknown)) + '件 (' + escapeHtml(formatPercent(cStat.unknown, cStat.total)) + ')</span>' +
-        '</div>';
+          '<span class="badge badge-provisional">provisional (質問まで・未確認): ' + escapeHtml(String(cStat.provisional)) + '件 (' + escapeHtml(formatPercent(cStat.provisional, cStat.total)) + ')</span>' +
+          '<span class="badge badge-unknown">unknown (題名まで・未確認): ' + escapeHtml(String(cStat.unknown)) + '件 (' + escapeHtml(formatPercent(cStat.unknown, cStat.total)) + ')</span>' +
+          '<span class="badge badge-closed">答弁なし（取り下げ等）: ' + escapeHtml(String(cStat.withdrawn)) + '件 (' + escapeHtml(formatPercent(cStat.withdrawn, cStat.total)) + ')</span>' +
+        '</div>' +
+        diffNoticeHtml;
     }
 
     if (covTable) {
@@ -1550,7 +1919,7 @@
       const statusByCity = {};
       CITY_ORDER.forEach(function (c) {
         matrix[c.cityId] = {};
-        statusByCity[c.cityId] = { total: 0, confirmed: 0, provisional: 0, unknown: 0 };
+        statusByCity[c.cityId] = { total: 0, confirmed: 0, provisional: 0, unknown: 0, withdrawn: 0 };
       });
 
       const sessionTotals = {};
@@ -1559,13 +1928,14 @@
       councilItems.forEach(function (it) {
         if (!matrix[it.cityId]) {
           matrix[it.cityId] = {};
-          statusByCity[it.cityId] = { total: 0, confirmed: 0, provisional: 0, unknown: 0 };
+          statusByCity[it.cityId] = { total: 0, confirmed: 0, provisional: 0, unknown: 0, withdrawn: 0 };
         }
         const sk = it.sessionKey || "不明";
         matrix[it.cityId][sk] = (matrix[it.cityId][sk] || 0) + 1;
         sessionTotals[sk] = (sessionTotals[sk] || 0) + 1;
         statusByCity[it.cityId].total += 1;
-        if (it.status === "confirmed") statusByCity[it.cityId].confirmed += 1;
+        if (isWithdrawnCouncil(it)) statusByCity[it.cityId].withdrawn += 1;
+        else if (it.status === "confirmed") statusByCity[it.cityId].confirmed += 1;
         else if (it.status === "provisional") statusByCity[it.cityId].provisional += 1;
         else if (it.status === "unknown") statusByCity[it.cityId].unknown += 1;
       });
@@ -1577,6 +1947,7 @@
             sessions.map(function (s) { return '<th class="num">' + escapeHtml(s) + '</th>'; }).join("") +
             '<th class="num">計</th>' +
             '<th class="num">確認済</th>' +
+            '<th class="num">取下等</th>' +
             '<th class="num">確認率</th>' +
           '</tr></thead>' +
           '<tbody>' +
@@ -1589,6 +1960,7 @@
               }).join("") +
               '<td class="num"><strong>' + escapeHtml(String(st.total)) + '</strong></td>' +
               '<td class="num">' + escapeHtml(String(st.confirmed)) + '</td>' +
+              '<td class="num">' + escapeHtml(String(st.withdrawn)) + '</td>' +
               '<td class="num">' + escapeHtml(formatPercent(st.confirmed, st.total)) + '</td>' +
             '</tr>';
           }).join("") +
@@ -1599,6 +1971,7 @@
             }).join("") +
             '<td class="num">' + escapeHtml(String(cStat.total)) + '</td>' +
             '<td class="num">' + escapeHtml(String(cStat.confirmed)) + '</td>' +
+            '<td class="num">' + escapeHtml(String(cStat.withdrawn)) + '</td>' +
             '<td class="num">' + escapeHtml(formatPercent(cStat.confirmed, cStat.total)) + '</td>' +
           '</tr>' +
           '</tbody>' +
@@ -1644,23 +2017,32 @@
         }
       });
 
-      // Also check council index internal counts
+      // Also check council index internal counts (raw status matches manifest; withdrawn separated in UI)
       const ci = state.data.councilIndex;
+      let withdrawnNote = "";
       if (ci && ci.counts && Array.isArray(ci.items)) {
         if (ci.counts.total !== ci.items.length) {
           mismatches.push("council.index counts.total (" + ci.counts.total + " != " + ci.items.length + ")");
         }
         const stat = countCouncilStatuses(ci.items);
+        const rawMap = {
+          confirmed: stat.rawConfirmed,
+          provisional: stat.rawProvisional,
+          unknown: stat.rawUnknown
+        };
         COUNCIL_STATUS_ORDER.forEach(function (st) {
           const mVal = manifest.layers.council && manifest.layers.council.byStatus && manifest.layers.council.byStatus[st];
-          if (typeof mVal === "number" && mVal !== stat[st]) {
-            mismatches.push("council.byStatus." + st + " (" + mVal + " != " + stat[st] + ")");
+          if (typeof mVal === "number" && mVal !== rawMap[st]) {
+            mismatches.push("council.byStatus." + st + " (" + mVal + " != " + rawMap[st] + ")");
           }
         });
+        if (stat.withdrawn > 0) {
+          withdrawnNote = "（表示集計では答弁なし・取り下げ等 " + stat.withdrawn + "件を未確認から分離）";
+        }
       }
 
       if (mismatches.length === 0) {
-        addCheck("1. 件数照合（manifest vs 実データ）", "pass", "全レイヤー一致: " + summaryParts.join(", "));
+        addCheck("1. 件数照合（manifest vs 実データ）", "pass", "全レイヤー一致: " + summaryParts.join(", ") + withdrawnNote);
       } else {
         addCheck("1. 件数照合（manifest vs 実データ）", "fail", "不一致: " + mismatches.join(" / "));
       }
@@ -1925,13 +2307,9 @@
     if (titleEl) titleEl.textContent = title || "";
     if (bodyEl) bodyEl.innerHTML = bodyHtml || "";
     if (footerEl) {
-      if (footerHtml) {
-        footerEl.innerHTML = footerHtml;
-        footerEl.classList.remove("hidden");
-      } else {
-        footerEl.innerHTML = "";
-        footerEl.classList.add("hidden");
-      }
+      const closeBtnHtml = '<button type="button" class="btn btn-secondary btn-modal-footer-close" data-modal-close>閉じる</button>';
+      footerEl.innerHTML = closeBtnHtml + (footerHtml || "");
+      footerEl.classList.remove("hidden");
     }
 
     if (backdrop) backdrop.classList.remove("hidden");
@@ -2006,7 +2384,12 @@
         '<span class="tag">' + escapeHtml(item.session || formatSessionKey(item.sessionKey)) + '</span>' +
       '</div>';
 
-    if (item.status !== "confirmed") {
+    if (isWithdrawnCouncil(item)) {
+      bodyHtml +=
+        '<div class="notice-card">' +
+          '<p class="notice-note">この質問は取り下げ・取り消し・取り止め等により答弁が存在しません（未確認件数には含めません）。</p>' +
+        '</div>';
+    } else if (item.status !== "confirmed") {
       bodyHtml +=
         '<div class="notice-card">' +
           '<p class="notice-note">この記録の status は <strong>' + escapeHtml(item.status) + '</strong>（' + escapeHtml((COUNCIL_STATUS_META[item.status] && COUNCIL_STATUS_META[item.status].desc) || "未確認あり") + '）です。答弁本文や実施決定を断定せず、出典を確認してください。</p>' +
@@ -2188,10 +2571,19 @@
           '<label for="modal-memo-text" class="field-label">メモ</label>' +
           '<textarea id="modal-memo-text" class="textarea-input" placeholder="ヒアリング結果や次回アクション（個人情報・機密は入力しない）">' + escapeHtml(note.memo || "") + '</textarea>' +
         '</div>' +
+        '<div class="memo-danger-zone">' +
+          '<button type="button" class="btn btn-danger-outline" id="btn-note-clear">この案件のメモを消去</button>' +
+          '<div id="note-clear-confirm" class="confirm-inline hidden" role="alertdialog" aria-labelledby="note-clear-confirm-msg">' +
+            '<p id="note-clear-confirm-msg" class="confirm-inline-msg">この案件の訪問メモを消去しますか？</p>' +
+            '<div class="btn-group">' +
+              '<button type="button" class="btn btn-secondary" id="btn-note-clear-cancel">キャンセル</button>' +
+              '<button type="button" class="btn btn-danger" id="btn-note-clear-exec">消去を確定</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
       '</div>';
 
     const footerHtml =
-      '<button type="button" class="btn btn-danger-outline" id="btn-note-clear">メモを消去</button>' +
       '<button type="button" class="btn btn-primary" id="btn-note-save">訪問メモを保存</button>';
 
     openModal(getCityName(p.cityId) + " / 営業仮説", p.title, bodyHtml, footerHtml);
@@ -2240,15 +2632,66 @@
     }
 
     const clearBtn = document.getElementById("btn-note-clear");
-    if (clearBtn) {
+    const confirmBox = document.getElementById("note-clear-confirm");
+    const cancelBtn = document.getElementById("btn-note-clear-cancel");
+    const execBtn = document.getElementById("btn-note-clear-exec");
+
+    if (clearBtn && confirmBox) {
       clearBtn.addEventListener("click", function () {
+        const hasSaved = Boolean(state.notes[p.id]);
+        const memoEl = document.getElementById("modal-memo-text");
+        const dateEl = document.getElementById("modal-next-date");
+        const selectedChip = document.querySelector('#modal-decision-chips [aria-pressed="true"]');
+        const anyChecked = Boolean(document.querySelector('#modal-check-questions input[type="checkbox"]:checked'));
+        const hasDraft = Boolean(
+          (memoEl && memoEl.value.trim()) ||
+          (dateEl && dateEl.value) ||
+          selectedChip ||
+          anyChecked
+        );
+        if (!hasSaved && !hasDraft) {
+          showToast("消去する訪問メモがありません");
+          return;
+        }
+        clearBtn.classList.add("hidden");
+        confirmBox.classList.remove("hidden");
+        if (cancelBtn) cancelBtn.focus();
+      });
+    }
+
+    if (cancelBtn && clearBtn && confirmBox) {
+      cancelBtn.addEventListener("click", function () {
+        confirmBox.classList.add("hidden");
+        clearBtn.classList.remove("hidden");
+        clearBtn.focus();
+      });
+    }
+
+    if (execBtn) {
+      execBtn.addEventListener("click", function () {
+        const backup = state.notes[p.id] ? JSON.parse(JSON.stringify(state.notes[p.id])) : null;
         delete state.notes[p.id];
         saveJsonStorage(STORAGE_KEYS.notes, state.notes);
         if (state.route.view === "proposals") renderProposals();
         if (state.route.view === "city") renderCityDetail(state.route.cityId);
         if (state.route.view === "maintenance") renderMaintenance();
         closeModal();
-        showToast("この案件の訪問メモを消去しました");
+        if (backup) {
+          showToast("この案件の訪問メモを消去しました", {
+            undoLabel: "元に戻す",
+            duration: 7000,
+            onUndo: function () {
+              state.notes[p.id] = backup;
+              saveJsonStorage(STORAGE_KEYS.notes, state.notes);
+              if (state.route.view === "proposals") renderProposals();
+              if (state.route.view === "city") renderCityDetail(state.route.cityId);
+              if (state.route.view === "maintenance") renderMaintenance();
+              showToast("訪問メモを元に戻しました");
+            }
+          });
+        } else {
+          showToast("入力中のメモをクリアしました");
+        }
       });
     }
   }
@@ -2323,7 +2766,6 @@
     if (brandBtn) {
       brandBtn.addEventListener("click", function () {
         navigateToHash("#home", false);
-        window.scrollTo({ top: 0, behavior: "auto" });
       });
     }
 
@@ -2340,16 +2782,19 @@
         } else {
           navigateToHash("#" + tab, false);
         }
-        window.scrollTo({ top: 0, behavior: "auto" });
       });
     });
 
-    // City back button
+    // City back button (returns to home with scroll restoration)
     const cityBack = document.getElementById("btn-city-back");
     if (cityBack) {
       cityBack.addEventListener("click", function () {
-        navigateToHash("#home", false);
-        window.scrollTo({ top: 0, behavior: "auto" });
+        if (state.nav.prevView === "home" && state.nav.currentId > 1 && window.history && window.history.length > 1) {
+          window.history.back();
+        } else {
+          const savedHomeY = state.nav.scrollByRoute["#home"] || 0;
+          navigateToHash("#home", false, { scrollMode: "restore", scrollY: savedHomeY });
+        }
       });
     }
 
@@ -2361,13 +2806,11 @@
         if (cityBtn) {
           const cid = cityBtn.getAttribute("data-open-city");
           navigateToHash(buildHash("city", null, cid), false);
-          window.scrollTo({ top: 0, behavior: "auto" });
           return;
         }
         const navBtn = ev.target.closest("[data-nav-hash]");
         if (navBtn) {
           navigateToHash(navBtn.getAttribute("data-nav-hash"), false);
-          window.scrollTo({ top: 0, behavior: "auto" });
           return;
         }
         const councilBtn = ev.target.closest("[data-open-council]");
@@ -2423,6 +2866,17 @@
           const el = document.getElementById(id);
           if (el) el.value = "";
         });
+        state.councilFilter.sort = COUNCIL_SORT_DEFAULT;
+        readCouncilControlsAndSyncUrl();
+      });
+    }
+    const councilSortGroup = document.getElementById("council-sort-group");
+    if (councilSortGroup) {
+      councilSortGroup.addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-council-sort]");
+        if (!btn) return;
+        const mode = btn.getAttribute("data-council-sort");
+        state.councilFilter.sort = mode === "newest" ? "newest" : COUNCIL_SORT_DEFAULT;
         readCouncilControlsAndSyncUrl();
       });
     }
@@ -2505,13 +2959,19 @@
       });
     }
 
-    // Modal controls
+    // Modal controls (header close, footer thumb close, backdrop, Escape)
     const modalClose = document.getElementById("btn-modal-close");
     if (modalClose) modalClose.addEventListener("click", closeModal);
     const modalBackdrop = document.getElementById("app-modal");
     if (modalBackdrop) {
       modalBackdrop.addEventListener("click", function (ev) {
-        if (ev.target === modalBackdrop) closeModal();
+        if (ev.target === modalBackdrop) {
+          closeModal();
+          return;
+        }
+        if (ev.target.closest("[data-modal-close]")) {
+          closeModal();
+        }
       });
     }
     document.addEventListener("keydown", function (ev) {
@@ -2521,9 +2981,52 @@
       }
     });
 
-    // Hash routing listener
+    // Scroll tracking & sticky offset sync
+    window.addEventListener("scroll", recordCurrentScroll, { passive: true });
+    window.addEventListener("resize", updateHeaderHeightVar);
+
+    // History popstate (browser back/forward with scroll restoration)
+    window.addEventListener("popstate", function (ev) {
+      const st = ev.state;
+      const targetHash = getNormalizedHash(window.location.hash);
+      let savedY = 0;
+      if (st && typeof st.navId === "number") {
+        state.nav.currentId = st.navId;
+        if (Object.prototype.hasOwnProperty.call(state.nav.scrollByNavId, st.navId)) {
+          savedY = state.nav.scrollByNavId[st.navId];
+        } else if (Object.prototype.hasOwnProperty.call(state.nav.scrollByRoute, targetHash)) {
+          savedY = state.nav.scrollByRoute[targetHash];
+        }
+      } else {
+        state.nav.seq += 1;
+        state.nav.currentId = state.nav.seq;
+        if (Object.prototype.hasOwnProperty.call(state.nav.scrollByRoute, targetHash)) {
+          savedY = state.nav.scrollByRoute[targetHash];
+        }
+      }
+      state.nav.currentHash = targetHash;
+      syncRouteFromHash({ scrollMode: "restore", scrollY: savedY });
+    });
+
+    // Fallback hashchange (manual URL hash edit or hash-only navigation)
     window.addEventListener("hashchange", function () {
-      syncRouteFromHash(true);
+      const targetHash = getNormalizedHash(window.location.hash);
+      if (targetHash === state.nav.currentHash) return;
+      const st = window.history && window.history.state;
+      let scrollMode = "top";
+      let savedY = 0;
+      if (st && typeof st.navId === "number") {
+        state.nav.currentId = st.navId;
+        if (Object.prototype.hasOwnProperty.call(state.nav.scrollByNavId, st.navId)) {
+          scrollMode = "restore";
+          savedY = state.nav.scrollByNavId[st.navId];
+        }
+      } else {
+        state.nav.seq += 1;
+        state.nav.currentId = state.nav.seq;
+      }
+      state.nav.currentHash = targetHash;
+      syncRouteFromHash({ scrollMode: scrollMode, scrollY: savedY });
     });
   }
 
@@ -2531,16 +3034,25 @@
      16. Bootstrap
      ========================================================================== */
   document.addEventListener("DOMContentLoaded", function () {
+    initHistoryState();
+    updateHeaderHeightVar();
     bindEvents();
-    // One-tap council presets for one-handed use on the move.
+    // One-tap council presets for one-handed use on the move (toggleable + active state).
     document.querySelectorAll("[data-council-preset]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const preset = btn.getAttribute("data-council-preset");
         const statusEl = document.getElementById("council-status");
         const sessionEl = document.getElementById("council-session");
-        if (preset === "confirmed" && statusEl) statusEl.value = "confirmed";
-        if (preset === "latest" && sessionEl && sessionEl.options.length > 1) {
-          sessionEl.selectedIndex = 1; // options are newest-first after "all"
+        const cityEl = document.getElementById("council-city");
+
+        if (preset === "confirmed" && statusEl) {
+          statusEl.value = statusEl.value === "confirmed" ? "" : "confirmed";
+        }
+        if (preset === "latest" && sessionEl) {
+          const latestConfirmedSk = getLatestConfirmedSessionKey(cityEl ? cityEl.value : "");
+          if (latestConfirmedSk) {
+            sessionEl.value = sessionEl.value === latestConfirmedSk ? "" : latestConfirmedSk;
+          }
         }
         if (preset === "clear") {
           ["council-q", "council-city", "council-session", "council-status",
@@ -2548,6 +3060,7 @@
             const el = document.getElementById(id);
             if (el) el.value = "";
           });
+          state.councilFilter.sort = COUNCIL_SORT_DEFAULT;
         }
         readCouncilControlsAndSyncUrl();
       });
