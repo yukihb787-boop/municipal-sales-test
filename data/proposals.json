@@ -57,7 +57,31 @@
         "budgets": [
           "kasukabe"
         ]
-      }
+      },
+      "planSources": [
+        {
+          "ref": "kasukabe:comprehensivePlan",
+          "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/5/13bunnyabetukeikkaukihonnmokuhyou7.pdf",
+          "pdfPage": 5,
+          "printedPage": "209",
+          "quote": "487,272.43㎡ 現状値より５％減",
+          "note": "基本目標7 施策7-1-2 公共施設マネジメントの推進（道路網整備は基本目標6 PDF p.12/印字p.196）"
+        },
+        {
+          "ref": "kasukabe:dxPlan",
+          "pdfPage": 5,
+          "printedPage": "4",
+          "quote": "市と市民の方で道路の被害状況を共有するため、SNSを活用します。",
+          "note": "道路状況SNS共有（オープンデータはPDF p.15/印字p.14、AI・RPAはPDF p.20/印字p.19）"
+        },
+        {
+          "ref": "kasukabe:mayorPolicy",
+          "pdfPage": 11,
+          "printedPage": "11",
+          "quote": "内水ハザードマップを作成し、大雨時の内水氾濫による浸水リスクを",
+          "note": "地域の強靱化と防災力の向上（連続立体交差・東西連絡道路はp.8、公共施設マネジメントはp.13）"
+        }
+      ]
     },
     {
       "id": "ageo_gis_ordered",
@@ -106,7 +130,23 @@
           "ageo:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "ageo:dxPlan",
+          "pdfPage": null,
+          "printedPage": null,
+          "quote": null,
+          "note": "ページ未特定（上尾市DX推進計画（案）本文に統合型GIS・道路維持管理支援システムの直接記載なし）"
+        },
+        {
+          "ref": "ageo:mayorPolicy",
+          "pdfPage": 2,
+          "printedPage": "1",
+          "quote": "老朽化する公共施設への対応、相次ぐ自然災害への備え",
+          "note": "令和8年度市政運営の基本方針（図書館改修・環境センターはPDF p.4/印字p.3；GIS・RPAの直接記載なし）"
+        }
+      ]
     },
     {
       "id": "ageo_sewer_tablet_link",
@@ -154,7 +194,23 @@
           "ageo:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "ageo:dxPlan",
+          "pdfPage": null,
+          "printedPage": null,
+          "quote": null,
+          "note": "ページ未特定（上尾市DX推進計画（案）本文に下水道台帳タブレット運用の直接記載なし）"
+        },
+        {
+          "ref": "ageo:mayorPolicy",
+          "pdfPage": 4,
+          "printedPage": "3",
+          "quote": "令和８年度上尾市公共下水道事業会計予算」は、汚水管渠整備費などを見込み",
+          "note": "議案第10号説明および同頁の内水ハザードマップ全戸配布の記載"
+        }
+      ]
     },
     {
       "id": "iruma_master_plan",
@@ -208,7 +264,30 @@
         "budgets": [
           "iruma"
         ]
-      }
+      },
+      "planSources": [
+        {
+          "ref": "iruma:comprehensivePlan",
+          "pdfPage": 3,
+          "printedPage": "97",
+          "quote": "将来のまちの姿を考慮し、都市計画マスタープランの見直しを行います。",
+          "note": "第4章 第1節 計画的な土地利用の推進（駅北口土地区画整理はPDF p.4-5/印字p.98-99）"
+        },
+        {
+          "ref": "iruma:masterPlanPeriods",
+          "pdfPage": 8,
+          "printedPage": "3",
+          "quote": "計画の目標年次を10年後の「2028年」とします",
+          "note": "序章 都市計画マスタープランとは（計画の目標年次。駅北口区画整理はPDF p.62-63/印字p.57-58）"
+        },
+        {
+          "ref": "iruma:mayorPolicy",
+          "pdfPage": 2,
+          "printedPage": "2",
+          "quote": "入間市駅北口土地区画整理事業では入間市駅北口駅前広場の整備に着手",
+          "note": "新庁舎整備・小中学校再整備と併記（特別会計詳細はPDF p.13/印字p.13）"
+        }
+      ]
     },
     {
       "id": "iruma_road_ordered",
@@ -252,7 +331,23 @@
           "iruma:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "iruma:dxPlan",
+          "pdfPage": null,
+          "printedPage": null,
+          "quote": null,
+          "note": "ページ未特定（入間市DXビジョン本文に地理空間データ・指定道路台帳電子化の直接記載なし）"
+        },
+        {
+          "ref": "iruma:mayorPolicy",
+          "pdfPage": 8,
+          "printedPage": "8",
+          "quote": "道路整備については、上藤沢・林・宮寺間新設道路（第３工区）",
+          "note": "道路築造・舗装補修・橋りょう補修事業の記載（指定道路台帳電子化の直接記載なし）"
+        }
+      ]
     },
     {
       "id": "tokorozawa_core_city_gis",
@@ -309,7 +404,30 @@
         "budgets": [
           "tokorozawa"
         ]
-      }
+      },
+      "planSources": [
+        {
+          "ref": "tokorozawa:comprehensivePlan",
+          "pdfPage": 21,
+          "printedPage": "9",
+          "quote": "まちの未来に向けた取組 2 「中核市移行による地方分権の推進」",
+          "note": "中核市移行の位置付け（下水道管路耐震化はPDF p.103-104/印字p.91-92）"
+        },
+        {
+          "ref": "tokorozawa:dxPlan",
+          "pdfPage": 23,
+          "printedPage": "23",
+          "quote": "オープンデータの拡充などにより、市民団体の活動や産業におけるデータ活用",
+          "note": "基本方針の3テーマとデータ活用（庁内GIS・市税・インフラ点検の直接記載なし）"
+        },
+        {
+          "ref": "tokorozawa:mayorPolicy",
+          "pdfPage": 15,
+          "printedPage": "13",
+          "quote": "２０３０年（令和１２年）４月の「中核市移行」に向け",
+          "note": "６「中核市への移行に向けて」（水道管更新・下水道耐震化はPDF p.10/印字p.8）"
+        }
+      ]
     },
     {
       "id": "hanno_gis_3d_forest",
@@ -360,7 +478,30 @@
           "hanno:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "hanno:comprehensivePlan",
+          "pdfPage": 98,
+          "printedPage": "90",
+          "quote": "道路整備率 77.05％ 83.0％",
+          "note": "重点施策2 KPI（久下六道線・道の駅も同頁。オンライン申請85,000件はPDF p.93/印字p.85）"
+        },
+        {
+          "ref": "hanno:dxPlan",
+          "pdfPage": 48,
+          "printedPage": "46",
+          "quote": "統合型ＧＩＳ、公開型ＧＩＳ及び個別ＧＩＳについて、搭載データや機能の拡張",
+          "note": "2-3 GISの活用推進（固定資産GIS・配水施設GISも同頁。3D都市モデルはPDF p.49/印字p.47）"
+        },
+        {
+          "ref": "hanno:mayorPolicy",
+          "pdfPage": null,
+          "printedPage": null,
+          "quote": "公共施設整備や上下水道施設等のインフラ等において老朽化による施設修繕",
+          "note": "ページ未特定（代替資料・市長あいさつは公式HTML公表のみ・PDFなし）"
+        }
+      ]
     },
     {
       "id": "sayama_sewer_handover",
@@ -419,7 +560,30 @@
           "sayama:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "sayama:comprehensivePlan",
+          "pdfPage": 73,
+          "printedPage": "136-137",
+          "quote": "「狭山市下水道ストックマネジメント計画」に基づき、下水道施設の点検・調査",
+          "note": "第3章 施策27 安全で安定した上下水道（見開きPDF。道路・橋りょう点検DXはPDF p.71/印字p.132-133）"
+        },
+        {
+          "ref": "sayama:dxPlan",
+          "pdfPage": 19,
+          "printedPage": "19",
+          "quote": "審査・決裁・台帳更新等のバックヤード業務の事務フローを見直します。",
+          "note": "3 重点取組 窓口改革（3本柱の基本理念はp.9、AI利用推進はp.22）"
+        },
+        {
+          "ref": "sayama:mayorPolicy",
+          "pdfPage": null,
+          "printedPage": null,
+          "quote": "道路や橋梁についてデジタル技術を活用した点検、調査による計画的な修繕",
+          "note": "ページ未特定（公式HTML公表のみ・PDFなし。下水道管渠点検・更新、生成AI活用も同HTML記載）"
+        }
+      ]
     },
     {
       "id": "sayama_road_ordered",
@@ -463,7 +627,23 @@
           "sayama:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "sayama:dxPlan",
+          "pdfPage": 19,
+          "printedPage": "19",
+          "quote": "審査・決裁・台帳更新等のバックヤード業務の事務フローを見直します。",
+          "note": "3 重点取組（バックヤードの台帳更新業務見直し。道路台帳の個別記載なし）"
+        },
+        {
+          "ref": "sayama:mayorPolicy",
+          "pdfPage": null,
+          "printedPage": null,
+          "quote": "道路や橋梁についてデジタル技術を活用した点検、調査による計画的な修繕",
+          "note": "ページ未特定（公式HTML公表のみ・PDFなし）"
+        }
+      ]
     },
     {
       "id": "tsurugashima_next_dx",
@@ -512,7 +692,23 @@
           "tsurugashima:dxPlan"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "tsurugashima:comprehensivePlan",
+          "pdfPage": 93,
+          "printedPage": "85",
+          "quote": "デジタル化による業務改革など、デジタル・トランスフォーメーションを進めます。",
+          "note": "施策37 デジタル化の推進（持続可能な行政経営はPDF p.91/印字p.83、ファシリティマネジメントはp.92/印字p.84）"
+        },
+        {
+          "ref": "tsurugashima:dxPlan",
+          "pdfPage": 12,
+          "printedPage": "9",
+          "quote": "計画期間は令和４年度から令和８年度の５年間とします。",
+          "note": "3-3 計画の位置づけ及び計画期間（2026年度終期。既存業務クラウド化・道路建設課はPDF p.26/印字p.23）"
+        }
+      ]
     },
     {
       "id": "hidaka_komasho_gis",
@@ -564,7 +760,30 @@
         "budgets": [
           "hidaka"
         ]
-      }
+      },
+      "planSources": [
+        {
+          "ref": "hidaka:comprehensivePlan",
+          "pdfPage": 20,
+          "printedPage": "96",
+          "quote": "教育施設の統廃合により公共施設の面積は減少していますが、公共施設の老朽化",
+          "note": "施策26 財政運営・公有財産適正管理（防災体制強化は04R8-12.pdf p.26/印字p.50；旧高麗小名の直接記載なし）"
+        },
+        {
+          "ref": "hidaka:dxPlan",
+          "pdfPage": 26,
+          "printedPage": "26",
+          "quote": "インフラ設備の状況やイベント開催等、地域には数多くの情報が存在",
+          "note": "Ⅱ-2 市民参加型のデータ収集とオープン化（GIS・地籍調査の直接記載なし）"
+        },
+        {
+          "ref": "hidaka:mayorPolicy",
+          "pdfPage": null,
+          "printedPage": null,
+          "quote": "旧高麗小学校の活用を推進するため、「基本設計並びに地区計画の策定」",
+          "note": "ページ未特定（公式HTML公表のみ・PDFなし）"
+        }
+      ]
     },
     {
       "id": "kawajima_flood_base_ppp",
@@ -616,7 +835,30 @@
         "budgets": [
           "kawajima"
         ]
-      }
+      },
+      "planSources": [
+        {
+          "ref": "kawajima:comprehensivePlan",
+          "pdfPage": 8,
+          "printedPage": null,
+          "quote": "大規模水害の際に町外に避難することが困難な場合に備え、水防拠点を整備",
+          "note": "実施計画調書 重要1 水防拠点整備事業（三保谷宿地区の基本方針作成を記載。印字頁番号なし）"
+        },
+        {
+          "ref": "kawajima:dxPlan",
+          "pdfPage": 45,
+          "printedPage": null,
+          "quote": "都市計画情報のオープンデータ化を進めるとともに、11号区域等の都市計画情報",
+          "note": "実施計画調書 都市計画総務事業（GISデータ補完を記載。印字頁番号なし）"
+        },
+        {
+          "ref": "kawajima:mayorPolicy",
+          "pdfPage": 6,
+          "printedPage": "5",
+          "quote": "まち整備課の新たなグループとして「公民連携推進室」を設置いたします。",
+          "note": "川島IC南側開発・廃校施設活用・公民連携（PPP）推進を記載"
+        }
+      ]
     },
     {
       "id": "iruma_hazard_ordered",
@@ -662,7 +904,24 @@
           "iruma:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "iruma:dxPlan",
+          "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/5/Leadingproject.pdf",
+          "pdfPage": 5,
+          "printedPage": "3",
+          "quote": "２ いつも安心、防災・危機管理 DX",
+          "note": "別冊リーディングプロジェクト（市保有データ活用による危機管理能力向上）"
+        },
+        {
+          "ref": "iruma:mayorPolicy",
+          "pdfPage": 15,
+          "printedPage": "15",
+          "quote": "管路施設の調査業務及び修繕、内水ハザードマップの作成などを実施します。",
+          "note": "下水道事業会計の主要事業として内水ハザードマップ作成を明記"
+        }
+      ]
     },
     {
       "id": "ageo_hazard_ordered",
@@ -709,7 +968,23 @@
           "ageo:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "ageo:comprehensivePlan",
+          "pdfPage": 82,
+          "printedPage": "74",
+          "quote": "台風の大型化やゲリラ豪雨の増加など、風水害のリスクも高まっています。",
+          "note": "基本方向5 テーマ1 防災（市民要望の防災ガイドブック・ハザードマップ周知はPDF p.26/印字p.18）"
+        },
+        {
+          "ref": "ageo:mayorPolicy",
+          "pdfPage": 4,
+          "printedPage": "3",
+          "quote": "水防法に基づく「内水ハザードマップ」を県内で初めて全戸配布",
+          "note": "基本方針3「命と暮らしを守る防災・減災対策」"
+        }
+      ]
     },
     {
       "id": "kawajima_ordered_follow",
@@ -759,7 +1034,23 @@
         "budgets": [
           "kawajima"
         ]
-      }
+      },
+      "planSources": [
+        {
+          "ref": "kawajima:comprehensivePlan",
+          "pdfPage": 8,
+          "printedPage": null,
+          "quote": "大規模水害の際に町外に避難することが困難な場合に備え、水防拠点を整備",
+          "note": "実施計画調書 重要1 水防拠点整備事業（公共下水道・雨水幹線整備はPDF p.25。印字頁番号なし）"
+        },
+        {
+          "ref": "kawajima:mayorPolicy",
+          "pdfPage": 3,
+          "printedPage": "2",
+          "quote": "水道事業では、生活インフラの環境整備として、令和８年度から10年度にかけて",
+          "note": "生活インフラ・道路整備事業（水防拠点・下水道台帳の直接記載なし）"
+        }
+      ]
     },
     {
       "id": "kasukabe_sewer_water_gis",
@@ -812,7 +1103,30 @@
           "kasukabe:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "kasukabe:comprehensivePlan",
+          "pdfPage": 18,
+          "printedPage": "202",
+          "quote": "施策 6-5-1 安全で安定した上下水道の充実",
+          "note": "基本目標6 上下水道（管や施設の耐震化・浸水対策。下水道総合地震対策計画はPDF p.17/印字p.201）"
+        },
+        {
+          "ref": "kasukabe:dxPlan",
+          "pdfPage": 19,
+          "printedPage": "18",
+          "quote": "必要な情報（災害状況、市政情報）を速やかに共有できるようにします",
+          "note": "取組11 庁内・庁外情報共有（AI・RPA業務効率化はPDF p.20/印字p.19。上下水道の個別記載なし）"
+        },
+        {
+          "ref": "kasukabe:mayorPolicy",
+          "pdfPage": 13,
+          "printedPage": "13",
+          "quote": "持続可能な上下水道事業経営の確立に向け、水道、下水道など水分野",
+          "note": "安全で安定した上下水道の充実（下水道管老朽化への言及はp.2）"
+        }
+      ]
     },
     {
       "id": "iruma_sewer_tv_gis",
@@ -862,7 +1176,23 @@
           "iruma:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "iruma:dxPlan",
+          "pdfPage": null,
+          "printedPage": null,
+          "quote": null,
+          "note": "ページ未特定（入間市DXビジョン本文に道路・上下水道台帳の一体管理の直接記載なし）"
+        },
+        {
+          "ref": "iruma:mayorPolicy",
+          "pdfPage": 15,
+          "printedPage": "15",
+          "quote": "管路施設の調査業務及び修繕、内水ハザードマップの作成などを実施します。",
+          "note": "下水道事業会計（下水道施設の維持管理・更新はPDF p.14/印字p.14）"
+        }
+      ]
     },
     {
       "id": "ageo_it_rpa_gis_link",
@@ -914,7 +1244,23 @@
           "ageo:mayorPolicy"
         ],
         "budgets": []
-      }
+      },
+      "planSources": [
+        {
+          "ref": "ageo:dxPlan",
+          "pdfPage": 30,
+          "printedPage": "28",
+          "quote": "AI-OCR、RPA、ビジネスチャットツール、生成AIなどのデジタル技術を活用",
+          "note": "上尾市DX推進計画（案）行政事務のデジタル化 方針（2026-12-28時点意見募集中）"
+        },
+        {
+          "ref": "ageo:mayorPolicy",
+          "pdfPage": null,
+          "printedPage": null,
+          "quote": null,
+          "note": "ページ未特定（令和8年3月定例会基本方針PDFにAI-OCR/RPAの直接記載なし；健康アプリAI機能はp.4）"
+        }
+      ]
     }
   ]
 }

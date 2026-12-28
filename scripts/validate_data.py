@@ -50,6 +50,19 @@ def is_valid_http_url(url):
     return True
 
 
+def is_same_top_url(url, top_url):
+    if not is_valid_http_url(url) or not is_valid_http_url(top_url):
+        return False
+    p1 = urlparse(url)
+    p2 = urlparse(top_url)
+    return (
+        p1.scheme.lower() == p2.scheme.lower()
+        and p1.netloc.lower() == p2.netloc.lower()
+        and p1.path.rstrip("/") == p2.path.rstrip("/")
+        and not p1.query
+    )
+
+
 def parse_iso_date(val):
     if not isinstance(val, str) or not ISO_DATE_RE.match(val.strip()):
         return None
@@ -141,19 +154,37 @@ def validate(root=ROOT):
     for p in layers["plans"].get("items", []):
         cid = p.get("cityId", "?")
         plans_by_city[cid] = p
-        if not is_valid_http_url(p.get("officialUrl")):
-            errors.append(f"plans/{cid}: invalid or missing officialUrl {p.get('officialUrl')!r}")
-        mp = p.get("mayorPolicy") or {}
-        for field in ("url", "pdfUrl", "refCandidateUrl", "electionRefUrl"):
-            val = mp.get(field)
-            if val:
+        top_url = p.get("officialUrl")
+        if not is_valid_http_url(top_url):
+            errors.append(f"plans/{cid}: invalid or missing officialUrl {top_url!r}")
+        for key in VALID_PLAN_KEYS:
+            sub = p.get(key)
+            if sub is None:
+                continue
+            if not isinstance(sub, dict):
+                errors.append(f"plans/{cid}.{key}: must be an object")
+                continue
+            url_fields = ("url", "pdfUrl", "refCandidateUrl", "electionRefUrl") if key == "mayorPolicy" else ("url", "pdfUrl")
+            for field in url_fields:
+                if field not in sub:
+                    if key in ("comprehensivePlan", "dxPlan", "mayorPolicy") and field in ("url", "pdfUrl"):
+                        errors.append(f"plans/{cid}.{key}: missing required field {field!r}")
+                    continue
+                val = sub.get(field)
+                if val is None or val == "":
+                    continue
                 if not is_valid_http_url(val):
-                    errors.append(f"plans/{cid}.mayorPolicy.{field}: invalid http/https URL {val!r}")
-        _check_sources_urls(mp.get("sources"), f"plans/{cid}.mayorPolicy", errors)
-        for key in ("comprehensivePlan", "dxPlan"):
-            sub = p.get(key) or {}
-            if sub.get("url") and not is_valid_http_url(sub.get("url")):
-                errors.append(f"plans/{cid}.{key}.url: invalid http/https URL {sub.get('url')!r}")
+                    errors.append(f"plans/{cid}.{key}.{field}: invalid http/https URL {val!r}")
+                elif field in ("url", "pdfUrl") and is_same_top_url(val, top_url):
+                    errors.append(f"plans/{cid}.{key}.{field}: must not substitute city top page {val!r}")
+            if key in ("comprehensivePlan", "dxPlan", "mayorPolicy"):
+                ret = sub.get("retrievedAt")
+                if not parse_iso_date(ret):
+                    errors.append(f"plans/{cid}.{key}.retrievedAt: invalid or missing ISO date {ret!r}")
+                if (not sub.get("url") or not sub.get("pdfUrl")) and not str(sub.get("verificationNote") or "").strip():
+                    errors.append(f"plans/{cid}.{key}: missing verificationNote when url or pdfUrl is null")
+            elif sub.get("retrievedAt") is not None and not parse_iso_date(sub.get("retrievedAt")):
+                errors.append(f"plans/{cid}.{key}.retrievedAt: invalid ISO date {sub.get('retrievedAt')!r}")
             _check_sources_urls(sub.get("sources"), f"plans/{cid}.{key}", errors)
 
     budgets_by_city = {}
@@ -264,6 +295,57 @@ def validate(root=ROOT):
                 errors.append(f"proposals/{pid}: evidenceRefs.plans missing city {ref_city!r}")
             elif ref_key not in VALID_PLAN_KEYS or not plan_obj.get(ref_key):
                 errors.append(f"proposals/{pid}: evidenceRefs.plans missing plan key {pref!r}")
+
+        plan_sources = prop.get("planSources")
+        if not isinstance(plan_sources, list):
+            errors.append(f"proposals/{pid}: missing or non-list planSources")
+        else:
+            ev_plan_set = set(refs.get("plans", []))
+            seen_ps_refs = set()
+            for idx, ps in enumerate(plan_sources):
+                ctx = f"proposals/{pid}.planSources[{idx}]"
+                if not isinstance(ps, dict):
+                    errors.append(f"{ctx}: must be an object")
+                    continue
+                ps_ref = ps.get("ref")
+                if not isinstance(ps_ref, str) or not ps_ref.strip():
+                    errors.append(f"{ctx}: missing or invalid ref {ps_ref!r}")
+                    continue
+                if ps_ref in seen_ps_refs:
+                    errors.append(f"{ctx}: duplicate ref {ps_ref!r}")
+                seen_ps_refs.add(ps_ref)
+                if ps_ref not in ev_plan_set:
+                    errors.append(f"{ctx}: ref {ps_ref!r} not in evidenceRefs.plans")
+                pdf_page = ps.get("pdfPage")
+                if pdf_page is not None and (isinstance(pdf_page, bool) or not isinstance(pdf_page, int) or pdf_page < 1):
+                    errors.append(f"{ctx}: pdfPage must be null or positive integer, got {pdf_page!r}")
+                printed_page = ps.get("printedPage")
+                if printed_page is not None and (not isinstance(printed_page, str) or not printed_page.strip()):
+                    errors.append(f"{ctx}: printedPage must be null or non-empty string, got {printed_page!r}")
+                quote = ps.get("quote")
+                if quote is not None:
+                    if not isinstance(quote, str):
+                        errors.append(f"{ctx}: quote must be null or string, got {quote!r}")
+                    elif len(quote) > 40:
+                        errors.append(f"{ctx}: quote exceeds 40 chars ({len(quote)})")
+                note = ps.get("note")
+                if not isinstance(note, str):
+                    errors.append(f"{ctx}: note must be a string, got {note!r}")
+                elif pdf_page is None and not note.strip():
+                    errors.append(f"{ctx}: note must be non-empty when pdfPage is null")
+                override_pdf = ps.get("pdfUrl")
+                if override_pdf is not None:
+                    if not is_valid_http_url(override_pdf):
+                        errors.append(f"{ctx}: invalid override pdfUrl {override_pdf!r}")
+                if pdf_page is not None and isinstance(pdf_page, int) and not isinstance(pdf_page, bool) and ":" in ps_ref:
+                    ref_city, ref_key = ps_ref.split(":", 1)
+                    plan_obj = plans_by_city.get(ref_city) or {}
+                    sec = plan_obj.get(ref_key) if isinstance(plan_obj.get(ref_key), dict) else {}
+                    effective_pdf = override_pdf or sec.get("pdfUrl")
+                    if not is_valid_http_url(effective_pdf):
+                        errors.append(f"{ctx}: pdfPage={pdf_page} requires valid pdfUrl on plan or planSource")
+            for missing_ref in sorted(ev_plan_set - seen_ps_refs):
+                errors.append(f"proposals/{pid}: evidenceRefs.plans entry {missing_ref!r} missing from planSources")
 
         for bref in refs.get("budgets", []):
             if not isinstance(bref, str):

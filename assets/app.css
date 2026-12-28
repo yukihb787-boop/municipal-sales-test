@@ -1767,3 +1767,46 @@ textarea {
 .portal-guide-box p:last-child {
   margin-bottom: 0;
 }
+
+/* Plan official links & PDF page citation blocks */
+.plan-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.badge-pdf-page {
+  background: #e0f2fe;
+  color: #0c4a6e;
+  border-color: #7dd3fc;
+}
+
+.pdf-page-link {
+  font-weight: 700;
+}
+
+.plan-source-box {
+  padding: 6px 9px;
+  border-left: 3px solid var(--accent);
+  background: #ffffff;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plan-source-quote {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  overflow-wrap: anywhere;
+}
+
+.plan-source-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}

@@ -44,7 +44,7 @@ python3 -m http.server 8000
 
 1. 公開情報に基づき `data/` 配下のJSON（または議会生成スクリプト `scripts/build_council_data.py`）を更新し、`data/manifest.json` の件数・更新日を同期します。
 2. 定期更新の考え方・取得漏れ防止の仕組みは `docs/update-pipeline.md` を参照してください。更新はPR経由で、検証を通らないデータは公開しません。
-3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式・営業仮説 `evidenceRefs` 参照整合性・仮説と参照入札の更新日ズレ警告をチェックします。
+3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式（計画の公式URL/PDF URL含む）・営業仮説 `evidenceRefs` および `planSources`（計画PDFページ参照）の整合性・仮説と参照入札の更新日ズレ警告をチェックします。
 
 ```bash
 python3 scripts/validate_data.py

@@ -2,7 +2,7 @@
    App shell: cache-first. Data JSON: network-first, cache fallback,
    so a patrol update shows immediately when online and the last good
    copy still opens offline. Bump VERSION when the shell changes. */
-const VERSION = "v3-3";
+const VERSION = "v3-4";
 const SHELL = [
   "./",
   "./index.html",

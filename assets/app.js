@@ -400,6 +400,65 @@
     return { cityId: cityId, key: key, planObj: planObj, section: planObj[key] };
   }
 
+  function findPlanSourceForRef(proposal, planRef) {
+    const list = proposal && Array.isArray(proposal.planSources) ? proposal.planSources : [];
+    return list.find(function (s) { return s && s.ref === planRef; }) || null;
+  }
+
+  function buildPdfPageUrl(pdfUrl, pdfPage) {
+    const safe = safeHttpUrl(pdfUrl);
+    if (!safe) return "";
+    if (typeof pdfPage === "number" && Number.isInteger(pdfPage) && pdfPage >= 1) {
+      return safe.replace(/#.*$/, "") + "#page=" + String(pdfPage);
+    }
+    return safe;
+  }
+
+  function formatPdfPageBadgeText(src) {
+    if (!src || typeof src.pdfPage !== "number" || !Number.isInteger(src.pdfPage) || src.pdfPage < 1) {
+      return "";
+    }
+    let text = "公式PDF p." + String(src.pdfPage);
+    if (src.printedPage !== null && src.printedPage !== undefined && String(src.printedPage).trim() !== "") {
+      const printed = String(src.printedPage).trim();
+      if (printed !== String(src.pdfPage)) {
+        text += "（印字p." + printed + "）";
+      }
+    }
+    return text;
+  }
+
+  function renderPlanSectionMetaAndLinks(sec, label) {
+    if (!sec || typeof sec !== "object") {
+      return '<div class="plan-links-row mt-8"><span class="badge badge-spec-none">公式URL未登録</span></div>';
+    }
+    const links = [];
+    const pageUrl = safeHttpUrl(sec.url);
+    const pdfUrl = safeHttpUrl(sec.pdfUrl);
+    if (pageUrl) {
+      links.push(renderExternalLink(pageUrl, label + "公式ページ", "", "plans"));
+    }
+    if (pdfUrl && pdfUrl !== pageUrl) {
+      links.push(renderExternalLink(pdfUrl, "公式PDF", "", "plans"));
+    }
+    const metaParts = [];
+    if (sec.retrievedAt) metaParts.push("確認日: " + sec.retrievedAt);
+    if (sec.verificationNote) metaParts.push(sec.verificationNote);
+
+    let html = "";
+    if (metaParts.length) {
+      html += '<p class="item-body-sub mt-8">' + escapeHtml(metaParts.join(" ／ ")) + '</p>';
+    }
+    if (links.length) {
+      html += '<div class="plan-links-row mt-8">' + links.join(" ") +
+        (!pdfUrl ? ' <span class="badge badge-neutral">PDFなし</span>' : "") +
+      '</div>';
+    } else {
+      html += '<div class="plan-links-row mt-8"><span class="badge badge-spec-none">公式URL未登録</span></div>';
+    }
+    return html;
+  }
+
   function findBudgetByCityId(cityId) {
     const items = (state.data.budgets && state.data.budgets.items) || [];
     return items.find(function (b) { return b.cityId === cityId; }) || null;
@@ -1421,6 +1480,7 @@
           '<div class="kv-item">' +
             '<p class="kv-label">都市計画マスタープラン期間</p>' +
             '<p class="kv-value">目標年次: ' + escapeHtml(mpp.targetYear || "未確認") + ' / 長期展望: ' + escapeHtml(mpp.longTermOutlook || "未確認") + ' / 改定作業: ' + escapeHtml(mpp.revisionWorkPeriod || "未確認") + '</p>' +
+            renderPlanSectionMetaAndLinks(mpp, "都市計画マスタープラン") +
           '</div>';
       }
 
@@ -1429,21 +1489,26 @@
           '<p class="kv-label">総合計画</p>' +
           '<p class="kv-value"><strong>' + escapeHtml(plan.comprehensivePlan && plan.comprehensivePlan.title || "未確認") + '</strong></p>' +
           '<p class="item-body-sub mt-8">' + escapeHtml(plan.comprehensivePlan && plan.comprehensivePlan.summary || "") + '</p>' +
+          renderPlanSectionMetaAndLinks(plan.comprehensivePlan, "総合計画") +
         '</div>' +
         '<div class="kv-item">' +
           '<p class="kv-label">DX推進計画</p>' +
           '<p class="kv-value"><strong>' + escapeHtml(plan.dxPlan && plan.dxPlan.title || "未確認") + '</strong></p>' +
           '<p class="item-body-sub mt-8">' + escapeHtml(plan.dxPlan && plan.dxPlan.summary || "") + '</p>' +
+          renderPlanSectionMetaAndLinks(plan.dxPlan, "DX計画") +
         '</div>' +
         masterPeriodsHtml +
         '<div class="kv-item">' +
           '<div class="badge-row mb-8">' + renderPolicyStatusBadge(mp.status) + '</div>' +
           '<p class="kv-label">施政方針</p>' +
           '<p class="kv-value"><strong>' + escapeHtml(mp.officialTitle || "未確認") + '</strong></p>' +
-          '<p class="item-body-sub">首長: ' + escapeHtml(mp.mayorName || "未確認") + ' / 公表: ' + escapeHtml(mp.publishedDate || "未確認") + '</p>' +
+          '<p class="item-body-sub">首長: ' + escapeHtml(mp.mayorName || "未確認") + ' / 公表: ' + escapeHtml(mp.publishedDate || "未確認") + (mp.retrievedAt ? ' / 確認日: ' + escapeHtml(mp.retrievedAt) : '') + '</p>' +
           (mp.verificationNote ? '<p class="item-body-sub mt-8">確認注記: ' + escapeHtml(mp.verificationNote) + '</p>' : "") +
           pillarsHtml +
-          (mpLinks.length ? '<div class="badge-row mt-8">' + mpLinks.join(" / ") + '</div>' : "") +
+          '<div class="plan-links-row mt-8">' +
+            (mpLinks.length ? mpLinks.join(" ") : '<span class="badge badge-spec-none">公式URL未登録</span>') +
+            (!safeHttpUrl(mp.pdfUrl) ? ' <span class="badge badge-neutral">PDFなし</span>' : "") +
+          '</div>' +
         '</div>' +
       '</div>';
     } else {
@@ -2253,7 +2318,23 @@
       items.forEach(function (it) { loadedCouncilItems.push(it); });
     });
 
-    const rows = [
+      let totalPlanSources = 0;
+      let pinnedPlanSources = 0;
+      proposals.forEach(function (p) {
+        const list = Array.isArray(p && p.planSources) ? p.planSources : [];
+        totalPlanSources += list.length;
+        list.forEach(function (s) {
+          if (s && typeof s.pdfPage === "number" && Number.isInteger(s.pdfPage) && s.pdfPage >= 1) {
+            pinnedPlanSources += 1;
+          }
+        });
+      });
+
+      const cpPdfCount = plans.filter(function (x) { return Boolean(safeHttpUrl(x.comprehensivePlan && x.comprehensivePlan.pdfUrl)); }).length;
+      const dxPdfCount = plans.filter(function (x) { return Boolean(safeHttpUrl(x.dxPlan && x.dxPlan.pdfUrl)); }).length;
+      const mpPdfCount = plans.filter(function (x) { return Boolean(safeHttpUrl(x.mayorPolicy && x.mayorPolicy.pdfUrl)); }).length;
+
+      const rows = [
       {
         label: "計画：自治体公式",
         stat: tallySpecificity(plans, function (x) { return classifyUrlSpecificity(x.officialUrl, "plans"); }, "plans"),
@@ -2261,22 +2342,22 @@
       },
       {
         label: "計画：総合計画",
-        stat: tallySpecificity(plans, function (x) { return classifyUrlSpecificity(x.comprehensivePlan && x.comprehensivePlan.url, "plans"); }, "plans"),
-        note: "専用URL未整備"
+        stat: tallySpecificity(plans, function (x) { return classifyUrlSpecificity((x.comprehensivePlan && (x.comprehensivePlan.url || x.comprehensivePlan.pdfUrl)), "plans"); }, "plans"),
+        note: "PDF登録 " + cpPdfCount + "/" + plans.length + "自治体"
       },
       {
         label: "計画：DX推進計画",
-        stat: tallySpecificity(plans, function (x) { return classifyUrlSpecificity(x.dxPlan && x.dxPlan.url, "plans"); }, "plans"),
-        note: "専用URL未整備"
+        stat: tallySpecificity(plans, function (x) { return classifyUrlSpecificity((x.dxPlan && (x.dxPlan.url || x.dxPlan.pdfUrl)), "plans"); }, "plans"),
+        note: "PDF登録 " + dxPdfCount + "/" + plans.length + "自治体"
       },
       {
         label: "計画：施政方針",
         stat: tallySpecificity(plans, function (x) {
           const mp = x.mayorPolicy || {};
           if (mp.status === "UNACQUIRED") return "none";
-          return classifyUrlSpecificity(mp.url, "plans");
+          return classifyUrlSpecificity(mp.url || mp.pdfUrl, "plans");
         }, "plans"),
-        note: "UNACQUIREDはURLなし計上"
+        note: "PDF登録 " + mpPdfCount + "/" + plans.length + "自治体（UNACQUIREDはURLなし計上）"
       },
       {
         label: "予算",
@@ -2291,7 +2372,7 @@
       {
         label: "営業仮説（代表URL）",
         stat: tallySpecificity(proposals, function (x) { return classifyUrlSpecificity(x.officialUrl, "proposals"); }, "proposals"),
-        note: "根拠詳細リンクはモーダル内に表示"
+        note: "計画PDF頁特定 " + pinnedPlanSources + "/" + totalPlanSources + "件"
       },
       {
         label: "議会詳細（取得済 " + loadedCities.length + "/" + CITY_ORDER.length + "自治体）",
@@ -2431,6 +2512,17 @@
       });
     };
     checkUrlList("plans", (state.data.plans && state.data.plans.items) || [], function (x) { return x.officialUrl; });
+    ((state.data.plans && state.data.plans.items) || []).forEach(function (pl) {
+      ["comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods"].forEach(function (k) {
+        const sub = pl && pl[k];
+        if (!sub || typeof sub !== "object") return;
+        ["url", "pdfUrl", "refCandidateUrl", "electionRefUrl"].forEach(function (f) {
+          if (sub[f] !== null && sub[f] !== undefined && sub[f] !== "" && !safeHttpUrl(sub[f])) {
+            missingUrls.push("plans/" + pl.cityId + "." + k + "." + f);
+          }
+        });
+      });
+    });
     checkUrlList("bids", (state.data.bids && state.data.bids.items) || [], function (x) { return x.officialUrl; });
     checkUrlList("proposals", proposalItems, function (x) { return x.officialUrl; });
 
@@ -2540,6 +2632,22 @@
         const po = planMap.get(parts[0]);
         if (!po || !parts[1] || !po[parts[1]]) missingEvidence.push(p.id + ":plan=" + pref);
       });
+      if (!Array.isArray(p.planSources)) {
+        missingEvidence.push(p.id + ":planSources欠落");
+      } else {
+        const refSet = new Set(refs.plans || []);
+        const srcRefSet = new Set();
+        p.planSources.forEach(function (ps) {
+          if (!ps || !ps.ref || !refSet.has(ps.ref)) {
+            missingEvidence.push(p.id + ":planSource=" + (ps && ps.ref));
+          } else {
+            srcRefSet.add(ps.ref);
+          }
+        });
+        refSet.forEach(function (r) {
+          if (!srcRefSet.has(r)) missingEvidence.push(p.id + ":planSource未登録=" + r);
+        });
+      }
       (refs.budgets || []).forEach(function (bref) {
         if (!budgetIdSet.has(bref)) missingEvidence.push(p.id + ":budget=" + bref);
       });
@@ -3026,35 +3134,76 @@
             return '<div class="evidence-item"><p class="evidence-item-meta">参照先未確認: ' + escapeHtml(pref) + '</p></div>';
           }
           const kLabel = planKeyLabels[found.key] || found.key;
+          const sec = found.section || {};
+          const src = findPlanSourceForRef(p, pref);
+          const pageUrl = safeHttpUrl(sec.url);
+          const rawPdfUrl = safeHttpUrl((src && src.pdfUrl) || sec.pdfUrl);
+          const hasPinnedPage = Boolean(src && typeof src.pdfPage === "number" && Number.isInteger(src.pdfPage) && src.pdfPage >= 1);
+          const pdfPageLabel = hasPinnedPage ? formatPdfPageBadgeText(src) : "";
+          const pinnedPdfUrl = hasPinnedPage && rawPdfUrl ? buildPdfPageUrl(rawPdfUrl, src.pdfPage) : "";
+
+          let badgeHtml = '<span class="tag">' + escapeHtml(kLabel) + '</span>';
           if (found.key === "mayorPolicy") {
-            const mp = found.section;
-            const linkList = [];
-            if (safeHttpUrl(mp.url)) linkList.push(renderExternalLink(mp.url, mp.officialTitle || "施政方針ページ", "", "plans"));
-            if (safeHttpUrl(mp.pdfUrl) && mp.pdfUrl !== mp.url) linkList.push(renderExternalLink(mp.pdfUrl, "公式PDF", "", "plans"));
-            return '<div class="evidence-item">' +
-              '<div class="badge-row"><span class="tag">' + escapeHtml(kLabel) + '</span>' + renderPolicyStatusBadge(mp.status) + '</div>' +
-              '<p class="evidence-item-title">' + escapeHtml(mp.officialTitle || kLabel) + '</p>' +
-              '<p class="evidence-item-meta">' + escapeHtml(mp.publishedDate || "") + (mp.verificationNote ? ' ／ ' + escapeHtml(mp.verificationNote) : '') + '</p>' +
-              '<div class="evidence-item-actions">' + (linkList.length ? linkList.join(" ") : renderExternalLink("", "", "", "plans")) + '</div>' +
-            '</div>';
+            badgeHtml += renderPolicyStatusBadge(sec.status);
+          } else {
+            badgeHtml += renderSpecificityBadge(pageUrl || rawPdfUrl, "plans");
           }
-          if (found.key === "masterPlanPeriods") {
-            const mpp = found.section;
-            return '<div class="evidence-item">' +
-              '<div class="badge-row"><span class="tag">' + escapeHtml(kLabel) + '</span>' + renderSpecificityBadge("", "plans") + '</div>' +
-              '<p class="evidence-item-title">目標年次: ' + escapeHtml(mpp.targetYear || "未確認") + ' / 改定作業: ' + escapeHtml(mpp.revisionWorkPeriod || "未確認") + '</p>' +
-              '<div class="evidence-item-actions">' + renderExternalLink(found.planObj.officialUrl, "自治体公式サイト", "", "plans") + '</div>' +
-            '</div>';
+          if (hasPinnedPage && pinnedPdfUrl) {
+            badgeHtml += '<span class="badge badge-pdf-page">' + escapeHtml(pdfPageLabel) + '</span>';
+          } else if (!pageUrl && !rawPdfUrl) {
+            badgeHtml += '<span class="badge badge-spec-none">公式URL未登録</span>';
+          } else {
+            badgeHtml += '<span class="badge badge-warn">ページ未特定</span>';
           }
-          const sec = found.section;
+
+          let titleText = kLabel;
+          let metaText = "";
+          if (found.key === "mayorPolicy") {
+            titleText = sec.officialTitle || kLabel;
+            metaText = (sec.publishedDate || "") + (sec.verificationNote ? (sec.publishedDate ? " ／ " : "") + sec.verificationNote : "");
+          } else if (found.key === "masterPlanPeriods") {
+            titleText = "目標年次: " + (sec.targetYear || "未確認") + " / 改定作業: " + (sec.revisionWorkPeriod || "未確認");
+            metaText = sec.verificationNote || "";
+          } else {
+            titleText = sec.title || kLabel;
+            metaText = sec.summary || "";
+          }
+
+          const linkList = [];
+          if (pinnedPdfUrl) {
+            linkList.push(
+              '<span class="source-link-wrap">' +
+                '<a href="' + escapeHtml(pinnedPdfUrl) + '" target="_blank" rel="noopener noreferrer" class="pdf-page-link">' + escapeHtml(pdfPageLabel) + '</a>' +
+                renderSpecificityBadge(pinnedPdfUrl, "plans") +
+              '</span>'
+            );
+          } else if (rawPdfUrl && rawPdfUrl !== pageUrl) {
+            linkList.push(renderExternalLink(rawPdfUrl, "公式PDF（ページ未特定）", "", "plans"));
+          }
+          if (pageUrl) {
+            const pageLabel = found.key === "mayorPolicy" ? (sec.officialTitle || "施政方針ページ") : (kLabel + "公式ページ");
+            linkList.push(renderExternalLink(pageUrl, pageLabel, "", "plans"));
+          }
+
+          let sourceDetailHtml = "";
+          if (src && (src.quote || src.note)) {
+            sourceDetailHtml = '<div class="plan-source-box">' +
+              (src.quote ? '<p class="plan-source-quote">「' + escapeHtml(src.quote) + '」</p>' : "") +
+              (src.note ? '<p class="plan-source-note">' + escapeHtml(src.note) + '</p>' : "") +
+            '</div>';
+          } else if (!hasPinnedPage) {
+            sourceDetailHtml = '<div class="plan-source-box"><p class="plan-source-note">ページ未特定</p></div>';
+          }
+
           return '<div class="evidence-item">' +
-            '<div class="badge-row"><span class="tag">' + escapeHtml(kLabel) + '</span>' + renderSpecificityBadge(sec.url, "plans") + '</div>' +
-            '<p class="evidence-item-title">' + escapeHtml(sec.title || kLabel) + '</p>' +
-            '<p class="evidence-item-meta">' + escapeHtml(sec.summary || "") + '</p>' +
+            '<div class="badge-row">' + badgeHtml + '</div>' +
+            '<p class="evidence-item-title">' + escapeHtml(titleText) + '</p>' +
+            (metaText ? '<p class="evidence-item-meta">' + escapeHtml(metaText) + '</p>' : "") +
+            sourceDetailHtml +
             '<div class="evidence-item-actions">' +
-              (safeHttpUrl(sec.url)
-                ? renderExternalLink(sec.url, kLabel + "公式ページ", "", "plans")
-                : '<span class="muted-text">計画専用URL未整備（参考: </span>' + renderExternalLink(found.planObj.officialUrl, "自治体公式", "", "plans") + '<span class="muted-text">）</span>') +
+              (linkList.length
+                ? linkList.join(" ")
+                : '<span class="muted-text">公式URL未登録</span>') +
             '</div>' +
           '</div>';
         }).join("") +

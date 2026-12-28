@@ -162,6 +162,69 @@ class ValidateDataExtensionsTest(unittest.TestCase):
         self.assertIn("proposals.updatedAt (2026-12-20) < bids.updatedAt", joined)
         self.assertIn("388858", joined)
 
+    def test_plan_url_format_and_top_page_substitution_fail(self):
+        tmp = self._copy_data_tree()
+        plans_path = tmp / "data/plans.json"
+        data = json.loads(plans_path.read_text(encoding="utf-8"))
+        # Substitute city top page for comprehensivePlan.url and corrupt dxPlan.pdfUrl
+        data["items"][0]["comprehensivePlan"]["url"] = data["items"][0]["officialUrl"]
+        data["items"][0]["dxPlan"]["pdfUrl"] = "javascript:void(0)"
+        data["items"][0]["dxPlan"]["retrievedAt"] = "bad-date"
+        plans_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("must not substitute city top page", joined)
+        self.assertIn("dxPlan.pdfUrl: invalid http/https URL", joined)
+        self.assertIn("dxPlan.retrievedAt: invalid or missing ISO date", joined)
+
+    def test_plan_sources_integrity_and_schema_checks(self):
+        tmp = self._copy_data_tree()
+        prop_path = tmp / "data/proposals.json"
+        data = json.loads(prop_path.read_text(encoding="utf-8"))
+        p0 = data["items"][0]
+        # Remove one ref, add a dangling ref, set invalid pdfPage and >40-char quote
+        p0["planSources"] = [
+            {
+                "ref": p0["evidenceRefs"]["plans"][0],
+                "pdfPage": 0,
+                "printedPage": "",
+                "quote": "あ" * 41,
+                "note": "invalid page and quote",
+            },
+            {
+                "ref": "kasukabe:nonexistentPlan",
+                "pdfPage": None,
+                "printedPage": None,
+                "quote": None,
+                "note": "",
+            },
+        ]
+        prop_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("pdfPage must be null or positive integer", joined)
+        self.assertIn("printedPage must be null or non-empty string", joined)
+        self.assertIn("quote exceeds 40 chars", joined)
+        self.assertIn("not in evidenceRefs.plans", joined)
+        self.assertIn("note must be non-empty when pdfPage is null", joined)
+        self.assertIn("missing from planSources", joined)
+
+    def test_pinned_pdf_page_without_pdf_url_fails(self):
+        tmp = self._copy_data_tree()
+        prop_path = tmp / "data/proposals.json"
+        data = json.loads(prop_path.read_text(encoding="utf-8"))
+        # hanno:mayorPolicy has pdfUrl=null; pinning pdfPage must fail
+        hanno = next(p for p in data["items"] if p["cityId"] == "hanno")
+        mp_src = next(s for s in hanno["planSources"] if s["ref"] == "hanno:mayorPolicy")
+        mp_src["pdfPage"] = 1
+        prop_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("requires valid pdfUrl", joined)
+
 
 if __name__ == "__main__":
     unittest.main()
