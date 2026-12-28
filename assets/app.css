@@ -1595,3 +1595,175 @@ textarea {
   .main-content { padding: 18px 16px 32px; }
   .back-bar { margin: -18px -16px 14px; padding: 10px 16px; }
 }
+
+/* ==========================================================================
+   P0-3: Source Specificity Badges, Evidence Blocks, Modal Back Bar, Portal Copy
+   ========================================================================== */
+.source-link-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.badge-spec-direct {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  border-color: var(--ok-bd);
+}
+
+.badge-spec-list {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border-color: var(--warn-bd);
+}
+
+.badge-spec-portal {
+  background: #e0f2fe;
+  color: #075985;
+  border-color: #7dd3fc;
+}
+
+.badge-spec-none {
+  background: var(--unk-bg);
+  color: var(--unk-fg);
+  border-color: var(--unk-bd);
+}
+
+.evidence-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.evidence-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--navy-dark);
+}
+
+.evidence-chip-total {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e3a8a;
+}
+
+.evidence-chip-zero {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.modal-back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #eff6ff;
+  border-bottom: 1px solid #bfdbfe;
+}
+
+.btn-modal-back {
+  min-height: 48px;
+  padding: 8px 14px;
+}
+
+.evidence-group {
+  border-top: 1px solid #edf2f7;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.evidence-group:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.evidence-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.evidence-group-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+}
+
+.evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.evidence-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.evidence-item-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  line-height: 1.4;
+}
+
+.evidence-item-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+
+.evidence-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.btn-portal-copy {
+  min-height: 48px;
+}
+
+.portal-guide-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  font-size: 0.84rem;
+  color: #0c4a6e;
+}
+
+.portal-guide-box p {
+  margin: 0 0 4px;
+}
+
+.portal-guide-box p:last-child {
+  margin-bottom: 0;
+}

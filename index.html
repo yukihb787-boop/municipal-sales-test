@@ -240,6 +240,16 @@
         <div class="table-scroll" id="maint-layers-table"></div>
       </section>
 
+      <section class="panel-block" aria-labelledby="maint-specificity-title">
+        <div class="panel-head-row">
+          <h2 id="maint-specificity-title" class="section-title">原典URL具体性の集計（全レイヤー）</h2>
+          <button type="button" class="btn btn-secondary" id="btn-spec-load-all">議会詳細を取得して全件集計</button>
+        </div>
+        <p class="muted-text mb-8">各レイヤーの出典URLを「直リンク / 一覧 / ポータルトップ / URLなし」に自動分類して集計します（議会詳細は取得済み自治体の範囲を集計）。</p>
+        <div id="maint-evidence-summary" class="mb-12"></div>
+        <div class="table-scroll" id="maint-specificity-table"></div>
+      </section>
+
       <section class="panel-block" aria-labelledby="maint-coverage-title">
         <h2 id="maint-coverage-title" class="section-title">議会カバレッジ（自治体 × 会期・status内訳）</h2>
         <div id="maint-council-status" class="mb-12"></div>
@@ -292,6 +302,10 @@
   <!-- Accessible Modal Dialog -->
   <div id="app-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet" tabindex="-1" id="modal-sheet">
+      <div class="modal-back-bar hidden" id="modal-back-bar">
+        <button type="button" class="btn btn-secondary btn-modal-back" id="btn-modal-back">← 戻る</button>
+        <span class="muted-text" id="modal-back-context"></span>
+      </div>
       <div class="modal-header">
         <div class="modal-title-wrap">
           <p class="modal-eyebrow" id="modal-eyebrow"></p>

@@ -1,12 +1,15 @@
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_council_data import INDEX_FIELDS, PUBLIC_FIELDS, convert  # noqa: E402
+from validate_data import validate  # noqa: E402
 
 
 def sample(**overrides):
@@ -67,6 +70,97 @@ class CommittedDataTest(unittest.TestCase):
         self.assertEqual(len(ledger["cells"]), 36)
         for cell in ledger["cells"]:
             self.assertIn(cell["state"], ledger["states"])
+
+    def test_proposals_evidence_refs_exclude_flagged_bids(self):
+        proposals = json.loads(
+            (ROOT / "data/proposals.json").read_text(encoding="utf-8"))
+        blocked = {"384210", "380112", "375201"}
+        for prop in proposals["items"]:
+            refs = prop["evidenceRefs"]
+            self.assertEqual(set(refs.keys()), {"bids", "councils", "plans", "budgets"})
+            for cno in refs["bids"]:
+                self.assertNotIn(cno, blocked, f"{prop['id']} must not link flagged bid {cno}")
+        sayama = next(p for p in proposals["items"] if p["id"] == "sayama_sewer_handover")
+        self.assertEqual(sayama["aiState"], "ordered_follow")
+        self.assertTrue(sayama["isAlreadyOrdered"])
+        self.assertIn("388941", sayama["evidenceRefs"]["bids"])
+
+
+class ValidateDataExtensionsTest(unittest.TestCase):
+    def _copy_data_tree(self):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="validate_test_"))
+        shutil.copytree(ROOT / "data", tmp / "data")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return tmp
+
+    def test_missing_evidence_ref_targets_fail(self):
+        tmp = self._copy_data_tree()
+        prop_path = tmp / "data/proposals.json"
+        data = json.loads(prop_path.read_text(encoding="utf-8"))
+        data["items"][0]["evidenceRefs"]["bids"].append("999999")
+        data["items"][0]["evidenceRefs"]["councils"].append("nonexistent_council_id")
+        data["items"][0]["evidenceRefs"]["plans"].append("kasukabe:missingPlan")
+        data["items"][0]["evidenceRefs"]["budgets"].append("unknown_city")
+        prop_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("missing controlNo '999999'", joined)
+        self.assertIn("missing id 'nonexistent_council_id'", joined)
+        self.assertIn("missing plan key 'kasukabe:missingPlan'", joined)
+        self.assertIn("missing city 'unknown_city'", joined)
+
+    def test_flagged_bid_in_evidence_refs_fails(self):
+        tmp = self._copy_data_tree()
+        prop_path = tmp / "data/proposals.json"
+        data = json.loads(prop_path.read_text(encoding="utf-8"))
+        ageo_hazard = next(p for p in data["items"] if p["id"] == "ageo_hazard_ordered")
+        ageo_hazard["evidenceRefs"]["bids"].append("384210")
+        prop_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        bids_path = tmp / "data/bids.json"
+        bids = json.loads(bids_path.read_text(encoding="utf-8"))
+        bids["items"].append({"controlNo": "384210", "verificationStatus": "NOT_FOUND_DELETE_RECOMMENDED"})
+        bids_path.write_text(json.dumps(bids, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        self.assertTrue(
+            any("flagged/unverified bid '384210'" in e for e in errors),
+            errors,
+        )
+
+    def test_invalid_urls_across_layers_fail(self):
+        tmp = self._copy_data_tree()
+        # Corrupt one URL in bids, plans, budgets, proposals
+        for rel, mutate in [
+            ("data/bids.json", lambda d: d["items"][0].__setitem__("officialUrl", "javascript:alert(1)")),
+            ("data/plans.json", lambda d: d["items"][0].__setitem__("officialUrl", "ftp://example.jp/")),
+            ("data/budgets.json", lambda d: d["items"][0].__setitem__("officialUrl", "not-a-url")),
+            ("data/proposals.json", lambda d: d["items"][0].__setitem__("officialUrl", "https://no-dot-host/path")),
+        ]:
+            p = tmp / rel
+            d = json.loads(p.read_text(encoding="utf-8"))
+            mutate(d)
+            p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("bids/", joined)
+        self.assertIn("plans/", joined)
+        self.assertIn("budgets/", joined)
+        self.assertIn("proposals/", joined)
+
+    def test_date_skew_emits_warning_without_failing(self):
+        tmp = self._copy_data_tree()
+        prop_path = tmp / "data/proposals.json"
+        data = json.loads(prop_path.read_text(encoding="utf-8"))
+        data["updatedAt"] = "2026-12-20"
+        prop_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        errors, warnings, _ = validate(tmp)
+        self.assertEqual(errors, [])
+        joined = "\n".join(warnings)
+        self.assertIn("proposals.updatedAt (2026-12-20) < bids.updatedAt", joined)
+        self.assertIn("388858", joined)
 
 
 if __name__ == "__main__":

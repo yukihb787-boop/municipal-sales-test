@@ -1,53 +1,53 @@
 {
- "version": "3.0.0",
- "generatedAt": "2026-12-28",
- "layers": {
-  "plans": {
-   "updatedAt": "2026-11-13",
-   "frequency": "年1回〜数年",
-   "count": 9
-  },
-  "budgets": {
-   "updatedAt": "2026-12-05",
-   "frequency": "年4回",
-   "count": 9
-  },
-  "bids": {
-   "updatedAt": "2026-12-28",
-   "frequency": "月2回",
-   "count": 69
-  },
-  "proposals": {
-   "updatedAt": "2026-12-21",
-   "frequency": "月1回・随時",
-   "count": 18
-  },
-  "council": {
-   "updatedAt": "2026-12-27",
-   "frequency": "定例会ごと",
-   "count": 939,
-   "byStatus": {
-    "provisional": 168,
-    "unknown": 98,
-    "confirmed": 673
-   },
-   "byCity": {
-    "kasukabe": 138,
-    "ageo": 147,
-    "iruma": 86,
-    "tokorozawa": 247,
-    "hanno": 123,
-    "sayama": 65,
-    "tsurugashima": 50,
-    "hidaka": 51,
-    "kawajima": 32
-   },
-   "bySessionKey": {
-    "2026-03": 203,
-    "2026-06": 226,
-    "2026-09": 256,
-    "2026-12": 254
-   }
+  "version": "3.0.0",
+  "generatedAt": "2026-12-28",
+  "layers": {
+    "plans": {
+      "updatedAt": "2026-11-13",
+      "frequency": "年1回〜数年",
+      "count": 9
+    },
+    "budgets": {
+      "updatedAt": "2026-12-05",
+      "frequency": "年4回",
+      "count": 9
+    },
+    "bids": {
+      "updatedAt": "2026-12-28",
+      "frequency": "月2回",
+      "count": 70
+    },
+    "proposals": {
+      "updatedAt": "2026-12-28",
+      "frequency": "月1回・随時",
+      "count": 18
+    },
+    "council": {
+      "updatedAt": "2026-12-27",
+      "frequency": "定例会ごと",
+      "count": 939,
+      "byStatus": {
+        "provisional": 168,
+        "unknown": 98,
+        "confirmed": 673
+      },
+      "byCity": {
+        "kasukabe": 138,
+        "ageo": 147,
+        "iruma": 86,
+        "tokorozawa": 247,
+        "hanno": 123,
+        "sayama": 65,
+        "tsurugashima": 50,
+        "hidaka": 51,
+        "kawajima": 32
+      },
+      "bySessionKey": {
+        "2026-03": 203,
+        "2026-06": 226,
+        "2026-09": 256,
+        "2026-12": 254
+      }
+    }
   }
- }
 }
