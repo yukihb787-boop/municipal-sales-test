@@ -2320,10 +2320,15 @@
 
       let totalPlanSources = 0;
       let pinnedPlanSources = 0;
+      let mayorPolicyLinkOnlyCount = 0;
       proposals.forEach(function (p) {
         const list = Array.isArray(p && p.planSources) ? p.planSources : [];
-        totalPlanSources += list.length;
         list.forEach(function (s) {
+          if (s && typeof s.ref === "string" && s.ref.endsWith(":mayorPolicy")) {
+            mayorPolicyLinkOnlyCount += 1;
+            return;
+          }
+          totalPlanSources += 1;
           if (s && typeof s.pdfPage === "number" && Number.isInteger(s.pdfPage) && s.pdfPage >= 1) {
             pinnedPlanSources += 1;
           }
@@ -2372,7 +2377,7 @@
       {
         label: "営業仮説（代表URL）",
         stat: tallySpecificity(proposals, function (x) { return classifyUrlSpecificity(x.officialUrl, "proposals"); }, "proposals"),
-        note: "計画PDF頁特定 " + pinnedPlanSources + "/" + totalPlanSources + "件"
+        note: "計画PDF頁特定 " + pinnedPlanSources + "/" + totalPlanSources + "件（施政方針" + mayorPolicyLinkOnlyCount + "件はリンクのみ）"
       },
       {
         label: "議会詳細（取得済 " + loadedCities.length + "/" + CITY_ORDER.length + "自治体）",
@@ -3136,19 +3141,24 @@
           const kLabel = planKeyLabels[found.key] || found.key;
           const sec = found.section || {};
           const src = findPlanSourceForRef(p, pref);
+          const isMayorPolicy = found.key === "mayorPolicy";
           const pageUrl = safeHttpUrl(sec.url);
           const rawPdfUrl = safeHttpUrl((src && src.pdfUrl) || sec.pdfUrl);
-          const hasPinnedPage = Boolean(src && typeof src.pdfPage === "number" && Number.isInteger(src.pdfPage) && src.pdfPage >= 1);
+          const hasPinnedPage = !isMayorPolicy && Boolean(src && typeof src.pdfPage === "number" && Number.isInteger(src.pdfPage) && src.pdfPage >= 1);
           const pdfPageLabel = hasPinnedPage ? formatPdfPageBadgeText(src) : "";
           const pinnedPdfUrl = hasPinnedPage && rawPdfUrl ? buildPdfPageUrl(rawPdfUrl, src.pdfPage) : "";
 
           let badgeHtml = '<span class="tag">' + escapeHtml(kLabel) + '</span>';
-          if (found.key === "mayorPolicy") {
+          if (isMayorPolicy) {
             badgeHtml += renderPolicyStatusBadge(sec.status);
           } else {
             badgeHtml += renderSpecificityBadge(pageUrl || rawPdfUrl, "plans");
           }
-          if (hasPinnedPage && pinnedPdfUrl) {
+          if (isMayorPolicy) {
+            if (!pageUrl && !rawPdfUrl) {
+              badgeHtml += '<span class="badge badge-spec-none">公式URL未登録</span>';
+            }
+          } else if (hasPinnedPage && pinnedPdfUrl) {
             badgeHtml += '<span class="badge badge-pdf-page">' + escapeHtml(pdfPageLabel) + '</span>';
           } else if (!pageUrl && !rawPdfUrl) {
             badgeHtml += '<span class="badge badge-spec-none">公式URL未登録</span>';
@@ -3158,7 +3168,7 @@
 
           let titleText = kLabel;
           let metaText = "";
-          if (found.key === "mayorPolicy") {
+          if (isMayorPolicy) {
             titleText = sec.officialTitle || kLabel;
             metaText = (sec.publishedDate || "") + (sec.verificationNote ? (sec.publishedDate ? " ／ " : "") + sec.verificationNote : "");
           } else if (found.key === "masterPlanPeriods") {
@@ -3178,10 +3188,11 @@
               '</span>'
             );
           } else if (rawPdfUrl && rawPdfUrl !== pageUrl) {
-            linkList.push(renderExternalLink(rawPdfUrl, "公式PDF（ページ未特定）", "", "plans"));
+            const pdfLabel = isMayorPolicy ? "公式PDF" : "公式PDF（ページ未特定）";
+            linkList.push(renderExternalLink(rawPdfUrl, pdfLabel, "", "plans"));
           }
           if (pageUrl) {
-            const pageLabel = found.key === "mayorPolicy" ? (sec.officialTitle || "施政方針ページ") : (kLabel + "公式ページ");
+            const pageLabel = isMayorPolicy ? (sec.officialTitle || "施政方針ページ") : (kLabel + "公式ページ");
             linkList.push(renderExternalLink(pageUrl, pageLabel, "", "plans"));
           }
 
@@ -3191,7 +3202,7 @@
               (src.quote ? '<p class="plan-source-quote">「' + escapeHtml(src.quote) + '」</p>' : "") +
               (src.note ? '<p class="plan-source-note">' + escapeHtml(src.note) + '</p>' : "") +
             '</div>';
-          } else if (!hasPinnedPage) {
+          } else if (!isMayorPolicy && !hasPinnedPage) {
             sourceDetailHtml = '<div class="plan-source-box"><p class="plan-source-note">ページ未特定</p></div>';
           }
 

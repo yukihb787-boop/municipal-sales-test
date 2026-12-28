@@ -322,6 +322,8 @@ def validate(root=ROOT):
                 printed_page = ps.get("printedPage")
                 if printed_page is not None and (not isinstance(printed_page, str) or not printed_page.strip()):
                     errors.append(f"{ctx}: printedPage must be null or non-empty string, got {printed_page!r}")
+                if ps_ref.endswith(":mayorPolicy") and (pdf_page is not None or printed_page is not None):
+                    errors.append(f"{ctx}: mayorPolicy must not specify pdfPage/printedPage (link-only)")
                 quote = ps.get("quote")
                 if quote is not None:
                     if not isinstance(quote, str):
@@ -354,6 +356,21 @@ def validate(root=ROOT):
                 errors.append(f"proposals/{pid}: evidenceRefs.budgets {bref!r} cityId != {pcity!r}")
             if bref not in budgets_by_city:
                 errors.append(f"proposals/{pid}: evidenceRefs.budgets missing city {bref!r}")
+
+    prop_exceptions = layers["proposals"].get("exceptions", [])
+    if not isinstance(prop_exceptions, list):
+        errors.append("proposals.exceptions: must be a list")
+    else:
+        for idx, ex in enumerate(prop_exceptions):
+            ctx = f"proposals.exceptions[{idx}]"
+            if not isinstance(ex, dict):
+                errors.append(f"{ctx}: must be an object")
+                continue
+            for req_k in ("id", "title", "abolishedAt", "reason"):
+                if not isinstance(ex.get(req_k), str) or not ex.get(req_k).strip():
+                    errors.append(f"{ctx}: missing or invalid {req_k!r}")
+            if ex.get("abolishedAt") and not parse_iso_date(ex.get("abolishedAt")):
+                errors.append(f"{ctx}: abolishedAt must be ISO date")
 
     summary = {
         "council_total": len(items),

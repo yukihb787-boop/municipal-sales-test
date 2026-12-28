@@ -225,6 +225,20 @@ class ValidateDataExtensionsTest(unittest.TestCase):
         joined = "\n".join(errors)
         self.assertIn("requires valid pdfUrl", joined)
 
+    def test_mayor_policy_plan_sources_forbid_pages(self):
+        tmp = self._copy_data_tree()
+        prop_path = tmp / "data/proposals.json"
+        data = json.loads(prop_path.read_text(encoding="utf-8"))
+        kasukabe = next(p for p in data["items"] if p["id"] == "kasukabe_2027_infra")
+        mp_src = next(s for s in kasukabe["planSources"] if s["ref"] == "kasukabe:mayorPolicy")
+        mp_src["pdfPage"] = 11
+        mp_src["printedPage"] = "11"
+        prop_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("mayorPolicy must not specify pdfPage/printedPage", joined)
+
 
 if __name__ == "__main__":
     unittest.main()

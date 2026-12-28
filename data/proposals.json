@@ -76,10 +76,10 @@
         },
         {
           "ref": "kasukabe:mayorPolicy",
-          "pdfPage": 11,
-          "printedPage": "11",
+          "pdfPage": null,
+          "printedPage": null,
           "quote": "内水ハザードマップを作成し、大雨時の内水氾濫による浸水リスクを",
-          "note": "地域の強靱化と防災力の向上（連続立体交差・東西連絡道路はp.8、公共施設マネジメントはp.13）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -96,11 +96,11 @@
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "老朽化する公共施設（学校・図書館等）の更新・再編、防災対策、AI-OCR/RPA等の行政DXを推進。",
-        "connectionNote": "統合型・公開型GIS及び個別機能GIS更改(115847・パスコ116,000千円落札・2025-04-25開札)および道路維持管理支援システム導入(173946・NiX JAPAN 6,103千円落札・2026-10-30開札)は既発注のため新規推薦から除外し、保守・データ連携フォローへ切替。"
+        "policySummary": "老朽化する公共施設（学校・図書館等）の更新・再編、防災対策を推進（施政方針・DX推進計画（案）に統合型GIS・道路維持管理支援システムの直接記載なし）。",
+        "connectionNote": "統合型・公開型GIS及び個別機能GIS更改(115847・パスコ116,000千円落札・2025-04-25開札)および道路維持管理支援システム導入(173946・NiX JAPAN 6,103千円落札・2026-10-30開札)の公開入札実績および議会でのデータ利活用推進答弁に基づき、既発注案件を新規推薦から除外して保守・データ連携フォローへ切替。"
       },
       "whyNow": {
-        "planDx": "上尾市DX推進計画（庁内GIS刷新）",
+        "planDx": "令和8年度市政運営の基本方針（老朽公共施設・防災対応）／上尾市DX推進計画（案）本文にGIS直接記載なしのため既発注実績・議会記録ベースで管理",
         "budgetBid": "115847（パスコ116,000千円落札済・2025-04-25開札）・173946（NiX JAPAN 6,103千円落札済・2026-10-30開札）"
       },
       "checkQuestions": [
@@ -126,25 +126,17 @@
           "ageo_20260928_8bb9c92c8a"
         ],
         "plans": [
-          "ageo:dxPlan",
           "ageo:mayorPolicy"
         ],
         "budgets": []
       },
       "planSources": [
         {
-          "ref": "ageo:dxPlan",
+          "ref": "ageo:mayorPolicy",
           "pdfPage": null,
           "printedPage": null,
-          "quote": null,
-          "note": "ページ未特定（上尾市DX推進計画（案）本文に統合型GIS・道路維持管理支援システムの直接記載なし）"
-        },
-        {
-          "ref": "ageo:mayorPolicy",
-          "pdfPage": 2,
-          "printedPage": "1",
           "quote": "老朽化する公共施設への対応、相次ぐ自然災害への備え",
-          "note": "令和8年度市政運営の基本方針（図書館改修・環境センターはPDF p.4/印字p.3；GIS・RPAの直接記載なし）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -161,11 +153,11 @@
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "自然災害・内水ハザード対策・上下水道整備と行政DXを推進。",
-        "connectionNote": "10/30開札でタブレット端末導入(173945・ソフトバンク4,067,560円)が落札済み。端末導入後の現場点検データと既存下水道台帳の連携・更新業務を確認するタイミング。"
+        "policySummary": "自然災害・内水ハザード対策・公共下水道（汚水管渠整備等）を推進（上尾市DX推進計画（案）に下水道台帳タブレット運用の直接記載なし）。",
+        "connectionNote": "10/30開札で下水道台帳管理システム用タブレット端末導入(173945・ソフトバンク4,067,560円)が落札済み。施政方針の公共下水道事業・内水対策および議会答弁（雨水管渠・排水施設維持管理）と合わせ、端末導入後の現場点検データと既存下水道台帳の連携・更新業務を確認するタイミング。"
       },
       "whyNow": {
-        "planDx": "上尾市DX推進計画（下水道台帳タブレット運用）",
+        "planDx": "令和8年度市政運営の基本方針（公共下水道事業・汚水管渠整備・内水ハザード対策）／DX推進計画（案）に直接記載なし",
         "budgetBid": "173945（ソフトバンク406.756万円落札済・10/30開札）／台帳連携業務の発注は未確認"
       },
       "checkQuestions": [
@@ -190,25 +182,17 @@
           "ageo_20260618_f89b2cd10d"
         ],
         "plans": [
-          "ageo:dxPlan",
           "ageo:mayorPolicy"
         ],
         "budgets": []
       },
       "planSources": [
         {
-          "ref": "ageo:dxPlan",
+          "ref": "ageo:mayorPolicy",
           "pdfPage": null,
           "printedPage": null,
-          "quote": null,
-          "note": "ページ未特定（上尾市DX推進計画（案）本文に下水道台帳タブレット運用の直接記載なし）"
-        },
-        {
-          "ref": "ageo:mayorPolicy",
-          "pdfPage": 4,
-          "printedPage": "3",
           "quote": "令和８年度上尾市公共下水道事業会計予算」は、汚水管渠整備費などを見込み",
-          "note": "議案第10号説明および同頁の内水ハザードマップ全戸配布の記載"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -282,10 +266,10 @@
         },
         {
           "ref": "iruma:mayorPolicy",
-          "pdfPage": 2,
-          "printedPage": "2",
+          "pdfPage": null,
+          "printedPage": null,
           "quote": "入間市駅北口土地区画整理事業では入間市駅北口駅前広場の整備に着手",
-          "note": "新庁舎整備・小中学校再整備と併記（特別会計詳細はPDF p.13/印字p.13）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -302,11 +286,11 @@
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "道路・上下水道の整備・更新および都市基盤のデジタル管理を推進。",
-        "connectionNote": "指定道路台帳等電子化(386663)は11/5開札でパスコさいたま支店が146万円（税抜）で落札済みのため新規候補から除外。履行後の次年度更新・公開型GIS展開へ繋ぐフォロー枠。"
+        "policySummary": "道路築造・舗装補修・橋りょう補修等の道路整備を推進（施政方針・入間市DXビジョンに指定道路台帳電子化の直接記載なし）。",
+        "connectionNote": "指定道路台帳等電子化業務委託(386663)は11/5開札でパスコさいたま支店が146万円（税抜）で落札済みの公開入札実績に基づき、新規候補から除外。履行後の次年度更新・公開型GIS展開有無を確認するフォロー枠。"
       },
       "whyNow": {
-        "planDx": "入間市DX推進計画（地理空間データ整備）",
+        "planDx": "令和8年度施政方針（道路整備の推進）／入間市DXビジョンに指定道路台帳電子化の直接記載なしのため既発注実績ベースで管理",
         "budgetBid": "386663（パスコさいたま支店146万円落札済・11/5開札・既発注除外）"
       },
       "checkQuestions": [
@@ -327,25 +311,17 @@
         ],
         "councils": [],
         "plans": [
-          "iruma:dxPlan",
           "iruma:mayorPolicy"
         ],
         "budgets": []
       },
       "planSources": [
         {
-          "ref": "iruma:dxPlan",
+          "ref": "iruma:mayorPolicy",
           "pdfPage": null,
           "printedPage": null,
-          "quote": null,
-          "note": "ページ未特定（入間市DXビジョン本文に地理空間データ・指定道路台帳電子化の直接記載なし）"
-        },
-        {
-          "ref": "iruma:mayorPolicy",
-          "pdfPage": 8,
-          "printedPage": "8",
           "quote": "道路整備については、上藤沢・林・宮寺間新設道路（第３工区）",
-          "note": "道路築造・舗装補修・橋りょう補修事業の記載（指定道路台帳電子化の直接記載なし）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -422,10 +398,10 @@
         },
         {
           "ref": "tokorozawa:mayorPolicy",
-          "pdfPage": 15,
-          "printedPage": "13",
+          "pdfPage": null,
+          "printedPage": null,
           "quote": "２０３０年（令和１２年）４月の「中核市移行」に向け",
-          "note": "６「中核市への移行に向けて」（水道管更新・下水道耐震化はPDF p.10/印字p.8）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -499,7 +475,7 @@
           "pdfPage": null,
           "printedPage": null,
           "quote": "公共施設整備や上下水道施設等のインフラ等において老朽化による施設修繕",
-          "note": "ページ未特定（代替資料・市長あいさつは公式HTML公表のみ・PDFなし）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -581,7 +557,7 @@
           "pdfPage": null,
           "printedPage": null,
           "quote": "道路や橋梁についてデジタル技術を活用した点検、調査による計画的な修繕",
-          "note": "ページ未特定（公式HTML公表のみ・PDFなし。下水道管渠点検・更新、生成AI活用も同HTML記載）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -641,7 +617,7 @@
           "pdfPage": null,
           "printedPage": null,
           "quote": "道路や橋梁についてデジタル技術を活用した点検、調査による計画的な修繕",
-          "note": "ページ未特定（公式HTML公表のみ・PDFなし）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -781,7 +757,7 @@
           "pdfPage": null,
           "printedPage": null,
           "quote": "旧高麗小学校の活用を推進するため、「基本設計並びに地区計画の策定」",
-          "note": "ページ未特定（公式HTML公表のみ・PDFなし）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -853,10 +829,10 @@
         },
         {
           "ref": "kawajima:mayorPolicy",
-          "pdfPage": 6,
-          "printedPage": "5",
+          "pdfPage": null,
+          "printedPage": null,
           "quote": "まち整備課の新たなグループとして「公民連携推進室」を設置いたします。",
-          "note": "川島IC南側開発・廃校施設活用・公民連携（PPP）推進を記載"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -916,10 +892,10 @@
         },
         {
           "ref": "iruma:mayorPolicy",
-          "pdfPage": 15,
-          "printedPage": "15",
+          "pdfPage": null,
+          "printedPage": null,
           "quote": "管路施設の調査業務及び修繕、内水ハザードマップの作成などを実施します。",
-          "note": "下水道事業会計の主要事業として内水ハザードマップ作成を明記"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -979,10 +955,10 @@
         },
         {
           "ref": "ageo:mayorPolicy",
-          "pdfPage": 4,
-          "printedPage": "3",
+          "pdfPage": null,
+          "printedPage": null,
           "quote": "水防法に基づく「内水ハザードマップ」を県内で初めて全戸配布",
-          "note": "基本方針3「命と暮らしを守る防災・減災対策」"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -1045,10 +1021,10 @@
         },
         {
           "ref": "kawajima:mayorPolicy",
-          "pdfPage": 3,
-          "printedPage": "2",
+          "pdfPage": null,
+          "printedPage": null,
           "quote": "水道事業では、生活インフラの環境整備として、令和８年度から10年度にかけて",
-          "note": "生活インフラ・道路整備事業（水防拠点・下水道台帳の直接記載なし）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -1121,10 +1097,10 @@
         },
         {
           "ref": "kasukabe:mayorPolicy",
-          "pdfPage": 13,
-          "printedPage": "13",
+          "pdfPage": null,
+          "printedPage": null,
           "quote": "持続可能な上下水道事業経営の確立に向け、水道、下水道など水分野",
-          "note": "安全で安定した上下水道の充実（下水道管老朽化への言及はp.2）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -1141,11 +1117,11 @@
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "新庁舎等整備、学校・公共施設の一元管理、道路・上下水道の整備・更新、駅北口整備・都市基盤整備を重点推進。",
-        "connectionNote": "12/18同日開札で軌道横断管布設替実施設計(388598・525万円)と汚水管渠TVカメラ調査(388621・110.56万円)が連続発注。施政方針の上下水道更新と連動し、TVカメラ調査結果や改築設計成果を管渠台帳・GISへ反映する運用ニーズを仕込む。"
+        "policySummary": "令和8年度施政方針の下水道事業会計で管路施設の調査・修繕・維持管理更新を推進（入間市DXビジョンに道路・上下水道台帳の一体管理の直接記載なし）。",
+        "connectionNote": "12/18同日開札で軌道横断管布設替実施設計(388598・525万円)と汚水管渠TVカメラ調査(388621・110.56万円)が連続発注され、議会答弁でも下水道管路耐震化・老朽化対策（R9〜10年間約260億円規模）の推進を確認。なお台帳・GIS取り込み自体は計画・入札の直接記載がなく未確認のため、運用実態を確認する仕込み枠（要判断）。"
       },
       "whyNow": {
-        "planDx": "入間市DX推進計画（道路・上下水道台帳の一体管理）",
+        "planDx": "令和8年度施政方針（下水道管路施設の調査・修繕・維持管理）＋議会答弁（10年間約260億円規模の耐震化・老朽化対策）／入間市DXビジョンに台帳一体管理の直接記載なし",
         "budgetBid": "12/18開札で軌道横断管布設替設計(388598・525万円)＋汚水管渠TVカメラ調査(388621・110.56万円)を連続確認／自動車交通騒音面的評価(387705・62.5万円)も確認"
       },
       "checkQuestions": [
@@ -1153,6 +1129,7 @@
         "次年度以降の管路点検データの一元管理や更新委託の予定はあるか？"
       ],
       "unknowns": [
+        "管渠台帳・GISデータ取り込みの計画記載・委託ニーズ有無（未確認）",
         "現行下水道台帳システムの保守・更新ベンダーと次期更改時期"
       ],
       "officialUrl": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
@@ -1172,25 +1149,17 @@
           "iruma_20260616_d016922c26"
         ],
         "plans": [
-          "iruma:dxPlan",
           "iruma:mayorPolicy"
         ],
         "budgets": []
       },
       "planSources": [
         {
-          "ref": "iruma:dxPlan",
+          "ref": "iruma:mayorPolicy",
           "pdfPage": null,
           "printedPage": null,
-          "quote": null,
-          "note": "ページ未特定（入間市DXビジョン本文に道路・上下水道台帳の一体管理の直接記載なし）"
-        },
-        {
-          "ref": "iruma:mayorPolicy",
-          "pdfPage": 15,
-          "printedPage": "15",
           "quote": "管路施設の調査業務及び修繕、内水ハザードマップの作成などを実施します。",
-          "note": "下水道事業会計（下水道施設の維持管理・更新はPDF p.14/印字p.14）"
+          "note": "施政方針（リンクのみ）"
         }
       ]
     },
@@ -1207,11 +1176,11 @@
       ],
       "policyBasis": {
         "status": "CONFIRMED",
-        "policySummary": "老朽化する公共施設の更新・再編、防災対策、AI-OCR/RPA等の行政DXを推進。",
-        "connectionNote": "12/18開札でIT推進課がRPA更改(174858・298万円)・AI-OCR更改(174857・248万円)を連続発注（リコージャパン受注）。施政方針の行政DXが実行フェーズに入っており、紙図面・申請書からGIS・台帳へ繋ぐ業務自動化ニーズを確認する好機。"
+        "policySummary": "上尾市DX推進計画（案）でAI-OCR・RPA等のデジタル技術を活用した行政事務デジタル化を掲げる（令和8年度市政運営の基本方針にはAI-OCR/RPAの直接記載なしのため施政方針は根拠から除外）。",
+        "connectionNote": "12/18開札でRPA更改(174858・298万円)・AI-OCR更改(174857・248万円)が連続発注（リコージャパン落札）され、議会でもEBPM・データ利活用やDX・AI活用推進を確認。DX推進計画（案）のAI-OCR/RPA方針と入札実績を根拠に、台帳・GIS業務への自動化適用有無を確認する仕込み枠。"
       },
       "whyNow": {
-        "planDx": "上尾市DX推進計画（AI-OCR/RPA等の行政DX・統合型GIS活用）",
+        "planDx": "上尾市DX推進計画（案）（AI-OCR・RPA等のデジタル技術活用／2026-12-28時点意見募集中、統合型GISの直接記載なし）",
         "budgetBid": "12/18開札でRPA更改(174858・298万円)・AI-OCR更改(174857・248万円)・課税データエントリー(174318・438.4万円)を確認"
       },
       "checkQuestions": [
@@ -1219,9 +1188,10 @@
         "統合型GIS（パスコ更改）と庁内RPA/AI-OCRの連携で効率化したい手作業はあるか？"
       ],
       "unknowns": [
+        "RPA・AI-OCR更改(174858/174857)におけるGIS・台帳業務への適用有無",
         "IT推進課の次年度DX重点テーマ・予算枠"
       ],
-      "officialUrl": "https://www.city.ageo.lg.jp/page/414562.html",
+      "officialUrl": "https://www.city.ageo.lg.jp/page/434513.html",
       "keywords": [
         "RPA",
         "AI-OCR",
@@ -1240,8 +1210,7 @@
           "ageo_20260924_caf2783186"
         ],
         "plans": [
-          "ageo:dxPlan",
-          "ageo:mayorPolicy"
+          "ageo:dxPlan"
         ],
         "budgets": []
       },
@@ -1252,15 +1221,9 @@
           "printedPage": "28",
           "quote": "AI-OCR、RPA、ビジネスチャットツール、生成AIなどのデジタル技術を活用",
           "note": "上尾市DX推進計画（案）行政事務のデジタル化 方針（2026-12-28時点意見募集中）"
-        },
-        {
-          "ref": "ageo:mayorPolicy",
-          "pdfPage": null,
-          "printedPage": null,
-          "quote": null,
-          "note": "ページ未特定（令和8年3月定例会基本方針PDFにAI-OCR/RPAの直接記載なし；健康アプリAI機能はp.4）"
         }
       ]
     }
-  ]
+  ],
+  "exceptions": []
 }
