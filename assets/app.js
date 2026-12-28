@@ -1,0 +1,2565 @@
+(function () {
+  "use strict";
+
+  /* ==========================================================================
+     1. Constants & Metadata
+     ========================================================================== */
+  const CITY_ORDER = [
+    { cityId: "kasukabe", name: "春日部市" },
+    { cityId: "ageo", name: "上尾市" },
+    { cityId: "iruma", name: "入間市" },
+    { cityId: "tokorozawa", name: "所沢市" },
+    { cityId: "hanno", name: "飯能市" },
+    { cityId: "sayama", name: "狭山市" },
+    { cityId: "tsurugashima", name: "鶴ヶ島市" },
+    { cityId: "hidaka", name: "日高市" },
+    { cityId: "kawajima", name: "川島町" }
+  ];
+
+  const CITY_ID_SET = new Set(CITY_ORDER.map(function (c) { return c.cityId; }));
+
+  const LAYER_SPECS = [
+    { key: "manifest", label: "マニフェスト", path: "data/manifest.json", manifestKey: null },
+    { key: "plans", label: "計画・施政方針", path: "data/plans.json", manifestKey: "plans" },
+    { key: "budgets", label: "予算", path: "data/budgets.json", manifestKey: "budgets" },
+    { key: "bids", label: "入札", path: "data/bids.json", manifestKey: "bids" },
+    { key: "proposals", label: "営業仮説", path: "data/proposals.json", manifestKey: "proposals" },
+    { key: "councilIndex", label: "議会一覧", path: "data/council/index.json", manifestKey: "council" }
+  ];
+
+  const STORAGE_KEYS = {
+    notes: "msl_v254_user_notes",
+    reports: "msl_v254_reports",
+    settings: "msl_v254_settings"
+  };
+
+  const DECISION_OPTIONS = [
+    { id: "attack", label: "攻める" },
+    { id: "defend", label: "守る" },
+    { id: "nurture", label: "育てる" },
+    { id: "watch", label: "様子見" },
+    { id: "pass", label: "見送り" }
+  ];
+
+  const COUNCIL_STATUS_ORDER = ["confirmed", "provisional", "unknown"];
+
+  const COUNCIL_STATUS_META = {
+    confirmed: {
+      short: "答弁確認済",
+      label: "答弁確認済 (confirmed)",
+      desc: "答弁本文を確認済み",
+      cls: "badge-confirmed"
+    },
+    provisional: {
+      short: "質問まで確認",
+      label: "質問まで確認 (provisional)",
+      desc: "質問内容まで確認、答弁未確認",
+      cls: "badge-provisional"
+    },
+    unknown: {
+      short: "題名のみ確認",
+      label: "題名のみ確認 (unknown)",
+      desc: "質問タイトルまで",
+      cls: "badge-unknown"
+    }
+  };
+
+  const POLICY_STATUS_META = {
+    CONFIRMED: { label: "施政方針: 確認済", cls: "badge-ok" },
+    ACCEPTED_ALTERNATIVE: { label: "施政方針: 代替資料", cls: "badge-warn" },
+    UNACQUIRED: { label: "施政方針: 未確認", cls: "badge-unknown" }
+  };
+
+  const BUDGET_STATUS_META = {
+    VERIFIED: { label: "予算: 確認済", cls: "badge-ok" },
+    NEEDS_REVALIDATION: { label: "予算: 要再確認", cls: "badge-warn" },
+    UNVERIFIED_CANDIDATE: { label: "予算: 未特定", cls: "badge-warn" },
+    UNKNOWN: { label: "予算: 未確認 (UNKNOWN)", cls: "badge-unknown" }
+  };
+
+  const PROPOSAL_STATE_META = {
+    urgent: { label: "急ぎ (urgent)", cls: "badge-urgent" },
+    nurture: { label: "仕込み (nurture)", cls: "badge-nurture" },
+    ordered_follow: { label: "既発注・フォロー（新規提案除外）", cls: "badge-ordered" }
+  };
+
+  const COUNCIL_PAGE_SIZE = 50;
+
+  /* ==========================================================================
+     2. Safe Storage Wrapper (msl_v254_* compatible)
+     ========================================================================== */
+  const SafeStorage = (function () {
+    const memoryFallback = {};
+    let available = false;
+    try {
+      const probe = "__msl_v3_probe__";
+      window.localStorage.setItem(probe, "1");
+      window.localStorage.removeItem(probe);
+      available = true;
+    } catch (e) {
+      available = false;
+    }
+
+    return {
+      isAvailable: function () { return available; },
+      getItem: function (key) {
+        if (available) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+          }
+        }
+        return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+      },
+      setItem: function (key, val) {
+        memoryFallback[key] = String(val);
+        if (available) {
+          try {
+            window.localStorage.setItem(key, String(val));
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+        return false;
+      },
+      removeItem: function (key) {
+        delete memoryFallback[key];
+        if (available) {
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {
+            // ignore
+          }
+        }
+      }
+    };
+  })();
+
+  function loadJsonStorage(key, fallback) {
+    try {
+      const raw = SafeStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed !== null && typeof parsed === "object" ? parsed : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveJsonStorage(key, val) {
+    SafeStorage.setItem(key, JSON.stringify(val));
+  }
+
+  /* ==========================================================================
+     3. Application State
+     ========================================================================== */
+  const state = {
+    data: {
+      manifest: null,
+      plans: null,
+      budgets: null,
+      bids: null,
+      proposals: null,
+      councilIndex: null
+    },
+    loadErrors: {},
+    cityNameMap: new Map(CITY_ORDER.map(function (c) { return [c.cityId, c.name]; })),
+    councilDetails: {}, // cityId -> { status, data, map, error }
+    route: { view: "home", cityId: "", params: {} },
+    councilFilter: { city: "", session: "", status: "", field: "", progress: "", q: "" },
+    councilLimit: COUNCIL_PAGE_SIZE,
+    councilFilterKey: "",
+    proposalFilter: { city: "", state: "" },
+    bidFilter: { city: "", category: "", q: "" },
+    notes: loadJsonStorage(STORAGE_KEYS.notes, {}),
+    modal: {
+      open: false,
+      type: "",
+      itemId: "",
+      cityId: "",
+      reqSeq: 0,
+      lastFocus: null
+    },
+    ime: {
+      council: false,
+      bid: false
+    },
+    debounceTimers: {
+      council: null,
+      bid: null
+    },
+    toastTimer: null,
+    initialLoaded: false
+  };
+
+  /* ==========================================================================
+     4. Utility Helpers (XSS-safe, URL-safe, Formatting)
+     ========================================================================== */
+  function escapeHtml(val) {
+    if (val === null || val === undefined) return "";
+    return String(val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeHttpUrl(url) {
+    if (typeof url !== "string") return "";
+    const trimmed = url.trim();
+    if (!trimmed) return "";
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.href;
+      }
+      return "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function renderExternalLink(url, label, cls) {
+    const safe = safeHttpUrl(url);
+    if (!safe) {
+      return '<span class="muted-text">出典URL未確認</span>';
+    }
+    const clsAttr = cls ? ' class="' + escapeHtml(cls) + '"' : "";
+    return '<a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer"' + clsAttr + '>' + escapeHtml(label || safe) + '</a>';
+  }
+
+  function normalizeText(str) {
+    if (str === null || str === undefined) return "";
+    return String(str).normalize("NFKC").toLowerCase();
+  }
+
+  function splitQueryTokens(q) {
+    const norm = normalizeText(q).trim();
+    if (!norm) return [];
+    return norm.split(/[\s\u3000]+/).filter(Boolean);
+  }
+
+  function getCityName(cityId) {
+    if (!cityId) return "自治体不明";
+    return state.cityNameMap.get(cityId) || cityId;
+  }
+
+  function formatSessionKey(sessionKey) {
+    if (!sessionKey) return "会期未確認";
+    const m = /^(\d{4})-(\d{2})$/.exec(String(sessionKey));
+    if (m) {
+      return m[1] + "年" + Number(m[2]) + "月定例会";
+    }
+    return String(sessionKey);
+  }
+
+  function formatMeetingDate(dateStr) {
+    if (!dateStr) return "会議日未確認";
+    return String(dateStr);
+  }
+
+  function formatCompactDate(dateStr, baseYear) {
+    if (!dateStr) return "未確認";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr));
+    if (!m) return String(dateStr);
+    if (baseYear && m[1] === baseYear) {
+      return Number(m[2]) + "/" + Number(m[3]);
+    }
+    return m[1] + "/" + Number(m[2]) + "/" + Number(m[3]);
+  }
+
+  function formatPercent(part, total) {
+    if (!total) return "0.0%";
+    return ((part / total) * 100).toFixed(1) + "%";
+  }
+
+  function isOrderedProposal(p) {
+    return Boolean(p && (p.isAlreadyOrdered === true || p.aiState === "ordered_follow"));
+  }
+
+  function normalizeDecisionId(val) {
+    if (!val) return "";
+    const byId = DECISION_OPTIONS.find(function (d) { return d.id === val; });
+    if (byId) return byId.id;
+    const byLabel = DECISION_OPTIONS.find(function (d) { return d.label === val; });
+    if (byLabel) return byLabel.id;
+    return "";
+  }
+
+  function getDecisionLabel(val) {
+    const norm = normalizeDecisionId(val);
+    const found = DECISION_OPTIONS.find(function (d) { return d.id === norm; });
+    return found ? found.label : "";
+  }
+
+  function formatProgressDisplay(progressBucket, progress) {
+    const bucket = progressBucket || "";
+    const detail = progress || "";
+    if (bucket === "検討") {
+      const base = detail && detail !== bucket ? detail + "（検討：実施決定ではない）" : "検討（実施決定ではない）";
+      return base;
+    }
+    if (detail && bucket && detail !== bucket && detail.indexOf(bucket) === -1) {
+      return bucket + " / " + detail;
+    }
+    return detail || bucket || "未確認";
+  }
+
+  function formatBidAmount(amount) {
+    if (amount === null || amount === undefined || amount === "") {
+      return "金額未確認";
+    }
+    if (typeof amount === "string") {
+      return amount;
+    }
+    if (typeof amount === "number") {
+      if (Number.isNaN(amount)) return "金額未確認";
+      if (amount === 0) return "金額未確認（データ値: 0）";
+      return amount.toLocaleString("ja-JP");
+    }
+    return String(amount);
+  }
+
+  function formatContractStatus(status) {
+    if (!status || status === "UNKNOWN") {
+      return "契約状況未確認（落札確認のみ・契約締結/履行は未確認）";
+    }
+    return String(status);
+  }
+
+  function renderCouncilStatusBadge(status) {
+    const meta = COUNCIL_STATUS_META[status] || {
+      label: status || "不明",
+      cls: "badge-unknown"
+    };
+    return '<span class="badge ' + escapeHtml(meta.cls) + '">' + escapeHtml(meta.label) + '</span>';
+  }
+
+  function renderPolicyStatusBadge(status) {
+    const meta = POLICY_STATUS_META[status] || {
+      label: "施政方針: " + (status || "未確認"),
+      cls: "badge-unknown"
+    };
+    return '<span class="badge ' + escapeHtml(meta.cls) + '">' + escapeHtml(meta.label) + '</span>';
+  }
+
+  function renderBudgetStatusBadge(status) {
+    const meta = BUDGET_STATUS_META[status] || {
+      label: "予算: " + (status || "未確認"),
+      cls: "badge-unknown"
+    };
+    return '<span class="badge ' + escapeHtml(meta.cls) + '">' + escapeHtml(meta.label) + '</span>';
+  }
+
+  function renderProposalStateBadge(proposal) {
+    if (isOrderedProposal(proposal)) {
+      const m = PROPOSAL_STATE_META.ordered_follow;
+      return '<span class="badge ' + escapeHtml(m.cls) + '">' + escapeHtml(m.label) + '</span>';
+    }
+    const meta = PROPOSAL_STATE_META[proposal.aiState] || {
+      label: proposal.aiState || "区分未確認",
+      cls: "badge-unknown"
+    };
+    return '<span class="badge ' + escapeHtml(meta.cls) + '">' + escapeHtml(meta.label) + '</span>';
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("app-toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (state.toastTimer) window.clearTimeout(state.toastTimer);
+    state.toastTimer = window.setTimeout(function () {
+      el.classList.add("hidden");
+    }, 2800);
+  }
+
+  function copyToClipboard(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(successMsg);
+      }).catch(function () {
+        fallbackCopy(text, successMsg);
+      });
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg);
+    } catch (e) {
+      showToast("コピーに失敗しました");
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  function triggerDownload(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType || "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ==========================================================================
+     5. Data Fetching (Initial 6 Files + Lazy City Council Details)
+     ========================================================================== */
+  async function fetchJsonStrict(path) {
+    const res = await fetch(path, { cache: "no-cache" });
+    if (!res.ok) {
+      throw new Error("HTTP " + res.status + " " + (res.statusText || ""));
+    }
+    return await res.json();
+  }
+
+  async function loadInitialLayers(onlyFailed) {
+    const loadingEl = document.getElementById("loading-indicator");
+    if (!state.initialLoaded && loadingEl) {
+      loadingEl.classList.remove("hidden");
+    }
+
+    const targets = onlyFailed
+      ? LAYER_SPECS.filter(function (spec) { return Boolean(state.loadErrors[spec.key]); })
+      : LAYER_SPECS;
+
+    const results = await Promise.allSettled(
+      targets.map(function (spec) {
+        return fetchJsonStrict(spec.path).then(function (json) {
+          return { spec: spec, json: json };
+        });
+      })
+    );
+
+    results.forEach(function (res, i) {
+      const spec = targets[i];
+      if (res.status === "fulfilled") {
+        state.data[spec.key] = res.value.json;
+        delete state.loadErrors[spec.key];
+      } else {
+        state.loadErrors[spec.key] = {
+          label: spec.label,
+          path: spec.path,
+          message: res.reason && res.reason.message ? res.reason.message : "読み込み失敗"
+        };
+      }
+    });
+
+    if (state.data.councilIndex && Array.isArray(state.data.councilIndex.cities)) {
+      state.data.councilIndex.cities.forEach(function (c) {
+        if (c && c.cityId && c.name) {
+          state.cityNameMap.set(c.cityId, c.name);
+        }
+      });
+    }
+
+    state.initialLoaded = true;
+    if (loadingEl) loadingEl.classList.add("hidden");
+
+    populateStaticFilterOptions();
+    renderHeaderMeta();
+    renderLoadErrorBanner();
+    syncRouteFromHash(false);
+  }
+
+  function renderLoadErrorBanner() {
+    const banner = document.getElementById("load-error-banner");
+    if (!banner) return;
+    const keys = Object.keys(state.loadErrors);
+    if (keys.length === 0) {
+      banner.classList.add("hidden");
+      banner.innerHTML = "";
+      return;
+    }
+
+    const isFileProtocol = window.location.protocol === "file:";
+    const listHtml = keys.map(function (k) {
+      const err = state.loadErrors[k];
+      return '<li><strong>' + escapeHtml(err.label) + '</strong> (<code>' + escapeHtml(err.path) + '</code>): ' + escapeHtml(err.message) + '</li>';
+    }).join("");
+
+    const fileGuide = isFileProtocol
+      ? '<p class="mb-8"><strong>file:// で開かれています：</strong>ブラウザのセキュリティ制約により <code>file://</code> では <code>fetch</code> が失敗します。リポジトリ直下で <code>python3 -m http.server 8000</code> 等のローカルHTTPサーバーを起動し、<code>http://localhost:8000/</code> で開いてください。</p>'
+      : '<p class="mb-8">※ ローカルファイル（<code>file://</code>）から直接開いている場合は <code>fetch</code> が失敗します。<code>python3 -m http.server 8000</code> などのHTTPサーバー経由で開いてください。</p>';
+
+    banner.innerHTML =
+      '<p class="alert-title">一部の公開データを読み込めませんでした（読込済みの画面はそのまま利用できます）</p>' +
+      '<ul class="alert-list">' + listHtml + '</ul>' +
+      fileGuide +
+      '<button type="button" class="btn btn-secondary" id="btn-retry-layers">失敗したデータを再試行</button>';
+    banner.classList.remove("hidden");
+
+    const retryBtn = document.getElementById("btn-retry-layers");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", function () {
+        loadInitialLayers(true);
+      });
+    }
+  }
+
+  async function loadCityCouncilDetail(cityId, forceRetry) {
+    if (!CITY_ID_SET.has(cityId)) {
+      return { status: "error", data: null, map: new Map(), error: "不明な自治体IDです" };
+    }
+    const existing = state.councilDetails[cityId];
+    if (existing && !forceRetry && (existing.status === "loaded" || existing.status === "loading")) {
+      return existing;
+    }
+
+    const entry = { status: "loading", data: null, map: new Map(), error: "" };
+    state.councilDetails[cityId] = entry;
+    const path = "data/council/" + encodeURIComponent(cityId) + ".json";
+
+    try {
+      const json = await fetchJsonStrict(path);
+      const map = new Map();
+      (json.items || []).forEach(function (it) {
+        if (it && it.id) map.set(it.id, it);
+      });
+      entry.status = "loaded";
+      entry.data = json;
+      entry.map = map;
+      entry.error = "";
+    } catch (e) {
+      entry.status = "error";
+      entry.error = e && e.message ? e.message : "詳細データの取得に失敗しました";
+    }
+    return entry;
+  }
+
+  /* ==========================================================================
+     6. Header & Static Filter Option Population
+     ========================================================================== */
+  function renderHeaderMeta() {
+    const verEl = document.getElementById("header-version");
+    const metaEl = document.getElementById("header-meta");
+    const manifest = state.data.manifest;
+    if (verEl) {
+      verEl.textContent = manifest && manifest.version ? "v" + manifest.version : "v3";
+    }
+    if (metaEl) {
+      if (manifest && manifest.generatedAt) {
+        metaEl.textContent = "基準日: " + manifest.generatedAt;
+      } else {
+        metaEl.textContent = "公開データ読込状況を確認してください";
+      }
+    }
+  }
+
+  function buildCityOptionsHtml(includeAllLabel) {
+    const opts = ['<option value="">' + escapeHtml(includeAllLabel || "すべての自治体") + '</option>'];
+    CITY_ORDER.forEach(function (c) {
+      opts.push('<option value="' + escapeHtml(c.cityId) + '">' + escapeHtml(getCityName(c.cityId)) + '</option>');
+    });
+    return opts.join("");
+  }
+
+  function populateStaticFilterOptions() {
+    const cityOpts = buildCityOptionsHtml("すべての自治体");
+    ["council-city", "prop-city", "bid-city"].forEach(function (id) {
+      const sel = document.getElementById(id);
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = cityOpts;
+        sel.value = prev;
+      }
+    });
+
+    // Council sessions, fields, progressBuckets dynamically from index data
+    const councilItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
+    const sessionSet = new Set();
+    const fieldSet = new Set();
+    const progressSet = new Set();
+
+    councilItems.forEach(function (it) {
+      if (it.sessionKey) sessionSet.add(it.sessionKey);
+      if (Array.isArray(it.pascoFields)) {
+        it.pascoFields.forEach(function (f) {
+          if (f) fieldSet.add(f);
+        });
+      }
+      if (it.progressBucket) progressSet.add(it.progressBucket);
+    });
+
+    const sessionSel = document.getElementById("council-session");
+    if (sessionSel) {
+      const prev = sessionSel.value;
+      const sessions = Array.from(sessionSet).sort().reverse();
+      sessionSel.innerHTML =
+        '<option value="">すべての会期</option>' +
+        sessions.map(function (sk) {
+          return '<option value="' + escapeHtml(sk) + '">' + escapeHtml(formatSessionKey(sk)) + ' (' + escapeHtml(sk) + ')</option>';
+        }).join("");
+      sessionSel.value = prev;
+    }
+
+    const fieldSel = document.getElementById("council-field");
+    if (fieldSel) {
+      const prev = fieldSel.value;
+      const fields = Array.from(fieldSet).sort();
+      fieldSel.innerHTML =
+        '<option value="">すべての分野</option>' +
+        fields.map(function (f) {
+          return '<option value="' + escapeHtml(f) + '">' + escapeHtml(f) + '</option>';
+        }).join("");
+      fieldSel.value = prev;
+    }
+
+    const progSel = document.getElementById("council-progress");
+    if (progSel) {
+      const prev = progSel.value;
+      const progs = Array.from(progressSet).sort();
+      progSel.innerHTML =
+        '<option value="">すべての進捗</option>' +
+        progs.map(function (p) {
+          const label = p === "検討" ? "検討（実施決定ではない）" : p;
+          return '<option value="' + escapeHtml(p) + '">' + escapeHtml(label) + '</option>';
+        }).join("");
+      progSel.value = prev;
+    }
+
+    // Bid categories dynamically from bids.json
+    const bidItems = (state.data.bids && state.data.bids.items) || [];
+    const catSet = new Set();
+    bidItems.forEach(function (b) {
+      if (b.category) catSet.add(b.category);
+    });
+    const bidCatSel = document.getElementById("bid-category");
+    if (bidCatSel) {
+      const prev = bidCatSel.value;
+      const cats = Array.from(catSet).sort();
+      bidCatSel.innerHTML =
+        '<option value="">すべての区分</option>' +
+        cats.map(function (c) {
+          return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+        }).join("");
+      bidCatSel.value = prev;
+    }
+  }
+
+  /* ==========================================================================
+     7. Hash Routing
+     ========================================================================== */
+  function parseHash(rawHash) {
+    const cleaned = String(rawHash || "").replace(/^#/, "");
+    if (!cleaned) return { view: "home", cityId: "", params: {} };
+
+    const qIdx = cleaned.indexOf("?");
+    const pathPart = qIdx === -1 ? cleaned : cleaned.slice(0, qIdx);
+    const queryPart = qIdx === -1 ? "" : cleaned.slice(qIdx + 1);
+    const params = {};
+    if (queryPart) {
+      const sp = new URLSearchParams(queryPart);
+      sp.forEach(function (v, k) {
+        params[k] = v;
+      });
+    }
+
+    if (pathPart === "home") return { view: "home", cityId: "", params: params };
+    if (pathPart === "council") return { view: "council", cityId: "", params: params };
+    if (pathPart === "proposals") return { view: "proposals", cityId: "", params: params };
+    if (pathPart === "bids") return { view: "bids", cityId: "", params: params };
+    if (pathPart === "maintenance") return { view: "maintenance", cityId: "", params: params };
+    if (pathPart.indexOf("city/") === 0) {
+      const cid = decodeURIComponent(pathPart.slice(5));
+      return { view: "city", cityId: cid, params: params };
+    }
+    return { view: "home", cityId: "", params: {} };
+  }
+
+  function buildHash(view, params, cityId) {
+    let base = "#" + view;
+    if (view === "city" && cityId) {
+      base = "#city/" + encodeURIComponent(cityId);
+    }
+    if (!params) return base;
+    const sp = new URLSearchParams();
+    Object.keys(params).forEach(function (k) {
+      if (params[k]) sp.set(k, params[k]);
+    });
+    const qs = sp.toString();
+    return qs ? base + "?" + qs : base;
+  }
+
+  function navigateToHash(hashStr, replace) {
+    if (replace && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", hashStr);
+    } else if (window.location.hash !== hashStr) {
+      window.location.hash = hashStr;
+      return;
+    }
+    syncRouteFromHash(false);
+  }
+
+  function syncRouteFromHash(scrollTop) {
+    const parsed = parseHash(window.location.hash);
+    state.route = parsed;
+
+    // Sync view visibility & active tabs
+    const viewIds = ["home", "city", "council", "proposals", "bids", "maintenance"];
+    viewIds.forEach(function (v) {
+      const el = document.getElementById("view-" + v);
+      if (el) el.classList.toggle("hidden", parsed.view !== v);
+    });
+
+    const activeTab = parsed.view === "city" ? "home" : parsed.view;
+    document.querySelectorAll("[data-tab]").forEach(function (btn) {
+      const isAct = btn.getAttribute("data-tab") === activeTab;
+      btn.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+
+    if (parsed.view === "home") {
+      renderHome();
+    } else if (parsed.view === "city") {
+      renderCityDetail(parsed.cityId);
+    } else if (parsed.view === "council") {
+      applyCouncilParamsToControls(parsed.params);
+      renderCouncilResults();
+    } else if (parsed.view === "proposals") {
+      applyProposalParamsToControls(parsed.params);
+      renderProposals();
+    } else if (parsed.view === "bids") {
+      applyBidParamsToControls(parsed.params);
+      renderBids();
+    } else if (parsed.view === "maintenance") {
+      renderMaintenance();
+    }
+
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }
+
+  /* ==========================================================================
+     8. View 1: Home (自治体一覧)
+     ========================================================================== */
+  function countCouncilStatuses(items) {
+    const counts = { total: items.length, confirmed: 0, provisional: 0, unknown: 0, other: 0 };
+    items.forEach(function (it) {
+      if (it.status === "confirmed") counts.confirmed += 1;
+      else if (it.status === "provisional") counts.provisional += 1;
+      else if (it.status === "unknown") counts.unknown += 1;
+      else counts.other += 1;
+    });
+    return counts;
+  }
+
+  function renderHome() {
+    const summaryEl = document.getElementById("home-summary");
+    const legendEl = document.getElementById("home-status-legend");
+    const layersEl = document.getElementById("home-layers-strip");
+    const gridEl = document.getElementById("home-city-grid");
+    const cityCountEl = document.getElementById("home-city-count");
+
+    const councilItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
+    const proposalItems = (state.data.proposals && state.data.proposals.items) || [];
+    const bidItems = (state.data.bids && state.data.bids.items) || [];
+    const planItems = (state.data.plans && state.data.plans.items) || [];
+    const budgetItems = (state.data.budgets && state.data.budgets.items) || [];
+    const manifest = state.data.manifest;
+
+    const cStat = countCouncilStatuses(councilItems);
+    const newProposals = proposalItems.filter(function (p) { return !isOrderedProposal(p); });
+    const orderedProposals = proposalItems.filter(function (p) { return isOrderedProposal(p); });
+
+    const confPct = cStat.total ? (cStat.confirmed / cStat.total) * 100 : 0;
+    const provPct = cStat.total ? (cStat.provisional / cStat.total) * 100 : 0;
+    const unkPct = cStat.total ? (cStat.unknown / cStat.total) * 100 : 0;
+
+    if (summaryEl) {
+      const mLayers0 = (manifest && manifest.layers) || {};
+      const baseYearMatch = /^(\d{4})-/.exec(String((manifest && manifest.generatedAt) || ""));
+      const baseYear = baseYearMatch ? baseYearMatch[1] : "";
+      const layerLine = [
+        ["plans", "計画"], ["budgets", "予算"], ["bids", "入札"],
+        ["proposals", "仮説"], ["council", "議会"]
+      ].map(function (kv) {
+        const info = mLayers0[kv[0]] || {};
+        return kv[1] + formatCompactDate(info.updatedAt, baseYear);
+      }).join("・");
+      summaryEl.innerHTML =
+        '<div class="compact-status">' +
+          '<div class="compact-status-main">' +
+            '<span><strong>議会 ' + escapeHtml(String(cStat.total)) + '件</strong></span>' +
+            '<span><strong>仮説 ' + escapeHtml(String(proposalItems.length)) + '件</strong><span class="compact-status-paren">（新規' + escapeHtml(String(newProposals.length)) + '・既発注' + escapeHtml(String(orderedProposals.length)) + '）</span></span>' +
+            '<span><strong>入札 ' + escapeHtml(String(bidItems.length)) + '件</strong></span>' +
+          '</div>' +
+          '<div class="status-bar status-bar-thin" aria-label="議会確認状況の割合">' +
+            '<span class="status-seg-confirmed" style="width:' + confPct.toFixed(2) + '%"></span>' +
+            '<span class="status-seg-provisional" style="width:' + provPct.toFixed(2) + '%"></span>' +
+            '<span class="status-seg-unknown" style="width:' + unkPct.toFixed(2) + '%"></span>' +
+          '</div>' +
+          '<div class="compact-status-breakdown">' +
+            '<span><span class="status-dot status-seg-confirmed" aria-hidden="true"></span>答弁確認済 ' + escapeHtml(String(cStat.confirmed)) + '</span>' +
+            '<span><span class="status-dot status-seg-provisional" aria-hidden="true"></span>質問まで ' + escapeHtml(String(cStat.provisional)) + '</span>' +
+            '<span><span class="status-dot status-seg-unknown" aria-hidden="true"></span>題名のみ ' + escapeHtml(String(cStat.unknown)) + '</span>' +
+          '</div>' +
+          '<p class="compact-status-sub">更新: ' + escapeHtml(layerLine) +
+          '　※「検討」は実施決定ではない／既発注は分離表示</p>' +
+        '</div>';
+    }
+
+    if (legendEl) legendEl.classList.add("hidden");
+    if (layersEl) layersEl.classList.add("hidden");
+
+    if (cityCountEl) {
+      cityCountEl.textContent = CITY_ORDER.length + "自治体";
+    }
+
+    if (gridEl) {
+      const planMap = new Map(planItems.map(function (p) { return [p.cityId, p]; }));
+      const budgetMap = new Map(budgetItems.map(function (b) { return [b.cityId, b]; }));
+
+      gridEl.innerHTML = CITY_ORDER.map(function (city) {
+        const cid = city.cityId;
+        const cItems = councilItems.filter(function (x) { return x.cityId === cid; });
+        const cConfirmed = cItems.filter(function (x) { return x.status === "confirmed"; }).length;
+        const pItems = proposalItems.filter(function (x) { return x.cityId === cid; });
+        const pNew = pItems.filter(function (x) { return !isOrderedProposal(x); }).length;
+        const pOrd = pItems.length - pNew;
+        const bItems = bidItems.filter(function (x) { return x.cityId === cid; });
+        const plan = planMap.get(cid);
+        const budget = budgetMap.get(cid);
+
+        const policyBadge = plan && plan.mayorPolicy
+          ? renderPolicyStatusBadge(plan.mayorPolicy.status)
+          : '<span class="badge badge-unknown">施政方針: 未確認</span>';
+
+        const budgetBadge = budget
+          ? renderBudgetStatusBadge(budget.status)
+          : '<span class="badge badge-unknown">予算: 未確認</span>';
+
+        const budgetSummary = budget && budget.title
+          ? budget.title
+          : "予算データ未確認";
+
+        return '<article class="city-card">' +
+          '<div class="city-card-head">' +
+            '<h3 class="city-card-name">' + escapeHtml(getCityName(cid)) + '</h3>' +
+            '<div class="badge-row">' + policyBadge + '</div>' +
+          '</div>' +
+          '<div class="city-metrics">' +
+            '<div class="metric-box">' +
+              '<span class="metric-box-label">議会</span>' +
+              '<span class="metric-box-val">' + escapeHtml(String(cItems.length)) + '件</span>' +
+              '<span class="metric-box-sub">確認済 ' + escapeHtml(String(cConfirmed)) + '件 (' + escapeHtml(formatPercent(cConfirmed, cItems.length)) + ')</span>' +
+            '</div>' +
+            '<div class="metric-box">' +
+              '<span class="metric-box-label">営業仮説</span>' +
+              '<span class="metric-box-val">' + escapeHtml(String(pItems.length)) + '件</span>' +
+              '<span class="metric-box-sub">新規' + escapeHtml(String(pNew)) + ' / 既発注' + escapeHtml(String(pOrd)) + '</span>' +
+            '</div>' +
+            '<div class="metric-box">' +
+              '<span class="metric-box-label">入札</span>' +
+              '<span class="metric-box-val">' + escapeHtml(String(bItems.length)) + '件</span>' +
+              '<span class="metric-box-sub">落札記録</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="city-budget-line">' +
+            '<div class="badge-row mb-8">' + budgetBadge + '</div>' +
+            '<span>' + escapeHtml(budgetSummary) + '</span>' +
+          '</div>' +
+          '<div class="city-card-foot">' +
+            '<button type="button" class="btn btn-primary btn-block" data-open-city="' + escapeHtml(cid) + '">' + escapeHtml(getCityName(cid)) + 'の詳細を見る</button>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+    }
+  }
+
+  /* ==========================================================================
+     9. View 2: City Detail (自治体詳細)
+     ========================================================================== */
+  function sortCouncilByDateDesc(items) {
+    return items.slice().sort(function (a, b) {
+      const da = a.meetingDate || "";
+      const db = b.meetingDate || "";
+      if (da && db) return db.localeCompare(da);
+      if (da) return -1;
+      if (db) return 1;
+      return String(b.sessionKey || "").localeCompare(String(a.sessionKey || ""));
+    });
+  }
+
+  function renderCityDetail(cityId) {
+    const root = document.getElementById("city-detail-root");
+    if (!root) return;
+
+    if (!CITY_ID_SET.has(cityId)) {
+      root.innerHTML =
+        '<div class="empty-state">' +
+          '<p>指定された自治体（' + escapeHtml(cityId || "未指定") + '）は見つかりません。</p>' +
+          '<button type="button" class="btn btn-primary mt-8" data-nav-hash="#home">自治体一覧へ戻る</button>' +
+        '</div>';
+      return;
+    }
+
+    const cityName = getCityName(cityId);
+    const plan = ((state.data.plans && state.data.plans.items) || []).find(function (p) { return p.cityId === cityId; });
+    const budget = ((state.data.budgets && state.data.budgets.items) || []).find(function (b) { return b.cityId === cityId; });
+    const proposals = ((state.data.proposals && state.data.proposals.items) || []).filter(function (p) { return p.cityId === cityId; });
+    const newProposals = proposals.filter(function (p) { return !isOrderedProposal(p); });
+    const orderedProposals = proposals.filter(function (p) { return isOrderedProposal(p); });
+    const bids = ((state.data.bids && state.data.bids.items) || [])
+      .filter(function (b) { return b.cityId === cityId; })
+      .sort(function (a, b) { return String(b.openDate || "").localeCompare(String(a.openDate || "")); });
+    const bidExceptions = ((state.data.bids && state.data.bids.exceptions) || []).filter(function (ex) { return ex.cityId === cityId; });
+    const councilAll = ((state.data.councilIndex && state.data.councilIndex.items) || []).filter(function (c) { return c.cityId === cityId; });
+    const cStat = countCouncilStatuses(councilAll);
+    const recentCouncil = sortCouncilByDateDesc(councilAll).slice(0, 8);
+
+    // 1. Hero
+    let html =
+      '<div class="city-hero">' +
+        '<h1 id="heading-city">' + escapeHtml(cityName) + '</h1>' +
+        '<div class="city-hero-meta">' +
+          '<span>議会: ' + escapeHtml(String(cStat.total)) + '件（確認済 ' + escapeHtml(String(cStat.confirmed)) + '件・' + escapeHtml(formatPercent(cStat.confirmed, cStat.total)) + '）</span>' +
+          '<span>営業仮説: 新規' + escapeHtml(String(newProposals.length)) + '件 / 既発注フォロー' + escapeHtml(String(orderedProposals.length)) + '件</span>' +
+          '<span>入札: ' + escapeHtml(String(bids.length)) + '件</span>' +
+        '</div>' +
+      '</div>';
+
+    // 2. Plans & Mayor Policy
+    html += '<section class="panel-block" aria-label="総合計画・DX計画・施政方針">' +
+      '<h2 class="section-title mb-8">総合計画・DX計画・施政方針</h2>';
+    if (plan) {
+      const mp = plan.mayorPolicy || {};
+      const pillarsHtml = Array.isArray(mp.keyPillars) && mp.keyPillars.length
+        ? '<ul class="bullet-list">' + mp.keyPillars.map(function (k) { return '<li>' + escapeHtml(k) + '</li>'; }).join("") + '</ul>'
+        : "";
+      const mpLinks = [];
+      if (safeHttpUrl(mp.url)) mpLinks.push(renderExternalLink(mp.url, "施政方針・公式ページ"));
+      if (safeHttpUrl(mp.pdfUrl) && mp.pdfUrl !== mp.url) mpLinks.push(renderExternalLink(mp.pdfUrl, "公式PDF"));
+      if (safeHttpUrl(mp.refCandidateUrl)) mpLinks.push(renderExternalLink(mp.refCandidateUrl, "参考候補ページ"));
+      if (safeHttpUrl(mp.electionRefUrl)) mpLinks.push(renderExternalLink(mp.electionRefUrl, "選挙参考情報"));
+      if (safeHttpUrl(plan.officialUrl)) mpLinks.push(renderExternalLink(plan.officialUrl, "自治体公式サイト"));
+
+      let masterPeriodsHtml = "";
+      if (plan.masterPlanPeriods) {
+        const mpp = plan.masterPlanPeriods;
+        masterPeriodsHtml =
+          '<div class="kv-item">' +
+            '<p class="kv-label">都市計画マスタープラン期間</p>' +
+            '<p class="kv-value">目標年次: ' + escapeHtml(mpp.targetYear || "未確認") + ' / 長期展望: ' + escapeHtml(mpp.longTermOutlook || "未確認") + ' / 改定作業: ' + escapeHtml(mpp.revisionWorkPeriod || "未確認") + '</p>' +
+          '</div>';
+      }
+
+      html += '<div class="kv-list">' +
+        '<div class="kv-item">' +
+          '<p class="kv-label">総合計画</p>' +
+          '<p class="kv-value"><strong>' + escapeHtml(plan.comprehensivePlan && plan.comprehensivePlan.title || "未確認") + '</strong></p>' +
+          '<p class="item-body-sub mt-8">' + escapeHtml(plan.comprehensivePlan && plan.comprehensivePlan.summary || "") + '</p>' +
+        '</div>' +
+        '<div class="kv-item">' +
+          '<p class="kv-label">DX推進計画</p>' +
+          '<p class="kv-value"><strong>' + escapeHtml(plan.dxPlan && plan.dxPlan.title || "未確認") + '</strong></p>' +
+          '<p class="item-body-sub mt-8">' + escapeHtml(plan.dxPlan && plan.dxPlan.summary || "") + '</p>' +
+        '</div>' +
+        masterPeriodsHtml +
+        '<div class="kv-item">' +
+          '<div class="badge-row mb-8">' + renderPolicyStatusBadge(mp.status) + '</div>' +
+          '<p class="kv-label">施政方針</p>' +
+          '<p class="kv-value"><strong>' + escapeHtml(mp.officialTitle || "未確認") + '</strong></p>' +
+          '<p class="item-body-sub">首長: ' + escapeHtml(mp.mayorName || "未確認") + ' / 公表: ' + escapeHtml(mp.publishedDate || "未確認") + '</p>' +
+          (mp.verificationNote ? '<p class="item-body-sub mt-8">確認注記: ' + escapeHtml(mp.verificationNote) + '</p>' : "") +
+          pillarsHtml +
+          (mpLinks.length ? '<div class="badge-row mt-8">' + mpLinks.join(" / ") + '</div>' : "") +
+        '</div>' +
+      '</div>';
+    } else {
+      html += '<p class="muted-text">計画・施政方針データが読み込まれていません。</p>';
+    }
+    html += '</section>';
+
+    // 3. Budget
+    html += '<section class="panel-block" aria-label="予算">' +
+      '<h2 class="section-title mb-8">予算</h2>';
+    if (budget) {
+      html +=
+        '<div class="badge-row mb-8">' + renderBudgetStatusBadge(budget.status) + ' <span class="tag">' + escapeHtml(budget.budgetType || "区分未確認") + '</span></div>' +
+        '<div class="kv-list">' +
+          '<div class="kv-item"><p class="kv-label">予算概要</p><p class="kv-value">' + escapeHtml(budget.title || "未確認") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">金額記載（データ原文・換算なし）</p><p class="kv-value"><strong>' + escapeHtml(budget.amount || "未確認") + '</strong></p></div>' +
+          '<div class="kv-item"><p class="kv-label">関連部署</p><p class="kv-value">' + escapeHtml(budget.dept || "未確認") + '</p></div>' +
+        '</div>';
+    } else {
+      html += '<p class="muted-text">予算データが読み込まれていません。</p>';
+    }
+    html += '</section>';
+
+    // 4. Proposals (Separated: New vs Ordered Follow)
+    html += '<section class="panel-block" aria-label="この自治体の営業仮説">' +
+      '<div class="panel-head-row">' +
+        '<h2 class="section-title">営業仮説（' + escapeHtml(String(proposals.length)) + '件）</h2>' +
+        '<button type="button" class="btn btn-secondary" data-nav-hash="' + escapeHtml(buildHash("proposals", { city: cityId })) + '">営業仮説タブで開く</button>' +
+      '</div>';
+    html += renderSeparatedProposalGroupsHtml(newProposals, orderedProposals);
+    html += '</section>';
+
+    // 5. Bids
+    html += '<section class="panel-block" aria-label="この自治体の入札">' +
+      '<div class="panel-head-row">' +
+        '<h2 class="section-title">公開入札記録（' + escapeHtml(String(bids.length)) + '件）</h2>' +
+        '<button type="button" class="btn btn-secondary" data-nav-hash="' + escapeHtml(buildHash("bids", { city: cityId })) + '">入札検索で絞り込む</button>' +
+      '</div>';
+    if (bidExceptions.length) {
+      html += '<div class="notice-card mb-12">' +
+        '<p class="notice-title">入札取得例外（未確認区分あり）</p>' +
+        '<ul class="bullet-list">' +
+        bidExceptions.map(function (ex) {
+          return '<li>[' + escapeHtml(ex.category || "区分不明") + '] ' + escapeHtml(ex.reason || "未確認") + ' (' + escapeHtml(ex.status || "UNKNOWN") + ')</li>';
+        }).join("") +
+        '</ul></div>';
+    }
+    if (bids.length) {
+      html += '<div class="card-stack">' + bids.map(renderBidCardHtml).join("") + '</div>';
+    } else {
+      html += '<div class="empty-state"><p>条件に合う記録が見つかりません。発注が無いことの証明ではありません。</p></div>';
+    }
+    html += '</section>';
+
+    // 6. Council recent items + link
+    html += '<section class="panel-block" aria-label="この自治体の議会">' +
+      '<div class="panel-head-row">' +
+        '<h2 class="section-title">議会記録（全' + escapeHtml(String(cStat.total)) + '件・直近' + escapeHtml(String(recentCouncil.length)) + '件表示）</h2>' +
+        '<button type="button" class="btn btn-primary" data-nav-hash="' + escapeHtml(buildHash("council", { city: cityId })) + '">議会で絞り込む</button>' +
+      '</div>' +
+      '<div class="badge-row mb-12">' +
+        '<span class="badge badge-confirmed">答弁確認済: ' + escapeHtml(String(cStat.confirmed)) + '件</span>' +
+        '<span class="badge badge-provisional">質問まで確認: ' + escapeHtml(String(cStat.provisional)) + '件</span>' +
+        '<span class="badge badge-unknown">題名のみ確認: ' + escapeHtml(String(cStat.unknown)) + '件</span>' +
+      '</div>';
+    if (recentCouncil.length) {
+      html += '<div class="card-stack">' + recentCouncil.map(renderCouncilCardHtml).join("") + '</div>';
+    } else {
+      html += '<div class="empty-state"><p>議会記録が読み込まれていません。</p></div>';
+    }
+    html += '</section>';
+
+    root.innerHTML = html;
+  }
+
+  /* ==========================================================================
+     10. View 3: Council (議会)
+     ========================================================================== */
+  function applyCouncilParamsToControls(params) {
+    const p = params || {};
+    state.councilFilter = {
+      city: p.city || "",
+      session: p.session || "",
+      status: p.status || "",
+      field: p.field || "",
+      progress: p.progress || "",
+      q: p.q || ""
+    };
+
+    const setVal = function (id, val) {
+      const el = document.getElementById(id);
+      if (el && el.value !== val) el.value = val;
+    };
+    setVal("council-city", state.councilFilter.city);
+    setVal("council-session", state.councilFilter.session);
+    setVal("council-status", state.councilFilter.status);
+    setVal("council-field", state.councilFilter.field);
+    setVal("council-progress", state.councilFilter.progress);
+    const qEl = document.getElementById("council-q");
+    if (qEl && !state.ime.council && qEl.value !== state.councilFilter.q) {
+      qEl.value = state.councilFilter.q;
+    }
+  }
+
+  function readCouncilControlsAndSyncUrl() {
+    const getVal = function (id) {
+      const el = document.getElementById(id);
+      return el ? el.value : "";
+    };
+    state.councilFilter = {
+      city: getVal("council-city"),
+      session: getVal("council-session"),
+      status: getVal("council-status"),
+      field: getVal("council-field"),
+      progress: getVal("council-progress"),
+      q: getVal("council-q").trim()
+    };
+
+    const hash = buildHash("council", state.councilFilter);
+    if (window.location.hash !== hash) {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", hash);
+      } else {
+        window.location.hash = hash;
+      }
+    }
+    renderCouncilResults();
+  }
+
+  function filterCouncilItems() {
+    const all = (state.data.councilIndex && state.data.councilIndex.items) || [];
+    const f = state.councilFilter;
+    const tokens = splitQueryTokens(f.q);
+
+    return all.filter(function (it) {
+      if (f.city && it.cityId !== f.city) return false;
+      if (f.session && it.sessionKey !== f.session) return false;
+      if (f.status && it.status !== f.status) return false;
+      if (f.field) {
+        if (!Array.isArray(it.pascoFields) || it.pascoFields.indexOf(f.field) === -1) return false;
+      }
+      if (f.progress && it.progressBucket !== f.progress) return false;
+      if (tokens.length > 0) {
+        const hay = normalizeText(
+          (it.theme || "") + " " + (it.questionSummary || "") + " " + (it.answerSummary || "")
+        );
+        for (let i = 0; i < tokens.length; i++) {
+          if (hay.indexOf(tokens[i]) === -1) return false;
+        }
+      }
+      return true;
+    });
+  }
+
+  function renderCouncilCardHtml(item) {
+    const fieldsHtml = (item.pascoFields || []).map(function (f) {
+      return '<span class="tag">' + escapeHtml(f) + '</span>';
+    }).join("");
+    const progressText = formatProgressDisplay(item.progressBucket, item.progress);
+    const sessionDisp = item.session
+      ? item.session + (item.sessionKey ? " (" + formatSessionKey(item.sessionKey) + ")" : "")
+      : formatSessionKey(item.sessionKey);
+
+    return '<article class="item-card">' +
+      '<div class="badge-row">' +
+        '<span class="badge badge-info">' + escapeHtml(getCityName(item.cityId)) + '</span>' +
+        (item.closed === "withdrawn" ? '<span class="badge badge-closed">答弁なし（取り下げ等）</span>' : renderCouncilStatusBadge(item.status)) +
+        '<span class="tag">' + escapeHtml(formatMeetingDate(item.meetingDate)) + '</span>' +
+      '</div>' +
+      '<h3 class="item-card-title">' + escapeHtml(item.theme || "テーマ未記載") + '</h3>' +
+      '<div class="item-meta-row">' +
+        '<span>会期: ' + escapeHtml(sessionDisp) + '</span>' +
+        '<span>進捗: ' + escapeHtml(progressText) + '</span>' +
+      '</div>' +
+      '<p class="item-body-text"><strong>質問要約:</strong> ' + escapeHtml(item.questionSummary || "未記載") + '</p>' +
+      '<p class="item-body-sub"><strong>答弁要約:</strong> ' + escapeHtml(item.answerSummary || "未記載") + '</p>' +
+      (fieldsHtml ? '<div class="badge-row">' + fieldsHtml + '</div>' : "") +
+      '<div class="item-card-foot">' +
+        '<span class="muted-text">ID: ' + escapeHtml(item.id) + '</span>' +
+        '<button type="button" class="btn btn-secondary" data-open-council="' + escapeHtml(item.id) + '" data-city-id="' + escapeHtml(item.cityId) + '">詳細・出典を見る</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderCouncilResults() {
+    const metaEl = document.getElementById("council-result-meta");
+    const listEl = document.getElementById("council-list");
+    const moreWrap = document.getElementById("council-more-wrap");
+    const moreBtn = document.getElementById("btn-council-more");
+
+    const all = (state.data.councilIndex && state.data.councilIndex.items) || [];
+    const filterKey = JSON.stringify(state.councilFilter);
+    if (filterKey !== state.councilFilterKey) {
+      state.councilFilterKey = filterKey;
+      state.councilLimit = COUNCIL_PAGE_SIZE;
+    }
+
+    const filtered = filterCouncilItems();
+    const visible = filtered.slice(0, state.councilLimit);
+
+    if (metaEl) {
+      metaEl.textContent = "全" + all.length + "件中 " + filtered.length + "件ヒット（" + visible.length + "件表示中）";
+    }
+
+    if (listEl) {
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<div class="empty-state">' +
+            '<p><strong>条件に合う議会記録が見つかりません。</strong></p>' +
+            '<p>該当する議論が無いことの証明ではありません。検索語を短くするか絞り込み条件を緩めてお試しください。</p>' +
+          '</div>';
+      } else {
+        listEl.innerHTML = visible.map(renderCouncilCardHtml).join("");
+      }
+    }
+
+    if (moreWrap && moreBtn) {
+      const remaining = filtered.length - visible.length;
+      if (remaining > 0) {
+        const nextChunk = Math.min(COUNCIL_PAGE_SIZE, remaining);
+        moreBtn.textContent = "もっと見る（あと" + remaining + "件中 " + nextChunk + "件を表示）";
+        moreWrap.classList.remove("hidden");
+      } else {
+        moreWrap.classList.add("hidden");
+      }
+    }
+  }
+
+  /* ==========================================================================
+     11. View 4: Proposals (営業仮説)
+     ========================================================================== */
+  function applyProposalParamsToControls(params) {
+    const p = params || {};
+    state.proposalFilter = {
+      city: p.city || "",
+      state: p.state || ""
+    };
+    const citySel = document.getElementById("prop-city");
+    const stateSel = document.getElementById("prop-state");
+    if (citySel) citySel.value = state.proposalFilter.city;
+    if (stateSel) stateSel.value = state.proposalFilter.state;
+  }
+
+  function readProposalControlsAndSyncUrl() {
+    const citySel = document.getElementById("prop-city");
+    const stateSel = document.getElementById("prop-state");
+    state.proposalFilter = {
+      city: citySel ? citySel.value : "",
+      state: stateSel ? stateSel.value : ""
+    };
+    const hash = buildHash("proposals", state.proposalFilter);
+    if (window.location.hash !== hash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", hash);
+    }
+    renderProposals();
+  }
+
+  function renderProposalCardHtml(p) {
+    const ordered = isOrderedProposal(p);
+    const note = state.notes[p.id];
+    const decLabel = note && note.decision ? getDecisionLabel(note.decision) : "";
+    const cardCls = ordered
+      ? "item-card item-card-ordered"
+      : (p.aiState === "urgent" ? "item-card item-card-urgent" : "item-card item-card-nurture");
+
+    const servicesHtml = (p.services || []).map(function (s) {
+      return '<span class="tag">' + escapeHtml(s) + '</span>';
+    }).join("");
+
+    const noteBadges = [];
+    if (decLabel) noteBadges.push('<span class="badge badge-info">メモ判断: ' + escapeHtml(decLabel) + '</span>');
+    if (note && note.nextDate) noteBadges.push('<span class="tag">次回確認: ' + escapeHtml(note.nextDate) + '</span>');
+    if (note && note.memo) noteBadges.push('<span class="tag">メモ記載あり</span>');
+
+    return '<article class="' + cardCls + '">' +
+      '<div class="badge-row">' +
+        '<span class="badge badge-info">' + escapeHtml(getCityName(p.cityId)) + '</span>' +
+        renderProposalStateBadge(p) +
+        (p.policyBasis && p.policyBasis.status ? renderPolicyStatusBadge(p.policyBasis.status) : "") +
+      '</div>' +
+      '<h3 class="item-card-title">' + escapeHtml(p.title || "無題") + '</h3>' +
+      '<p class="item-body-sub"><strong>対象部署:</strong> ' + escapeHtml(p.targetDept || "未記載") + '</p>' +
+      (p.whyNow && p.whyNow.budgetBid ? '<p class="item-body-text"><strong>予算・入札状況:</strong> ' + escapeHtml(p.whyNow.budgetBid) + '</p>' : "") +
+      (servicesHtml ? '<div class="badge-row">' + servicesHtml + '</div>' : "") +
+      (noteBadges.length ? '<div class="badge-row">' + noteBadges.join("") + '</div>' : "") +
+      '<div class="item-card-foot">' +
+        '<span class="muted-text">' + (ordered ? "新規提案候補には含めません" : "詳細から訪問メモを保存できます") + '</span>' +
+        '<button type="button" class="btn btn-secondary" data-open-proposal="' + escapeHtml(p.id) + '">詳細・訪問メモ</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderSeparatedProposalGroupsHtml(newList, orderedList) {
+    if (newList.length === 0 && orderedList.length === 0) {
+      return '<div class="empty-state"><p>条件に合う営業仮説が見つかりません。</p></div>';
+    }
+    let html = "";
+    if (newList.length > 0) {
+      html +=
+        '<div class="proposal-group">' +
+          '<div class="proposal-group-head proposal-group-new">' +
+            '<h3 class="proposal-group-title">新規提案候補（急ぎ・仕込み）</h3>' +
+            '<span class="meta-pill">' + escapeHtml(String(newList.length)) + '件</span>' +
+          '</div>' +
+          '<div class="card-stack">' + newList.map(renderProposalCardHtml).join("") + '</div>' +
+        '</div>';
+    }
+    if (orderedList.length > 0) {
+      html +=
+        '<div class="proposal-group">' +
+          '<div class="proposal-group-head proposal-group-ordered">' +
+            '<h3 class="proposal-group-title">既発注・フォロー（新規提案から除外）</h3>' +
+            '<span class="meta-pill">' + escapeHtml(String(orderedList.length)) + '件</span>' +
+          '</div>' +
+          '<div class="card-stack">' + orderedList.map(renderProposalCardHtml).join("") + '</div>' +
+        '</div>';
+    }
+    return html;
+  }
+
+  function renderProposals() {
+    const metaEl = document.getElementById("proposals-result-meta");
+    const listEl = document.getElementById("proposals-list");
+    const all = (state.data.proposals && state.data.proposals.items) || [];
+    const f = state.proposalFilter;
+
+    const filtered = all.filter(function (p) {
+      if (f.city && p.cityId !== f.city) return false;
+      if (f.state === "new_only" && isOrderedProposal(p)) return false;
+      if (f.state === "ordered_follow" && !isOrderedProposal(p)) return false;
+      if ((f.state === "urgent" || f.state === "nurture") && (isOrderedProposal(p) || p.aiState !== f.state)) return false;
+      return true;
+    });
+
+    const newList = filtered.filter(function (p) { return !isOrderedProposal(p); });
+    const orderedList = filtered.filter(function (p) { return isOrderedProposal(p); });
+
+    // Sort urgent before nurture inside newList
+    newList.sort(function (a, b) {
+      const rank = function (x) { return x.aiState === "urgent" ? 0 : 1; };
+      return rank(a) - rank(b);
+    });
+
+    if (metaEl) {
+      metaEl.textContent = "全" + all.length + "件中 " + filtered.length + "件表示（新規候補 " + newList.length + "件 / 既発注・フォロー " + orderedList.length + "件）";
+    }
+    if (listEl) {
+      listEl.innerHTML = renderSeparatedProposalGroupsHtml(newList, orderedList);
+    }
+  }
+
+  /* ==========================================================================
+     12. View 5: Bids (入札検索)
+     ========================================================================== */
+  function applyBidParamsToControls(params) {
+    const p = params || {};
+    state.bidFilter = {
+      city: p.city || "",
+      category: p.category || "",
+      q: p.q || ""
+    };
+    const citySel = document.getElementById("bid-city");
+    const catSel = document.getElementById("bid-category");
+    const qEl = document.getElementById("bid-q");
+    if (citySel) citySel.value = state.bidFilter.city;
+    if (catSel) catSel.value = state.bidFilter.category;
+    if (qEl && !state.ime.bid && qEl.value !== state.bidFilter.q) {
+      qEl.value = state.bidFilter.q;
+    }
+  }
+
+  function readBidControlsAndSyncUrl() {
+    const citySel = document.getElementById("bid-city");
+    const catSel = document.getElementById("bid-category");
+    const qEl = document.getElementById("bid-q");
+    state.bidFilter = {
+      city: citySel ? citySel.value : "",
+      category: catSel ? catSel.value : "",
+      q: qEl ? qEl.value.trim() : ""
+    };
+    const hash = buildHash("bids", state.bidFilter);
+    if (window.location.hash !== hash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", hash);
+    }
+    renderBids();
+  }
+
+  function renderBidCardHtml(b) {
+    const participantsCount = Array.isArray(b.participants) ? b.participants.length : 0;
+    const contractText = formatContractStatus(b.contractStatus);
+    const contractCls = !b.contractStatus || b.contractStatus === "UNKNOWN" ? "badge-unknown" : "badge-ok";
+
+    return '<article class="item-card">' +
+      '<div class="badge-row">' +
+        '<span class="badge badge-info">' + escapeHtml(getCityName(b.cityId)) + '</span>' +
+        '<span class="tag">' + escapeHtml(b.openDate || "開札日未確認") + '</span>' +
+        '<span class="tag">' + escapeHtml(b.category || "区分未確認") + '</span>' +
+        (b.controlNo ? '<span class="tag">管理番号: ' + escapeHtml(b.controlNo) + '</span>' : "") +
+        (participantsCount > 0 ? '<span class="badge badge-confirmed">応札者情報あり (' + escapeHtml(String(participantsCount)) + '者)</span>' : "") +
+      '</div>' +
+      '<h3 class="item-card-title">' + escapeHtml(b.title || "案件名未記載") + '</h3>' +
+      '<p class="item-body-sub"><strong>発注部署:</strong> ' + escapeHtml(b.office || "未確認") + '</p>' +
+      '<p class="item-body-text"><strong>落札者:</strong> ' + escapeHtml(b.winner || "未確認") + (b.winnerCorpNo ? ' <span class="muted-text">（法人番号: ' + escapeHtml(b.winnerCorpNo) + '）</span>' : "") + '</p>' +
+      '<p class="item-body-text"><strong>金額（記載値）:</strong> ' + escapeHtml(formatBidAmount(b.amount)) + ' <span class="muted-text">／ ' + escapeHtml(b.priceBasis || "税・価格区分未確認") + '</span></p>' +
+      '<div class="badge-row"><span class="badge ' + contractCls + '">' + escapeHtml(contractText) + '</span></div>' +
+      '<div class="item-card-foot">' +
+        renderExternalLink(b.officialUrl, "出典リンク") +
+        '<button type="button" class="btn btn-secondary" data-open-bid="' + escapeHtml(b.recordKey || b.controlNo || "") + '">詳細を見る</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderBids() {
+    const metaEl = document.getElementById("bids-result-meta");
+    const listEl = document.getElementById("bids-list");
+    const exBox = document.getElementById("bids-exceptions-box");
+    const all = (state.data.bids && state.data.bids.items) || [];
+    const exceptions = (state.data.bids && state.data.bids.exceptions) || [];
+    const f = state.bidFilter;
+    const tokens = splitQueryTokens(f.q);
+
+    const filtered = all.filter(function (b) {
+      if (f.city && b.cityId !== f.city) return false;
+      if (f.category && b.category !== f.category) return false;
+      if (tokens.length > 0) {
+        const hay = normalizeText(
+          (b.title || "") + " " +
+          (b.winner || "") + " " +
+          (b.winnerCorpNo || "") + " " +
+          (b.controlNo || "") + " " +
+          (b.office || "") + " " +
+          getCityName(b.cityId)
+        );
+        for (let i = 0; i < tokens.length; i++) {
+          if (hay.indexOf(tokens[i]) === -1) return false;
+        }
+      }
+      return true;
+    });
+
+    if (exBox) {
+      const relevantEx = f.city
+        ? exceptions.filter(function (ex) { return ex.cityId === f.city; })
+        : exceptions;
+      if (relevantEx.length > 0) {
+        exBox.innerHTML =
+          '<details class="disclosure">' +
+            '<summary>取得例外・未確認区分を見る（' + escapeHtml(String(relevantEx.length)) + '件）</summary>' +
+            '<ul class="bullet-list">' +
+            relevantEx.map(function (ex) {
+              return '<li><strong>' + escapeHtml(getCityName(ex.cityId)) + '</strong> [' + escapeHtml(ex.category || "") + ']: ' + escapeHtml(ex.reason || "") + ' (' + escapeHtml(ex.status || "UNKNOWN") + ')</li>';
+            }).join("") +
+            '</ul>' +
+          '</details>';
+      } else {
+        exBox.innerHTML = "";
+      }
+    }
+
+    if (metaEl) {
+      metaEl.textContent = "全" + all.length + "件中 " + filtered.length + "件表示";
+    }
+
+    if (listEl) {
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<div class="empty-state">' +
+            '<p><strong>条件に合う記録が見つかりません。発注が無いことの証明ではありません。</strong></p>' +
+            '<p>取得対象外・未公表区分や表記ゆれにより表示されない場合があります。</p>' +
+          '</div>';
+      } else {
+        listEl.innerHTML = filtered.map(renderBidCardHtml).join("");
+      }
+    }
+  }
+
+  /* ==========================================================================
+     13. View 6: Maintenance (メンテナンス・自己診断・メモ管理)
+     ========================================================================== */
+  function countSavedNotes() {
+    return Object.keys(state.notes).filter(function (k) {
+      const n = state.notes[k];
+      return n && (n.decision || n.memo || n.nextDate || (Array.isArray(n.checked) && n.checked.length > 0));
+    }).length;
+  }
+
+  function renderMaintenance() {
+    const layersMeta = document.getElementById("maint-layers-meta");
+    const layersTable = document.getElementById("maint-layers-table");
+    const statusBox = document.getElementById("maint-council-status");
+    const covTable = document.getElementById("maint-coverage-table");
+    const notesCountEl = document.getElementById("maint-notes-count");
+
+    const manifest = state.data.manifest;
+    const mLayers = (manifest && manifest.layers) || {};
+
+    if (layersMeta) {
+      layersMeta.textContent = manifest
+        ? "manifest version: " + (manifest.version || "不明") + " / 生成日: " + (manifest.generatedAt || "不明")
+        : "manifest.json が読み込まれていません";
+    }
+
+    if (layersTable) {
+      const rows = [
+        { key: "plans", label: "計画・施政方針", dataKey: "plans" },
+        { key: "budgets", label: "予算", dataKey: "budgets" },
+        { key: "bids", label: "入札", dataKey: "bids" },
+        { key: "proposals", label: "営業仮説", dataKey: "proposals" },
+        { key: "council", label: "議会 (index)", dataKey: "councilIndex" }
+      ];
+
+      layersTable.innerHTML =
+        '<table class="data-table">' +
+          '<thead><tr>' +
+            '<th>レイヤー</th><th>更新日</th><th>更新頻度</th><th class="num">manifest件数</th><th class="num">実読込件数</th><th>照合</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+          rows.map(function (r) {
+            const m = mLayers[r.key];
+            const d = state.data[r.dataKey];
+            const err = state.loadErrors[r.dataKey];
+            const actual = d && Array.isArray(d.items) ? d.items.length : null;
+            const declared = m && typeof m.count === "number" ? m.count : null;
+            let statusBadge = '<span class="badge badge-unknown">未確認</span>';
+            if (err) {
+              statusBadge = '<span class="badge badge-fail">読込失敗</span>';
+            } else if (actual !== null && declared !== null) {
+              statusBadge = actual === declared
+                ? '<span class="badge badge-ok">一致 (OK)</span>'
+                : '<span class="badge badge-fail">不一致 (NG)</span>';
+            }
+            return '<tr>' +
+              '<td><strong>' + escapeHtml(r.label) + '</strong></td>' +
+              '<td>' + escapeHtml(m && m.updatedAt || "未確認") + '</td>' +
+              '<td>' + escapeHtml(m && m.frequency || "未確認") + '</td>' +
+              '<td class="num">' + escapeHtml(declared !== null ? String(declared) : "-") + '</td>' +
+              '<td class="num">' + escapeHtml(actual !== null ? String(actual) : "-") + '</td>' +
+              '<td>' + statusBadge + '</td>' +
+            '</tr>';
+          }).join("") +
+          '</tbody>' +
+        '</table>';
+    }
+
+    // Council coverage matrix
+    const councilItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
+    const cStat = countCouncilStatuses(councilItems);
+
+    if (statusBox) {
+      statusBox.innerHTML =
+        '<div class="badge-row">' +
+          '<span class="badge badge-info">合計: ' + escapeHtml(String(cStat.total)) + '件</span>' +
+          '<span class="badge badge-confirmed">confirmed (答弁確認済): ' + escapeHtml(String(cStat.confirmed)) + '件 (' + escapeHtml(formatPercent(cStat.confirmed, cStat.total)) + ')</span>' +
+          '<span class="badge badge-provisional">provisional (質問まで): ' + escapeHtml(String(cStat.provisional)) + '件 (' + escapeHtml(formatPercent(cStat.provisional, cStat.total)) + ')</span>' +
+          '<span class="badge badge-unknown">unknown (題名まで): ' + escapeHtml(String(cStat.unknown)) + '件 (' + escapeHtml(formatPercent(cStat.unknown, cStat.total)) + ')</span>' +
+        '</div>';
+    }
+
+    if (covTable) {
+      const sessionSet = new Set();
+      councilItems.forEach(function (it) {
+        if (it.sessionKey) sessionSet.add(it.sessionKey);
+      });
+      const sessions = Array.from(sessionSet).sort();
+
+      const matrix = {};
+      const statusByCity = {};
+      CITY_ORDER.forEach(function (c) {
+        matrix[c.cityId] = {};
+        statusByCity[c.cityId] = { total: 0, confirmed: 0, provisional: 0, unknown: 0 };
+      });
+
+      const sessionTotals = {};
+      sessions.forEach(function (s) { sessionTotals[s] = 0; });
+
+      councilItems.forEach(function (it) {
+        if (!matrix[it.cityId]) {
+          matrix[it.cityId] = {};
+          statusByCity[it.cityId] = { total: 0, confirmed: 0, provisional: 0, unknown: 0 };
+        }
+        const sk = it.sessionKey || "不明";
+        matrix[it.cityId][sk] = (matrix[it.cityId][sk] || 0) + 1;
+        sessionTotals[sk] = (sessionTotals[sk] || 0) + 1;
+        statusByCity[it.cityId].total += 1;
+        if (it.status === "confirmed") statusByCity[it.cityId].confirmed += 1;
+        else if (it.status === "provisional") statusByCity[it.cityId].provisional += 1;
+        else if (it.status === "unknown") statusByCity[it.cityId].unknown += 1;
+      });
+
+      covTable.innerHTML =
+        '<table class="data-table">' +
+          '<thead><tr>' +
+            '<th>自治体</th>' +
+            sessions.map(function (s) { return '<th class="num">' + escapeHtml(s) + '</th>'; }).join("") +
+            '<th class="num">計</th>' +
+            '<th class="num">確認済</th>' +
+            '<th class="num">確認率</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+          CITY_ORDER.map(function (c) {
+            const st = statusByCity[c.cityId];
+            return '<tr>' +
+              '<td><strong>' + escapeHtml(getCityName(c.cityId)) + '</strong></td>' +
+              sessions.map(function (s) {
+                return '<td class="num">' + escapeHtml(String(matrix[c.cityId][s] || 0)) + '</td>';
+              }).join("") +
+              '<td class="num"><strong>' + escapeHtml(String(st.total)) + '</strong></td>' +
+              '<td class="num">' + escapeHtml(String(st.confirmed)) + '</td>' +
+              '<td class="num">' + escapeHtml(formatPercent(st.confirmed, st.total)) + '</td>' +
+            '</tr>';
+          }).join("") +
+          '<tr class="total-row">' +
+            '<td>合計</td>' +
+            sessions.map(function (s) {
+              return '<td class="num">' + escapeHtml(String(sessionTotals[s] || 0)) + '</td>';
+            }).join("") +
+            '<td class="num">' + escapeHtml(String(cStat.total)) + '</td>' +
+            '<td class="num">' + escapeHtml(String(cStat.confirmed)) + '</td>' +
+            '<td class="num">' + escapeHtml(formatPercent(cStat.confirmed, cStat.total)) + '</td>' +
+          '</tr>' +
+          '</tbody>' +
+        '</table>';
+    }
+
+    if (notesCountEl) {
+      notesCountEl.textContent = countSavedNotes() + "件保存済";
+    }
+  }
+
+  function runSelfDiagnostics() {
+    const outEl = document.getElementById("maint-diag-results");
+    if (!outEl) return;
+
+    const checks = [];
+    const addCheck = function (name, status, detail) {
+      checks.push({ name: name, status: status, detail: detail });
+    };
+
+    // 1. Manifest vs actual counts
+    const manifest = state.data.manifest;
+    if (!manifest || !manifest.layers) {
+      addCheck("1. 件数照合（manifest vs 実データ）", "fail", "manifest.json が読み込まれていません。");
+    } else {
+      const mismatches = [];
+      const pairs = [
+        ["plans", "plans"],
+        ["budgets", "budgets"],
+        ["bids", "bids"],
+        ["proposals", "proposals"],
+        ["council", "councilIndex"]
+      ];
+      const summaryParts = [];
+      pairs.forEach(function (pair) {
+        const mKey = pair[0];
+        const dKey = pair[1];
+        const declared = manifest.layers[mKey] && manifest.layers[mKey].count;
+        const actual = state.data[dKey] && Array.isArray(state.data[dKey].items) ? state.data[dKey].items.length : null;
+        summaryParts.push(mKey + "=" + actual + "/" + declared);
+        if (actual !== declared) {
+          mismatches.push(mKey + " (manifest=" + declared + ", actual=" + actual + ")");
+        }
+      });
+
+      // Also check council index internal counts
+      const ci = state.data.councilIndex;
+      if (ci && ci.counts && Array.isArray(ci.items)) {
+        if (ci.counts.total !== ci.items.length) {
+          mismatches.push("council.index counts.total (" + ci.counts.total + " != " + ci.items.length + ")");
+        }
+        const stat = countCouncilStatuses(ci.items);
+        COUNCIL_STATUS_ORDER.forEach(function (st) {
+          const mVal = manifest.layers.council && manifest.layers.council.byStatus && manifest.layers.council.byStatus[st];
+          if (typeof mVal === "number" && mVal !== stat[st]) {
+            mismatches.push("council.byStatus." + st + " (" + mVal + " != " + stat[st] + ")");
+          }
+        });
+      }
+
+      if (mismatches.length === 0) {
+        addCheck("1. 件数照合（manifest vs 実データ）", "pass", "全レイヤー一致: " + summaryParts.join(", "));
+      } else {
+        addCheck("1. 件数照合（manifest vs 実データ）", "fail", "不一致: " + mismatches.join(" / "));
+      }
+    }
+
+    // 2. Council status enum & duplicate IDs + proposal ordered separation
+    const councilItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
+    const badStatus = councilItems.filter(function (it) {
+      return COUNCIL_STATUS_ORDER.indexOf(it.status) === -1;
+    });
+    const idSet = new Set();
+    let dupCount = 0;
+    councilItems.forEach(function (it) {
+      if (idSet.has(it.id)) dupCount += 1;
+      idSet.add(it.id);
+    });
+    const proposalItems = (state.data.proposals && state.data.proposals.items) || [];
+    const orderedMismatch = proposalItems.filter(function (p) {
+      return Boolean(p.isAlreadyOrdered) !== (p.aiState === "ordered_follow");
+    });
+
+    if (councilItems.length === 0) {
+      addCheck("2. status値・既発注整合性", "fail", "議会データが0件または未読込です。");
+    } else if (badStatus.length === 0 && dupCount === 0 && orderedMismatch.length === 0) {
+      addCheck(
+        "2. status値・既発注整合性",
+        "pass",
+        "議会" + councilItems.length + "件すべて有効status・ID重複0件 / 営業仮説" + proposalItems.length + "件の既発注フラグ整合OK"
+      );
+    } else {
+      addCheck(
+        "2. status値・既発注整合性",
+        "fail",
+        "不正status=" + badStatus.length + "件 / ID重複=" + dupCount + "件 / 既発注フラグ不整合=" + orderedMismatch.length + "件"
+      );
+    }
+
+    // 3. Official URLs (loaded layers + lazy-loaded council details)
+    const missingUrls = [];
+    const checkUrlList = function (label, items, getter) {
+      items.forEach(function (it, idx) {
+        const u = getter(it);
+        if (!safeHttpUrl(u)) {
+          missingUrls.push(label + "#" + (it.id || it.cityId || it.controlNo || idx));
+        }
+      });
+    };
+    checkUrlList("plans", (state.data.plans && state.data.plans.items) || [], function (x) { return x.officialUrl; });
+    checkUrlList("bids", (state.data.bids && state.data.bids.items) || [], function (x) { return x.officialUrl; });
+    checkUrlList("proposals", proposalItems, function (x) { return x.officialUrl; });
+
+    const loadedCities = CITY_ORDER.filter(function (c) {
+      return state.councilDetails[c.cityId] && state.councilDetails[c.cityId].status === "loaded";
+    });
+    let checkedCouncilDetailItems = 0;
+    loadedCities.forEach(function (c) {
+      const items = (state.councilDetails[c.cityId].data && state.councilDetails[c.cityId].data.items) || [];
+      checkedCouncilDetailItems += items.length;
+      checkUrlList("council/" + c.cityId, items, function (x) { return x.officialUrl; });
+    });
+
+    if (missingUrls.length > 0) {
+      addCheck(
+        "3. 出典URL有無（詳細取得済み範囲）",
+        "fail",
+        "無効または欠落URL " + missingUrls.length + "件: " + missingUrls.slice(0, 5).join(", ")
+      );
+    } else if (loadedCities.length === 0) {
+      addCheck(
+        "3. 出典URL有無（詳細取得済み範囲）",
+        "warn",
+        "plans/bids/proposals の出典URLは全件有効。議会詳細は未取得（0/" + CITY_ORDER.length + "自治体）のため未検証。上の「全自治体の議会詳細を取得して診断」で全件検証できます。"
+      );
+    } else {
+      addCheck(
+        "3. 出典URL有無（詳細取得済み範囲）",
+        loadedCities.length === CITY_ORDER.length ? "pass" : "warn",
+        "plans/bids/proposals＋議会詳細 " + loadedCities.length + "/" + CITY_ORDER.length + "自治体（" + checkedCouncilDetailItems + "件）の出典URLすべて http/https 有効。"
+      );
+    }
+
+    // 4. Storage key read/write round-trip (non-destructive)
+    try {
+      const testPropId = "__diag_roundtrip_v3__";
+      const prevNotesRaw = SafeStorage.getItem(STORAGE_KEYS.notes);
+      const prevReportsRaw = SafeStorage.getItem(STORAGE_KEYS.reports);
+      const prevSettingsRaw = SafeStorage.getItem(STORAGE_KEYS.settings);
+
+      const tempNotes = loadJsonStorage(STORAGE_KEYS.notes, {});
+      tempNotes[testPropId] = { decision: "watch", memo: "diag-ok", nextDate: "2026-12-31", checked: [0] };
+      saveJsonStorage(STORAGE_KEYS.notes, tempNotes);
+      const readBackNotes = loadJsonStorage(STORAGE_KEYS.notes, {});
+      const notesOk = Boolean(readBackNotes[testPropId] && readBackNotes[testPropId].memo === "diag-ok");
+
+      // Restore exact previous notes
+      if (prevNotesRaw === null) {
+        SafeStorage.removeItem(STORAGE_KEYS.notes);
+      } else {
+        SafeStorage.setItem(STORAGE_KEYS.notes, prevNotesRaw);
+      }
+
+      // Verify reports & settings keys round-trip cleanly without clobbering
+      const testReports = loadJsonStorage(STORAGE_KEYS.reports, []);
+      saveJsonStorage(STORAGE_KEYS.reports, testReports);
+      const reportsOk = Array.isArray(loadJsonStorage(STORAGE_KEYS.reports, null));
+      if (prevReportsRaw === null) SafeStorage.removeItem(STORAGE_KEYS.reports);
+      else SafeStorage.setItem(STORAGE_KEYS.reports, prevReportsRaw);
+
+      const testSettings = loadJsonStorage(STORAGE_KEYS.settings, {});
+      saveJsonStorage(STORAGE_KEYS.settings, testSettings);
+      const settingsOk = typeof loadJsonStorage(STORAGE_KEYS.settings, null) === "object";
+      if (prevSettingsRaw === null) SafeStorage.removeItem(STORAGE_KEYS.settings);
+      else SafeStorage.setItem(STORAGE_KEYS.settings, prevSettingsRaw);
+
+      if (notesOk && reportsOk && settingsOk) {
+        addCheck(
+          "4. 保存キー読み書き (msl_v254_*)",
+          "pass",
+          "notes/reports/settings 読み書き正常（localStorage利用可=" + SafeStorage.isAvailable() + "、既存メモ件数=" + countSavedNotes() + "件）"
+        );
+      } else {
+        addCheck("4. 保存キー読み書き (msl_v254_*)", "fail", "読み書き検証に失敗しました。");
+      }
+    } catch (e) {
+      addCheck("4. 保存キー読み書き (msl_v254_*)", "fail", "例外発生: " + (e && e.message ? e.message : String(e)));
+    }
+
+    const passCount = checks.filter(function (c) { return c.status === "pass"; }).length;
+    const failCount = checks.filter(function (c) { return c.status === "fail"; }).length;
+
+    outEl.innerHTML =
+      '<div class="badge-row mt-8">' +
+        '<span class="badge ' + (failCount > 0 ? "badge-fail" : "badge-ok") + '">結果: PASS ' + passCount + ' / 全' + checks.length + '項目' + (failCount > 0 ? ' (FAIL ' + failCount + ')' : '') + '</span>' +
+      '</div>' +
+      '<div class="diag-list">' +
+      checks.map(function (c) {
+        const bCls = c.status === "pass" ? "badge-ok" : (c.status === "fail" ? "badge-fail" : "badge-warn");
+        const bTxt = c.status === "pass" ? "PASS" : (c.status === "fail" ? "FAIL" : "一部未取得");
+        return '<div class="diag-item">' +
+          '<div class="diag-item-head">' +
+            '<span class="diag-item-name">' + escapeHtml(c.name) + '</span>' +
+            '<span class="badge ' + bCls + '">' + bTxt + '</span>' +
+          '</div>' +
+          '<p class="diag-item-detail">' + escapeHtml(c.detail) + '</p>' +
+        '</div>';
+      }).join("") +
+      '</div>';
+  }
+
+  async function loadAllCouncilDetailsAndDiagnose() {
+    const btn = document.getElementById("btn-diag-load-all");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "全自治体の議会詳細を取得中...";
+    }
+    try {
+      await Promise.all(
+        CITY_ORDER.map(function (c) {
+          return loadCityCouncilDetail(c.cityId, false);
+        })
+      );
+      runSelfDiagnostics();
+      showToast("全自治体の議会詳細を取得して診断しました");
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "全自治体の議会詳細を取得して診断";
+      }
+    }
+  }
+
+  function exportNotesMarkdown() {
+    const proposals = (state.data.proposals && state.data.proposals.items) || [];
+    const propMap = new Map(proposals.map(function (p) { return [p.id, p]; }));
+    const lines = ["# 自治体営業参謀 v3 訪問メモ", ""];
+    let count = 0;
+
+    Object.keys(state.notes).forEach(function (id) {
+      const n = state.notes[id];
+      if (!n || (!n.decision && !n.memo && !n.nextDate && !(Array.isArray(n.checked) && n.checked.length))) return;
+      count += 1;
+      const p = propMap.get(id);
+      const heading = p ? getCityName(p.cityId) + "｜" + p.title : id;
+      lines.push("## " + heading);
+      if (n.decision) lines.push("- 判断: " + (getDecisionLabel(n.decision) || n.decision));
+      if (n.nextDate) lines.push("- 次回確認日: " + n.nextDate);
+      if (Array.isArray(n.checked) && n.checked.length) {
+        lines.push("- 確認済み質問: " + n.checked.length + "件");
+      }
+      if (n.memo) lines.push("- メモ: " + n.memo);
+      lines.push("");
+    });
+
+    if (count === 0) {
+      showToast("保存された訪問メモがありません");
+      return;
+    }
+    copyToClipboard(lines.join("\n"), "訪問メモ（" + count + "件）をMarkdownでコピーしました");
+  }
+
+  function downloadNotesJson() {
+    const today = new Date().toISOString().slice(0, 10);
+    triggerDownload(
+      "visit_notes_backup_" + today + ".json",
+      JSON.stringify(state.notes, null, 2),
+      "application/json;charset=utf-8"
+    );
+    showToast("訪問メモをJSONバックアップDLしました（公開場所へ上げないでください）");
+  }
+
+  function importNotesJsonFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("JSONオブジェクト形式ではありません");
+        }
+        const cleaned = {};
+        Object.keys(parsed).forEach(function (k) {
+          const item = parsed[k];
+          if (!item || typeof item !== "object" || Array.isArray(item)) return;
+          cleaned[k] = {
+            decision: normalizeDecisionId(item.decision),
+            memo: typeof item.memo === "string" ? item.memo : "",
+            nextDate: typeof item.nextDate === "string" ? item.nextDate : "",
+            checked: Array.isArray(item.checked) ? item.checked.map(Number).filter(function (x) { return !Number.isNaN(x); }) : [],
+            updatedAt: typeof item.updatedAt === "string" ? item.updatedAt : new Date().toISOString()
+          };
+        });
+        state.notes = cleaned;
+        saveJsonStorage(STORAGE_KEYS.notes, state.notes);
+        renderMaintenance();
+        if (state.route.view === "proposals") renderProposals();
+        if (state.route.view === "city") renderCityDetail(state.route.cityId);
+        showToast("訪問メモを復元しました（" + countSavedNotes() + "件）");
+      } catch (e) {
+        showToast("復元に失敗しました（JSON形式エラー）");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ==========================================================================
+     14. Accessible Modal Dialogs (Council Detail, Proposal Detail + Memo, Bid Detail)
+     ========================================================================== */
+  function openModal(eyebrow, title, bodyHtml, footerHtml) {
+    const backdrop = document.getElementById("app-modal");
+    const sheet = document.getElementById("modal-sheet");
+    const eyebrowEl = document.getElementById("modal-eyebrow");
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    const footerEl = document.getElementById("modal-footer");
+
+    if (!state.modal.open) {
+      state.modal.lastFocus = document.activeElement;
+    }
+    state.modal.open = true;
+
+    if (eyebrowEl) eyebrowEl.textContent = eyebrow || "";
+    if (titleEl) titleEl.textContent = title || "";
+    if (bodyEl) bodyEl.innerHTML = bodyHtml || "";
+    if (footerEl) {
+      if (footerHtml) {
+        footerEl.innerHTML = footerHtml;
+        footerEl.classList.remove("hidden");
+      } else {
+        footerEl.innerHTML = "";
+        footerEl.classList.add("hidden");
+      }
+    }
+
+    if (backdrop) backdrop.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    if (sheet) sheet.focus();
+  }
+
+  function closeModal() {
+    const backdrop = document.getElementById("app-modal");
+    if (backdrop) backdrop.classList.add("hidden");
+    document.body.style.overflow = "";
+    state.modal.reqSeq += 1;
+    state.modal.open = false;
+    state.modal.type = "";
+    state.modal.itemId = "";
+    state.modal.cityId = "";
+    if (state.modal.lastFocus && typeof state.modal.lastFocus.focus === "function") {
+      try {
+        state.modal.lastFocus.focus();
+      } catch (e) {
+        // ignore if element detached
+      }
+    }
+    state.modal.lastFocus = null;
+  }
+
+  async function openCouncilDetailModal(itemId, cityId, forceRetry) {
+    const indexItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
+    const baseItem = indexItems.find(function (it) { return it.id === itemId; });
+    const resolvedCityId = cityId || (baseItem && baseItem.cityId) || "";
+
+    const reqToken = ++state.modal.reqSeq;
+    state.modal.type = "council";
+    state.modal.itemId = itemId;
+    state.modal.cityId = resolvedCityId;
+
+    const eyebrow = getCityName(resolvedCityId) + " / 議会詳細";
+    const title = (baseItem && baseItem.theme) || "議会詳細";
+
+    // Show loading modal first if not cached
+    const cached = state.councilDetails[resolvedCityId];
+    if (!cached || cached.status !== "loaded" || forceRetry) {
+      openModal(
+        eyebrow,
+        title,
+        '<div class="loading-card"><p>' + escapeHtml(getCityName(resolvedCityId)) + 'の議会詳細データを取得しています...</p></div>',
+        ""
+      );
+    }
+
+    const detailEntry = await loadCityCouncilDetail(resolvedCityId, Boolean(forceRetry));
+    // Guard against modal having been closed or switched while fetching
+    if (state.modal.reqSeq !== reqToken) {
+      return;
+    }
+
+    const detailItem = detailEntry.status === "loaded" ? detailEntry.map.get(itemId) : null;
+    const item = detailItem || baseItem;
+
+    if (!item) {
+      openModal(eyebrow, "記録が見つかりません", '<p class="muted-text">指定された議会記録が見つかりませんでした。</p>', "");
+      return;
+    }
+
+    let bodyHtml = "";
+
+    // Status + basic metadata
+    bodyHtml +=
+      '<div class="badge-row">' +
+        (item.closed === "withdrawn" ? '<span class="badge badge-closed">答弁なし（取り下げ等）</span>' : renderCouncilStatusBadge(item.status)) +
+        '<span class="tag">' + escapeHtml(formatMeetingDate(item.meetingDate)) + '</span>' +
+        '<span class="tag">' + escapeHtml(item.session || formatSessionKey(item.sessionKey)) + '</span>' +
+      '</div>';
+
+    if (item.status !== "confirmed") {
+      bodyHtml +=
+        '<div class="notice-card">' +
+          '<p class="notice-note">この記録の status は <strong>' + escapeHtml(item.status) + '</strong>（' + escapeHtml((COUNCIL_STATUS_META[item.status] && COUNCIL_STATUS_META[item.status].desc) || "未確認あり") + '）です。答弁本文や実施決定を断定せず、出典を確認してください。</p>' +
+        '</div>';
+    }
+
+    // Error block for failed city JSON fetch (does not break app; retry button for this city only)
+    if (detailEntry.status === "error") {
+      bodyHtml +=
+        '<div class="alert-box alert-error">' +
+          '<p class="alert-title">' + escapeHtml(getCityName(resolvedCityId)) + 'の詳細JSON取得に失敗しました</p>' +
+          '<p class="mb-8">' + escapeHtml(detailEntry.error) + '（一覧データのみ表示しています）</p>' +
+          '<button type="button" class="btn btn-secondary" id="btn-retry-council-detail">この自治体の詳細を再試行</button>' +
+        '</div>';
+    }
+
+    // Question & Answer summary
+    bodyHtml +=
+      '<div class="modal-section">' +
+        '<h3 class="modal-section-title">質問・答弁要約</h3>' +
+        '<div class="kv-list">' +
+          '<div class="kv-item"><p class="kv-label">質問要約</p><p class="kv-value">' + escapeHtml(item.questionSummary || "未記載") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">答弁要約</p><p class="kv-value">' + escapeHtml(item.answerSummary || "未記載") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">進捗</p><p class="kv-value">' + escapeHtml(formatProgressDisplay(item.progressBucket, item.progress)) + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">関連分野</p><p class="kv-value">' + ((item.pascoFields || []).map(function (f) { return '<span class="tag">' + escapeHtml(f) + '</span>'; }).join(" ") || "未設定") + '</p></div>' +
+        '</div>' +
+      '</div>';
+
+    // Detail-only fields
+    if (detailItem) {
+      const factsHtml = Array.isArray(detailItem.facts) && detailItem.facts.length
+        ? '<ul class="bullet-list">' + detailItem.facts.map(function (f) { return '<li>' + escapeHtml(f) + '</li>'; }).join("") + '</ul>'
+        : '<p class="muted-text">記載なし</p>';
+
+      const unknownsHtml = Array.isArray(detailItem.unknowns) && detailItem.unknowns.length
+        ? '<ul class="bullet-list">' + detailItem.unknowns.map(function (u) { return '<li>' + escapeHtml(u) + '</li>'; }).join("") + '</ul>'
+        : '<p class="muted-text">記載なし</p>';
+
+      bodyHtml +=
+        '<div class="modal-section">' +
+          '<h3 class="modal-section-title">答弁者・姿勢・種別</h3>' +
+          '<div class="kv-list">' +
+            '<div class="kv-item"><p class="kv-label">答弁者（answererRole）</p><p class="kv-value">' + escapeHtml(detailItem.answererRole || "未確認") + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">市の姿勢（stance）</p><p class="kv-value">' + escapeHtml(detailItem.stance || "未確認") + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">種別（category）</p><p class="kv-value">' + escapeHtml(detailItem.category || "未記載") + '</p></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="modal-section">' +
+          '<h3 class="modal-section-title">確認済み事実（facts）</h3>' +
+          factsHtml +
+        '</div>' +
+        '<div class="modal-section">' +
+          '<h3 class="modal-section-title">未確認事項（unknowns）</h3>' +
+          unknownsHtml +
+        '</div>' +
+        '<div class="modal-section">' +
+          '<h3 class="modal-section-title">公式出典</h3>' +
+          '<div class="kv-list">' +
+            '<div class="kv-item"><p class="kv-label">出典名（sourceTitle）</p><p class="kv-value">' + escapeHtml(detailItem.sourceTitle || "未記載") + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">出典URL</p><p class="kv-value">' + renderExternalLink(detailItem.officialUrl, detailItem.sourceTitle || detailItem.officialUrl) + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">取得日時（retrievedAt）</p><p class="kv-value">' + escapeHtml(detailItem.retrievedAt || "未記載") + '</p></div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    openModal(eyebrow, item.theme || "議会詳細", bodyHtml, "");
+
+    const retryBtn = document.getElementById("btn-retry-council-detail");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", function () {
+        openCouncilDetailModal(itemId, resolvedCityId, true);
+      });
+    }
+  }
+
+  function openProposalDetailModal(proposalId) {
+    const items = (state.data.proposals && state.data.proposals.items) || [];
+    const p = items.find(function (x) { return x.id === proposalId; });
+    if (!p) return;
+
+    state.modal.type = "proposal";
+    state.modal.itemId = p.id;
+    state.modal.cityId = p.cityId;
+
+    const ordered = isOrderedProposal(p);
+    const note = state.notes[p.id] || { decision: "", memo: "", nextDate: "", checked: [] };
+    const currentDecision = normalizeDecisionId(note.decision);
+    const checkedSet = new Set(Array.isArray(note.checked) ? note.checked.map(Number) : []);
+
+    let bodyHtml = "";
+
+    if (ordered) {
+      bodyHtml +=
+        '<div class="alert-box alert-ordered">' +
+          '<p class="alert-title">既発注・フォロー案件（新規提案候補から除外）</p>' +
+          '<p class="notice-note">この案件は既に落札・発注済みのため、新規提案候補として扱わず保守・次工程フォローとして管理します。</p>' +
+        '</div>';
+    }
+
+    bodyHtml +=
+      '<div class="badge-row">' +
+        '<span class="badge badge-info">' + escapeHtml(getCityName(p.cityId)) + '</span>' +
+        renderProposalStateBadge(p) +
+        (p.policyBasis && p.policyBasis.status ? renderPolicyStatusBadge(p.policyBasis.status) : "") +
+      '</div>';
+
+    bodyHtml +=
+      '<div class="modal-section">' +
+        '<h3 class="modal-section-title">対象部署・関連サービス</h3>' +
+        '<div class="kv-list">' +
+          '<div class="kv-item"><p class="kv-label">対象部署</p><p class="kv-value">' + escapeHtml(p.targetDept || "未記載") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">関連サービス</p><p class="kv-value">' + ((p.services || []).map(function (s) { return '<span class="tag">' + escapeHtml(s) + '</span>'; }).join(" ") || "未記載") + '</p></div>' +
+          (Array.isArray(p.keywords) && p.keywords.length ? '<div class="kv-item"><p class="kv-label">キーワード</p><p class="kv-value">' + p.keywords.map(function (k) { return '<span class="tag">' + escapeHtml(k) + '</span>'; }).join(" ") + '</p></div>' : "") +
+        '</div>' +
+      '</div>';
+
+    bodyHtml +=
+      '<div class="modal-section">' +
+        '<h3 class="modal-section-title">今確認すべき理由（whyNow）</h3>' +
+        '<div class="kv-list">' +
+          '<div class="kv-item"><p class="kv-label">計画・DX</p><p class="kv-value">' + escapeHtml(p.whyNow && p.whyNow.planDx || "未記載") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">予算・入札</p><p class="kv-value">' + escapeHtml(p.whyNow && p.whyNow.budgetBid || "未記載") + '</p></div>' +
+        '</div>' +
+      '</div>';
+
+    bodyHtml +=
+      '<div class="modal-section">' +
+        '<h3 class="modal-section-title">政策根拠（policyBasis）</h3>' +
+        '<div class="kv-list">' +
+          '<div class="kv-item"><p class="kv-label">方針要約</p><p class="kv-value">' + escapeHtml(p.policyBasis && p.policyBasis.policySummary || "未記載") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">仮説との接続根拠</p><p class="kv-value">' + escapeHtml(p.policyBasis && p.policyBasis.connectionNote || "未記載") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">公式出典</p><p class="kv-value">' + renderExternalLink(p.officialUrl, p.officialUrl) + '</p></div>' +
+        '</div>' +
+      '</div>';
+
+    const checkQuestions = Array.isArray(p.checkQuestions) ? p.checkQuestions : [];
+    bodyHtml +=
+      '<div class="modal-section">' +
+        '<h3 class="modal-section-title">ヒアリング確認事項（チェック保存可）</h3>' +
+        (checkQuestions.length
+          ? '<div id="modal-check-questions">' +
+            checkQuestions.map(function (q, idx) {
+              const checkedAttr = checkedSet.has(idx) ? " checked" : "";
+              return '<label class="check-question-item">' +
+                '<input type="checkbox" data-q-idx="' + idx + '"' + checkedAttr + '>' +
+                '<span>' + escapeHtml(q) + '</span>' +
+              '</label>';
+            }).join("") +
+            '</div>'
+          : '<p class="muted-text">記載なし</p>') +
+      '</div>';
+
+    const unknowns = Array.isArray(p.unknowns) ? p.unknowns : [];
+    bodyHtml +=
+      '<div class="modal-section">' +
+        '<h3 class="modal-section-title">未確認事項（unknowns）</h3>' +
+        (unknowns.length
+          ? '<ul class="bullet-list">' + unknowns.map(function (u) { return '<li>' + escapeHtml(u) + '</li>'; }).join("") + '</ul>'
+          : '<p class="muted-text">記載なし</p>') +
+      '</div>';
+
+    // Visit Memo Form (saved in msl_v254_user_notes)
+    bodyHtml +=
+      '<div class="modal-section">' +
+        '<h3 class="modal-section-title">訪問メモ（端末内保存 / 既存キー互換）</h3>' +
+        '<p class="muted-text mb-8">※ 公開情報と営業判断のみ記録してください。個人情報・社内機密は入力しないでください。</p>' +
+        '<div class="field-label">営業判断</div>' +
+        '<div class="decision-chips" id="modal-decision-chips" role="group" aria-label="営業判断の選択">' +
+          DECISION_OPTIONS.map(function (d) {
+            const pressed = currentDecision === d.id ? "true" : "false";
+            return '<button type="button" class="chip-btn" data-dec-id="' + escapeHtml(d.id) + '" aria-pressed="' + pressed + '">' + escapeHtml(d.label) + '</button>';
+          }).join("") +
+        '</div>' +
+        '<div class="mb-8">' +
+          '<label for="modal-next-date" class="field-label">次回確認日</label>' +
+          '<input type="date" id="modal-next-date" class="text-input" value="' + escapeHtml(note.nextDate || "") + '">' +
+        '</div>' +
+        '<div>' +
+          '<label for="modal-memo-text" class="field-label">メモ</label>' +
+          '<textarea id="modal-memo-text" class="textarea-input" placeholder="ヒアリング結果や次回アクション（個人情報・機密は入力しない）">' + escapeHtml(note.memo || "") + '</textarea>' +
+        '</div>' +
+      '</div>';
+
+    const footerHtml =
+      '<button type="button" class="btn btn-danger-outline" id="btn-note-clear">メモを消去</button>' +
+      '<button type="button" class="btn btn-primary" id="btn-note-save">訪問メモを保存</button>';
+
+    openModal(getCityName(p.cityId) + " / 営業仮説", p.title, bodyHtml, footerHtml);
+
+    // Wire decision chips
+    const chipsBox = document.getElementById("modal-decision-chips");
+    if (chipsBox) {
+      chipsBox.addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-dec-id]");
+        if (!btn) return;
+        const wasPressed = btn.getAttribute("aria-pressed") === "true";
+        chipsBox.querySelectorAll("[data-dec-id]").forEach(function (b) {
+          b.setAttribute("aria-pressed", "false");
+        });
+        if (!wasPressed) {
+          btn.setAttribute("aria-pressed", "true");
+        }
+      });
+    }
+
+    const saveBtn = document.getElementById("btn-note-save");
+    if (saveBtn) {
+      saveBtn.addEventListener("click", function () {
+        const selectedChip = document.querySelector('#modal-decision-chips [aria-pressed="true"]');
+        const checked = [];
+        document.querySelectorAll('#modal-check-questions input[type="checkbox"]').forEach(function (cb) {
+          if (cb.checked) checked.push(Number(cb.getAttribute("data-q-idx")));
+        });
+        const memoEl = document.getElementById("modal-memo-text");
+        const dateEl = document.getElementById("modal-next-date");
+
+        state.notes[p.id] = {
+          decision: selectedChip ? selectedChip.getAttribute("data-dec-id") : "",
+          memo: memoEl ? memoEl.value.trim() : "",
+          nextDate: dateEl ? dateEl.value : "",
+          checked: checked,
+          updatedAt: new Date().toISOString()
+        };
+        saveJsonStorage(STORAGE_KEYS.notes, state.notes);
+        if (state.route.view === "proposals") renderProposals();
+        if (state.route.view === "city") renderCityDetail(state.route.cityId);
+        if (state.route.view === "maintenance") renderMaintenance();
+        closeModal();
+        showToast("訪問メモを端末内に保存しました");
+      });
+    }
+
+    const clearBtn = document.getElementById("btn-note-clear");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        delete state.notes[p.id];
+        saveJsonStorage(STORAGE_KEYS.notes, state.notes);
+        if (state.route.view === "proposals") renderProposals();
+        if (state.route.view === "city") renderCityDetail(state.route.cityId);
+        if (state.route.view === "maintenance") renderMaintenance();
+        closeModal();
+        showToast("この案件の訪問メモを消去しました");
+      });
+    }
+  }
+
+  function openBidDetailModal(bidKey) {
+    const items = (state.data.bids && state.data.bids.items) || [];
+    const b = items.find(function (x) {
+      return x.recordKey === bidKey || x.controlNo === bidKey;
+    });
+    if (!b) return;
+
+    state.modal.type = "bid";
+    state.modal.itemId = bidKey;
+    state.modal.cityId = b.cityId;
+
+    const participants = Array.isArray(b.participants) ? b.participants : [];
+    let partHtml = '<p class="muted-text">この案件の応札者一覧データは未収録です。</p>';
+    if (participants.length > 0) {
+      partHtml =
+        '<div class="table-scroll">' +
+          '<table class="data-table">' +
+            '<thead><tr><th>応札者</th><th class="num">金額（記載値）</th><th>結果</th></tr></thead>' +
+            '<tbody>' +
+            participants.map(function (pt) {
+              const badge = pt.isWinner
+                ? '<span class="badge badge-confirmed">' + escapeHtml(pt.status || "落札") + '</span>'
+                : '<span class="tag">' + escapeHtml(pt.status || "応札") + '</span>';
+              return '<tr>' +
+                '<td>' + escapeHtml(pt.name || "未記載") + '</td>' +
+                '<td class="num">' + escapeHtml(formatBidAmount(pt.amount)) + '</td>' +
+                '<td>' + badge + '</td>' +
+              '</tr>';
+            }).join("") +
+            '</tbody>' +
+          '</table>' +
+        '</div>';
+    }
+
+    const bodyHtml =
+      '<div class="badge-row">' +
+        '<span class="badge badge-info">' + escapeHtml(getCityName(b.cityId)) + '</span>' +
+        '<span class="tag">' + escapeHtml(b.openDate || "開札日未確認") + '</span>' +
+        '<span class="tag">' + escapeHtml(b.category || "区分未確認") + '</span>' +
+      '</div>' +
+      '<div class="modal-section">' +
+        '<h3 class="modal-section-title">入札結果詳細</h3>' +
+        '<div class="kv-list">' +
+          '<div class="kv-item"><p class="kv-label">管理番号 / RecordKey</p><p class="kv-value">' + escapeHtml(b.controlNo || "未記載") + ' / ' + escapeHtml(b.recordKey || "") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">発注部署</p><p class="kv-value">' + escapeHtml(b.office || "未確認") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">落札者</p><p class="kv-value"><strong>' + escapeHtml(b.winner || "未確認") + '</strong></p></div>' +
+          '<div class="kv-item"><p class="kv-label">法人番号</p><p class="kv-value">' + escapeHtml(b.winnerCorpNo || "未記載") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">金額（記載値・換算なし）</p><p class="kv-value"><strong>' + escapeHtml(formatBidAmount(b.amount)) + '</strong></p></div>' +
+          '<div class="kv-item"><p class="kv-label">税・価格区分（priceBasis）</p><p class="kv-value">' + escapeHtml(b.priceBasis || "未確認") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">契約状況</p><p class="kv-value">' + escapeHtml(formatContractStatus(b.contractStatus)) + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">出典URL</p><p class="kv-value">' + renderExternalLink(b.officialUrl, b.officialUrl) + '</p></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="modal-section">' +
+        '<h3 class="modal-section-title">応札参加者（' + escapeHtml(String(participants.length)) + '者）</h3>' +
+        partHtml +
+      '</div>';
+
+    openModal(getCityName(b.cityId) + " / 入札詳細", b.title || "入札詳細", bodyHtml, "");
+  }
+
+  /* ==========================================================================
+     15. Event Wiring
+     ========================================================================== */
+  function bindEvents() {
+    // Brand home button
+    const brandBtn = document.getElementById("btn-brand-home");
+    if (brandBtn) {
+      brandBtn.addEventListener("click", function () {
+        navigateToHash("#home", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+      });
+    }
+
+    // Desktop & Mobile tab buttons
+    document.querySelectorAll("[data-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const tab = btn.getAttribute("data-tab");
+        if (tab === "council") {
+          navigateToHash(buildHash("council", state.councilFilter), false);
+        } else if (tab === "proposals") {
+          navigateToHash(buildHash("proposals", state.proposalFilter), false);
+        } else if (tab === "bids") {
+          navigateToHash(buildHash("bids", state.bidFilter), false);
+        } else {
+          navigateToHash("#" + tab, false);
+        }
+        window.scrollTo({ top: 0, behavior: "auto" });
+      });
+    });
+
+    // City back button
+    const cityBack = document.getElementById("btn-city-back");
+    if (cityBack) {
+      cityBack.addEventListener("click", function () {
+        navigateToHash("#home", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+      });
+    }
+
+    // Delegated clicks inside main content
+    const mainEl = document.getElementById("main-content");
+    if (mainEl) {
+      mainEl.addEventListener("click", function (ev) {
+        const cityBtn = ev.target.closest("[data-open-city]");
+        if (cityBtn) {
+          const cid = cityBtn.getAttribute("data-open-city");
+          navigateToHash(buildHash("city", null, cid), false);
+          window.scrollTo({ top: 0, behavior: "auto" });
+          return;
+        }
+        const navBtn = ev.target.closest("[data-nav-hash]");
+        if (navBtn) {
+          navigateToHash(navBtn.getAttribute("data-nav-hash"), false);
+          window.scrollTo({ top: 0, behavior: "auto" });
+          return;
+        }
+        const councilBtn = ev.target.closest("[data-open-council]");
+        if (councilBtn) {
+          openCouncilDetailModal(
+            councilBtn.getAttribute("data-open-council"),
+            councilBtn.getAttribute("data-city-id"),
+            false
+          );
+          return;
+        }
+        const propBtn = ev.target.closest("[data-open-proposal]");
+        if (propBtn) {
+          openProposalDetailModal(propBtn.getAttribute("data-open-proposal"));
+          return;
+        }
+        const bidBtn = ev.target.closest("[data-open-bid]");
+        if (bidBtn) {
+          openBidDetailModal(bidBtn.getAttribute("data-open-bid"));
+        }
+      });
+    }
+
+    // Council filters & IME-friendly search
+    const councilForm = document.getElementById("council-filter-form");
+    if (councilForm) {
+      councilForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        readCouncilControlsAndSyncUrl();
+      });
+    }
+    const councilQ = document.getElementById("council-q");
+    if (councilQ) {
+      councilQ.addEventListener("compositionstart", function () { state.ime.council = true; });
+      councilQ.addEventListener("compositionend", function () {
+        state.ime.council = false;
+        readCouncilControlsAndSyncUrl();
+      });
+      councilQ.addEventListener("input", function () {
+        if (state.ime.council) return;
+        if (state.debounceTimers.council) window.clearTimeout(state.debounceTimers.council);
+        state.debounceTimers.council = window.setTimeout(readCouncilControlsAndSyncUrl, 120);
+      });
+    }
+    ["council-city", "council-session", "council-status", "council-field", "council-progress"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", readCouncilControlsAndSyncUrl);
+    });
+    const councilReset = document.getElementById("btn-council-reset");
+    if (councilReset) {
+      councilReset.addEventListener("click", function () {
+        ["council-city", "council-session", "council-status", "council-field", "council-progress", "council-q"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        readCouncilControlsAndSyncUrl();
+      });
+    }
+    const councilMore = document.getElementById("btn-council-more");
+    if (councilMore) {
+      councilMore.addEventListener("click", function () {
+        state.councilLimit += COUNCIL_PAGE_SIZE;
+        renderCouncilResults();
+      });
+    }
+
+    // Proposal filters
+    ["prop-city", "prop-state"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", readProposalControlsAndSyncUrl);
+    });
+    const propReset = document.getElementById("btn-prop-reset");
+    if (propReset) {
+      propReset.addEventListener("click", function () {
+        ["prop-city", "prop-state"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        readProposalControlsAndSyncUrl();
+      });
+    }
+
+    // Bid filters & IME-friendly search
+    const bidForm = document.getElementById("bid-filter-form");
+    if (bidForm) {
+      bidForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        readBidControlsAndSyncUrl();
+      });
+    }
+    const bidQ = document.getElementById("bid-q");
+    if (bidQ) {
+      bidQ.addEventListener("compositionstart", function () { state.ime.bid = true; });
+      bidQ.addEventListener("compositionend", function () {
+        state.ime.bid = false;
+        readBidControlsAndSyncUrl();
+      });
+      bidQ.addEventListener("input", function () {
+        if (state.ime.bid) return;
+        if (state.debounceTimers.bid) window.clearTimeout(state.debounceTimers.bid);
+        state.debounceTimers.bid = window.setTimeout(readBidControlsAndSyncUrl, 120);
+      });
+    }
+    ["bid-city", "bid-category"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", readBidControlsAndSyncUrl);
+    });
+    const bidReset = document.getElementById("btn-bid-reset");
+    if (bidReset) {
+      bidReset.addEventListener("click", function () {
+        ["bid-city", "bid-category", "bid-q"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        readBidControlsAndSyncUrl();
+      });
+    }
+
+    // Maintenance controls
+    const diagBtn = document.getElementById("btn-run-diag");
+    if (diagBtn) diagBtn.addEventListener("click", runSelfDiagnostics);
+    const diagAllBtn = document.getElementById("btn-diag-load-all");
+    if (diagAllBtn) diagAllBtn.addEventListener("click", loadAllCouncilDetailsAndDiagnose);
+
+    const copyMdBtn = document.getElementById("btn-notes-copy-md");
+    if (copyMdBtn) copyMdBtn.addEventListener("click", exportNotesMarkdown);
+    const dlJsonBtn = document.getElementById("btn-notes-dl-json");
+    if (dlJsonBtn) dlJsonBtn.addEventListener("click", downloadNotesJson);
+    const importInput = document.getElementById("input-notes-import");
+    if (importInput) {
+      importInput.addEventListener("change", function (ev) {
+        const file = ev.target.files && ev.target.files[0];
+        importNotesJsonFile(file);
+        ev.target.value = "";
+      });
+    }
+
+    // Modal controls
+    const modalClose = document.getElementById("btn-modal-close");
+    if (modalClose) modalClose.addEventListener("click", closeModal);
+    const modalBackdrop = document.getElementById("app-modal");
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener("click", function (ev) {
+        if (ev.target === modalBackdrop) closeModal();
+      });
+    }
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && state.modal.open) {
+        ev.preventDefault();
+        closeModal();
+      }
+    });
+
+    // Hash routing listener
+    window.addEventListener("hashchange", function () {
+      syncRouteFromHash(true);
+    });
+  }
+
+  /* ==========================================================================
+     16. Bootstrap
+     ========================================================================== */
+  document.addEventListener("DOMContentLoaded", function () {
+    bindEvents();
+    // One-tap council presets for one-handed use on the move.
+    document.querySelectorAll("[data-council-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const preset = btn.getAttribute("data-council-preset");
+        const statusEl = document.getElementById("council-status");
+        const sessionEl = document.getElementById("council-session");
+        if (preset === "confirmed" && statusEl) statusEl.value = "confirmed";
+        if (preset === "latest" && sessionEl && sessionEl.options.length > 1) {
+          sessionEl.selectedIndex = 1; // options are newest-first after "all"
+        }
+        if (preset === "clear") {
+          ["council-q", "council-city", "council-session", "council-status",
+           "council-field", "council-progress"].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+          });
+        }
+        readCouncilControlsAndSyncUrl();
+      });
+    });
+    // Offline cache (PWA): last good data stays readable without signal.
+    if ("serviceWorker" in navigator &&
+        (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+    window.addEventListener("offline", function () {
+      showToast("オフラインです。最後に取得したデータを表示しています。");
+    });
+    loadInitialLayers(false);
+  });
+})();
