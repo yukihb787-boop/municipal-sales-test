@@ -946,20 +946,6 @@
       btn.textContent = btnLabel;
     });
 
-    const homeStatus = document.getElementById("home-offline-status");
-    if (homeStatus) {
-      if (isAllSaved) {
-        homeStatus.innerHTML =
-          '<span class="badge badge-ok" data-offline-saved="all">保存済み（全' + escapeHtml(String(savedCount)) + '/' + escapeHtml(String(total)) + '自治体' +
-          (timeText ? '・' + escapeHtml(timeText) : '') + '）</span>';
-      } else if (savedCount > 0) {
-        homeStatus.innerHTML =
-          '<span class="badge badge-warn" data-offline-saved="partial">一部保存済（' + escapeHtml(String(savedCount)) + '/' + escapeHtml(String(total)) + '自治体）</span>';
-      } else {
-        homeStatus.textContent = "圏外対策：出発前に議会詳細を保存できます";
-      }
-    }
-
     const maintBadge = document.getElementById("maint-offline-badge");
     const maintStatus = document.getElementById("maint-offline-status");
     if (maintBadge) {
@@ -1494,7 +1480,6 @@
     if (cityCountEl) {
       cityCountEl.textContent = CITY_ORDER.length + "自治体";
     }
-    renderOfflineSaveUi();
 
     if (gridEl) {
       const planMap = new Map(planItems.map(function (p) { return [p.cityId, p]; }));

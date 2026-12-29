@@ -993,18 +993,29 @@ async function runUiTests() {
       offlineBoot.cleanup();
     }
 
-    // Save all 9 cities offline button
+    // Save all 9 cities offline button (maintenance page only; removed from home)
     doc.querySelector('[data-tab="home"]').click();
     await app.flushMicrotasks();
-    const saveAllBtn = doc.getElementById("btn-home-offline-save");
-    assert.ok(saveAllBtn, "Home should have offline save all button");
+    assert.equal(doc.getElementById("home-offline-strip"), null, "Home must not have #home-offline-strip");
+    assert.equal(doc.getElementById("home-offline-status"), null, "Home must not have #home-offline-status");
+    assert.equal(doc.getElementById("btn-home-offline-save"), null, "Home must not have #btn-home-offline-save");
+    assert.equal(doc.querySelector("#view-home [data-offline-save-all]"), null, "Home must not contain any offline save all button");
+    assert.equal(doc.querySelectorAll("[data-offline-save-all]").length, 1, "Only the maintenance offline save button should exist");
+
+    doc.querySelector('[data-tab="maintenance"]').click();
+    await app.flushMicrotasks();
+    const saveAllBtn = doc.getElementById("btn-maint-offline-save");
+    assert.ok(saveAllBtn, "Maintenance page should have offline save all button");
     assert.equal(saveAllBtn.textContent, "全9自治体をオフライン保存（約1.8MB）");
     saveAllBtn.click();
     await app.flushMicrotasks(15);
-    assert.ok(doc.getElementById("home-offline-status").textContent.includes("保存済み（全9/9自治体"), "Should show all 9 cities saved");
+    const maintBadge = doc.getElementById("maint-offline-badge");
+    assert.ok(maintBadge.textContent.includes("保存済み (9/9)"), "Maintenance badge should show all 9 cities saved");
+    assert.equal(maintBadge.classList.contains("meta-pill-ok"), true, "Maintenance badge should have meta-pill-ok class");
+    assert.ok(doc.getElementById("maint-offline-status").textContent.includes("全9自治体の議会詳細を保存済み"), "Maintenance status should show all 9 cities saved");
     const savedSettings = JSON.parse(sharedStorage.get("msl_v254_settings") || "{}");
     assert.equal(savedSettings.offlineCache.cities.length, 9, "Offline saved metadata should persist 9 cities in msl_v254_settings");
-    console.log("PASS [C-4 UI]: Persistent offline banner (toggle + cold offline boot) & Save all 9 cities button");
+    console.log("PASS [C-4 UI]: Persistent offline banner (toggle + cold offline boot), removed from Home & Save all 9 cities on Maintenance");
 
     // -----------------------------------------------------------------------
     // C-5: Import protection (reject invalid/empty, confirm UI merge/overwrite, 1-gen snapshot + 30s Undo)
