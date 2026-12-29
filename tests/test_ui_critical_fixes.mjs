@@ -684,7 +684,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-16", "sw.js VERSION must be bumped to v3-16");
+  assert.equal(versionMatch[1], "v3-17", "sw.js VERSION must be bumped to v3-17");
   assert.ok(swCode.includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
   for (const legacyPng of [
     "./assets/icon-192.png",
@@ -821,27 +821,18 @@ async function runUiTests() {
     const { doc } = app;
 
     // -----------------------------------------------------------------------
-    // Branding: Public Eye nickname, subtitle, manifest & SVG-embedded icons
+    // Branding: Public Eye nickname & subtitle only, original vector icon.svg
     // -----------------------------------------------------------------------
-    const pngSig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
     const indexHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
     assert.match(indexHtml, /<title>[^<]*パブリック・アイ[^<]*<\/title>/, "index.html title must include パブリック・アイ");
-    assert.ok(indexHtml.includes('rel="icon" type="image/svg+xml" href="assets/icon.svg"'), "index.html must link assets/icon.svg as favicon");
-
-    const appleMatch = /<link\s+rel="apple-touch-icon"\s+sizes="180x180"\s+href="data:image\/png;base64,([A-Za-z0-9+/=]+)"\s*>/.exec(indexHtml);
-    assert.ok(appleMatch, "index.html must inline 180x180 PNG data URI for apple-touch-icon");
-    const appleBuf = Buffer.from(appleMatch[1], "base64");
-    assert.ok(appleBuf.subarray(0, 8).equals(pngSig), "apple-touch-icon data URI must decode to a valid PNG");
-    assert.equal(appleBuf.readUInt32BE(16), 180, "apple-touch-icon width must be 180");
-    assert.equal(appleBuf.readUInt32BE(20), 180, "apple-touch-icon height must be 180");
+    assert.ok(indexHtml.includes('<link rel="icon" href="assets/icon.svg">'), "index.html must link assets/icon.svg as favicon");
+    assert.ok(indexHtml.includes('<link rel="apple-touch-icon" href="assets/icon.svg">'), "index.html must link assets/icon.svg as apple-touch-icon");
+    assert.ok(!indexHtml.includes("data:image/png;base64"), "index.html must not inline base64 PNG data URI");
 
     const brandBtn = doc.getElementById("btn-brand-home");
     assert.ok(brandBtn, "Header must contain #btn-brand-home");
-    const brandIcon = brandBtn.querySelector(".brand-icon");
-    assert.ok(brandIcon, "Header brand must render .brand-icon");
-    assert.equal(brandIcon.getAttribute("src"), "assets/icon.svg");
-    assert.equal(brandIcon.getAttribute("width"), "40");
-    assert.equal(brandIcon.getAttribute("height"), "40");
+    assert.equal(brandBtn.querySelector(".brand-icon"), null, "Header brand must NOT render .brand-icon");
+    assert.equal(brandBtn.querySelector("img"), null, "Header brand must NOT render any <img>");
     assert.equal(brandBtn.querySelector(".brand-title").textContent.trim(), "パブリック・アイ");
     assert.equal(brandBtn.querySelector(".brand-sub").textContent.trim(), "自治体営業参謀");
 
@@ -855,18 +846,16 @@ async function runUiTests() {
     assert.ok(!manifest.icons.some((i) => String(i.src || "").endsWith(".png")), "manifest.webmanifest must not reference .png icons");
 
     const iconSvg = fs.readFileSync(path.join(REPO_ROOT, "assets/icon.svg"), "utf8");
-    assert.ok(iconSvg.includes('viewBox="0 0 256 256"'), "assets/icon.svg must declare viewBox=\"0 0 256 256\"");
-    const svgImgMatch = /<image\b[^>]*href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/.exec(iconSvg);
-    assert.ok(svgImgMatch, "assets/icon.svg must embed PNG via <image href=\"data:image/png;base64,...\">");
-    const svgPngBuf = Buffer.from(svgImgMatch[1], "base64");
-    assert.ok(svgPngBuf.subarray(0, 8).equals(pngSig), "assets/icon.svg embedded data URI must decode to a valid PNG");
-    assert.equal(svgPngBuf.readUInt32BE(16), 256, "assets/icon.svg embedded PNG width must be 256");
-    assert.equal(svgPngBuf.readUInt32BE(20), 256, "assets/icon.svg embedded PNG height must be 256");
+    assert.ok(iconSvg.includes('viewBox="0 0 512 512"'), "assets/icon.svg must declare viewBox=\"0 0 512 512\"");
+    assert.ok(iconSvg.includes("<rect"), "assets/icon.svg must contain vector <rect> elements");
+    assert.ok(iconSvg.includes("<path"), "assets/icon.svg must contain vector <path> element");
+    assert.ok(!iconSvg.includes("<image"), "assets/icon.svg must not contain <image>");
+    assert.ok(!iconSvg.includes("data:image/png;base64"), "assets/icon.svg must not embed base64 PNG");
 
     for (const rel of ["assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png", "assets/favicon.png"]) {
       assert.ok(!fs.existsSync(path.join(REPO_ROOT, rel)), `${rel} must be removed`);
     }
-    console.log("PASS [Branding]: パブリック・アイ title/header/manifest, SVG-embedded 256px icon, inline 180px apple-touch-icon, and PNG removal verified");
+    console.log("PASS [Branding]: パブリック・アイ nickname kept, header icon removed, original vector assets/icon.svg restored");
 
     // -----------------------------------------------------------------------
     // C-1: Home city cards (urgent count, no full budget summary)

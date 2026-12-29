@@ -4,7 +4,7 @@
    Only caches responses with res.ok && JSON content-type;
    cache miss returns a 503 JSON Response (never undefined).
    Bump VERSION whenever the shell or SW logic changes. */
-const VERSION = "v3-16";
+const VERSION = "v3-17";
 const NETWORK_TIMEOUT_MS = 2500;
 
 const SHELL = [
