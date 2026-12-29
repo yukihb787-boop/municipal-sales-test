@@ -168,7 +168,7 @@ def main(argv):
                   for item in public],
     }
     (out_dir / "index.json").write_text(
-        json.dumps(index, ensure_ascii=False, separators=(",", ":")),
+        json.dumps(index, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
     for city, name in CITIES:
         city_items = [i for i in public if i["cityId"] == city]
@@ -180,7 +180,7 @@ def main(argv):
             "items": city_items,
         }
         (out_dir / f"{city}.json").write_text(
-            json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+            json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
             encoding="utf-8")
 
     frequencies = {
@@ -206,7 +206,8 @@ def main(argv):
         "layers": layers,
     }
     (ROOT / "data" / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+        json.dumps(manifest, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
     return 0
 

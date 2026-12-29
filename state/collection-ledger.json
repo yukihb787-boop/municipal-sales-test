@@ -311,7 +311,7 @@
    },
    "unconfirmed": 8,
    "closedWithdrawn": 0,
-   "state": "partial",
+   "state": "pending_publication",
    "lastCheckedAt": "2026-12-27"
   },
   {

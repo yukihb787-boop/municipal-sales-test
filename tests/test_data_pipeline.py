@@ -240,5 +240,65 @@ class ValidateDataExtensionsTest(unittest.TestCase):
         self.assertIn("mayorPolicy must not specify pdfPage/printedPage", joined)
 
 
+class NowRoadmapRegressionTest(unittest.TestCase):
+    def test_council_json_files_are_formatted(self):
+        council_files = sorted((ROOT / "data/council").glob("*.json"))
+        self.assertEqual(len(council_files), 10)
+        for path in council_files:
+            text = path.read_text(encoding="utf-8")
+            self.assertGreaterEqual(
+                text.count("\n"),
+                10,
+                f"{path.name} must be pretty-printed across multiple lines",
+            )
+
+    def test_no_hidaka_404_url_and_no_http_urls_in_council(self):
+        old_404 = "https://www.city.hidaka.lg.jp/material/files/group/30/R8-12ippansitumon.pdf"
+        hidaka = json.loads(
+            (ROOT / "data/council/hidaka.json").read_text(encoding="utf-8"))
+        for item in hidaka["items"]:
+            self.assertNotEqual(item.get("officialUrl"), old_404)
+            for fact in item.get("facts") or []:
+                self.assertNotIn(old_404, fact)
+
+        for path in sorted((ROOT / "data/council").glob("*.json")):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("http://", text, f"http:// link remains in {path.name}")
+
+    def test_sayama_2026_09_ledger_matches_known_gaps(self):
+        known_gaps = json.loads(
+            (ROOT / "config/known-gaps.json").read_text(encoding="utf-8"))
+        gap = next(
+            g for g in known_gaps
+            if g.get("cityId") == "sayama" and g.get("sessionKey") == "2026-09"
+        )
+        ledger = json.loads(
+            (ROOT / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        cell = next(
+            c for c in ledger["cells"]
+            if c.get("cityId") == "sayama" and c.get("sessionKey") == "2026-09"
+        )
+        self.assertEqual(cell["state"], "pending_publication")
+        self.assertEqual(cell["state"], gap["state"])
+
+    def test_proposals_visible_text_excludes_internal_history(self):
+        proposals = json.loads(
+            (ROOT / "data/proposals.json").read_text(encoding="utf-8"))
+        forbidden = ("旧記載", "削除推奨", "既発注除外", "【2026-12-28判断】", "12/20新規")
+        for prop in proposals["items"]:
+            visible_parts = [
+                (prop.get("whyNow") or {}).get("budgetBid") or "",
+                (prop.get("policyBasis") or {}).get("connectionNote") or "",
+                " ".join(prop.get("keywords") or []),
+            ]
+            visible = "\n".join(visible_parts)
+            for token in forbidden:
+                self.assertNotIn(
+                    token,
+                    visible,
+                    f"{prop['id']} visible text still contains internal note token {token!r}",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

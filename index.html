@@ -80,15 +80,15 @@
       </div>
 
       <details class="disclosure notice-disclosure mb-12" id="council-legend-box">
-        <summary>確認状況（status）の見方と12月会期の注意</summary>
+        <summary>確認状況の見方と12月会期の注意</summary>
         <div class="disclosure-body">
           <ul class="legend-list">
-            <li><span class="badge badge-confirmed">答弁確認済 (confirmed)</span> 答弁本文を確認済み</li>
-            <li><span class="badge badge-provisional">質問まで確認 (provisional)</span> 質問内容まで確認、答弁未確認</li>
-            <li><span class="badge badge-unknown">題名のみ確認 (unknown)</span> 質問タイトルまで確認</li>
+            <li><span class="badge badge-confirmed">答弁確認済</span> 答弁本文を確認済み</li>
+            <li><span class="badge badge-provisional">質問まで確認</span> 質問内容まで確認、答弁未確認</li>
+            <li><span class="badge badge-unknown">題名のみ確認</span> 質問タイトルまで確認</li>
             <li><span class="badge badge-closed">答弁なし（取り下げ等）</span> 質問が取り下げ・取り消し・取り止めとなり、答弁が存在しないもの。未確認には数えません</li>
           </ul>
-          <p class="notice-note">※ 12月会期は会議録未公表等により答弁未確認（provisional / unknown）を含みます。必ず status バッジで確度を確認してください。また「検討」は実施決定を意味しません。</p>
+          <p class="notice-note">※ 12月会期は会議録未公表等により答弁未確認（質問まで確認・題名のみ確認）を含みます。必ず確認状況バッジで確度を確認してください。また「検討」は実施決定を意味しません。</p>
         </div>
       </details>
 
@@ -123,9 +123,9 @@
               <label for="council-status" class="field-label">確認状況</label>
               <select id="council-status" class="select-input">
                 <option value="">すべて</option>
-                <option value="confirmed">答弁確認済 (confirmed)</option>
-                <option value="provisional">質問まで確認 (provisional)</option>
-                <option value="unknown">題名のみ確認 (unknown)</option>
+                <option value="confirmed">答弁確認済</option>
+                <option value="provisional">質問まで確認</option>
+                <option value="unknown">題名のみ確認</option>
                 <option value="withdrawn">答弁なし（取り下げ等）</option>
               </select>
             </div>
@@ -175,9 +175,9 @@
             <select id="prop-state" class="select-input">
               <option value="">すべて（新規・既発注を分離表示）</option>
               <option value="new_only">新規提案候補のみ（急ぎ・仕込み）</option>
-              <option value="urgent">急ぎ (urgent)</option>
-              <option value="nurture">仕込み (nurture)</option>
-              <option value="ordered_follow">既発注・フォロー (ordered_follow)</option>
+              <option value="urgent">急ぎ</option>
+              <option value="nurture">仕込み</option>
+              <option value="ordered_follow">既発注・フォロー</option>
             </select>
           </div>
           <div class="filter-field filter-actions">
@@ -200,7 +200,7 @@
       </div>
 
       <div class="notice-card">
-        <p class="notice-note">※ 金額はデータ記載値を表示し、税区分・単価/総額区分（priceBasis）を併記しています。単位不明な金額の合算・換算は行いません。検索結果が0件であっても発注が無いことの証明にはなりません。</p>
+        <p class="notice-note">※ 金額はデータ記載値を表示し、税区分・単価/総額区分を併記しています。単位不明な金額の合算・換算は行いません。検索結果が0件であっても発注が無いことの証明にはなりません。</p>
       </div>
 
       <form id="bid-filter-form" class="filter-panel" aria-label="入札検索条件">

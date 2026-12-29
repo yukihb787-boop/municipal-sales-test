@@ -47,19 +47,19 @@
   const COUNCIL_STATUS_META = {
     confirmed: {
       short: "答弁確認済",
-      label: "答弁確認済 (confirmed)",
+      label: "答弁確認済",
       desc: "答弁本文を確認済み",
       cls: "badge-confirmed"
     },
     provisional: {
       short: "質問まで確認",
-      label: "質問まで確認 (provisional)",
+      label: "質問まで確認",
       desc: "質問内容まで確認、答弁未確認",
       cls: "badge-provisional"
     },
     unknown: {
       short: "題名のみ確認",
-      label: "題名のみ確認 (unknown)",
+      label: "題名のみ確認",
       desc: "質問タイトルまで",
       cls: "badge-unknown"
     }
@@ -75,12 +75,12 @@
     VERIFIED: { label: "予算: 確認済", cls: "badge-ok" },
     NEEDS_REVALIDATION: { label: "予算: 要再確認", cls: "badge-warn" },
     UNVERIFIED_CANDIDATE: { label: "予算: 未特定", cls: "badge-warn" },
-    UNKNOWN: { label: "予算: 未確認 (UNKNOWN)", cls: "badge-unknown" }
+    UNKNOWN: { label: "予算: 未確認", cls: "badge-unknown" }
   };
 
   const PROPOSAL_STATE_META = {
-    urgent: { label: "急ぎ (urgent)", cls: "badge-urgent" },
-    nurture: { label: "仕込み (nurture)", cls: "badge-nurture" },
+    urgent: { label: "急ぎ", cls: "badge-urgent" },
+    nurture: { label: "仕込み", cls: "badge-nurture" },
     ordered_follow: { label: "既発注・フォロー（新規提案除外）", cls: "badge-ordered" }
   };
 
@@ -261,6 +261,7 @@
       return "none";
     }
     const path = (parsed.pathname || "/").toLowerCase();
+    const host = (parsed.hostname || "").toLowerCase();
     const full = safe.toLowerCase();
 
     if (path === "" || path === "/" || path === "/index.html" || path === "/index.htm") {
@@ -287,19 +288,29 @@
       return "list";
     }
     if (layer === "council") {
-      if (full.indexOf("g07_shitsumonview.asp") !== -1) {
+      if (
+        path.endsWith("/pg/index.html") ||
+        path === "/hidakacity_parliament/index.html"
+      ) {
+        return "portal";
+      }
+      // Strict whitelist: only URLs that reach actual answer text / speech records.
+      if (
+        (host === "ssp.kaigiroku.net" || host.endsWith(".kaigiroku.net")) &&
+        (path.indexOf("minuteview") !== -1 || path.indexOf("spminuteview") !== -1)
+      ) {
         return "direct";
       }
-      if (path.indexOf("/site/shigikai/") !== -1 || path.indexOf("202612ippan.files/") !== -1) {
-        return "list";
+      if (full.indexOf("voices2/minutes.html") !== -1 || path.indexOf("voiweb.exe") !== -1) {
+        return "direct";
       }
       if (
-        path.endsWith(".pdf") &&
-        /ippann?situmon|situmonn?|shitumon|shitsumon|tsukoku/.test(path)
+        (host === "smart.discussvision.net" || host.endsWith(".discussvision.net")) &&
+        path.indexOf("speech.html") !== -1
       ) {
-        return "list";
+        return "direct";
       }
-      return "direct";
+      return "list";
     }
     return "direct";
   }
@@ -434,6 +445,15 @@
     return text;
   }
 
+  function renderVerificationNoteDisclosure(note, summaryLabel) {
+    const text = note ? String(note).trim() : "";
+    if (!text) return "";
+    return '<details class="disclosure verification-note-disclosure mt-8">' +
+      '<summary>' + escapeHtml(summaryLabel || "データ検証注記") + '</summary>' +
+      '<div class="disclosure-body"><p class="notice-note">' + escapeHtml(text) + '</p></div>' +
+    '</details>';
+  }
+
   function renderPlanSectionMetaAndLinks(sec, label) {
     if (!sec || typeof sec !== "object") {
       return '<div class="plan-links-row mt-8"><span class="badge badge-spec-none">公式URL未登録</span></div>';
@@ -449,7 +469,6 @@
     }
     const metaParts = [];
     if (sec.retrievedAt) metaParts.push("確認日: " + sec.retrievedAt);
-    if (sec.verificationNote) metaParts.push(sec.verificationNote);
 
     let html = "";
     if (metaParts.length) {
@@ -462,6 +481,7 @@
     } else {
       html += '<div class="plan-links-row mt-8"><span class="badge badge-spec-none">公式URL未登録</span></div>';
     }
+    html += renderVerificationNoteDisclosure(sec.verificationNote);
     return html;
   }
 
@@ -1796,12 +1816,12 @@
           '<p class="kv-label">施政方針</p>' +
           '<p class="kv-value"><strong>' + escapeHtml(mp.officialTitle || "未確認") + '</strong></p>' +
           '<p class="item-body-sub">首長: ' + escapeHtml(mp.mayorName || "未確認") + ' / 公表: ' + escapeHtml(mp.publishedDate || "未確認") + (mp.retrievedAt ? ' / 確認日: ' + escapeHtml(mp.retrievedAt) : '') + '</p>' +
-          (mp.verificationNote ? '<p class="item-body-sub mt-8">確認注記: ' + escapeHtml(mp.verificationNote) + '</p>' : "") +
           pillarsHtml +
           '<div class="plan-links-row mt-8">' +
             (mpLinks.length ? mpLinks.join(" ") : '<span class="badge badge-spec-none">公式URL未登録</span>') +
             (!safeHttpUrl(mp.pdfUrl) ? ' <span class="badge badge-neutral">PDFなし</span>' : "") +
           '</div>' +
+          renderVerificationNoteDisclosure(mp.verificationNote) +
         '</div>' +
       '</div>';
     } else {
@@ -3620,7 +3640,7 @@
     } else if (item.status !== "confirmed") {
       bodyHtml +=
         '<div class="notice-card">' +
-          '<p class="notice-note">この記録の status は <strong>' + escapeHtml(item.status) + '</strong>（' + escapeHtml((COUNCIL_STATUS_META[item.status] && COUNCIL_STATUS_META[item.status].desc) || "未確認あり") + '）です。答弁本文や実施決定を断定せず、出典を確認してください。</p>' +
+          '<p class="notice-note">この記録の確認状況は <strong>' + escapeHtml((COUNCIL_STATUS_META[item.status] && COUNCIL_STATUS_META[item.status].short) || "未確認") + '</strong>（' + escapeHtml((COUNCIL_STATUS_META[item.status] && COUNCIL_STATUS_META[item.status].desc) || "未確認あり") + '）です。答弁本文や実施決定を断定せず、出典を確認してください。</p>' +
         '</div>';
     }
 
@@ -3660,25 +3680,25 @@
         '<div class="modal-section">' +
           '<h3 class="modal-section-title">答弁者・姿勢・種別</h3>' +
           '<div class="kv-list">' +
-            '<div class="kv-item"><p class="kv-label">答弁者（answererRole）</p><p class="kv-value">' + escapeHtml(detailItem.answererRole || "未確認") + '</p></div>' +
-            '<div class="kv-item"><p class="kv-label">市の姿勢（stance）</p><p class="kv-value">' + escapeHtml(detailItem.stance || "未確認") + '</p></div>' +
-            '<div class="kv-item"><p class="kv-label">種別（category）</p><p class="kv-value">' + escapeHtml(detailItem.category || "未記載") + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">答弁者</p><p class="kv-value">' + escapeHtml(detailItem.answererRole || "未確認") + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">市の姿勢</p><p class="kv-value">' + escapeHtml(detailItem.stance || "未確認") + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">種別</p><p class="kv-value">' + escapeHtml(detailItem.category || "未記載") + '</p></div>' +
           '</div>' +
         '</div>' +
         '<div class="modal-section">' +
-          '<h3 class="modal-section-title">確認済み事実（facts）</h3>' +
+          '<h3 class="modal-section-title">確認済み事実</h3>' +
           factsHtml +
         '</div>' +
         '<div class="modal-section">' +
-          '<h3 class="modal-section-title">未確認事項（unknowns）</h3>' +
+          '<h3 class="modal-section-title">未確認事項</h3>' +
           unknownsHtml +
         '</div>' +
         '<div class="modal-section">' +
           '<h3 class="modal-section-title">公式出典</h3>' +
           '<div class="kv-list">' +
-            '<div class="kv-item"><p class="kv-label">出典名（sourceTitle）</p><p class="kv-value">' + escapeHtml(detailItem.sourceTitle || "未記載") + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">出典名</p><p class="kv-value">' + escapeHtml(detailItem.sourceTitle || "未記載") + '</p></div>' +
             '<div class="kv-item"><p class="kv-label">出典URL</p><p class="kv-value">' + renderExternalLink(detailItem.officialUrl, detailItem.sourceTitle || detailItem.officialUrl, "", "council") + '</p></div>' +
-            '<div class="kv-item"><p class="kv-label">取得日時（retrievedAt）</p><p class="kv-value">' + escapeHtml(detailItem.retrievedAt || "未記載") + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">取得日時</p><p class="kv-value">' + escapeHtml(detailItem.retrievedAt || "未記載") + '</p></div>' +
           '</div>' +
         '</div>';
     }
@@ -3770,10 +3790,10 @@
           let metaText = "";
           if (isMayorPolicy) {
             titleText = sec.officialTitle || kLabel;
-            metaText = (sec.publishedDate || "") + (sec.verificationNote ? (sec.publishedDate ? " ／ " : "") + sec.verificationNote : "");
+            metaText = sec.publishedDate || "";
           } else if (found.key === "masterPlanPeriods") {
             titleText = "目標年次: " + (sec.targetYear || "未確認") + " / 改定作業: " + (sec.revisionWorkPeriod || "未確認");
-            metaText = sec.verificationNote || "";
+            metaText = "";
           } else {
             titleText = sec.title || kLabel;
             metaText = sec.summary || "";
@@ -3816,6 +3836,7 @@
                 ? linkList.join(" ")
                 : '<span class="muted-text">公式URL未登録</span>') +
             '</div>' +
+            renderVerificationNoteDisclosure(sec.verificationNote) +
           '</div>';
         }).join("") +
       '</div>';
@@ -4005,19 +4026,20 @@
     const unknowns = Array.isArray(p.unknowns) ? p.unknowns : [];
     bodyHtml +=
       '<div class="modal-section" id="modal-why-now-section" data-proposal-section="why-now">' +
-        '<h3 class="modal-section-title">なぜ今か（whyNow・政策根拠）</h3>' +
+        '<h3 class="modal-section-title">なぜ今か・政策根拠</h3>' +
         '<div class="kv-list">' +
           '<div class="kv-item"><p class="kv-label">計画・DX</p><p class="kv-value">' + escapeHtml(p.whyNow && p.whyNow.planDx || "未記載") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">予算・入札</p><p class="kv-value">' + escapeHtml(p.whyNow && p.whyNow.budgetBid || "未記載") + '</p></div>' +
-          '<div class="kv-item"><p class="kv-label">方針要約（policyBasis）</p><p class="kv-value">' + escapeHtml(p.policyBasis && p.policyBasis.policySummary || "未記載") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">方針要約</p><p class="kv-value">' + escapeHtml(p.policyBasis && p.policyBasis.policySummary || "未記載") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">仮説との接続根拠</p><p class="kv-value">' + escapeHtml(p.policyBasis && p.policyBasis.connectionNote || "未記載") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">代表公式出典</p><p class="kv-value">' + renderExternalLink(p.officialUrl, p.officialUrl, "", "proposals") + '</p></div>' +
-          '<div class="kv-item"><p class="kv-label">未確認事項（unknowns）</p>' +
+          '<div class="kv-item"><p class="kv-label">未確認事項</p>' +
             (unknowns.length
               ? '<ul class="bullet-list">' + unknowns.map(function (u) { return '<li>' + escapeHtml(u) + '</li>'; }).join("") + '</ul>'
               : '<p class="muted-text">記載なし</p>') +
           '</div>' +
         '</div>' +
+        renderVerificationNoteDisclosure(p.internalNote, "データ検証注記（内部メモ）") +
       '</div>';
 
     // ④ 根拠と原典（カテゴリ別折りたたみ・初期閉）
@@ -4257,11 +4279,14 @@
     const qualityWarnHtml = (b.deletionRecommended || b.dataQualityFlag)
       ? '<div class="alert-box alert-error">' +
           '<p class="alert-title">実在未確認・要判断フラグ付きレコード</p>' +
-          '<p class="notice-note">' + escapeHtml(b.verificationNote || b.deletionReason || "公式再調査で実在未確認または類似別案件のみ確認されたレコードです。営業仮説の根拠には紐付けていません。") + '</p>' +
+          '<p class="notice-note">公式再調査で実在未確認または類似別案件のみ確認されたレコードです。営業仮説の根拠には紐付けていません。</p>' +
+          renderVerificationNoteDisclosure(b.verificationNote || b.deletionReason, "データ検証注記") +
         '</div>'
-      : (b.verificationNote
-        ? '<div class="notice-card"><p class="notice-note"><strong>照合注記:</strong> ' + escapeHtml(b.verificationNote) + '</p></div>'
-        : "");
+      : "";
+
+    const verificationNoteHtml = !(b.deletionRecommended || b.dataQualityFlag)
+      ? renderVerificationNoteDisclosure(b.verificationNote)
+      : "";
 
     const relatedProps = (b.controlNo && state.backlinks.bidToProposals.get(b.controlNo)) || [];
 
@@ -4276,12 +4301,12 @@
       '<div class="modal-section">' +
         '<h3 class="modal-section-title">入札結果詳細</h3>' +
         '<div class="kv-list">' +
-          '<div class="kv-item"><p class="kv-label">管理番号 / RecordKey</p><p class="kv-value">' + escapeHtml(b.controlNo || "未記載") + ' / ' + escapeHtml(b.recordKey || "") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">管理番号 / 識別キー</p><p class="kv-value">' + escapeHtml(b.controlNo || "未記載") + ' / ' + escapeHtml(b.recordKey || "") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">発注部署</p><p class="kv-value">' + escapeHtml(b.office || "未確認") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">落札者</p><p class="kv-value"><strong>' + escapeHtml(b.winner || "未確認") + '</strong></p></div>' +
           '<div class="kv-item"><p class="kv-label">法人番号</p><p class="kv-value">' + escapeHtml(b.winnerCorpNo || "未記載") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">金額（記載値・換算なし）</p><p class="kv-value"><strong>' + escapeHtml(formatBidAmount(b.amount)) + '</strong></p></div>' +
-          '<div class="kv-item"><p class="kv-label">税・価格区分（priceBasis）</p><p class="kv-value">' + escapeHtml(b.priceBasis || "未確認") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">税・価格区分</p><p class="kv-value">' + escapeHtml(b.priceBasis || "未確認") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">契約状況</p><p class="kv-value">' + escapeHtml(formatContractStatus(b.contractStatus)) + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">出典URL</p><p class="kv-value">' + renderExternalLink(b.officialUrl, b.officialUrl, "", "bids") + '</p>' + portalGuideHtml + '</div>' +
         '</div>' +
@@ -4290,7 +4315,8 @@
         '<h3 class="modal-section-title">応札参加者（' + escapeHtml(String(participants.length)) + '者）</h3>' +
         partHtml +
       '</div>' +
-      renderRelatedProposalsSectionHtml(relatedProps);
+      renderRelatedProposalsSectionHtml(relatedProps) +
+      verificationNoteHtml;
 
     openModal(getCityName(b.cityId) + " / 入札詳細", b.title || "入札詳細", bodyHtml, "", {
       pushHistory: shouldPushHistory

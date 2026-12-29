@@ -1897,6 +1897,18 @@ textarea {
   font-size: 0.9rem;
 }
 
+.verification-note-disclosure {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+  padding: 2px 10px;
+}
+
+.verification-note-disclosure summary {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
 .modal-section-head-row {
   display: flex;
   align-items: center;

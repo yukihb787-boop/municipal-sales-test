@@ -8,46 +8,53 @@ missing collection can never look like a confirmed zero:
   pending_publication answers not yet published (latest session)
   fetch_error / not_attempted / confirmed_zero  (set by patrol runs)
 
-Known gaps that the data alone cannot express are recorded in KNOWN_GAPS
-with their recheck trigger.
+Known gaps that the data alone cannot express are recorded in
+config/known-gaps.json with their recheck trigger.
 """
 import collections
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-
-KNOWN_GAPS = [
-    {
-        "cityId": "sayama", "sessionKey": "2026-09", "items": 8,
-        "state": "pending_publication",
-        "reason": "会議録システム（VOICES/Web）に2026年9月分が未掲載（2026-12-27確認）",
-        "recheck": "掲載後に答弁本文を確認する",
-    },
-    {
-        "cityId": "*", "sessionKey": "2026-12", "items": None,
-        "state": "pending_publication",
-        "reason": "2026年12月定例会は答弁未公表・未到達が大半",
-        "recheck": "会議録公表後に自治体ごとに確定させる",
-    },
-    {
-        "cityId": "tokorozawa", "sessionKey": None, "items": 2,
-        "state": "complete",
-        "reason": "質問取り止め2件は答弁なしとして確定済み。追跡不要",
-        "recheck": None,
-    },
-    {
-        "cityId": "ageo", "sessionKey": None, "items": 2,
-        "state": "complete",
-        "reason": "質問取り消し・取り下げ2件は答弁なしとして確定済み。追跡不要",
-        "recheck": None,
-    },
+KNOWN_GAPS_PATH = ROOT / "config" / "known-gaps.json"
+STATES = [
+    "complete",
+    "partial",
+    "pending_publication",
+    "fetch_error",
+    "not_attempted",
+    "confirmed_zero",
 ]
+
+
+def load_known_gaps(root=ROOT):
+    path = pathlib.Path(root) / "config" / "known-gaps.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def find_known_gap_state(known_gaps, city_id, session_key):
+    valid_states = set(STATES)
+    exact = next(
+        (g for g in known_gaps
+         if g.get("cityId") == city_id and g.get("sessionKey") == session_key),
+        None,
+    )
+    if exact and exact.get("state") in valid_states:
+        return exact["state"]
+    wildcard = next(
+        (g for g in known_gaps
+         if g.get("cityId") == "*" and g.get("sessionKey") == session_key),
+        None,
+    )
+    if wildcard and wildcard.get("state") in valid_states:
+        return wildcard["state"]
+    return None
 
 
 def main():
     index = json.loads(
         (ROOT / "data" / "council" / "index.json").read_text(encoding="utf-8"))
+    known_gaps = load_known_gaps(ROOT)
     items = index["items"]
     sessions = sorted(index["counts"]["bySessionKey"])
     latest = sessions[-1]
@@ -60,10 +67,13 @@ def main():
             by_status = dict(collections.Counter(i["status"] for i in sub))
             closed = sum(1 for i in sub if i.get("closed"))
             unconfirmed = (len(sub) - by_status.get("confirmed", 0) - closed)
+            gap_state = find_known_gap_state(known_gaps, city["cityId"], session)
             if not sub:
                 state = "not_attempted"
             elif unconfirmed == 0:
                 state = "complete"
+            elif gap_state:
+                state = gap_state
             elif session == latest:
                 state = "pending_publication"
             else:
@@ -82,15 +92,14 @@ def main():
     ledger = {
         "updatedAt": index["updatedAt"],
         "layer": "council",
-        "states": ["complete", "partial", "pending_publication",
-                   "fetch_error", "not_attempted", "confirmed_zero"],
+        "states": STATES,
         "cells": cells,
-        "knownGaps": KNOWN_GAPS,
+        "knownGaps": known_gaps,
         "totals": index["counts"],
     }
     out = ROOT / "state" / "collection-ledger.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(ledger, ensure_ascii=False, indent=1),
+    out.write_text(json.dumps(ledger, ensure_ascii=False, indent=1) + "\n",
                    encoding="utf-8")
     summary = collections.Counter(c["state"] for c in cells)
     print("ledger cells", len(cells), dict(summary))

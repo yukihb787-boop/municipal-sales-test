@@ -636,7 +636,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.notEqual(versionMatch[1], "v3-5", "sw.js VERSION must be bumped from v3-5");
+  assert.equal(versionMatch[1], "v3-8", "sw.js VERSION must be bumped to v3-8");
 
   const listeners = new Map();
   const cacheStore = new Map();
@@ -1095,6 +1095,112 @@ async function runUiTests() {
     assert.deepEqual(Object.keys(afterUndoOverwrite), [propId], "Snapshot Undo must restore pre-overwrite notes");
 
     console.log("PASS [C-5]: Invalid/empty JSON rejected, Confirm UI (N->M, merge/overwrite), 1-gen snapshot & 30s Undo");
+
+    // -----------------------------------------------------------------------
+    // Now-roadmap checks: internal notes folded, Japanese headings, council badge specificity
+    // -----------------------------------------------------------------------
+    // 1. City detail plan/mayorPolicy verificationNote folded & initially closed
+    doc.querySelector('[data-tab="home"]').click();
+    await app.flushMicrotasks();
+    doc.querySelector('[data-open-city="kasukabe"]').click();
+    await app.flushMicrotasks();
+    const cityPlanNoteDisclosures = doc.querySelectorAll("#city-plan-budget-accordion details.verification-note-disclosure");
+    assert.ok(cityPlanNoteDisclosures.length > 0, "City detail plan/policy verificationNote must be folded in details.verification-note-disclosure");
+    for (const d of cityPlanNoteDisclosures) {
+      assert.equal(d.open, false, "City detail verification note disclosures must be initially closed");
+    }
+
+    // 2. Proposal modal: Japanese headings + internalNote folded & initially closed
+    doc.querySelector('[data-open-proposal="kasukabe_2027_infra"]').click();
+    await app.flushMicrotasks();
+    const propModalText = doc.getElementById("modal-body").textContent;
+    assert.ok(!propModalText.includes("whyNow"), "Proposal modal must not show English label whyNow");
+    assert.ok(!propModalText.includes("policyBasis"), "Proposal modal must not show English label policyBasis");
+    assert.ok(!propModalText.includes("unknowns"), "Proposal modal must not show English label unknowns");
+    const propInternalNotes = doc.querySelectorAll("#modal-why-now-section details.verification-note-disclosure");
+    assert.equal(propInternalNotes.length, 1, "kasukabe_2027_infra modal must render internalNote inside folded disclosure");
+    assert.equal(propInternalNotes[0].open, false, "internalNote disclosure must be initially closed");
+    assert.ok(propInternalNotes[0].textContent.includes("旧記載380112"), "internalNote disclosure should hold the moved note text");
+    // Close modal cleanly via popstate
+    app.win.history.back();
+    await app.flushMicrotasks();
+
+    // 3. Bid modal: Japanese headings + verificationNote folded & initially closed
+    doc.querySelector('[data-tab="bids"]').click();
+    await app.flushMicrotasks();
+    const bidBtnWithNote = doc.querySelector('#bids-list [data-open-bid]');
+    assert.ok(bidBtnWithNote, "Should find bid detail button");
+    bidBtnWithNote.click();
+    await app.flushMicrotasks();
+    const bidModalText = doc.getElementById("modal-body").textContent;
+    assert.ok(!bidModalText.includes("RecordKey"), "Bid modal must not show English label RecordKey");
+    assert.ok(!bidModalText.includes("priceBasis"), "Bid modal must not show English label priceBasis");
+    const bidNoteDisclosures = doc.querySelectorAll("#modal-body details.verification-note-disclosure");
+    for (const d of bidNoteDisclosures) {
+      assert.equal(d.open, false, "Bid modal verification note disclosures must be initially closed");
+    }
+    app.win.history.back();
+    await app.flushMicrotasks();
+
+    // 4. Council detail modal: Japanese headings + strict '直リンク' badge whitelist
+    const ageoData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/ageo.json"), "utf8"));
+    const ageoMinute = ageoData.items.find((i) => i.officialUrl.includes("ssp.kaigiroku.net") && i.officialUrl.includes("SpMinuteView.html"));
+    const sayamaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/sayama.json"), "utf8"));
+    const sayamaView = sayamaData.items.find((i) => i.officialUrl.includes("g07_ShitsumonView.asp"));
+    const irumaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/iruma.json"), "utf8"));
+    const irumaPdf = irumaData.items.find((i) => i.officialUrl.includes("gikai214.pdf"));
+    const hannoData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/hanno.json"), "utf8"));
+    const hannoPdf = hannoData.items.find((i) => i.officialUrl.includes("0812situmon.pdf"));
+    const hidakaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/hidaka.json"), "utf8"));
+    const hidaka12 = hidakaData.items.find((i) => i.sessionKey === "2026-12");
+
+    async function checkCouncilModalBadge(cityId, itemId, expectedCls, expectedLabel) {
+      doc.querySelector('[data-tab="council"]').click();
+      await app.flushMicrotasks();
+      const citySel = doc.getElementById("council-city");
+      citySel.value = cityId;
+      citySel.dispatchEvent({ type: "change", bubbles: true });
+      await app.flushMicrotasks();
+      // Reset query/presets if needed via selecting direct card button if visible, else fetch through proposal/city?
+      const qEl = doc.getElementById("council-q");
+      qEl.value = "";
+      doc.getElementById("council-session").value = "";
+      doc.getElementById("council-status").value = "";
+      doc.getElementById("council-field").value = "";
+      doc.getElementById("council-progress").value = "";
+      doc.getElementById("council-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+      await app.flushMicrotasks();
+      let btn = doc.querySelector(`[data-open-council="${itemId}"]`);
+      let tries = 0;
+      while (!btn && tries < 6) {
+        const more = doc.getElementById("btn-council-more");
+        if (!more || doc.getElementById("council-more-wrap").classList.contains("hidden")) break;
+        more.click();
+        await app.flushMicrotasks();
+        btn = doc.querySelector(`[data-open-council="${itemId}"]`);
+        tries += 1;
+      }
+      assert.ok(btn, `Should find council card button for ${itemId}`);
+      btn.click();
+      await app.flushMicrotasks(12);
+      const modalText = doc.getElementById("modal-body").textContent;
+      for (const eng of ["answererRole", "stance", "sourceTitle", "retrievedAt", "unknowns"]) {
+        assert.ok(!modalText.includes(eng), `Council modal (${itemId}) must not show English label ${eng}`);
+      }
+      const badge = doc.querySelector(`#modal-body .source-link-wrap .badge`);
+      assert.ok(badge, `Council modal (${itemId}) must render specificity badge`);
+      assert.equal(badge.classList.contains(expectedCls), true, `Expected ${expectedCls} for ${itemId}, got ${badge.className}`);
+      assert.equal(badge.textContent, expectedLabel, `Expected badge label ${expectedLabel} for ${itemId}, got ${badge.textContent}`);
+      app.win.history.back();
+      await app.flushMicrotasks();
+    }
+
+    await checkCouncilModalBadge("ageo", ageoMinute.id, "badge-spec-direct", "直リンク");
+    await checkCouncilModalBadge("sayama", sayamaView.id, "badge-spec-list", "一覧");
+    await checkCouncilModalBadge("iruma", irumaPdf.id, "badge-spec-list", "一覧");
+    await checkCouncilModalBadge("hanno", hannoPdf.id, "badge-spec-list", "一覧");
+    await checkCouncilModalBadge("hidaka", hidaka12.id, "badge-spec-list", "一覧");
+    console.log("PASS [Now-roadmap]: Folded verification/internal notes, Japanese headings, strict council '直リンク' badge");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved
