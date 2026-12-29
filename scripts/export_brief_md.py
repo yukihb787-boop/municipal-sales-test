@@ -38,6 +38,7 @@ from app_meta import (  # noqa: E402
     classify_url_specificity as _meta_classify_url_specificity,
 )
 from atomic_io import atomic_write_text  # noqa: E402
+from council_loader import merge_council_maps  # noqa: E402
 
 MD_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 ISO_DATE_PREFIX_RE = re.compile(r"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$")
@@ -751,12 +752,10 @@ def render_brief_markdown(data, city_id=None, generated_at=None):
     budget_by_city = {b["cityId"]: b for b in budgets_items if isinstance(b, dict) and b.get("cityId")}
     bid_by_cno = {b["controlNo"]: b for b in bids_all if isinstance(b, dict) and b.get("controlNo")}
     council_idx_by_id = {c["id"]: c for c in council_all if isinstance(c, dict) and c.get("id")}
-    council_detail_by_id = {}
-    for cid, payload in council_details_map.items():
-        if isinstance(payload, dict):
-            for it in (payload.get("items") or []):
-                if isinstance(it, dict) and it.get("id"):
-                    council_detail_by_id[it["id"]] = it
+    council_detail_by_id = merge_council_maps(
+        data.get("councilIndex"),
+        council_details_map,
+    )
 
     target_proposals = [p for p in proposals_all if p.get("cityId") in target_ids]
     target_bids = [b for b in bids_all if b.get("cityId") in target_ids and not _is_bid_flagged(b)]

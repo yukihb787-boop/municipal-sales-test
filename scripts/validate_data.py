@@ -54,6 +54,12 @@ from build_council_data import (  # noqa: E402
     STATUSES,
 )
 from check_pwa_cache import check_pwa_consistency  # noqa: E402
+from council_loader import (  # noqa: E402
+    COUNCIL_DETAIL_SCHEMA_VERSION,
+    DETAIL_FIELDS,
+    is_delta_city_payload,
+    merge_council_item,
+)
 from sync_source_snapshots import (  # noqa: E402
     DEFAULT_SNAPSHOTS_REL,
     SNAPSHOT_LAYERS,
@@ -979,6 +985,20 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         closed = item.get("closed")
         if closed not in (None, "withdrawn"):
             errors.append(f"index {iid}: invalid closed value {closed!r}")
+        pfields = item.get("pascoFields")
+        if pfields is not None:
+            if not isinstance(pfields, list):
+                errors.append(f"index {iid}: pascoFields must be a list")
+            else:
+                for pf in pfields:
+                    if pf not in VALID_PASCO_FIELDS:
+                        errors.append(f"index {iid}: invalid pascoField {pf!r}")
+        if closed == "withdrawn":
+            if item.get("progress") != "未確認" or pbucket != "未確認":
+                errors.append(
+                    f"index {iid}: withdrawn item must have progress='未確認' and progressBucket='未確認' "
+                    f"(got progress={item.get('progress')!r}, progressBucket={pbucket!r})"
+                )
     if dup_index_ids:
         errors.append(f"duplicate council ids in index: {sorted(dup_index_ids)}")
 
@@ -1009,68 +1029,87 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             f"manifest.layers.council.bySessionKey ({mc.get('bySessionKey')!r}) != actual ({actual_by_session!r})"
         )
 
+    council_by_id = {it["id"]: it for it in items if isinstance(it.get("id"), str)}
     detail_total = 0
     council_detail_by_id = {}
     dup_detail_ids = set()
+    legacy_detail_ids = set()
     for city in index["cities"]:
         city_id = city["cityId"]
         payload = load(root / "data" / "council" / f"{city_id}.json")
         if payload.get("cityId") != city_id:
             errors.append(f"council/{city_id}: payload cityId ({payload.get('cityId')!r}) != {city_id!r}")
+        is_delta = is_delta_city_payload(payload)
+        if root.resolve() == ROOT.resolve() and not is_delta:
+            errors.append(
+                f"council/{city_id}: expected delta format (format='delta', schemaVersion={COUNCIL_DETAIL_SCHEMA_VERSION})"
+            )
+        if is_delta and payload.get("schemaVersion") != COUNCIL_DETAIL_SCHEMA_VERSION:
+            errors.append(
+                f"council/{city_id}: schemaVersion ({payload.get('schemaVersion')!r}) != {COUNCIL_DETAIL_SCHEMA_VERSION}"
+            )
         p_items = payload.get("items") or []
         detail_total += len(p_items)
-        p_counts = payload.get("counts")
-        if isinstance(p_counts, dict):
-            if p_counts.get("total") != len(p_items):
-                errors.append(f"council/{city_id}: counts.total ({p_counts.get('total')!r}) != actual ({len(p_items)})")
-            c_by_status = dict(collections.Counter(i.get("status") for i in p_items))
-            c_by_session = dict(sorted(collections.Counter(i.get("sessionKey") for i in p_items).items()))
-            if p_counts.get("byStatus") != c_by_status:
-                errors.append(
-                    f"council/{city_id}: counts.byStatus ({p_counts.get('byStatus')!r}) != actual ({c_by_status!r})"
-                )
-            if p_counts.get("bySessionKey") != c_by_session:
-                errors.append(
-                    f"council/{city_id}: counts.bySessionKey ({p_counts.get('bySessionKey')!r}) != actual ({c_by_session!r})"
-                )
-        for item in p_items:
-            iid = item.get("id")
+        merged_city_items = []
+        for raw_item in p_items:
+            iid = raw_item.get("id")
             if not isinstance(iid, str) or not iid.strip():
                 errors.append(f"council/{city_id}: missing or invalid id {iid!r}")
-            elif iid in council_detail_by_id:
+                continue
+            idx_it = council_by_id.get(iid)
+            if is_delta:
+                extra = set(raw_item) - set(DETAIL_FIELDS)
+                if extra:
+                    errors.append(f"{city_id} {iid}: leaked or duplicated fields {extra}")
+                if idx_it is not None and idx_it.get("cityId") != city_id:
+                    errors.append(
+                        f"council/{city_id} {iid}: index cityId ({idx_it.get('cityId')!r}) != {city_id!r}"
+                    )
+                item = merge_council_item(idx_it, raw_item)
+            else:
+                legacy_detail_ids.add(iid)
+                extra = set(raw_item) - set(PUBLIC_FIELDS)
+                if extra:
+                    errors.append(f"{city_id} {iid}: leaked fields {extra}")
+                item = raw_item
+                if item.get("cityId") != city_id:
+                    errors.append(f"council/{city_id} {iid}: item cityId ({item.get('cityId')!r}) != {city_id!r}")
+                if item.get("status") not in STATUSES:
+                    errors.append(f"council/{city_id} {iid}: bad status {item.get('status')!r}")
+                sk = item.get("sessionKey")
+                if not isinstance(sk, str) or not SESSION_KEY_RE.match(sk):
+                    errors.append(f"council/{city_id} {iid}: invalid sessionKey {sk!r}")
+                pbucket = item.get("progressBucket")
+                if pbucket not in VALID_PROGRESS_BUCKETS:
+                    errors.append(f"council/{city_id} {iid}: invalid progressBucket {pbucket!r}")
+                closed = item.get("closed")
+                if closed not in (None, "withdrawn"):
+                    errors.append(f"council/{city_id} {iid}: invalid closed value {closed!r}")
+                pfields = item.get("pascoFields")
+                if pfields is not None:
+                    if not isinstance(pfields, list):
+                        errors.append(f"council/{city_id} {iid}: pascoFields must be a list")
+                    else:
+                        for pf in pfields:
+                            if pf not in VALID_PASCO_FIELDS:
+                                errors.append(f"council/{city_id} {iid}: invalid pascoField {pf!r}")
+                if closed == "withdrawn":
+                    if item.get("progress") != "未確認" or pbucket != "未確認":
+                        errors.append(
+                            f"council/{city_id} {iid}: withdrawn item must have progress='未確認' and progressBucket='未確認' "
+                            f"(got progress={item.get('progress')!r}, progressBucket={pbucket!r})"
+                        )
+            if iid in council_detail_by_id:
                 dup_detail_ids.add(iid)
             else:
                 council_detail_by_id[iid] = item
-            if item.get("cityId") != city_id:
-                errors.append(f"council/{city_id} {iid}: item cityId ({item.get('cityId')!r}) != {city_id!r}")
-            extra = set(item) - set(PUBLIC_FIELDS)
-            if extra:
-                errors.append(f"{city_id} {iid}: leaked fields {extra}")
-            if item.get("status") not in STATUSES:
-                errors.append(f"council/{city_id} {iid}: bad status {item.get('status')!r}")
-            sk = item.get("sessionKey")
-            if not isinstance(sk, str) or not SESSION_KEY_RE.match(sk):
-                errors.append(f"council/{city_id} {iid}: invalid sessionKey {sk!r}")
-            pbucket = item.get("progressBucket")
-            if pbucket not in VALID_PROGRESS_BUCKETS:
-                errors.append(f"council/{city_id} {iid}: invalid progressBucket {pbucket!r}")
-            closed = item.get("closed")
-            if closed not in (None, "withdrawn"):
-                errors.append(f"council/{city_id} {iid}: invalid closed value {closed!r}")
-            pfields = item.get("pascoFields")
-            if pfields is not None:
-                if not isinstance(pfields, list):
-                    errors.append(f"council/{city_id} {iid}: pascoFields must be a list")
-                else:
-                    for pf in pfields:
-                        if pf not in VALID_PASCO_FIELDS:
-                            errors.append(f"council/{city_id} {iid}: invalid pascoField {pf!r}")
-            url = item.get("officialUrl")
+                merged_city_items.append(item)
+            url = raw_item.get("officialUrl")
             if not url:
                 errors.append(f"{city_id} {iid}: no officialUrl")
             elif not is_valid_http_url(url):
                 errors.append(f"council/{city_id} {iid}: invalid officialUrl {url!r}")
-            sources = item.get("sources")
+            sources = raw_item.get("sources")
             _check_sources_urls(sources, f"council/{city_id} {iid}", errors)
             if isinstance(sources, list):
                 for s_idx, src in enumerate(sources):
@@ -1079,25 +1118,32 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                             errors.append(
                                 f"council/{city_id} {iid}.sources[{s_idx}]: invalid kind {src.get('kind')!r}"
                             )
-            if closed == "withdrawn":
-                if item.get("progress") != "未確認" or pbucket != "未確認":
-                    errors.append(
-                        f"council/{city_id} {iid}: withdrawn item must have progress='未確認' and progressBucket='未確認' "
-                        f"(got progress={item.get('progress')!r}, progressBucket={pbucket!r})"
-                    )
+        p_counts = payload.get("counts")
+        if isinstance(p_counts, dict):
+            if p_counts.get("total") != len(p_items):
+                errors.append(f"council/{city_id}: counts.total ({p_counts.get('total')!r}) != actual ({len(p_items)})")
+            c_by_status = dict(collections.Counter(i.get("status") for i in merged_city_items))
+            c_by_session = dict(sorted(collections.Counter(i.get("sessionKey") for i in merged_city_items).items()))
+            if p_counts.get("byStatus") != c_by_status:
+                errors.append(
+                    f"council/{city_id}: counts.byStatus ({p_counts.get('byStatus')!r}) != actual ({c_by_status!r})"
+                )
+            if p_counts.get("bySessionKey") != c_by_session:
+                errors.append(
+                    f"council/{city_id}: counts.bySessionKey ({p_counts.get('bySessionKey')!r}) != actual ({c_by_session!r})"
+                )
     if dup_detail_ids:
         errors.append(f"duplicate council ids in details: {sorted(dup_detail_ids)}")
     if detail_total != len(items):
         errors.append(f"council detail total {detail_total} != index {len(items)}")
 
-    council_by_id = {it["id"]: it for it in items if isinstance(it.get("id"), str)}
     only_in_index = sorted(set(council_by_id) - set(council_detail_by_id))
     only_in_detail = sorted(set(council_detail_by_id) - set(council_by_id))
     if only_in_index:
         errors.append(f"council index/detail mismatch: only in index {only_in_index[:10]}")
     if only_in_detail:
         errors.append(f"council index/detail mismatch: only in detail {only_in_detail[:10]}")
-    for iid in sorted(set(council_by_id) & set(council_detail_by_id)):
+    for iid in sorted(set(council_by_id) & legacy_detail_ids):
         idx_it = council_by_id[iid]
         det_it = council_detail_by_id[iid]
         for fk in INDEX_FIELDS:
@@ -1826,7 +1872,7 @@ def write_baseline(summary, out_path, reason):
         },
     }
     out_path = pathlib.Path(out_path)
-    atomic_write_json(out_path, payload, indent=2)
+    atomic_write_json(out_path, payload, indent=1)
 
 
 def parse_args(argv):

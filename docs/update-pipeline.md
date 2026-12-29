@@ -74,7 +74,7 @@
 
 ## 運用ドキュメント・検証ツール（2026-12-29追加）
 
-- **議会データ正本一本化・部分更新**: `data/council/<cityId>.json` を公開正本とし、`scripts/patch_council_session.py` で自治体×会期単位に差分マージする（手修正を消さない）。`scripts/build_council_data.py` は互換・一括変換用。
+- **議会データ正本一本化・delta形式・部分更新**: `data/council/index.json`（13項目）＋ `data/council/<cityId>.json`（delta形式 `schemaVersion: 2`, `format: "delta"`, 10項目）を公開正本とし、共通ローダー `scripts/council_loader.py`（フロントエンドは `assets/app.js` 読込時マージ）で22項目を完全復元する。`scripts/patch_council_session.py` で自治体×会期単位に差分マージする（手修正を消さない）。`scripts/build_council_data.py` は互換・一括変換用。
 - **原子的書き込み・ステージング**: `scripts/atomic_io.py`（`atomic_write_text` / `atomic_write_json` / `FileLock` / `StagingBatch`）により、全更新スクリプトがステージング検証→一時ファイル→`fsync`→`os.replace` で反映する。
 - **manifest統一同期 & PWAキャッシュ世代整合**: `scripts/sync_manifest.py` が全5レイヤーから `data/manifest.json`（`generatedAt = max()`）を決定論的に同期し、`scripts/check_pwa_cache.py` が `sw.js` `VERSION`・`manifest.version`・データ世代・シェル変更時の `VERSION` 更新漏れを検査する。
 - **ベースライン比較**: `state/validation-baseline.json` に前回検証済み件数（各レイヤー・`confirmed`・市別）を保持し、`scripts/validate_data.py` が減少をエラーとして検出する。意図的な減少は人の承認後に `python3 scripts/validate_data.py --update-baseline --reason "<理由>"` で更新する。

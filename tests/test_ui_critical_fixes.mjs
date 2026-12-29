@@ -720,7 +720,7 @@ async function runServiceWorkerTests() {
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
   assert.match(versionMatch[1], /^v\d+-\d+$/, `sw.js VERSION must match v<major>-<minor>, got ${versionMatch[1]}`);
-  assert.equal(versionMatch[1], "v3-23", `sw.js VERSION must be bumped to v3-23, got ${versionMatch[1]}`);
+  assert.equal(versionMatch[1], "v3-24", `sw.js VERSION must be bumped to v3-24, got ${versionMatch[1]}`);
   const shellMatch = /const\s+SHELL\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   const dataMatch = /const\s+DATA\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   assert.ok(shellMatch && dataMatch, "sw.js must define SHELL and DATA");
@@ -881,7 +881,7 @@ async function runServiceWorkerTests() {
   assert.ok(await fakeCaches.match(ledgerUrl), "collection-ledger.json 200 JSON must be runtime-cached");
 
   // 4d. Navigation fallback: './' serves cached './index.html' offline
-  const idxBucket = await fakeCaches.open("v3-23");
+  const idxBucket = await fakeCaches.open("v3-24");
   await idxBucket.put("./index.html", new Response("<!doctype html><title>cached</title>", {
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" }
@@ -1416,7 +1416,7 @@ async function runUiTests() {
     app.win.history.back();
     await app.flushMicrotasks();
 
-    // 4. Council detail modal: Japanese headings + strict '直リンク' badge whitelist
+    // 4. Council detail modal: Japanese headings + strict '直リンク' badge whitelist + delta merge
     const ageoData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/ageo.json"), "utf8"));
     const ageoMinute = ageoData.items.find((i) => i.officialUrl.includes("ssp.kaigiroku.net") && i.officialUrl.includes("SpMinuteView.html"));
     const sayamaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/sayama.json"), "utf8"));
@@ -1426,7 +1426,19 @@ async function runUiTests() {
     const hannoData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/hanno.json"), "utf8"));
     const hannoPdf = hannoData.items.find((i) => i.officialUrl.includes("0812situmon.pdf"));
     const hidakaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/hidaka.json"), "utf8"));
-    const hidaka12 = hidakaData.items.find((i) => i.sessionKey === "2026-12");
+    const hidaka12 = councilIndexJson.items.find((i) => i.cityId === "hidaka" && i.sessionKey === "2026-12");
+    assert.ok(hidaka12, "Expected hidaka 2026-12 record in council/index.json");
+
+    // Verify committed per-city council JSONs use delta format without duplicated index fields
+    for (const cData of [ageoData, sayamaData, irumaData, hannoData, hidakaData]) {
+      assert.equal(cData.schemaVersion, 2, `${cData.cityId} council detail must be schemaVersion 2`);
+      assert.equal(cData.format, "delta", `${cData.cityId} council detail must be format 'delta'`);
+      for (const it of cData.items) {
+        for (const dupKey of ["cityId", "meetingDate", "session", "sessionKey", "theme", "questionSummary", "answerSummary", "progress", "progressBucket", "pascoFields", "status", "closed"]) {
+          assert.equal(Object.prototype.hasOwnProperty.call(it, dupKey), false, `${cData.cityId}/${it.id} must not duplicate ${dupKey}`);
+        }
+      }
+    }
 
     async function checkCouncilModalBadge(cityId, itemId, expectedCls, expectedLabel) {
       doc.querySelector('[data-tab="council"]').click();
@@ -1465,6 +1477,15 @@ async function runUiTests() {
       assert.ok(badge, `Council modal (${itemId}) must render specificity badge`);
       assert.equal(badge.classList.contains(expectedCls), true, `Expected ${expectedCls} for ${itemId}, got ${badge.className}`);
       assert.equal(badge.textContent, expectedLabel, `Expected badge label ${expectedLabel} for ${itemId}, got ${badge.textContent}`);
+      // Verify merged index + delta fields are both rendered in the modal
+      const idxRec = councilIndexJson.items.find((i) => i.id === itemId);
+      const modalTitle = doc.getElementById("modal-title").textContent;
+      if (idxRec && idxRec.theme) assert.ok(modalTitle.includes(idxRec.theme), `Modal title missing merged theme for ${itemId}`);
+      if (idxRec && idxRec.questionSummary) assert.ok(modalText.includes(idxRec.questionSummary), `Modal missing merged questionSummary for ${itemId}`);
+      if (idxRec && idxRec.answerSummary) assert.ok(modalText.includes(idxRec.answerSummary), `Modal missing merged answerSummary for ${itemId}`);
+      assert.ok(modalText.includes("答弁者"), `Modal missing delta section 答弁者 for ${itemId}`);
+      assert.ok(modalText.includes("市の姿勢"), `Modal missing delta section 市の姿勢 for ${itemId}`);
+      assert.ok(modalText.includes("確認済み事実"), `Modal missing delta section 確認済み事実 for ${itemId}`);
       app.win.history.back();
       await app.flushMicrotasks();
     }
