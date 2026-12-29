@@ -30,6 +30,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from atomic_io import atomic_write_json, atomic_write_text  # noqa: E402
+from sync_source_snapshots import (  # noqa: E402
+    build_source_lookups,
+    diff_proposal_source_snapshot,
+)
 from validate_data import (  # noqa: E402
     DEFAULT_PRODUCT_KEYWORDS_REL,
     DEFAULT_REVIEW_QUEUE_REL,
@@ -241,6 +245,9 @@ def _build_council_map(snap):
 
 
 def _budget_item_key(city_id, item):
+    item_id = item.get("id") if isinstance(item, dict) else None
+    if isinstance(item_id, str) and item_id.strip():
+        return f"{city_id}:{item_id.strip()}"
     return f"{city_id}:{item.get('name') or ''}"
 
 
@@ -427,14 +434,16 @@ def scan_embedded_references(after_snap):
                     ref_bid_amounts.add(sum(combo))
 
         ref_budget_amounts = set()
-        bud_city_obj = budgets_by_city.get(pcity)
-        if bud_city_obj:
-            for field in ("title", "amount", "note"):
-                for _, yen in extract_amounts(str(bud_city_obj.get(field) or "")):
-                    ref_budget_amounts.add(yen)
-            for bit in bud_city_obj.get("items") or []:
-                for _, yen in extract_amounts(str(bit.get("amount") or "")):
-                    ref_budget_amounts.add(yen)
+        if pcity in ev_budgets:
+            bud_city_obj = budgets_by_city.get(pcity)
+            if bud_city_obj:
+                for field in ("title", "amount", "note"):
+                    for _, yen in extract_amounts(str(bud_city_obj.get(field) or "")):
+                        ref_budget_amounts.add(yen)
+                for bit in bud_city_obj.get("items") or []:
+                    if pid in (bit.get("proposalIds") or []):
+                        for _, yen in extract_amounts(str(bit.get("amount") or "")):
+                            ref_budget_amounts.add(yen)
 
         known_amounts = ref_bid_amounts | ref_budget_amounts
         # Compare bid-specific amounts and budget-specific amounts in visible text
@@ -447,7 +456,23 @@ def scan_embedded_references(after_snap):
         ])
         for raw_amt, yen in extract_amounts(amount_texts):
             total_amounts_scanned += 1
+            # Skip broad multi-year council estimates like "260億円" if not in bids/budgets
+            if yen >= 10_000_000_000 and raw_amt.endswith("億円"):
+                if known_amounts and any(
+                    k == yen or (k > 0 and abs(k - yen) / k <= 0.005)
+                    for k in known_amounts
+                ):
+                    continue
+                continue
             if not known_amounts:
+                amount_drifts.append({
+                    "proposalId": pid,
+                    "cityId": pcity,
+                    "rawAmount": raw_amt,
+                    "amountYen": yen,
+                    "hasBudgetRef": bool(ev_budgets),
+                    "reason": "参照入札・予算が未紐付けのまま本文に金額が記載されています（原典紐付け要確認）",
+                })
                 continue
             # Check exact or within 0.5% rounding tolerance (e.g. 2,702.28万円 vs 27,022,800円)
             matched = any(
@@ -455,9 +480,6 @@ def scan_embedded_references(after_snap):
                 for k in known_amounts
             )
             if not matched:
-                # Skip broad multi-year council estimates like "260億円" if not in bids/budgets
-                if yen >= 10_000_000_000 and raw_amt.endswith("億円"):
-                    continue
                 amount_drifts.append({
                     "proposalId": pid,
                     "cityId": pcity,
@@ -721,12 +743,13 @@ def analyze_impact(before, after, today=None, product_keywords=None):
         cid = entry["cityId"]
         bit = entry["item"]
         bname = bit.get("name") or ""
+        bkey = _budget_item_key(cid, bit)
         bit_hash = _source_hash(bit)
         linked_pids = set(bit.get("proposalIds") or [])
         for prop in proposals_by_city.get(cid, []):
             if prop.get("id") in linked_pids:
                 add_direct(
-                    prop, "budgets", f"{cid}:{bname}", "budget_changed",
+                    prop, "budgets", bkey, "budget_changed",
                     f"予算明細「{bname}」({bit.get('amount')})が新規追加され、本仮説に紐付けられました。",
                     priority="high",
                     source_hash=bit_hash,
@@ -735,10 +758,43 @@ def analyze_impact(before, after, today=None, product_keywords=None):
                 score, matched = _match_score(bname, prop)
                 if score >= 2:
                     add_candidate(
-                        prop, "budgets", f"{cid}:{bname}", "budget_changed", score, matched,
+                        prop, "budgets", bkey, "budget_changed", score, matched,
                         f"同一自治体の新規予算明細「{bname}」({bit.get('amount')})がキーワード一致（{', '.join(matched)}）。",
                         source_hash=bit_hash,
                     )
+
+    for entry in changes["budgets"]["modified_items"]:
+        cid = entry["cityId"]
+        before_bit = entry["before"]
+        after_bit = entry["after"]
+        bname = after_bit.get("name") or before_bit.get("name") or ""
+        bkey = _budget_item_key(cid, after_bit)
+        bit_hash = _source_hash(after_bit)
+        linked_pids = set(before_bit.get("proposalIds") or []) | set(after_bit.get("proposalIds") or [])
+        for prop in proposals_by_city.get(cid, []):
+            if prop.get("id") in linked_pids:
+                add_direct(
+                    prop, "budgets", bkey, "budget_changed",
+                    f"参照予算明細「{bname}」({after_bit.get('amount')})が更新されました。金額・名称・紐付けを確認してください。",
+                    priority="high",
+                    source_hash=bit_hash,
+                )
+
+    for entry in changes["budgets"]["removed_items"]:
+        cid = entry["cityId"]
+        bit = entry["item"]
+        bname = bit.get("name") or ""
+        bkey = _budget_item_key(cid, bit)
+        bit_hash = _source_hash({"removed": True, "before": bit})
+        linked_pids = set(bit.get("proposalIds") or [])
+        for prop in proposals_by_city.get(cid, []):
+            if prop.get("id") in linked_pids:
+                add_direct(
+                    prop, "budgets", bkey, "budget_changed",
+                    f"参照予算明細「{bname}」が削除されました。evidenceRefs・本文金額の整合を確認してください。",
+                    priority="high",
+                    source_hash=bit_hash,
+                )
 
     # 3. Plans changes
     for sec in changes["plans"]["modified_sections"]:
@@ -897,6 +953,16 @@ def analyze_impact(before, after, today=None, product_keywords=None):
                 source_hash=_source_hash({"rawAmount": drift["rawAmount"], "amountYen": drift["amountYen"]}),
             )
 
+    # 6. sourceSnapshot drift scan (always runs on target snapshot)
+    after_lookups = build_source_lookups(after)
+    snapshot_drifts = []
+    for prop in proposals:
+        if not isinstance(prop, dict):
+            continue
+        snapshot_drifts.extend(
+            diff_proposal_source_snapshot(prop, after, lookups=after_lookups, include_captured_at=False)
+        )
+
     # Sort deterministically
     prio_rank = {"high": 0, "medium": 1, "low": 2}
     direct_impacts.sort(key=lambda x: (prio_rank.get(x["priority"], 9), x.get("proposalId") or "", x["sourceLayer"], x["sourceId"]))
@@ -913,12 +979,14 @@ def analyze_impact(before, after, today=None, product_keywords=None):
         "directImpacts": direct_impacts,
         "candidateImpacts": candidate_impacts,
         "embeddedScan": embedded,
+        "snapshotDrifts": snapshot_drifts,
         "summary": {
             "directCount": len(direct_impacts),
             "candidateCount": len(candidate_impacts),
             "orderedRiskCount": sum(1 for x in direct_impacts + candidate_impacts if x.get("orderedRisk")),
             "controlIssueCount": len(embedded["controlIssues"]),
             "amountDriftCount": len(embedded["amountDrifts"]),
+            "snapshotDriftCount": len(snapshot_drifts),
         },
     }
 
@@ -1101,6 +1169,7 @@ def render_markdown(report, base_label, target_label):
         f"| 既発注化要注意 (`orderedRisk`) | {sm['orderedRiskCount']} |",
         f"| 本文埋め込み管理番号不整合 | {sm['controlIssueCount']} |",
         f"| 本文埋め込み金額ドリフト候補 | {sm['amountDriftCount']} |",
+        f"| `sourceSnapshot` ハッシュ乖離 | {sm.get('snapshotDriftCount', 0)} |",
         "",
         "### 原典レイヤー差分件数",
         f"- `bids`: 追加 {sc['bids']['added']} / 変更 {sc['bids']['modified']} / 削除 {sc['bids']['removed']}",
@@ -1141,6 +1210,16 @@ def render_markdown(report, base_label, target_label):
     )
     for dr in emb["amountDrifts"]:
         lines.append(f"  - `{dr['proposalId']}`: `{dr['rawAmount']}` — {dr['reason']}")
+    snap_drifts = report.get("snapshotDrifts") or []
+    lines.extend(["", "## `sourceSnapshot` ドリフト", ""])
+    if not snap_drifts:
+        lines.append("- なし")
+    else:
+        for sd in snap_drifts[:50]:
+            lines.append(
+                f"- `{sd['proposalId']}` `{sd['layer']}:{sd['sourceId']}` "
+                f"({sd['issue']}: `{sd.get('storedHash')}` -> `{sd.get('currentHash')}`)"
+            )
     lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 

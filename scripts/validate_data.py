@@ -33,6 +33,15 @@ from build_council_data import (  # noqa: E402
     STATUSES,
 )
 from check_pwa_cache import check_pwa_consistency  # noqa: E402
+from sync_source_snapshots import (  # noqa: E402
+    SNAPSHOT_LAYERS,
+    build_source_lookups,
+    diff_proposal_source_snapshot,
+)
+
+FISCAL_YEAR_RE = re.compile(r"^\d{4}$")
+BUDGET_ITEM_ID_RE = re.compile(r"^[a-z0-9_]+$")
+VALID_EVENT_STATUSES = {"upcoming", "done", "cancelled"}
 
 VALID_CITY_IDS = set(CITY_NAMES)
 VALID_PROPOSAL_AI_STATES = {"urgent", "nurture", "ordered_follow"}
@@ -279,6 +288,22 @@ def _extract_baseline_metrics(data):
 
 def _validate_ledger(ledger_path, errors, council_index=None):
     ledger = load(ledger_path)
+    schema_ver = ledger.get("schemaVersion")
+    if schema_ver not in (2, 3):
+        errors.append(f"ledger: schemaVersion must be 2 or 3, got {schema_ver!r}")
+    layers_sec = ledger.get("layers")
+    if schema_ver == 3 and not isinstance(layers_sec, dict):
+        errors.append("ledger: schemaVersion=3 requires layers object")
+    if isinstance(layers_sec, dict):
+        for lkey in REQUIRED_SOURCE_LAYER_KEYS:
+            if lkey in layers_sec and not isinstance(layers_sec[lkey], dict):
+                errors.append(f"ledger.layers.{lkey}: must be an object")
+        if isinstance(layers_sec.get("council"), dict):
+            if "totalCells" in layers_sec["council"] and isinstance(ledger.get("cells"), list):
+                if layers_sec["council"]["totalCells"] != len(ledger["cells"]):
+                    errors.append(
+                        f"ledger.layers.council.totalCells ({layers_sec['council']['totalCells']!r}) != len(cells) ({len(ledger['cells'])})"
+                    )
     cells = ledger.get("cells")
     if not isinstance(cells, list):
         errors.append("ledger: cells must be a list")
@@ -568,6 +593,81 @@ def _validate_sources_config(sources_path, errors, expected_city_ids=None):
                 errors.append(
                     f"sources_config.layers.{req_key}.cadenceDays: must be positive int, got {cadence!r}"
                 )
+
+    bid_sources = data.get("bidSources")
+    if bid_sources is not None:
+        if not isinstance(bid_sources, dict):
+            errors.append("sources_config.bidSources: must be an object")
+        else:
+            portal = bid_sources.get("portal")
+            if not isinstance(portal, dict) or not is_valid_http_url(portal.get("url")):
+                errors.append("sources_config.bidSources.portal.url: invalid or missing http/https URL")
+            bcities = bid_sources.get("cities")
+            if not isinstance(bcities, list):
+                errors.append("sources_config.bidSources.cities: must be a list")
+            else:
+                for idx, row in enumerate(bcities):
+                    ctx = f"sources_config.bidSources.cities[{idx}]"
+                    if not isinstance(row, dict):
+                        errors.append(f"{ctx}: must be an object")
+                        continue
+                    if row.get("cityId") not in VALID_CITY_IDS:
+                        errors.append(f"{ctx}: invalid cityId {row.get('cityId')!r}")
+                    rp = row.get("cityResultPage")
+                    if rp is not None and not is_valid_http_url(rp):
+                        errors.append(f"{ctx}.cityResultPage: invalid http/https URL {rp!r}")
+
+    for list_key, url_fields in (
+        ("budgetSources", ("officialUrl",)),
+        ("planSources", ("officialUrl", "comprehensivePlanUrl", "dxPlanUrl", "mayorPolicyUrl")),
+    ):
+        entries = data.get(list_key)
+        if entries is None:
+            continue
+        if not isinstance(entries, list):
+            errors.append(f"sources_config.{list_key}: must be a list")
+            continue
+        for idx, row in enumerate(entries):
+            ctx = f"sources_config.{list_key}[{idx}]"
+            if not isinstance(row, dict):
+                errors.append(f"{ctx}: must be an object")
+                continue
+            if row.get("cityId") not in VALID_CITY_IDS:
+                errors.append(f"{ctx}: invalid cityId {row.get('cityId')!r}")
+            for uf in url_fields:
+                uv = row.get(uf)
+                if uv is not None and not is_valid_http_url(uv):
+                    errors.append(f"{ctx}.{uf}: invalid http/https URL {uv!r}")
+
+    sched_events = data.get("scheduledEvents")
+    if sched_events is not None:
+        if not isinstance(sched_events, list):
+            errors.append("sources_config.scheduledEvents: must be a list")
+        else:
+            seen_ev_ids = set()
+            for idx, ev in enumerate(sched_events):
+                ctx = f"sources_config.scheduledEvents[{idx}]"
+                if not isinstance(ev, dict):
+                    errors.append(f"{ctx}: must be an object")
+                    continue
+                ev_id = ev.get("id")
+                if not isinstance(ev_id, str) or not ev_id.strip():
+                    errors.append(f"{ctx}: missing or invalid id {ev_id!r}")
+                elif ev_id in seen_ev_ids:
+                    errors.append(f"{ctx}: duplicate id {ev_id!r}")
+                else:
+                    seen_ev_ids.add(ev_id)
+                ecity = ev.get("cityId")
+                if ecity != "*" and ecity not in VALID_CITY_IDS:
+                    errors.append(f"{ctx}: invalid cityId {ecity!r}")
+                if ev.get("layer") not in REQUIRED_SOURCE_LAYER_KEYS:
+                    errors.append(f"{ctx}: invalid layer {ev.get('layer')!r}")
+                if not parse_iso_date(ev.get("dueDate")):
+                    errors.append(f"{ctx}: invalid dueDate {ev.get('dueDate')!r}")
+                if ev.get("status") not in VALID_EVENT_STATUSES:
+                    errors.append(f"{ctx}: invalid status {ev.get('status')!r}")
+                if ev.get("sourceUrl") is not None and not is_valid_http_url(ev.get("sourceUrl")):
+                    errors.append(f"{ctx}.sourceUrl: invalid http/https URL {ev.get('sourceUrl')!r}")
 
 
 def _validate_sessions_config(sessions_path, errors):
@@ -1036,6 +1136,12 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         elif cid in budgets_by_city:
             errors.append(f"budgets/{cid}: duplicate cityId")
         budgets_by_city[cid] = b
+        fy = b.get("fiscalYear")
+        if not isinstance(fy, str) or not FISCAL_YEAR_RE.match(fy):
+            errors.append(f"budgets/{cid}: fiscalYear must be 4-digit string (e.g. '2026'), got {fy!r}")
+        archives = b.get("archives")
+        if archives is not None and not isinstance(archives, list):
+            errors.append(f"budgets/{cid}: archives must be a list")
         if b.get("officialUrl") and not is_valid_http_url(b.get("officialUrl")):
             errors.append(f"budgets/{cid}: invalid officialUrl {b.get('officialUrl')!r}")
         _check_sources_urls(b.get("sources"), f"budgets/{cid}", errors)
@@ -1137,6 +1243,7 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
 
     # Budget items validation + collect reverse references (proposalId -> set of budget cityIds)
     budget_item_cities_by_proposal = {}
+    seen_budget_item_ids = set()
     for cid, b in budgets_by_city.items():
         b_items = b.get("items")
         if not isinstance(b_items, list):
@@ -1146,6 +1253,13 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             if not isinstance(bit, dict):
                 errors.append(f"{ctx}: must be an object")
                 continue
+            bit_id = bit.get("id")
+            if not isinstance(bit_id, str) or not BUDGET_ITEM_ID_RE.match(bit_id):
+                errors.append(f"{ctx}: invalid or missing stable id {bit_id!r} (expected ^[a-z0-9_]+$)")
+            elif bit_id in seen_budget_item_ids:
+                errors.append(f"{ctx}: duplicate budget item id {bit_id!r}")
+            else:
+                seen_budget_item_ids.add(bit_id)
             if bit.get("sourceUrl") and not is_valid_http_url(bit.get("sourceUrl")):
                 errors.append(f"{ctx}: invalid sourceUrl {bit.get('sourceUrl')!r}")
             pids = bit.get("proposalIds")
@@ -1186,6 +1300,22 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             f"proposals.updatedAt ({proposals_updated_raw}) < bids.updatedAt ({bids_updated_raw}): "
             "仮説データが最新入札より古い可能性があります"
         )
+
+    snap_for_validation = {
+        "plans": layers["plans"],
+        "budgets": layers["budgets"],
+        "bids": layers["bids"],
+        "proposals": layers["proposals"],
+        "council_index": index,
+        "council_details": {},
+    }
+    for c in index.get("cities") or []:
+        cid = c.get("cityId")
+        if cid:
+            dp = root / "data" / "council" / f"{cid}.json"
+            if dp.exists():
+                snap_for_validation["council_details"][cid] = load(dp)
+    snap_lookups = build_source_lookups(snap_for_validation)
 
     seen_check_q_ids = set()
     for prop in layers["proposals"].get("items", []):
@@ -1471,6 +1601,35 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 warnings.append(
                     f"proposals/{pid}: lastVerifiedAt ({last_verified}) 要再確認 — "
                     f"更新原典: {', '.join(stale_reasons)}"
+                )
+
+        # sourceSnapshot structure check & live hash drift warning
+        src_snap = prop.get("sourceSnapshot")
+        if src_snap is None:
+            if root.resolve() == ROOT.resolve():
+                errors.append(f"proposals/{pid}: missing required sourceSnapshot")
+        elif not isinstance(src_snap, dict):
+            errors.append(f"proposals/{pid}: sourceSnapshot must be an object")
+        else:
+            if not parse_iso_date(src_snap.get("capturedAt")):
+                errors.append(f"proposals/{pid}: sourceSnapshot.capturedAt must be a valid ISO date")
+            for sl in SNAPSHOT_LAYERS:
+                s_map = src_snap.get(sl)
+                if not isinstance(s_map, dict):
+                    errors.append(f"proposals/{pid}: sourceSnapshot.{sl} must be an object")
+                    continue
+                for sk, sv in s_map.items():
+                    if not isinstance(sv, dict) or not SOURCE_HASH_RE.match(str(sv.get("hash") or "")):
+                        errors.append(
+                            f"proposals/{pid}: sourceSnapshot.{sl}.{sk}.hash must be 8-hex string"
+                        )
+            snap_drifts = diff_proposal_source_snapshot(
+                prop, snap_for_validation, lookups=snap_lookups, include_captured_at=False
+            )
+            if snap_drifts:
+                warnings.append(
+                    f"proposals/{pid}: sourceSnapshot ドリフト {len(snap_drifts)}件 — "
+                    + ", ".join(f"{d['layer']}:{d['sourceId']}({d['issue']})" for d in snap_drifts[:5])
                 )
 
         # Text state mismatch warning: all referenced councils confirmed, yet text claims unconfirmed/provisional

@@ -689,6 +689,9 @@ async function runServiceWorkerTests() {
   assert.ok(versionMatch, "sw.js must define VERSION");
   assert.match(versionMatch[1], /^v\d+-\d+$/, `sw.js VERSION must match v<major>-<minor>, got ${versionMatch[1]}`);
   assert.ok(swCode.includes('"./config/product-keywords.json"'), "sw.js DATA must cache ./config/product-keywords.json");
+  assert.ok(swCode.includes('"./state/collection-ledger.json"'), "sw.js DATA must cache ./state/collection-ledger.json");
+  assert.ok(swCode.includes('"./state/proposal-review-queue.json"'), "sw.js DATA must cache ./state/proposal-review-queue.json");
+  assert.ok(swCode.includes('url.pathname.includes("/state/")'), "sw.js fetch handler must treat /state/ as data");
   assert.ok(swCode.includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
   for (const legacyPng of [
     "./assets/icon-192.png",
@@ -1998,6 +2001,63 @@ async function runUiTests() {
       assert.ok(allowedKeys.has(k), `Unexpected localStorage key: ${k}`);
     }
     console.log(`PASS [Product Keywords Ledger]: ${pkTotal} items / ${pkCatCount} categories (${pkEntrySum} entries, initially closed), priority focus/filter/sort, search/AND/FW/clear, error->retry, SW & offline save`);
+
+    // -----------------------------------------------------------------------
+    // M-03 UI freshness granularity + patrol summary + review queue badges
+    // -----------------------------------------------------------------------
+    const freshnessPropsJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/proposals.json"), "utf8"));
+    const stalePropId = freshnessPropsJson.items[0].id;
+    const freshPropId = freshnessPropsJson.items[1].id;
+    const freshnessHarness = createAppHarness({
+      storageMap: new Map(),
+      overrideJson: {
+        "data/proposals.json": (d) => {
+          d.updatedAt = "2026-12-20";
+          d.items[0].lastVerifiedAt = "2026-12-20";
+          d.items[1].lastVerifiedAt = "2026-12-29";
+          // Ensure staleProp has a budget/plan ref so it triggers stale
+          if (!d.items[0].evidenceRefs.budgets.length) {
+            d.items[0].evidenceRefs.budgets = [d.items[0].cityId];
+          }
+        },
+        "state/proposal-review-queue.json": (q) => {
+          q.items = [{
+            queueId: `cand:${stalePropId}:bids:999:bid_new:deadbeef`,
+            sourceHash: "deadbeef",
+            status: "open",
+            priority: "high",
+            proposalId: stalePropId,
+            cityId: freshnessPropsJson.items[0].cityId,
+            sourceLayer: "bids",
+            sourceId: "999",
+            trigger: "bid_new",
+            orderedRisk: true,
+            reason: "テスト既発注化要注意"
+          }];
+          q.summary = { total: 1, open: 1, in_review: 0, resolved: 0, dismissed: 0, orderedRiskOpen: 1 };
+        }
+      }
+    });
+    try {
+      await freshnessHarness.flushMicrotasks();
+      freshnessHarness.doc.querySelector('[data-tab="proposals"]').click();
+      await freshnessHarness.flushMicrotasks();
+      const staleCard = freshnessHarness.doc.querySelector(`[data-proposal-card="${stalePropId}"]`);
+      const freshCard = freshnessHarness.doc.querySelector(`[data-proposal-card="${freshPropId}"]`);
+      assert.ok(staleCard && staleCard.textContent.includes("既発注化要注意"), "Stale proposal with orderedRisk queue item must show badge");
+      assert.ok(staleCard.textContent.includes("要再確認"), "Stale proposal must show per-proposal stale badge");
+      assert.ok(freshCard && !freshCard.textContent.includes("要再確認"), "Fresh proposal must not fire false alarm just because proposals.updatedAt lags");
+
+      freshnessHarness.doc.querySelector('[data-tab="maintenance"]').click();
+      await freshnessHarness.flushMicrotasks();
+      const patrolEl = freshnessHarness.doc.getElementById("maint-patrol-summary");
+      assert.ok(patrolEl && patrolEl.textContent.includes("収集台帳"), "Maintenance must render 5-layer collection ledger summary");
+      assert.ok(patrolEl.textContent.includes("仮説見直しキュー"), "Maintenance must render review queue summary");
+      assert.ok(patrolEl.textContent.includes("既発注化要注意: 1件"), "Maintenance must display orderedRiskOpen count");
+    } finally {
+      freshnessHarness.cleanup();
+    }
+    console.log("PASS [M-03 UI freshness]: per-proposal 4-source freshness, orderedRisk badge, 5-layer ledger & queue summary");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved

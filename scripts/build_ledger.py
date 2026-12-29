@@ -280,6 +280,290 @@ def _normalize_attempt_update(raw):
     }
 
 
+def _read_json_optional(path):
+    p = pathlib.Path(path)
+    if not p.exists():
+        return None
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _add_days_iso(date_str, days):
+    if not date_str or not isinstance(days, int) or isinstance(days, bool) or days < 1:
+        return None
+    try:
+        return (datetime.date.fromisoformat(str(date_str)[:10]) + datetime.timedelta(days=days)).isoformat()
+    except ValueError:
+        return None
+
+
+def _load_layer_cadences(root):
+    path = pathlib.Path(root) / SOURCES_CONFIG_REL
+    defaults = {"council": 7, "bids": 14, "budgets": 92, "plans": 183, "proposals": 31}
+    if not path.exists():
+        return defaults
+    data = json.loads(path.read_text(encoding="utf-8"))
+    layers_cfg = data.get("layers") if isinstance(data.get("layers"), dict) else {}
+    out = dict(defaults)
+    for k in defaults:
+        cad = (layers_cfg.get(k) or {}).get("cadenceDays")
+        if isinstance(cad, int) and not isinstance(cad, bool) and cad >= 1:
+            out[k] = cad
+    return out
+
+
+def _build_all_layer_summaries(root, cities, index, cells):
+    """Build 5-layer summary entries (council, bids, budgets, plans, proposals)."""
+    cadences = _load_layer_cadences(root)
+    city_name_map = {c["cityId"]: c["name"] for c in cities}
+    all_dates = []
+    if index.get("updatedAt"):
+        all_dates.append(index["updatedAt"])
+
+    # 1. council
+    cell_by_state = dict(sorted(collections.Counter(c["state"] for c in cells).items()))
+    pending_dates = sorted(c["nextCheckAt"] for c in cells if c.get("nextCheckAt"))
+    council_summary = {
+        "updatedAt": index.get("updatedAt"),
+        "cadenceDays": cadences["council"],
+        "totalCells": len(cells),
+        "byState": cell_by_state,
+        "fetchErrorCount": cell_by_state.get("fetch_error", 0),
+        "nextCheckEarliest": pending_dates[0] if pending_dates else None,
+    }
+
+    # 2. bids
+    bids_data = _read_json_optional(root / "data" / "bids.json")
+    bids_summary = None
+    if isinstance(bids_data, dict):
+        b_updated = bids_data.get("updatedAt")
+        if b_updated:
+            all_dates.append(b_updated)
+        b_items = bids_data.get("items") or []
+        b_ex = bids_data.get("exceptions") or []
+        b_next = _add_days_iso(b_updated, cadences["bids"])
+        by_city = []
+        for c in cities:
+            cid = c["cityId"]
+            sub_items = [x for x in b_items if isinstance(x, dict) and x.get("cityId") == cid]
+            open_dates = sorted(x["openDate"] for x in sub_items if x.get("openDate"))
+            unk_ex = sum(
+                1 for ex in b_ex
+                if isinstance(ex, dict) and ex.get("cityId") == cid and ex.get("status") == "UNKNOWN"
+            )
+            by_city.append({
+                "cityId": cid,
+                "name": city_name_map.get(cid, cid),
+                "itemCount": len(sub_items),
+                "latestOpenDate": open_dates[-1] if open_dates else None,
+                "unknownExceptionCount": unk_ex,
+                "state": "complete" if (sub_items and unk_ex == 0) else ("partial" if sub_items else "not_attempted"),
+            })
+        bids_summary = {
+            "updatedAt": b_updated,
+            "reconciledAt": bids_data.get("reconciledAt"),
+            "cadenceDays": cadences["bids"],
+            "nextCheckAt": b_next,
+            "totalItems": len(b_items),
+            "exceptionsCount": len(b_ex),
+            "byCity": by_city,
+        }
+
+    # 3. budgets
+    budgets_data = _read_json_optional(root / "data" / "budgets.json")
+    budgets_summary = None
+    if isinstance(budgets_data, dict):
+        bu_updated = budgets_data.get("updatedAt")
+        if bu_updated:
+            all_dates.append(bu_updated)
+        bu_items = budgets_data.get("items") or []
+        bu_by_cid = {x.get("cityId"): x for x in bu_items if isinstance(x, dict) and x.get("cityId")}
+        bu_next = _add_days_iso(bu_updated, cadences["budgets"])
+        by_city = []
+        for c in cities:
+            cid = c["cityId"]
+            obj = bu_by_cid.get(cid)
+            if not obj:
+                by_city.append({
+                    "cityId": cid,
+                    "name": city_name_map.get(cid, cid),
+                    "fiscalYear": None,
+                    "status": "MISSING",
+                    "itemCount": 0,
+                    "lastCheckedAt": None,
+                    "nextCheckAt": bu_next,
+                    "state": "not_attempted",
+                })
+                continue
+            status = obj.get("status")
+            c_state = "complete" if status == "VERIFIED" else (
+                "partial" if status in ("UNVERIFIED_CANDIDATE", "NEEDS_REVALIDATION") else "pending_publication"
+            )
+            by_city.append({
+                "cityId": cid,
+                "name": city_name_map.get(cid, cid),
+                "fiscalYear": obj.get("fiscalYear"),
+                "status": status,
+                "itemCount": len(obj.get("items") or []),
+                "lastCheckedAt": bu_updated,
+                "nextCheckAt": bu_next,
+                "state": c_state,
+            })
+        budgets_summary = {
+            "updatedAt": bu_updated,
+            "cadenceDays": cadences["budgets"],
+            "nextCheckAt": bu_next,
+            "totalCities": len(bu_items),
+            "byCity": by_city,
+        }
+
+    # 4. plans
+    plans_data = _read_json_optional(root / "data" / "plans.json")
+    plans_summary = None
+    if isinstance(plans_data, dict):
+        pl_updated = plans_data.get("updatedAt")
+        if pl_updated:
+            all_dates.append(pl_updated)
+        pl_items = plans_data.get("items") or []
+        pl_by_cid = {x.get("cityId"): x for x in pl_items if isinstance(x, dict) and x.get("cityId")}
+        pl_next = _add_days_iso(pl_updated, cadences["plans"])
+        by_city = []
+        for c in cities:
+            cid = c["cityId"]
+            obj = pl_by_cid.get(cid)
+            if not obj:
+                by_city.append({
+                    "cityId": cid,
+                    "name": city_name_map.get(cid, cid),
+                    "oldestRetrievedAt": None,
+                    "newestRetrievedAt": None,
+                    "mayorPolicyStatus": None,
+                    "sections": {},
+                    "nextCheckAt": pl_next,
+                    "state": "not_attempted",
+                })
+                continue
+            sections = {}
+            sec_dates = []
+            for skey in ("comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods"):
+                sec = obj.get(skey)
+                if not isinstance(sec, dict):
+                    continue
+                ret = sec.get("retrievedAt")
+                if ret:
+                    sec_dates.append(ret)
+                sec_entry = {"retrievedAt": ret, "hasPdf": bool(sec.get("pdfUrl"))}
+                if skey == "mayorPolicy":
+                    sec_entry["status"] = sec.get("status")
+                sections[skey] = sec_entry
+            mp_status = (obj.get("mayorPolicy") or {}).get("status")
+            c_state = "complete" if mp_status in ("CONFIRMED", "ACCEPTED_ALTERNATIVE") else "partial"
+            sec_dates_sorted = sorted(sec_dates)
+            city_next = _add_days_iso(sec_dates_sorted[0], cadences["plans"]) if sec_dates_sorted else pl_next
+            by_city.append({
+                "cityId": cid,
+                "name": city_name_map.get(cid, cid),
+                "oldestRetrievedAt": sec_dates_sorted[0] if sec_dates_sorted else None,
+                "newestRetrievedAt": sec_dates_sorted[-1] if sec_dates_sorted else None,
+                "mayorPolicyStatus": mp_status,
+                "sections": sections,
+                "nextCheckAt": city_next,
+                "state": c_state,
+            })
+        plans_summary = {
+            "updatedAt": pl_updated,
+            "cadenceDays": cadences["plans"],
+            "nextCheckAt": pl_next,
+            "totalCities": len(pl_items),
+            "byCity": by_city,
+        }
+
+    # 5. proposals + review queue
+    props_data = _read_json_optional(root / "data" / "proposals.json")
+    queue_data = _read_json_optional(root / "state" / "proposal-review-queue.json")
+    proposals_summary = None
+    if isinstance(props_data, dict):
+        pr_updated = props_data.get("updatedAt")
+        if pr_updated:
+            all_dates.append(pr_updated)
+        pr_items = props_data.get("items") or []
+        lv_dates = sorted(p["lastVerifiedAt"] for p in pr_items if isinstance(p, dict) and p.get("lastVerifiedAt"))
+
+        pl_by_cid = {x.get("cityId"): x for x in ((plans_data or {}).get("items") or []) if isinstance(x, dict)}
+        bi_by_cno = {x.get("controlNo"): x for x in ((bids_data or {}).get("items") or []) if isinstance(x, dict)}
+        c_ret_by_id = {}
+        for c in cities:
+            det = _read_json_optional(root / "data" / "council" / f"{c['cityId']}.json")
+            if isinstance(det, dict):
+                for it in det.get("items") or []:
+                    if isinstance(it, dict) and it.get("id") and it.get("retrievedAt"):
+                        c_ret_by_id[it["id"]] = str(it["retrievedAt"])[:10]
+
+        stale_count = 0
+        for p in pr_items:
+            if not isinstance(p, dict):
+                continue
+            lv = p.get("lastVerifiedAt")
+            if not lv:
+                stale_count += 1
+                continue
+            refs = p.get("evidenceRefs") if isinstance(p.get("evidenceRefs"), dict) else {}
+            is_stale = False
+            for pref in refs.get("plans") or []:
+                if isinstance(pref, str) and ":" in pref:
+                    rc, rk = pref.split(":", 1)
+                    sec = (pl_by_cid.get(rc) or {}).get(rk)
+                    pr_date = (sec.get("retrievedAt") if isinstance(sec, dict) else None) or (plans_data or {}).get("updatedAt")
+                    if pr_date and pr_date > lv:
+                        is_stale = True
+            if refs.get("budgets") and isinstance(budgets_data, dict):
+                bu_d = budgets_data.get("updatedAt")
+                if bu_d and bu_d > lv:
+                    is_stale = True
+            for cno in refs.get("bids") or []:
+                bo = bi_by_cno.get(cno)
+                if bo and bo.get("openDate") and bo["openDate"] > lv:
+                    is_stale = True
+            for cid_ref in refs.get("councils") or []:
+                cd = c_ret_by_id.get(cid_ref)
+                if cd and cd > lv:
+                    is_stale = True
+            if is_stale:
+                stale_count += 1
+
+        q_items = (queue_data.get("items") or []) if isinstance(queue_data, dict) else []
+        q_open = sum(1 for q in q_items if isinstance(q, dict) and q.get("status") == "open")
+        q_in_review = sum(1 for q in q_items if isinstance(q, dict) and q.get("status") == "in_review")
+        q_ordered_risk = sum(
+            1 for q in q_items
+            if isinstance(q, dict) and q.get("status") in ("open", "in_review") and q.get("orderedRisk")
+        )
+        proposals_summary = {
+            "updatedAt": pr_updated,
+            "cadenceDays": cadences["proposals"],
+            "nextCheckAt": _add_days_iso(pr_updated, cadences["proposals"]),
+            "totalItems": len(pr_items),
+            "oldestLastVerifiedAt": lv_dates[0] if lv_dates else None,
+            "newestLastVerifiedAt": lv_dates[-1] if lv_dates else None,
+            "staleCount": stale_count,
+            "reviewQueue": {
+                "open": q_open,
+                "in_review": q_in_review,
+                "orderedRiskOpen": q_ordered_risk,
+            },
+        }
+
+    layers_summary = {"council": council_summary}
+    if bids_summary is not None:
+        layers_summary["bids"] = bids_summary
+    if budgets_summary is not None:
+        layers_summary["budgets"] = budgets_summary
+    if plans_summary is not None:
+        layers_summary["plans"] = plans_summary
+    if proposals_summary is not None:
+        layers_summary["proposals"] = proposals_summary
+    return layers_summary, all_dates
+
+
 def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessions=None):
     root = pathlib.Path(root)
     index = json.loads(
@@ -478,11 +762,13 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
                 "lastAttemptKey": last_attempt_key,
             })
 
+    layers_summary, all_dates = _build_all_layer_summaries(root, index["cities"], index, cells)
     ledger = {
-        "schemaVersion": 2,
-        "updatedAt": index["updatedAt"],
-        "layer": "council",
+        "schemaVersion": 3,
+        "updatedAt": max(all_dates) if all_dates else index["updatedAt"],
+        "layer": "all",
         "states": STATES,
+        "layers": layers_summary,
         "cells": cells,
         "knownGaps": known_gaps,
         "totals": index["counts"],
