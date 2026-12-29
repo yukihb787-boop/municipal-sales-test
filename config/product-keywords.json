@@ -6,9 +6,7 @@
     "permission": "キーワード台帳としての使用許諾取得済み",
     "retrievedAt": "2026-12-28",
     "rawRows": 246,
-    "uniqueItems": 214,
-    "regularItems": 213,
-    "referenceItems": 1
+    "uniqueItems": 214
   },
   "priorities": [
     "重点",
@@ -25,8 +23,7 @@
     "防災",
     "GIS・情報システム",
     "公共施設・資産",
-    "その他",
-    "参考"
+    "その他"
   ],
   "count": 214,
   "items": [
@@ -4191,7 +4188,7 @@
       "id": "pk_214",
       "name": "文化財の実測・資料整理",
       "categories": [
-        "参考"
+        "その他"
       ],
       "officialListed": false,
       "keywords": [

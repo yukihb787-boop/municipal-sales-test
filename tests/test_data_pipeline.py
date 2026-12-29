@@ -867,14 +867,18 @@ class ProductKeywordsLedgerTest(unittest.TestCase):
         self.assertEqual(len(items), 214)
         self.assertEqual(data["source"]["rawRows"], 246)
         self.assertEqual(data["source"]["uniqueItems"], 214)
-        self.assertEqual(data["source"]["regularItems"], 213)
-        self.assertEqual(data["source"]["referenceItems"], 1)
+        self.assertNotIn("regularItems", data["source"])
+        self.assertNotIn("referenceItems", data["source"])
 
-        regular = [it for it in items if "参考" not in it["categories"]]
-        refs = [it for it in items if "参考" in it["categories"]]
-        self.assertEqual(len(regular), 213)
-        self.assertEqual(len(refs), 1)
-        self.assertEqual(refs[0]["name"], "文化財の実測・資料整理")
+        self.assertEqual(len(data["categories"]), 10)
+        self.assertNotIn("参考", data["categories"])
+        self.assertFalse(any("参考" in it["categories"] for it in items))
+
+        by_id = {it["id"]: it for it in items}
+        self.assertEqual(by_id["pk_214"]["name"], "文化財の実測・資料整理")
+        self.assertEqual(by_id["pk_214"]["categories"], ["その他"])
+        self.assertEqual(sum(1 for it in items if "その他" in it["categories"]), 55)
+        self.assertEqual(sum(len(it["categories"]) for it in items), 246)
 
         self.assertEqual(sum(1 for it in items if it["officialListed"]), 75)
         self.assertEqual(sum(1 for it in items if not it["officialListed"]), 139)
@@ -917,7 +921,7 @@ class ProductKeywordsLedgerTest(unittest.TestCase):
         data["items"][4]["keywords"].extend(["測量", "GIS", data["items"][4]["keywords"][0]])
         data["items"][5]["priority"] = "最優先"
         data["items"][6]["officialListed"] = "有"
-        data["items"][7]["categories"] = ["未知分類"]
+        data["items"][7]["categories"] = ["未知分類", "参考"]
         data["items"][8]["source"]["retrievedAt"] = "2026-99-99"
         data["items"][9]["source"]["permission"] = ""
         pk_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -934,6 +938,7 @@ class ProductKeywordsLedgerTest(unittest.TestCase):
         self.assertIn("priority must be one of", joined)
         self.assertIn("officialListed must be boolean", joined)
         self.assertIn("invalid category '未知分類'", joined)
+        self.assertIn("invalid category '参考'", joined)
         self.assertIn("source.retrievedAt must be a valid ISO date", joined)
         self.assertIn("source.permission must be a non-empty string", joined)
 

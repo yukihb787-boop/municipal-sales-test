@@ -62,7 +62,6 @@ VALID_PRODUCT_CATEGORIES = {
     "GIS・情報システム",
     "公共施設・資産",
     "その他",
-    "参考",
 }
 OVERLY_GENERIC_KEYWORDS = {
     "測量", "調査", "設計", "計画", "点検", "整備", "更新", "作成", "導入", "保守", "運用",
@@ -341,6 +340,23 @@ def _validate_product_keywords(pk_path, errors):
         if not parse_iso_date(top_source.get("retrievedAt")):
             errors.append(f"product_keywords: source.retrievedAt must be a valid ISO date, got {top_source.get('retrievedAt')!r}")
 
+    top_cats = data.get("categories")
+    if not isinstance(top_cats, list) or not top_cats:
+        errors.append("product_keywords: categories must be a non-empty list")
+    else:
+        seen_top_cats = set()
+        for cat in top_cats:
+            if not isinstance(cat, str) or cat not in VALID_PRODUCT_CATEGORIES:
+                errors.append(f"product_keywords: invalid top-level category {cat!r}")
+            elif cat in seen_top_cats:
+                errors.append(f"product_keywords: duplicate top-level category {cat!r}")
+            else:
+                seen_top_cats.add(cat)
+        if seen_top_cats != VALID_PRODUCT_CATEGORIES:
+            missing_cats = sorted(VALID_PRODUCT_CATEGORIES - seen_top_cats)
+            if missing_cats:
+                errors.append(f"product_keywords: categories missing {missing_cats!r}")
+
     items = data.get("items")
     if not isinstance(items, list) or not items:
         errors.append("product_keywords: items must be a non-empty list")
@@ -357,8 +373,6 @@ def _validate_product_keywords(pk_path, errors):
 
     seen_ids = set()
     seen_names = set()
-    ref_count = 0
-    regular_count = 0
 
     for idx, item in enumerate(items):
         ctx = f"product_keywords.items[{idx}]"
@@ -393,10 +407,6 @@ def _validate_product_keywords(pk_path, errors):
                     errors.append(f"{ctx}: duplicate category {cat!r}")
                 else:
                     seen_cats.add(cat)
-            if "参考" in seen_cats:
-                ref_count += 1
-            else:
-                regular_count += 1
 
         official = item.get("officialListed")
         if not isinstance(official, bool):
@@ -435,14 +445,6 @@ def _validate_product_keywords(pk_path, errors):
                     errors.append(f"{ctx}: source.{req_k} must be a non-empty string")
             if not parse_iso_date(src.get("retrievedAt")):
                 errors.append(f"{ctx}: source.retrievedAt must be a valid ISO date, got {src.get('retrievedAt')!r}")
-
-    if isinstance(top_source, dict):
-        reg_decl = top_source.get("regularItems")
-        if reg_decl is not None and (isinstance(reg_decl, bool) or reg_decl != regular_count):
-            errors.append(f"product_keywords: source.regularItems ({reg_decl!r}) != actual ({regular_count})")
-        ref_decl = top_source.get("referenceItems")
-        if ref_decl is not None and (isinstance(ref_decl, bool) or ref_decl != ref_count):
-            errors.append(f"product_keywords: source.referenceItems ({ref_decl!r}) != actual ({ref_count})")
 
     return len(items)
 
