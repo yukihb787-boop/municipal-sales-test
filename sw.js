@@ -4,7 +4,7 @@
    Only caches responses with res.ok && JSON content-type;
    cache miss returns a 503 JSON Response (never undefined).
    Bump VERSION whenever the shell or SW logic changes. */
-const VERSION = "v3-17";
+const VERSION = "v3-18";
 const NETWORK_TIMEOUT_MS = 2500;
 
 const SHELL = [
@@ -22,6 +22,7 @@ const DATA = [
   "./data/bids.json",
   "./data/proposals.json",
   "./data/council/index.json",
+  "./config/product-keywords.json",
 ];
 
 function isCacheableJsonResponse(res) {
@@ -130,7 +131,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || url.origin !== self.location.origin) {
     return;
   }
-  const isData = url.pathname.includes("/data/");
+  const isData = url.pathname.includes("/data/") || url.pathname.endsWith("/config/product-keywords.json");
   if (isData) {
     event.respondWith(handleDataRequest(event.request));
   } else {

@@ -278,6 +278,23 @@
         </div>
       </section>
 
+      <section class="panel-block" id="maint-product-keywords" aria-labelledby="maint-pk-title">
+        <div class="panel-head-row">
+          <h2 id="maint-pk-title" class="section-title">商材キーワード台帳</h2>
+          <span class="meta-pill" id="maint-pk-count">読込中...</span>
+        </div>
+        <p class="muted-text mb-8" id="maint-pk-meta">公開商材・業務キーワードの参照台帳です（分類ごとに折りたたみ表示）。</p>
+        <form id="maint-pk-search-form" class="filter-row" aria-label="商材キーワード台帳の絞り込み">
+          <label for="maint-pk-search" class="field-label">業務名・キーワードで絞り込み</label>
+          <div class="search-input-wrap pk-search-wrap">
+            <input type="search" id="maint-pk-search" class="text-input pk-search-input" placeholder="例: PLATEAU 道路台帳 航空写真" autocomplete="off" enterkeyhint="search">
+            <button type="button" class="btn btn-secondary pk-search-clear hidden" id="btn-maint-pk-clear" aria-label="検索条件をクリア">クリア</button>
+          </div>
+        </form>
+        <p id="maint-pk-result-meta" class="results-meta mb-8" aria-live="polite"></p>
+        <div id="maint-pk-body"></div>
+      </section>
+
       <section class="panel-block" aria-labelledby="maint-layers-title">
         <h2 id="maint-layers-title" class="section-title">レイヤー別ステータス（manifest照合）</h2>
         <div id="maint-layers-meta" class="muted-text mb-8"></div>

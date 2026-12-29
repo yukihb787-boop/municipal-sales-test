@@ -559,6 +559,9 @@ function createAppHarness(opts = {}) {
       throw new Error("Offline");
     }
     const cleanPath = String(reqPath).replace(/^\.\//, "");
+    if (typeof opts.shouldFailFetch === "function" && opts.shouldFailFetch(cleanPath)) {
+      return { ok: false, status: 500, statusText: "Internal Server Error", async json() { return {}; } };
+    }
     const absPath = path.join(REPO_ROOT, cleanPath);
     if (!fs.existsSync(absPath)) {
       return { ok: false, status: 404, statusText: "Not Found", async json() { return {}; } };
@@ -684,7 +687,8 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-17", "sw.js VERSION must be bumped to v3-17");
+  assert.equal(versionMatch[1], "v3-18", "sw.js VERSION must be bumped to v3-18");
+  assert.ok(swCode.includes('"./config/product-keywords.json"'), "sw.js DATA must cache ./config/product-keywords.json");
   assert.ok(swCode.includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
   for (const legacyPng of [
     "./assets/icon-192.png",
@@ -794,6 +798,33 @@ async function runServiceWorkerTests() {
   assert.ok(resMiss.headers.get("content-type").includes("application/json"), "503 response must be JSON");
   const missBody = await resMiss.json();
   assert.equal(missBody.error, "offline_unavailable");
+
+  // 4b. config/product-keywords.json: cache miss 503 JSON, 200 JSON cached, 502 HTML guarded
+  const pkUrl = "https://example.test/config/product-keywords.json";
+  mockFetchImpl = async () => { throw new Error("network_down"); };
+  const pkMiss = await dispatchSwFetch(pkUrl);
+  assert.ok(pkMiss instanceof Response, "product-keywords cache miss must return Response");
+  assert.equal(pkMiss.status, 503, "product-keywords cache miss must return HTTP 503");
+  assert.ok(pkMiss.headers.get("content-type").includes("application/json"));
+  const pkMissBody = await pkMiss.json();
+  assert.equal(pkMissBody.error, "offline_unavailable");
+
+  mockFetchImpl = async () => new Response(JSON.stringify({ count: 214, items: [] }), {
+    status: 200,
+    headers: { "Content-Type": "application/json; charset=utf-8" }
+  });
+  const pkOk = await dispatchSwFetch(pkUrl);
+  assert.equal(pkOk.status, 200);
+  assert.ok(await fakeCaches.match(pkUrl), "product-keywords.json 200 JSON must be cached");
+
+  mockFetchImpl = async () => new Response("Bad Gateway", {
+    status: 502,
+    headers: { "Content-Type": "text/html" }
+  });
+  const pkAfter502 = await dispatchSwFetch(pkUrl);
+  assert.equal(pkAfter502.status, 200, "product-keywords.json 502 must fall back to cached JSON");
+  const pkCachedJson = await pkAfter502.clone().json();
+  assert.equal(pkCachedJson.count, 214, "product-keywords.json cache must not be poisoned by 502");
 
   // 5. Lie-Fi hang (>2.5s) must timeout around 2.5s and return cached good JSON
   mockFetchImpl = (_req, init) => new Promise((_resolve, reject) => {
@@ -1125,6 +1156,10 @@ async function runUiTests() {
     assert.ok(doc.getElementById("maint-offline-status").textContent.includes("全9自治体の議会詳細を保存済み"), "Maintenance status should show all 9 cities saved");
     const savedSettings = JSON.parse(sharedStorage.get("msl_v254_settings") || "{}");
     assert.equal(savedSettings.offlineCache.cities.length, 9, "Offline saved metadata should persist 9 cities in msl_v254_settings");
+    assert.ok(
+      app.fetchCalls.some((u) => String(u).includes("config/product-keywords.json")),
+      "Offline save all must fetch config/product-keywords.json for SW caching"
+    );
     console.log("PASS [C-4 UI]: Persistent offline banner (toggle + cold offline boot), removed from Home & Save all 9 cities on Maintenance");
 
     // -----------------------------------------------------------------------
@@ -1543,6 +1578,155 @@ async function runUiTests() {
     assert.deepEqual(extractIds(allDl.content), extractIds(pyAllMd), "JS and Python exports must contain identical proposal IDs");
     assert.deepEqual(extractCities(allDl.content), extractCities(pyAllMd), "JS and Python exports must contain identical city headings");
     console.log(`PASS [Copilot MD Export]: 39 proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, JS/Python parity`);
+
+    // -----------------------------------------------------------------------
+    // Product Keywords Ledger on Maintenance tab
+    // -----------------------------------------------------------------------
+    const pkJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "config/product-keywords.json"), "utf8"));
+    const pkSection = doc.getElementById("maint-product-keywords");
+    assert.ok(pkSection, "Maintenance tab must render #maint-product-keywords");
+    assert.equal(doc.getElementById("maint-pk-count").textContent.trim(), "214件", "#maint-pk-count must show 214件");
+
+    const pkDisclosures = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
+    assert.equal(pkDisclosures.length, pkJson.categories.length, "All 11 categories must render as disclosures");
+    assert.equal(pkDisclosures.length, 11);
+    let pkEntrySum = 0;
+    for (const cat of pkJson.categories) {
+      const expectedItems = pkJson.items.filter((it) => it.categories.includes(cat));
+      const disc = pkDisclosures.find((d) => d.getAttribute("data-pk-category") === cat);
+      assert.ok(disc, `Missing category disclosure for ${cat}`);
+      assert.equal(disc.open, false, `Category disclosure ${cat} must be initially closed`);
+      const renderedItems = disc.querySelectorAll("li.pk-item");
+      assert.equal(renderedItems.length, expectedItems.length, `Category ${cat} item count mismatch`);
+      assert.ok(
+        disc.querySelector(".pk-category-count").textContent.trim() === `${expectedItems.length}件`,
+        `Category ${cat} count pill mismatch`
+      );
+      pkEntrySum += renderedItems.length;
+    }
+    assert.equal(pkEntrySum, 246, "Total category entries across 11 categories must equal 246");
+
+    // Verify item fields: name, officialListed badge, keywords, priority
+    const pk001 = doc.querySelector('#maint-pk-body li.pk-item[data-pk-id="pk_001"]');
+    assert.ok(pk001, "Should render pk_001");
+    assert.ok(pk001.textContent.includes("3D都市データの提供"));
+    assert.equal(pk001.querySelector("[data-pk-official]").textContent.trim(), "公式掲載");
+    assert.equal(pk001.querySelector("[data-pk-official]").getAttribute("data-pk-official"), "true");
+    assert.equal(pk001.querySelector("[data-pk-priority]").textContent.trim(), "通常");
+    assert.ok(pk001.textContent.includes("PLATEAU"));
+
+    const pk002 = doc.querySelector('#maint-pk-body li.pk-item[data-pk-id="pk_002"]');
+    assert.ok(pk002, "Should render pk_002");
+    assert.ok(pk002.textContent.includes("3D都市モデル作成・活用"));
+    assert.equal(pk002.querySelector("[data-pk-official]").textContent.trim(), "公式未掲載");
+    assert.equal(pk002.querySelector("[data-pk-official]").getAttribute("data-pk-official"), "false");
+    assert.equal(pk002.querySelector("[data-pk-priority]").textContent.trim(), "通常");
+    assert.ok(pk002.textContent.includes("都市デジタルツイン"));
+
+    // Verify CSS requirements: 16px+ input, 44px+ tap targets
+    const pkCssSlice = appCssText.slice(appCssText.indexOf(".pk-search-wrap"));
+    assert.ok(pkCssSlice.includes("font-size: 16px"), ".pk-search-input must enforce >=16px font-size");
+    assert.ok(
+      /\.pk-search-input\s*\{[^}]*min-height:\s*44px/s.test(pkCssSlice),
+      ".pk-search-input must enforce >=44px min-height"
+    );
+    assert.ok(
+      /\.pk-search-clear\s*\{[^}]*min-height:\s*44px/s.test(pkCssSlice),
+      ".pk-search-clear must enforce >=44px min-height"
+    );
+    assert.ok(
+      /\.pk-category-summary\s*\{[^}]*min-height:\s*44px/s.test(pkCssSlice),
+      ".pk-category-summary must enforce >=44px min-height"
+    );
+
+    // Search tests: name, keyword, full-width/AND, 0 hits, clear
+    const pkSearchInput = doc.getElementById("maint-pk-search");
+    const pkSearchForm = doc.getElementById("maint-pk-search-form");
+    const pkClearBtn = doc.getElementById("btn-maint-pk-clear");
+
+    // 1. Name search
+    pkSearchInput.value = "GeogrAPI";
+    pkSearchForm.dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    const geogrDiscs = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
+    assert.ok(geogrDiscs.length >= 1 && geogrDiscs.length < 11);
+    for (const d of geogrDiscs) {
+      assert.equal(d.open, true, "Matching category disclosure must open during search");
+    }
+    assert.ok(doc.getElementById("maint-pk-body").textContent.includes("GeogrAPI"));
+    assert.equal(pkClearBtn.classList.contains("hidden"), false, "Clear button must show during search");
+
+    // 2. Keyword search
+    pkSearchInput.value = "PLATEAU";
+    pkSearchForm.dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    const plateauDiscs = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
+    assert.ok(plateauDiscs.length >= 1);
+    for (const d of plateauDiscs) {
+      assert.equal(d.open, true, "PLATEAU matching category must open");
+    }
+    const plateauText = doc.getElementById("maint-pk-body").textContent;
+    assert.ok(plateauText.includes("3D都市データの提供"));
+    assert.ok(plateauText.includes("3D都市モデル作成・活用"));
+
+    // 3. Full-width + multi-token AND search
+    pkSearchInput.value = "３Ｄ 都市モデル";
+    pkSearchForm.dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    const fwDiscs = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
+    assert.ok(fwDiscs.length >= 1);
+    for (const d of fwDiscs) {
+      assert.equal(d.open, true);
+    }
+    assert.ok(doc.getElementById("maint-pk-body").textContent.includes("3D都市モデル作成・活用"));
+
+    // 4. 0-hit search
+    pkSearchInput.value = "一致しないテスト語句XYZ";
+    pkSearchForm.dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    assert.ok(doc.getElementById("maint-pk-empty"), "0-hit search must render #maint-pk-empty");
+
+    // 5. Clear resets to all 11 closed disclosures
+    pkClearBtn.click();
+    assert.equal(pkSearchInput.value, "");
+    assert.equal(pkClearBtn.classList.contains("hidden"), true);
+    const resetDiscs = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
+    assert.equal(resetDiscs.length, 11);
+    for (const d of resetDiscs) {
+      assert.equal(d.open, false, "All category disclosures must close after clearing search");
+    }
+
+    // Error -> retry test (isolated harness)
+    let failPk = true;
+    const pkRetryHarness = createAppHarness({
+      storageMap: new Map(),
+      shouldFailFetch: (cleanPath) => failPk && cleanPath === "config/product-keywords.json"
+    });
+    try {
+      await pkRetryHarness.flushMicrotasks();
+      pkRetryHarness.doc.querySelector('[data-tab="maintenance"]').click();
+      await pkRetryHarness.flushMicrotasks(12);
+      assert.ok(pkRetryHarness.doc.getElementById("maint-pk-error"), "Fetch failure must show #maint-pk-error");
+      const retryBtn = pkRetryHarness.doc.getElementById("btn-maint-pk-retry");
+      assert.ok(retryBtn, "Fetch failure must show #btn-maint-pk-retry");
+      assert.equal(pkRetryHarness.doc.getElementById("maint-pk-count").textContent.trim(), "読込失敗");
+
+      failPk = false;
+      retryBtn.click();
+      await pkRetryHarness.flushMicrotasks(12);
+      assert.equal(pkRetryHarness.doc.getElementById("maint-pk-error"), null, "Retry success must clear error box");
+      assert.equal(pkRetryHarness.doc.getElementById("maint-pk-count").textContent.trim(), "214件");
+      const retriedDiscs = pkRetryHarness.doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
+      assert.equal(retriedDiscs.length, 11);
+      for (const d of retriedDiscs) {
+        assert.equal(d.open, false);
+      }
+    } finally {
+      pkRetryHarness.cleanup();
+    }
+
+    // Invariant: no new localStorage keys added
+    const allowedKeys = new Set(["msl_v254_user_notes", "msl_v254_reports", "msl_v254_settings"]);
+    for (const k of sharedStorage.keys()) {
+      assert.ok(allowedKeys.has(k), `Unexpected localStorage key: ${k}`);
+    }
+    console.log("PASS [Product Keywords Ledger]: 214 items / 11 categories (246 entries, initially closed), search/AND/FW/clear, error->retry, SW & offline save");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved

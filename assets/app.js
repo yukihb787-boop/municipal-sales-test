@@ -91,6 +91,12 @@
   };
 
   const COUNCIL_PAGE_SIZE = 50;
+  const PRODUCT_KEYWORDS_PATH = "config/product-keywords.json";
+  const PRODUCT_PRIORITY_META = {
+    "重点": { label: "重点", cls: "badge-urgent" },
+    "通常": { label: "通常", cls: "badge-info" },
+    "対象外": { label: "対象外", cls: "badge-unknown" }
+  };
 
   /* ==========================================================================
      2. Safe Storage Wrapper (msl_v254_* compatible)
@@ -178,6 +184,8 @@
     loadErrors: {},
     cityNameMap: new Map(CITY_ORDER.map(function (c) { return [c.cityId, c.name]; })),
     councilDetails: {}, // cityId -> { status, data, map, error }
+    productKeywords: { status: "idle", data: null, error: "", promise: null },
+    productKeywordsQuery: "",
     route: { view: "home", cityId: "", params: {} },
     councilFilter: { city: "", session: "", status: "", field: "", progress: "", q: "", sort: COUNCIL_SORT_DEFAULT },
     councilLimit: COUNCIL_PAGE_SIZE,
@@ -211,12 +219,14 @@
     },
     ime: {
       council: false,
-      bid: false
+      bid: false,
+      productKeywords: false
     },
     debounceTimers: {
       council: null,
       bid: null,
-      memo: null
+      memo: null,
+      productKeywords: null
     },
     toastTimer: null,
     initialLoaded: false
@@ -1135,14 +1145,18 @@
           return loadCityCouncilDetail(c.cityId, true).then(function (entry) {
             return { cityId: c.cityId, ok: entry && entry.status === "loaded" };
           });
-        })
+        }).concat([
+          loadProductKeywords(true).then(function () {
+            return { cityId: null, ok: false };
+          })
+        ])
       );
 
       const prevMeta = getOfflineCacheMeta();
       const savedSet = new Set(prevMeta.cities);
       let okCount = 0;
       results.forEach(function (r) {
-        if (r.ok) {
+        if (r.cityId && r.ok) {
           savedSet.add(r.cityId);
           okCount += 1;
         }
@@ -1165,6 +1179,41 @@
       state.offlineSaveInProgress = false;
       renderOfflineSaveUi();
     }
+  }
+
+  async function loadProductKeywords(forceRetry) {
+    const pk = state.productKeywords;
+    if (!forceRetry) {
+      if (pk.status === "loaded") return pk;
+      if (pk.status === "loading" && pk.promise) return pk.promise;
+    }
+
+    pk.status = "loading";
+    pk.error = "";
+    renderProductKeywordsSection();
+
+    const fetchPromise = (async function () {
+      try {
+        const json = await fetchJsonStrict(PRODUCT_KEYWORDS_PATH);
+        if (!json || !Array.isArray(json.items)) {
+          throw new Error("商材キーワード台帳のデータ形式が不正です");
+        }
+        pk.status = "loaded";
+        pk.data = json;
+        pk.error = "";
+      } catch (err) {
+        pk.status = "error";
+        pk.data = null;
+        pk.error = err && err.message ? err.message : "読み込み失敗";
+      } finally {
+        pk.promise = null;
+        renderProductKeywordsSection();
+      }
+      return pk;
+    })();
+
+    pk.promise = fetchPromise;
+    return fetchPromise;
   }
 
   async function loadCityCouncilDetail(cityId, forceRetry) {
@@ -2475,6 +2524,180 @@
     return countNonEmptyNotesInMap(state.notes);
   }
 
+  function applyProductKeywordsSearch() {
+    const input = document.getElementById("maint-pk-search");
+    state.productKeywordsQuery = input ? input.value : "";
+    renderProductKeywordsSection();
+  }
+
+  function renderProductKeywordsSection() {
+    const countEl = document.getElementById("maint-pk-count");
+    const metaEl = document.getElementById("maint-pk-meta");
+    const resultMetaEl = document.getElementById("maint-pk-result-meta");
+    const bodyEl = document.getElementById("maint-pk-body");
+    const clearBtn = document.getElementById("btn-maint-pk-clear");
+    const searchInput = document.getElementById("maint-pk-search");
+
+    if (!bodyEl) return;
+
+    const query = state.productKeywordsQuery || "";
+    if (searchInput && searchInput.value !== query) {
+      searchInput.value = query;
+    }
+    if (clearBtn) {
+      clearBtn.classList.toggle("hidden", query.trim() === "");
+    }
+
+    const pk = state.productKeywords;
+    if (pk.status === "idle" || pk.status === "loading") {
+      if (countEl) countEl.textContent = "読込中...";
+      if (resultMetaEl) resultMetaEl.textContent = "";
+      bodyEl.innerHTML = '<p class="muted-text">商材キーワード台帳を読み込んでいます...</p>';
+      return;
+    }
+
+    if (pk.status === "error") {
+      if (countEl) countEl.textContent = "読込失敗";
+      if (resultMetaEl) resultMetaEl.textContent = "";
+      bodyEl.innerHTML =
+        '<div class="alert-box alert-error" id="maint-pk-error" role="alert">' +
+          '<p class="alert-title">商材キーワード台帳を読み込めませんでした</p>' +
+          '<p class="muted-text mb-8">' + escapeHtml(pk.error || "読み込み失敗") + '</p>' +
+          '<button type="button" class="btn btn-secondary" id="btn-maint-pk-retry">再試行</button>' +
+        '</div>';
+      return;
+    }
+
+    const data = pk.data || {};
+    const allItems = Array.isArray(data.items) ? data.items : [];
+    const categoryOrder = [];
+    const catSeen = new Set();
+    if (Array.isArray(data.categories)) {
+      data.categories.forEach(function (cat) {
+        if (typeof cat === "string" && cat && !catSeen.has(cat)) {
+          catSeen.add(cat);
+          categoryOrder.push(cat);
+        }
+      });
+    }
+    allItems.forEach(function (item) {
+      const cats = Array.isArray(item && item.categories) ? item.categories : [];
+      cats.forEach(function (cat) {
+        if (typeof cat === "string" && cat && !catSeen.has(cat)) {
+          catSeen.add(cat);
+          categoryOrder.push(cat);
+        }
+      });
+    });
+
+    const totalByCategory = {};
+    categoryOrder.forEach(function (cat) {
+      totalByCategory[cat] = 0;
+    });
+    allItems.forEach(function (item) {
+      const cats = Array.isArray(item && item.categories) ? item.categories : [];
+      cats.forEach(function (cat) {
+        if (Object.prototype.hasOwnProperty.call(totalByCategory, cat)) {
+          totalByCategory[cat] += 1;
+        }
+      });
+    });
+
+    const tokens = splitQueryTokens(query);
+    const isSearching = tokens.length > 0;
+    const filteredItems = isSearching
+      ? allItems.filter(function (item) {
+          const kwText = Array.isArray(item && item.keywords)
+            ? item.keywords.map(normalizeText).join(" ")
+            : "";
+          const haystack = normalizeText(item && item.name) + " " + kwText;
+          return tokens.every(function (t) { return haystack.indexOf(t) !== -1; });
+        })
+      : allItems;
+
+    const grouped = {};
+    categoryOrder.forEach(function (cat) {
+      grouped[cat] = [];
+    });
+    filteredItems.forEach(function (item) {
+      const cats = Array.isArray(item && item.categories) ? item.categories : [];
+      cats.forEach(function (cat) {
+        if (Object.prototype.hasOwnProperty.call(grouped, cat)) {
+          grouped[cat].push(item);
+        }
+      });
+    });
+
+    const visibleCategories = categoryOrder.filter(function (cat) {
+      return grouped[cat].length > 0;
+    });
+
+    if (countEl) {
+      countEl.textContent = String(allItems.length) + "件";
+    }
+    if (metaEl) {
+      metaEl.textContent =
+        "更新日: " + (data.updatedAt || "未確認") +
+        " ／ 全" + allItems.length + "件（" + categoryOrder.length +
+        "分類・複数分類に該当する業務は各分類に表示）";
+    }
+    if (resultMetaEl) {
+      resultMetaEl.textContent = isSearching
+        ? "検索結果: " + filteredItems.length + "件 / 全" + allItems.length + "件（該当 " + visibleCategories.length + "分類）"
+        : "全" + allItems.length + "件（" + visibleCategories.length + "分類・分類をタップして展開）";
+    }
+
+    if (filteredItems.length === 0) {
+      bodyEl.innerHTML =
+        '<div class="empty-state" id="maint-pk-empty">' +
+          '<p>条件に一致する商材・キーワードがありません。</p>' +
+        '</div>';
+      return;
+    }
+
+    bodyEl.innerHTML =
+      '<div class="pk-category-stack">' +
+      visibleCategories.map(function (cat) {
+        const catItems = grouped[cat];
+        const countLabel = isSearching
+          ? catItems.length + "件 / 全" + totalByCategory[cat] + "件"
+          : catItems.length + "件";
+        const itemsHtml = catItems.map(function (item) {
+          const isOfficial = item && item.officialListed === true;
+          const officialBadge = isOfficial
+            ? '<span class="badge badge-ok" data-pk-official="true">公式掲載</span>'
+            : '<span class="badge badge-neutral" data-pk-official="false">公式未掲載</span>';
+          const prioKey = item && typeof item.priority === "string" ? item.priority : "";
+          const prioMeta = PRODUCT_PRIORITY_META[prioKey] || { label: prioKey || "未設定", cls: "badge-neutral" };
+          const prioBadge = '<span class="badge ' + escapeHtml(prioMeta.cls) + '" data-pk-priority="' + escapeHtml(prioKey) + '">' + escapeHtml(prioMeta.label) + '</span>';
+          const kws = Array.isArray(item && item.keywords) ? item.keywords : [];
+          const kwHtml = kws.length > 0
+            ? kws.map(function (kw) {
+                return '<span class="tag pk-keyword-tag">' + escapeHtml(kw) + '</span>';
+              }).join("")
+            : '<span class="muted-text">キーワード未登録</span>';
+          return '<li class="pk-item" data-pk-id="' + escapeHtml((item && item.id) || "") + '">' +
+            '<div class="pk-item-head">' +
+              '<span class="pk-item-name">' + escapeHtml((item && item.name) || "業務名未記載") + '</span>' +
+              '<div class="badge-row pk-item-badges">' + officialBadge + prioBadge + '</div>' +
+            '</div>' +
+            '<div class="pk-keywords-row">' + kwHtml + '</div>' +
+          '</li>';
+        }).join("");
+
+        return '<details class="disclosure pk-category-disclosure" data-pk-category="' + escapeHtml(cat) + '"' + (isSearching ? " open" : "") + '>' +
+          '<summary class="pk-category-summary">' +
+            '<span class="pk-category-title">' + escapeHtml(cat) + '</span>' +
+            '<span class="meta-pill pk-category-count">' + escapeHtml(countLabel) + '</span>' +
+          '</summary>' +
+          '<div class="disclosure-body">' +
+            '<ul class="pk-item-list">' + itemsHtml + '</ul>' +
+          '</div>' +
+        '</details>';
+      }).join("") +
+      '</div>';
+  }
+
   function renderMaintenance() {
     const layersMeta = document.getElementById("maint-layers-meta");
     const layersTable = document.getElementById("maint-layers-table");
@@ -2648,6 +2871,11 @@
     renderOfflineSaveUi();
     renderImportConfirmUi();
     renderImportUndoBox();
+
+    renderProductKeywordsSection();
+    if (state.productKeywords.status === "idle") {
+      loadProductKeywords(false);
+    }
 
     // Source URL specificity summary across all layers
     renderMaintenanceSpecificity();
@@ -5338,6 +5566,11 @@
         const offlineSaveBtn = ev.target.closest("[data-offline-save-all]");
         if (offlineSaveBtn) {
           saveAllCitiesOffline();
+          return;
+        }
+        const pkRetryBtn = ev.target.closest("#btn-maint-pk-retry");
+        if (pkRetryBtn) {
+          loadProductKeywords(true);
         }
       });
     }
@@ -5473,6 +5706,39 @@
       copilotCopyBtn.addEventListener("click", function () {
         const sel = document.getElementById("copilot-export-city");
         handleCopilotMdExport("copy", sel ? sel.value : "");
+      });
+    }
+    const pkForm = document.getElementById("maint-pk-search-form");
+    if (pkForm) {
+      pkForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        applyProductKeywordsSearch();
+      });
+    }
+    const pkSearch = document.getElementById("maint-pk-search");
+    if (pkSearch) {
+      pkSearch.addEventListener("compositionstart", function () { state.ime.productKeywords = true; });
+      pkSearch.addEventListener("compositionend", function () {
+        state.ime.productKeywords = false;
+        applyProductKeywordsSearch();
+      });
+      pkSearch.addEventListener("input", function () {
+        if (state.ime.productKeywords) return;
+        if (state.debounceTimers.productKeywords) window.clearTimeout(state.debounceTimers.productKeywords);
+        state.debounceTimers.productKeywords = window.setTimeout(applyProductKeywordsSearch, 100);
+      });
+      pkSearch.addEventListener("change", applyProductKeywordsSearch);
+    }
+    const pkClear = document.getElementById("btn-maint-pk-clear");
+    if (pkClear) {
+      pkClear.addEventListener("click", function () {
+        if (pkSearch) pkSearch.value = "";
+        if (state.debounceTimers.productKeywords) {
+          window.clearTimeout(state.debounceTimers.productKeywords);
+          state.debounceTimers.productKeywords = null;
+        }
+        state.productKeywordsQuery = "";
+        renderProductKeywordsSection();
       });
     }
     const propToMaintLink = document.getElementById("link-proposals-to-maintenance");
