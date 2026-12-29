@@ -11,9 +11,9 @@
     }
   ],
   "lang": "ja",
-  "name": "自治体営業参謀",
+  "name": "パブリック・アイ（自治体営業参謀）",
   "scope": "./",
-  "short_name": "営業参謀",
+  "short_name": "パブリック・アイ",
   "start_url": "./",
   "theme_color": "#143258"
 }
