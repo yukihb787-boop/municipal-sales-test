@@ -1,0 +1,34 @@
+[
+ {
+  "cityId": "sayama",
+  "sessionKey": "2026-09",
+  "items": 8,
+  "state": "pending_publication",
+  "reason": "会議録システム（VOICES/Web）に2026年9月分が未掲載（2026-12-27確認）",
+  "recheck": "掲載後に答弁本文を確認する"
+ },
+ {
+  "cityId": "*",
+  "sessionKey": "2026-12",
+  "items": null,
+  "state": "pending_publication",
+  "reason": "2026年12月定例会は答弁未公表・未到達が大半",
+  "recheck": "会議録公表後に自治体ごとに確定させる"
+ },
+ {
+  "cityId": "tokorozawa",
+  "sessionKey": null,
+  "items": 2,
+  "state": "complete",
+  "reason": "質問取り止め2件は答弁なしとして確定済み。追跡不要",
+  "recheck": null
+ },
+ {
+  "cityId": "ageo",
+  "sessionKey": null,
+  "items": 2,
+  "state": "complete",
+  "reason": "質問取り消し・取り下げ2件は答弁なしとして確定済み。追跡不要",
+  "recheck": null
+ }
+]

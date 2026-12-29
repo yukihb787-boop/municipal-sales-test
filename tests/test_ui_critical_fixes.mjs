@@ -1,0 +1,1501 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+
+const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+
+/* ==========================================================================
+   Minimal Zero-Dependency HTML Parser & DOM Simulator for app.js verification
+   ========================================================================== */
+const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+
+function decodeEntities(str) {
+  return String(str || "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+function parseAttributes(attrStr) {
+  const attrs = {};
+  const re = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  let m;
+  while ((m = re.exec(attrStr)) !== null) {
+    const key = m[1].toLowerCase();
+    const val = m[2] !== undefined ? m[2] : (m[3] !== undefined ? m[3] : (m[4] !== undefined ? m[4] : ""));
+    attrs[key] = decodeEntities(val);
+  }
+  return attrs;
+}
+
+class ClassList {
+  constructor(el) {
+    this.el = el;
+  }
+  _set() {
+    const raw = (this.el.attrs.class || "").trim();
+    return new Set(raw ? raw.split(/\s+/) : []);
+  }
+  _save(set) {
+    this.el.attrs.class = Array.from(set).join(" ");
+  }
+  add(...names) {
+    const s = this._set();
+    for (const n of names) if (n) s.add(n);
+    this._save(s);
+  }
+  remove(...names) {
+    const s = this._set();
+    for (const n of names) s.delete(n);
+    this._save(s);
+  }
+  contains(name) {
+    return this._set().has(name);
+  }
+  toggle(name, force) {
+    const s = this._set();
+    if (force === undefined) {
+      if (s.has(name)) s.delete(name);
+      else s.add(name);
+    } else if (force) {
+      s.add(name);
+    } else {
+      s.delete(name);
+    }
+    this._save(s);
+    return s.has(name);
+  }
+}
+
+class SimNode {
+  constructor(nodeType, ownerDocument) {
+    this.nodeType = nodeType;
+    this.ownerDocument = ownerDocument;
+    this.parentNode = null;
+    this.childNodes = [];
+  }
+}
+
+class SimText extends SimNode {
+  constructor(text, doc) {
+    super(3, doc);
+    this.nodeValue = String(text || "");
+  }
+  get textContent() { return this.nodeValue; }
+  set textContent(v) { this.nodeValue = String(v || ""); }
+}
+
+class SimElement extends SimNode {
+  constructor(tagName, doc, attrs = {}) {
+    super(1, doc);
+    this.tagName = String(tagName || "").toUpperCase();
+    this.attrs = {};
+    this.listeners = new Map();
+    this.style = {};
+    this.classList = new ClassList(this);
+    this.scrollTop = 0;
+    this.offsetHeight = 56;
+    this._value = "";
+    this._checked = false;
+    this._open = false;
+    this.disabled = false;
+    for (const [k, v] of Object.entries(attrs)) {
+      this.setAttribute(k, v);
+    }
+  }
+
+  get id() { return this.attrs.id || ""; }
+  set id(v) { this.attrs.id = String(v); }
+  get className() { return this.attrs.class || ""; }
+  set className(v) { this.attrs.class = String(v); }
+  get type() { return (this.attrs.type || "").toLowerCase(); }
+  set type(v) { this.attrs.type = String(v); }
+
+  get open() { return this._open; }
+  set open(v) {
+    this._open = Boolean(v);
+    if (this._open) this.attrs.open = "";
+    else delete this.attrs.open;
+  }
+
+  get checked() { return this._checked; }
+  set checked(v) {
+    this._checked = Boolean(v);
+    if (this._checked) this.attrs.checked = "";
+    else delete this.attrs.checked;
+  }
+
+  get value() {
+    if (this.tagName === "TEXTAREA") return this._value;
+    if (this.tagName === "SELECT") {
+      if (this._value) return this._value;
+      const opt = this.querySelector("option");
+      return opt ? opt.value : "";
+    }
+    return this._value;
+  }
+  set value(v) {
+    this._value = String(v === null || v === undefined ? "" : v);
+    if (this.tagName === "INPUT") this.attrs.value = this._value;
+  }
+
+  setAttribute(name, value) {
+    const k = String(name).toLowerCase();
+    const v = String(value === undefined ? "" : value);
+    this.attrs[k] = v;
+    if (k === "value") this._value = v;
+    if (k === "checked") this._checked = true;
+    if (k === "open") this._open = true;
+    if (k === "disabled") this.disabled = true;
+  }
+
+  getAttribute(name) {
+    const k = String(name).toLowerCase();
+    return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null;
+  }
+
+  hasAttribute(name) {
+    return Object.prototype.hasOwnProperty.call(this.attrs, String(name).toLowerCase());
+  }
+
+  removeAttribute(name) {
+    const k = String(name).toLowerCase();
+    delete this.attrs[k];
+    if (k === "checked") this._checked = false;
+    if (k === "open") this._open = false;
+    if (k === "disabled") this.disabled = false;
+  }
+
+  appendChild(child) {
+    if (child.parentNode) {
+      const idx = child.parentNode.childNodes.indexOf(child);
+      if (idx !== -1) child.parentNode.childNodes.splice(idx, 1);
+    }
+    child.parentNode = this;
+    this.childNodes.push(child);
+    return child;
+  }
+
+  removeChild(child) {
+    const idx = this.childNodes.indexOf(child);
+    if (idx !== -1) {
+      this.childNodes.splice(idx, 1);
+      child.parentNode = null;
+    }
+    return child;
+  }
+
+  get children() {
+    return this.childNodes.filter((n) => n.nodeType === 1);
+  }
+
+  get textContent() {
+    return this.childNodes.map((n) => n.textContent).join("");
+  }
+  set textContent(val) {
+    this.childNodes = [];
+    if (val !== null && val !== undefined && String(val) !== "") {
+      this.appendChild(new SimText(String(val), this.ownerDocument));
+    }
+    if (this.tagName === "TEXTAREA") this._value = String(val || "");
+  }
+
+  set innerHTML(html) {
+    this.childNodes = [];
+    parseHtmlInto(String(html || ""), this, this.ownerDocument);
+    if (this.tagName === "TEXTAREA") {
+      this._value = this.textContent;
+    }
+  }
+
+  get innerHTML() {
+    return serializeChildren(this);
+  }
+
+  focus() {
+    if (this.ownerDocument) this.ownerDocument.activeElement = this;
+  }
+
+  select() {}
+  scrollIntoView() {
+    this._scrolledIntoView = true;
+  }
+
+  addEventListener(type, fn) {
+    if (!this.listeners.has(type)) this.listeners.set(type, []);
+    this.listeners.get(type).push(fn);
+  }
+
+  dispatchEvent(ev) {
+    ev.target = ev.target || this;
+    let cur = this;
+    while (cur) {
+      ev.currentTarget = cur;
+      const list = cur.listeners && cur.listeners.get(ev.type);
+      if (list) {
+        for (const fn of list.slice()) {
+          fn.call(cur, ev);
+        }
+      }
+      if (ev.bubbles === false) break;
+      cur = cur.parentNode;
+    }
+    if (ev.bubbles !== false && this.ownerDocument) {
+      const dList = this.ownerDocument.listeners.get(ev.type);
+      if (dList) {
+        ev.currentTarget = this.ownerDocument;
+        for (const fn of dList.slice()) fn.call(this.ownerDocument, ev);
+      }
+    }
+  }
+
+  click() {
+    if (this.tagName === "INPUT" && this.type === "checkbox") {
+      this.checked = !this.checked;
+      this.dispatchEvent({ type: "change", bubbles: true, preventDefault() {} });
+      return;
+    }
+    if (this.tagName === "INPUT" && this.type === "radio") {
+      const name = this.getAttribute("name");
+      if (name && this.ownerDocument) {
+        this.ownerDocument.querySelectorAll(`input[name="${name}"]`).forEach((r) => {
+          r.checked = (r === this);
+        });
+      } else {
+        this.checked = true;
+      }
+      this.dispatchEvent({ type: "change", bubbles: true, preventDefault() {} });
+      return;
+    }
+    this.dispatchEvent({ type: "click", bubbles: true, preventDefault() {} });
+  }
+
+  matches(selector) {
+    return matchesSelector(this, selector);
+  }
+
+  closest(selector) {
+    let cur = this;
+    while (cur && cur.nodeType === 1) {
+      if (cur.matches(selector)) return cur;
+      cur = cur.parentNode;
+    }
+    return null;
+  }
+
+  querySelectorAll(selector) {
+    const out = [];
+    const walk = (node) => {
+      for (const ch of node.childNodes) {
+        if (ch.nodeType === 1) {
+          if (matchesSelector(ch, selector)) out.push(ch);
+          walk(ch);
+        }
+      }
+    };
+    walk(this);
+    return out;
+  }
+
+  querySelector(selector) {
+    return this.querySelectorAll(selector)[0] || null;
+  }
+}
+
+function serializeChildren(el) {
+  return el.childNodes.map((n) => {
+    if (n.nodeType === 3) return n.nodeValue;
+    const tag = n.tagName.toLowerCase();
+    const attrStr = Object.entries(n.attrs).map(([k, v]) => ` ${k}="${v}"`).join("");
+    if (VOID_TAGS.has(tag)) return `<${tag}${attrStr}>`;
+    return `<${tag}${attrStr}>${serializeChildren(n)}</${tag}>`;
+  }).join("");
+}
+
+function matchesSimple(el, part) {
+  let rest = part.trim();
+  if (!rest) return false;
+  // Support :checked pseudo
+  let needChecked = false;
+  if (rest.endsWith(":checked")) {
+    needChecked = true;
+    rest = rest.slice(0, -":checked".length);
+  }
+  if (needChecked && !el.checked) return false;
+
+  // Tag
+  const tagMatch = /^[a-zA-Z0-9_-]+/.exec(rest);
+  if (tagMatch) {
+    if (el.tagName.toLowerCase() !== tagMatch[0].toLowerCase()) return false;
+    rest = rest.slice(tagMatch[0].length);
+  }
+
+  // Loop over #id, .class, [attr], [attr="val"]
+  while (rest.length > 0) {
+    if (rest[0] === "#") {
+      const m = /^#([a-zA-Z0-9_-]+)/.exec(rest);
+      if (!m || el.id !== m[1]) return false;
+      rest = rest.slice(m[0].length);
+    } else if (rest[0] === ".") {
+      const m = /^\.([a-zA-Z0-9_-]+)/.exec(rest);
+      if (!m || !el.classList.contains(m[1])) return false;
+      rest = rest.slice(m[0].length);
+    } else if (rest[0] === "[") {
+      const m = /^\[([^\s=\]]+)(?:=(?:"([^"]*)"|'([^']*)'|([^\]]*)))?\]/.exec(rest);
+      if (!m) return false;
+      const attrName = m[1].toLowerCase();
+      const expected = m[2] !== undefined ? m[2] : (m[3] !== undefined ? m[3] : m[4]);
+      if (expected === undefined) {
+        if (!el.hasAttribute(attrName)) return false;
+      } else {
+        if (el.getAttribute(attrName) !== expected) return false;
+      }
+      rest = rest.slice(m[0].length);
+    } else {
+      return false;
+    }
+  }
+  return true;
+}
+
+function matchesSelector(el, selector) {
+  const groups = String(selector).split(",").map((s) => s.trim()).filter(Boolean);
+  for (const group of groups) {
+    const parts = group.split(/\s+/).filter(Boolean);
+    if (parts.length === 0) continue;
+    if (!matchesSimple(el, parts[parts.length - 1])) continue;
+    if (parts.length === 1) return true;
+    let cur = el.parentNode;
+    let idx = parts.length - 2;
+    while (cur && cur.nodeType === 1 && idx >= 0) {
+      if (matchesSimple(cur, parts[idx])) idx -= 1;
+      cur = cur.parentNode;
+    }
+    if (idx < 0) return true;
+  }
+  return false;
+}
+
+function parseHtmlInto(html, root, doc) {
+  const stack = [root];
+  const tokenRe = /<!--[\s\S]*?-->|<\/([a-zA-Z0-9-]+)\s*>|<([a-zA-Z0-9-]+)([\s\S]*?)(\/?)>|([^<]+)/g;
+  let m;
+  while ((m = tokenRe.exec(html)) !== null) {
+    const parent = stack[stack.length - 1];
+    if (m[0].startsWith("<!--")) {
+      continue;
+    } else if (m[1]) {
+      const closing = m[1].toUpperCase();
+      for (let i = stack.length - 1; i >= 1; i -= 1) {
+        if (stack[i].tagName === closing) {
+          if (closing === "TEXTAREA") {
+            stack[i]._value = stack[i].textContent;
+          }
+          stack.length = i;
+          break;
+        }
+      }
+    } else if (m[2]) {
+      const tag = m[2].toLowerCase();
+      const attrs = parseAttributes(m[3] || "");
+      const selfClosing = m[4] === "/" || VOID_TAGS.has(tag);
+      const el = new SimElement(tag, doc, attrs);
+      parent.appendChild(el);
+      if (!selfClosing) {
+        stack.push(el);
+      }
+    } else if (m[5]) {
+      parent.appendChild(new SimText(decodeEntities(m[5]), doc));
+    }
+  }
+}
+
+function createAppHarness(opts = {}) {
+  const html = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const appJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app.js"), "utf8");
+
+  const storageMap = opts.storageMap || new Map();
+  const localStorage = {
+    getItem(k) { return storageMap.has(k) ? storageMap.get(k) : null; },
+    setItem(k, v) { storageMap.set(k, String(v)); },
+    removeItem(k) { storageMap.delete(k); }
+  };
+
+  const doc = {
+    listeners: new Map(),
+    visibilityState: "visible",
+    activeElement: null,
+    documentElement: { style: { setProperty() {} } },
+    body: null,
+    createElement(tag) { return new SimElement(tag, doc); },
+    getElementById(id) {
+      return root.querySelector(`#${id}`);
+    },
+    querySelector(sel) { return root.querySelector(sel); },
+    querySelectorAll(sel) { return root.querySelectorAll(sel); },
+    addEventListener(type, fn) {
+      if (!this.listeners.has(type)) this.listeners.set(type, []);
+      this.listeners.get(type).push(fn);
+    },
+    dispatchEvent(ev) {
+      const list = this.listeners.get(ev.type) || [];
+      for (const fn of list.slice()) fn.call(doc, ev);
+    },
+    execCommand() { return true; }
+  };
+
+  const root = new SimElement("html", doc);
+  const bodyMatch = /<body[^>]*>([\s\S]*?)<\/body>/i.exec(html);
+  const bodyEl = new SimElement("body", doc);
+  bodyEl.innerHTML = bodyMatch ? bodyMatch[1] : html;
+  root.appendChild(bodyEl);
+  doc.body = bodyEl;
+
+  // History simulation (tracks entries, index, pushState, replaceState, back, go)
+  const historyEntries = [{ state: null, hash: opts.initialHash || "#home" }];
+  let historyIdx = 0;
+
+  const locationObj = {
+    protocol: "http:",
+    hostname: "localhost",
+    get hash() { return historyEntries[historyIdx].hash; },
+    set hash(v) {
+      const h = String(v).startsWith("#") ? String(v) : "#" + String(v);
+      historyEntries.splice(historyIdx + 1);
+      historyEntries.push({ state: null, hash: h });
+      historyIdx = historyEntries.length - 1;
+      dispatchWindowEvent({ type: "hashchange" });
+    }
+  };
+
+  const historyObj = {
+    scrollRestoration: "auto",
+    get length() { return historyEntries.length; },
+    get state() { return historyEntries[historyIdx].state; },
+    pushState(st, _title, url) {
+      const h = url ? (String(url).includes("#") ? String(url).slice(String(url).indexOf("#")) : locationObj.hash) : locationObj.hash;
+      historyEntries.splice(historyIdx + 1);
+      historyEntries.push({ state: st, hash: h });
+      historyIdx = historyEntries.length - 1;
+    },
+    replaceState(st, _title, url) {
+      const h = url ? (String(url).includes("#") ? String(url).slice(String(url).indexOf("#")) : locationObj.hash) : locationObj.hash;
+      historyEntries[historyIdx] = { state: st, hash: h };
+    },
+    back() {
+      this.go(-1);
+    },
+    go(delta) {
+      const next = historyIdx + delta;
+      if (next < 0 || next >= historyEntries.length) return;
+      historyIdx = next;
+      const entry = historyEntries[historyIdx];
+      dispatchWindowEvent({ type: "popstate", state: entry.state });
+    }
+  };
+
+  const windowListeners = new Map();
+  function dispatchWindowEvent(ev) {
+    const list = windowListeners.get(ev.type) || [];
+    for (const fn of list.slice()) fn.call(win, ev);
+  }
+
+  let onlineFlag = opts.online !== undefined ? Boolean(opts.online) : true;
+  const copiedTexts = [];
+  const navigatorObj = {
+    get onLine() { return onlineFlag; },
+    set onLine(v) { onlineFlag = Boolean(v); },
+    clipboard: {
+      writeText: async (text) => {
+        copiedTexts.push(String(text));
+      }
+    }
+  };
+
+  const downloads = [];
+  const blobUrlMap = new Map();
+  let blobUrlSeq = 1;
+  const OrigCreateElement = doc.createElement.bind(doc);
+  doc.createElement = function (tag) {
+    const el = OrigCreateElement(tag);
+    if (String(tag).toLowerCase() === "a") {
+      const origClick = el.click.bind(el);
+      el.click = function () {
+        const href = el.href || el.getAttribute("href") || "";
+        const downloadName = el.download || el.getAttribute("download") || "";
+        if (downloadName && blobUrlMap.has(href)) {
+          const blob = blobUrlMap.get(href);
+          downloads.push({
+            filename: downloadName,
+            type: (blob.opts && blob.opts.type) || "",
+            content: Array.isArray(blob.parts) ? blob.parts.join("") : ""
+          });
+        }
+        return origClick();
+      };
+    }
+    return el;
+  };
+
+  class SimURL extends URL {
+    static createObjectURL(blob) {
+      const id = "blob:sim/" + blobUrlSeq++;
+      blobUrlMap.set(id, blob);
+      return id;
+    }
+    static revokeObjectURL(id) {
+      blobUrlMap.delete(id);
+    }
+  }
+
+  const fetchCalls = [];
+  async function simFetch(reqPath) {
+    fetchCalls.push(reqPath);
+    if (!onlineFlag && opts.failFetchWhenOffline) {
+      throw new Error("Offline");
+    }
+    const cleanPath = String(reqPath).replace(/^\.\//, "");
+    const absPath = path.join(REPO_ROOT, cleanPath);
+    if (!fs.existsSync(absPath)) {
+      return { ok: false, status: 404, statusText: "Not Found", async json() { return {}; } };
+    }
+    const text = fs.readFileSync(absPath, "utf8");
+    const parsed = JSON.parse(text);
+    if (opts.overrideJson && typeof opts.overrideJson[cleanPath] === "function") {
+      opts.overrideJson[cleanPath](parsed);
+    }
+    return {
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      async json() { return parsed; }
+    };
+  }
+
+  class SimFileReader {
+    readAsText(file) {
+      this.result = typeof file === "string" ? file : (file && file._content !== undefined ? file._content : "");
+      if (typeof this.onload === "function") this.onload();
+    }
+  }
+
+  const pendingTimers = new Map();
+  let timerSeq = 1;
+  const realSetTimeout = setTimeout;
+  const realClearTimeout = clearTimeout;
+  const recordedTimeouts = [];
+
+  const win = {
+    document: doc,
+    location: locationObj,
+    history: historyObj,
+    localStorage,
+    navigator: navigatorObj,
+    fetch: simFetch,
+    FileReader: SimFileReader,
+    URL: SimURL,
+    URLSearchParams,
+    scrollY: 0,
+    pageYOffset: 0,
+    scrollTo(_x, y) { this.scrollY = y; this.pageYOffset = y; },
+    requestAnimationFrame(fn) { fn(); },
+    open() {},
+    setTimeout(fn, ms) {
+      recordedTimeouts.push(ms);
+      const id = timerSeq++;
+      const handle = realSetTimeout(() => {
+        pendingTimers.delete(id);
+        fn();
+      }, ms);
+      pendingTimers.set(id, { handle, fn, ms });
+      return id;
+    },
+    clearTimeout(id) {
+      const t = pendingTimers.get(id);
+      if (t) {
+        realClearTimeout(t.handle);
+        pendingTimers.delete(id);
+      }
+    },
+    addEventListener(type, fn) {
+      if (!windowListeners.has(type)) windowListeners.set(type, []);
+      windowListeners.get(type).push(fn);
+    },
+    dispatchEvent: dispatchWindowEvent
+  };
+  win.window = win;
+
+  const sandbox = {
+    window: win,
+    document: doc,
+    location: locationObj,
+    history: historyObj,
+    localStorage,
+    navigator: navigatorObj,
+    fetch: simFetch,
+    FileReader: SimFileReader,
+    URL: SimURL,
+    URLSearchParams,
+    Blob: class SimBlob { constructor(parts, opts) { this.parts = parts; this.opts = opts; } },
+    setTimeout: win.setTimeout.bind(win),
+    clearTimeout: win.clearTimeout.bind(win),
+    console
+  };
+
+  vm.runInNewContext(appJs, sandbox, { filename: "assets/app.js" });
+  doc.dispatchEvent({ type: "DOMContentLoaded" });
+
+  async function flushMicrotasks(n = 8) {
+    for (let i = 0; i < n; i += 1) {
+      await new Promise((r) => realSetTimeout(r, 5));
+    }
+  }
+
+  return {
+    win,
+    doc,
+    storageMap,
+    historyEntries,
+    getHistoryIndex: () => historyIdx,
+    fetchCalls,
+    recordedTimeouts,
+    copiedTexts,
+    downloads,
+    flushMicrotasks,
+    setOnline(val) {
+      navigatorObj.onLine = val;
+      dispatchWindowEvent({ type: val ? "online" : "offline" });
+    },
+    cleanup() {
+      for (const [, t] of pendingTimers) realClearTimeout(t.handle);
+      pendingTimers.clear();
+    }
+  };
+}
+
+/* ==========================================================================
+   Service Worker Simulator (tests sw.js caching, 503, JSON check, 2.5s timeout)
+   ========================================================================== */
+async function runServiceWorkerTests() {
+  const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
+  const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
+  assert.ok(versionMatch, "sw.js must define VERSION");
+  assert.equal(versionMatch[1], "v3-13", "sw.js VERSION must be bumped to v3-13");
+
+  const listeners = new Map();
+  const cacheStore = new Map();
+  const fakeCaches = {
+    async open(name) {
+      if (!cacheStore.has(name)) cacheStore.set(name, new Map());
+      const bucket = cacheStore.get(name);
+      return {
+        async put(req, res) {
+          const key = typeof req === "string" ? req : req.url;
+          bucket.set(key, res);
+        },
+        async addAll() {}
+      };
+    },
+    async match(req) {
+      const key = typeof req === "string" ? req : req.url;
+      for (const bucket of cacheStore.values()) {
+        if (bucket.has(key)) return bucket.get(key);
+      }
+      return undefined;
+    },
+    async keys() { return Array.from(cacheStore.keys()); },
+    async delete(k) { return cacheStore.delete(k); }
+  };
+
+  let mockFetchImpl = async () => { throw new Error("not set"); };
+
+  const swSelf = {
+    location: { origin: "https://example.test" },
+    addEventListener(type, fn) { listeners.set(type, fn); },
+    skipWaiting: async () => {},
+    clients: { claim: async () => {} }
+  };
+
+  vm.runInNewContext(swCode, {
+    self: swSelf,
+    caches: fakeCaches,
+    fetch: (req, init) => mockFetchImpl(req, init),
+    URL,
+    Response,
+    Headers,
+    AbortController,
+    setTimeout,
+    clearTimeout,
+    Promise,
+    Error
+  }, { filename: "sw.js" });
+
+  const fetchHandler = listeners.get("fetch");
+  assert.ok(fetchHandler, "sw.js must register fetch listener");
+
+  function dispatchSwFetch(url) {
+    let responsePromise = null;
+    fetchHandler({
+      request: { url, method: "GET" },
+      respondWith(p) { responsePromise = p; }
+    });
+    assert.ok(responsePromise, `SW should respondWith for ${url}`);
+    return responsePromise;
+  }
+
+  // 1. Valid 200 JSON gets cached and returned
+  mockFetchImpl = async () => new Response(JSON.stringify({ ok: 1 }), {
+    status: 200,
+    headers: { "Content-Type": "application/json; charset=utf-8" }
+  });
+  const resOk = await dispatchSwFetch("https://example.test/data/manifest.json");
+  assert.equal(resOk.status, 200);
+  const cachedAfterOk = await fakeCaches.match("https://example.test/data/manifest.json");
+  assert.ok(cachedAfterOk, "Valid 200 JSON must be cached");
+
+  // 2. 502 error must NOT overwrite cache; must return previous good cached JSON
+  mockFetchImpl = async () => new Response("Bad Gateway", {
+    status: 502,
+    headers: { "Content-Type": "text/html" }
+  });
+  const resAfter502 = await dispatchSwFetch("https://example.test/data/manifest.json");
+  assert.equal(resAfter502.status, 200, "502 should fall back to cached good JSON");
+  const jsonAfter502 = await resAfter502.clone().json();
+  assert.equal(jsonAfter502.ok, 1, "Good cached JSON must not be poisoned by 502");
+
+  // 3. 200 OK captive-portal HTML must NOT overwrite cache; must fall back to cached good JSON
+  mockFetchImpl = async () => new Response("<html>Wi-Fi Login</html>", {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8" }
+  });
+  const resAfterHtml = await dispatchSwFetch("https://example.test/data/manifest.json");
+  assert.equal(resAfterHtml.status, 200);
+  const jsonAfterHtml = await resAfterHtml.clone().json();
+  assert.equal(jsonAfterHtml.ok, 1, "Captive portal HTML must not poison JSON cache");
+
+  // 4. Cache miss while offline must return 503 JSON Response (never undefined)
+  mockFetchImpl = async () => { throw new Error("network_down"); };
+  const resMiss = await dispatchSwFetch("https://example.test/data/council/kasukabe.json");
+  assert.ok(resMiss instanceof Response, "Cache miss must return Response (not undefined)");
+  assert.equal(resMiss.status, 503, "Cache miss must return HTTP 503");
+  assert.ok(resMiss.headers.get("content-type").includes("application/json"), "503 response must be JSON");
+  const missBody = await resMiss.json();
+  assert.equal(missBody.error, "offline_unavailable");
+
+  // 5. Lie-Fi hang (>2.5s) must timeout around 2.5s and return cached good JSON
+  mockFetchImpl = (_req, init) => new Promise((_resolve, reject) => {
+    if (init && init.signal) {
+      init.signal.addEventListener("abort", () => reject(new Error("aborted")));
+    }
+  });
+  const t0 = Date.now();
+  const resTimeout = await dispatchSwFetch("https://example.test/data/manifest.json");
+  const elapsed = Date.now() - t0;
+  assert.equal(resTimeout.status, 200, "Lie-Fi timeout must return cached JSON");
+  assert.ok(elapsed >= 2300 && elapsed < 3500, `Timeout should fire around 2500ms, got ${elapsed}ms`);
+  console.log("PASS [C-4 SW]: VERSION=" + versionMatch[1] + ", JSON-only cache, 502/HTML guard, 503 JSON miss, 2.5s Lie-Fi fallback (" + elapsed + "ms)");
+}
+
+/* ==========================================================================
+   Main UI & Integration Simulation Tests (C-1, C-3, C-4, C-5, C-6)
+   ========================================================================== */
+async function runUiTests() {
+  const sharedStorage = new Map();
+  const app = createAppHarness({ storageMap: sharedStorage });
+
+  try {
+    await app.flushMicrotasks();
+    const { doc } = app;
+
+    // -----------------------------------------------------------------------
+    // C-1: Home city cards (urgent count, no full budget summary)
+    // -----------------------------------------------------------------------
+    const kasukabeCard = doc.querySelector('[data-city-card="kasukabe"]');
+    assert.ok(kasukabeCard, "Home should render kasukabe city card");
+    const budgetsData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/budgets.json"), "utf8"));
+    const irumaBudget = budgetsData.items.find((b) => b.cityId === "iruma");
+    const irumaCard = doc.querySelector('[data-city-card="iruma"]');
+    assert.ok(irumaCard, "Home should render iruma city card");
+    assert.ok(irumaCard.querySelector("[data-city-urgent-count]"), "Home city card with urgent proposal should display urgent proposal count badge");
+    assert.ok(!irumaCard.textContent.includes(irumaBudget.title), "Home city card must NOT include full budget summary text");
+
+    // -----------------------------------------------------------------------
+    // C-1: City Detail section order, anchor chips, bids 3+accordion, plan-budget closed
+    // -----------------------------------------------------------------------
+    const ageoOpenBtn = doc.querySelector('[data-open-city="ageo"]');
+    assert.ok(ageoOpenBtn, "Should find ageo open button");
+    ageoOpenBtn.click();
+    await app.flushMicrotasks();
+
+    const anchorBar = doc.getElementById("city-anchor-bar");
+    assert.ok(anchorBar, "City detail should have anchor chip bar under hero");
+    const anchorLabels = anchorBar.querySelectorAll("button").map((b) => b.textContent);
+    assert.equal(anchorLabels.length, 4, "Should have 4 anchor chips");
+    assert.ok(anchorLabels[0].includes("仮説"));
+    assert.ok(anchorLabels[1].includes("議会"));
+    assert.ok(anchorLabels[2].includes("入札"));
+    assert.ok(anchorLabels[3].includes("計画・予算"));
+
+    const citySections = doc.querySelectorAll("[data-city-section]").map((s) => s.getAttribute("data-city-section"));
+    assert.deepEqual(
+      citySections,
+      ["proposals", "council", "bids", "plan-budget"],
+      "City detail section order must be proposals -> council -> bids -> plan-budget"
+    );
+
+    const recentBidsCards = doc.getElementById("city-recent-bids-list").querySelectorAll(".item-card");
+    assert.equal(recentBidsCards.length, 3, "City detail bids should show latest 3 cards initially");
+    const moreBidsAcc = doc.getElementById("city-bids-more-accordion");
+    assert.ok(moreBidsAcc, "Ageo (>3 bids) should have collapsible remaining bids accordion");
+    assert.equal(moreBidsAcc.open, false, "Remaining bids accordion must be initially closed");
+
+    const planBudgetAcc = doc.getElementById("city-plan-budget-accordion");
+    assert.ok(planBudgetAcc, "City detail should have plan-budget accordion");
+    assert.equal(planBudgetAcc.open, false, "Plan-budget accordion must be initially closed");
+
+    // Proposal card has 30s summary + confidence badge + lastVerifiedAt + first check question
+    const firstPropCard = doc.querySelector("#city-sec-proposals [data-proposal-card]");
+    assert.ok(firstPropCard, "Ageo should have proposal card");
+    const cardSummary30 = firstPropCard.querySelector('[data-proposal-summary30="card"]');
+    assert.ok(cardSummary30, "Proposal card should display 30s summary block");
+    assert.ok(cardSummary30.textContent.includes("30秒サマリ"), "Card summary should show Japanese label '30秒サマリ'");
+    assert.ok(cardSummary30.textContent.includes("確度: "), "Card summary should show confidence badge");
+    assert.ok(cardSummary30.textContent.includes("最終確認: "), "Card summary should show last verified date");
+    assert.ok(cardSummary30.textContent.includes("確度の理由:"), "Card summary should show confidence reason");
+    assert.match(cardSummary30.getAttribute("data-confidence-level") || "", /^(高|中|低)$/);
+    assert.match(cardSummary30.getAttribute("data-last-verified-at") || "", /^\d{4}-\d{2}-\d{2}$/);
+    const qPreview = firstPropCard.querySelector(".proposal-question-preview");
+    assert.ok(qPreview, "Proposal card should display question preview");
+    assert.ok(qPreview.textContent.includes("確認質問（全"), "Proposal card should show question count");
+
+    console.log("PASS [C-1]: Home card shortened + urgent badge, City detail order & accordions, Proposal card question preview");
+
+    // -----------------------------------------------------------------------
+    // C-1 & C-3 & C-6: Proposal modal order, autosave, reload persistence, nested footer back, popstate
+    // -----------------------------------------------------------------------
+    const openPropBtn = doc.querySelector('#city-sec-proposals [data-open-proposal]');
+    assert.ok(openPropBtn, "Should find proposal detail button");
+    const propId = openPropBtn.getAttribute("data-open-proposal");
+    openPropBtn.click();
+    await app.flushMicrotasks();
+
+    // Check C-6 pushState({modal: 1})
+    assert.equal(app.win.history.state.modal, 1, "Opening modal should pushState with modal: 1");
+
+    // Check C-1 Proposal modal section order
+    const modalBody = doc.getElementById("modal-body");
+    const propSections = modalBody.querySelectorAll("[data-proposal-section]").map((s) => s.getAttribute("data-proposal-section"));
+    assert.deepEqual(
+      propSections,
+      ["alert-dept", "questions", "why-now", "evidence", "memo"],
+      "Proposal modal section order must be alert-dept -> questions -> why-now -> evidence -> memo"
+    );
+    const modalSummary30 = modalBody.querySelector('[data-proposal-section="alert-dept"] [data-proposal-summary30="modal"]');
+    assert.ok(modalSummary30, "Proposal modal must display 30s summary at top inside alert-dept section");
+    assert.ok(modalSummary30.textContent.includes("30秒サマリ"), "Modal summary must show '30秒サマリ'");
+    assert.ok(modalSummary30.textContent.includes("確度の理由:"), "Modal summary must show confidence reason");
+    assert.ok(modalSummary30.textContent.includes("最終確認: "), "Modal summary must show last verified date");
+    assert.ok(!modalBody.textContent.includes("summary30"), "Proposal modal must not expose English key summary30");
+    assert.ok(!modalBody.textContent.includes("confidence"), "Proposal modal must not expose English key confidence");
+    assert.ok(!modalBody.textContent.includes("lastVerifiedAt"), "Proposal modal must not expose English key lastVerifiedAt");
+    assert.ok(
+      propSections.indexOf("questions") < propSections.indexOf("evidence"),
+      "Check questions must appear before evidence in proposal modal"
+    );
+
+    const evDisclosures = doc.querySelectorAll("#modal-evidence-section details.evidence-disclosure");
+    assert.equal(evDisclosures.length, 4, "Evidence section should have 4 collapsible category disclosures");
+    for (const d of evDisclosures) {
+      assert.equal(d.open, false, "Evidence category disclosures must be initially closed");
+    }
+
+    // C-3: Immediate auto-save on checkbox, decision chip, nextDate
+    const firstCheckbox = doc.querySelector('#modal-check-questions input[type="checkbox"]');
+    assert.ok(firstCheckbox, "Should find check question checkbox");
+    firstCheckbox.click();
+    let savedNotes = JSON.parse(sharedStorage.get("msl_v254_user_notes") || "{}");
+    assert.ok(savedNotes[propId] && savedNotes[propId].checked.includes(0), "Checkbox change must immediately save to msl_v254_user_notes");
+
+    const statusText1 = doc.getElementById("modal-autosave-status").textContent;
+    assert.match(statusText1, /^保存済み \d{2}:\d{2}$/, "Autosave status should display '保存済み HH:MM'");
+
+    const attackChip = doc.querySelector('#modal-decision-chips [data-dec-id="attack"]');
+    attackChip.click();
+    savedNotes = JSON.parse(sharedStorage.get("msl_v254_user_notes") || "{}");
+    assert.equal(savedNotes[propId].decision, "attack", "Decision chip click must immediately save");
+
+    const nextDateInput = doc.getElementById("modal-next-date");
+    nextDateInput.value = "2027-01-15";
+    nextDateInput.dispatchEvent({ type: "change", bubbles: true });
+    savedNotes = JSON.parse(sharedStorage.get("msl_v254_user_notes") || "{}");
+    assert.equal(savedNotes[propId].nextDate, "2027-01-15", "Next date change must immediately save");
+
+    // C-3: Memo textarea 300ms debounce
+    const memoTextarea = doc.getElementById("modal-memo-text");
+    memoTextarea.value = "デバウンス確認メモ";
+    memoTextarea.dispatchEvent({ type: "input", bubbles: true });
+    assert.equal(doc.getElementById("modal-autosave-status").textContent, "保存中...", "Should show saving indicator during debounce");
+    await new Promise((r) => setTimeout(r, 360));
+    savedNotes = JSON.parse(sharedStorage.get("msl_v254_user_notes") || "{}");
+    assert.equal(savedNotes[propId].memo, "デバウンス確認メモ", "Memo textarea must auto-save after 300ms debounce");
+    assert.match(doc.getElementById("modal-autosave-status").textContent, /^保存済み \d{2}:\d{2}$/);
+
+    // C-3: pagehide immediate flush before 300ms expires
+    memoTextarea.value = "pagehide直前メモ";
+    memoTextarea.dispatchEvent({ type: "input", bubbles: true });
+    app.win.dispatchEvent({ type: "pagehide" });
+    savedNotes = JSON.parse(sharedStorage.get("msl_v254_user_notes") || "{}");
+    assert.equal(savedNotes[propId].memo, "pagehide直前メモ", "pagehide must flush pending memo immediately");
+
+    // C-3: visibilitychange (hidden) immediate flush before 300ms expires
+    memoTextarea.value = "visibilitychange直前メモ";
+    memoTextarea.dispatchEvent({ type: "input", bubbles: true });
+    doc.visibilityState = "hidden";
+    doc.dispatchEvent({ type: "visibilitychange" });
+    doc.visibilityState = "visible";
+    savedNotes = JSON.parse(sharedStorage.get("msl_v254_user_notes") || "{}");
+    assert.equal(savedNotes[propId].memo, "visibilitychange直前メモ", "visibilitychange(hidden) must flush pending memo immediately");
+
+    // C-3 & C-6: Nested modal footer left button becomes '← 仮説へ戻る' + pushState({modal: 2})
+    const openNestedBidBtn = doc.querySelector("#modal-evidence-section [data-modal-open-bid]") ||
+      doc.querySelector("#modal-evidence-section [data-modal-open-council]");
+    assert.ok(openNestedBidBtn, "Proposal should have at least one bid or council evidence modal button");
+    openNestedBidBtn.click();
+    await app.flushMicrotasks();
+
+    assert.equal(app.win.history.state.modal, 2, "Opening nested modal should pushState with modal: 2");
+    const footerBackBtn = doc.getElementById("btn-modal-footer-back");
+    assert.ok(footerBackBtn, "Nested modal footer left button should be back button");
+    assert.equal(footerBackBtn.textContent, "← 仮説へ戻る", "Nested modal footer left label should be '← 仮説へ戻る'");
+
+    // Clicking footer left back button returns 1 layer to proposal modal with memo intact & syncs history
+    footerBackBtn.click();
+    await app.flushMicrotasks();
+    assert.equal(app.win.history.state.modal, 1, "Footer back click should sync history back to modal: 1");
+    assert.equal(doc.getElementById("app-modal").classList.contains("hidden"), false, "Modal must remain open after 1-layer footer back");
+    assert.equal(doc.getElementById("modal-memo-text").value, "visibilitychange直前メモ", "Footer back must return to proposal modal with memo intact");
+
+    // Re-open nested modal and test browser back swipe (popstate) from depth 2 -> depth 1
+    const openNestedBtn2 = doc.querySelector("#modal-evidence-section [data-modal-open-bid]") ||
+      doc.querySelector("#modal-evidence-section [data-modal-open-council]");
+    openNestedBtn2.click();
+    await app.flushMicrotasks();
+    assert.equal(app.win.history.state.modal, 2, "Re-opening nested modal should pushState with modal: 2");
+
+    app.win.history.back();
+    await app.flushMicrotasks();
+    assert.equal(app.win.history.state.modal, 1, "Back from depth 2 should land at modal: 1");
+    assert.equal(doc.getElementById("app-modal").classList.contains("hidden"), false, "Modal must remain open at depth 1");
+    assert.equal(doc.getElementById("modal-memo-text").value, "visibilitychange直前メモ", "Returning to proposal modal must preserve memo");
+
+    // Type one more edit right before back swipe to verify C-3 + C-6 combined (zero memo loss on back swipe)
+    const memoBeforeSwipe = doc.getElementById("modal-memo-text");
+    memoBeforeSwipe.value = "スワイプ戻り直前メモ";
+    memoBeforeSwipe.dispatchEvent({ type: "input", bubbles: true });
+
+    // C-6: Browser back swipe (popstate) from depth 1 -> depth 0 closes modal without leaving #city/ageo
+    app.win.history.back();
+    await app.flushMicrotasks();
+    assert.equal(doc.getElementById("app-modal").classList.contains("hidden"), true, "popstate to modal:0 must close modal");
+    assert.equal(app.win.location.hash, "#city/ageo", "Closing modal via popstate must NOT navigate away from #city/ageo");
+    savedNotes = JSON.parse(sharedStorage.get("msl_v254_user_notes") || "{}");
+    assert.equal(savedNotes[propId].memo, "スワイプ戻り直前メモ", "Back swipe must flush pending memo before closing");
+
+    console.log("PASS [C-3 & C-6]: Autosave (immediate + 300ms + pagehide), nested footer back, popstate 2->1->0 without memo loss");
+
+    // -----------------------------------------------------------------------
+    // C-3 + C-1: Reload simulation (fresh harness with same localStorage)
+    // -----------------------------------------------------------------------
+    const reloaded = createAppHarness({ storageMap: sharedStorage });
+    try {
+      await reloaded.flushMicrotasks();
+      const ageoHomeCard = reloaded.doc.querySelector('[data-city-card="ageo"]');
+      assert.ok(ageoHomeCard.textContent.includes("次回確認: 2027-01-15"), "Home city card must display saved nextDate after reload");
+
+      reloaded.doc.querySelector('[data-open-city="ageo"]').click();
+      await reloaded.flushMicrotasks();
+      reloaded.doc.querySelector(`[data-open-proposal="${propId}"]`).click();
+      await reloaded.flushMicrotasks();
+      assert.equal(reloaded.doc.getElementById("modal-memo-text").value, "スワイプ戻り直前メモ", "Memo must persist across reload");
+      assert.equal(reloaded.doc.getElementById("modal-next-date").value, "2027-01-15", "nextDate must persist across reload");
+      assert.equal(
+        reloaded.doc.querySelector('#modal-decision-chips [data-dec-id="attack"]').getAttribute("aria-pressed"),
+        "true",
+        "Decision chip must persist across reload"
+      );
+      assert.equal(
+        reloaded.doc.querySelector('#modal-check-questions input[type="checkbox"]').checked,
+        true,
+        "Checkbox must persist across reload"
+      );
+      console.log("PASS [C-3 Reload]: Memo, checkbox, decision chip, nextDate persist across reload & show on Home card");
+    } finally {
+      reloaded.cleanup();
+    }
+
+    // -----------------------------------------------------------------------
+    // C-4 UI: Offline banner & Save all 9 cities offline button
+    // -----------------------------------------------------------------------
+    const offlineBanner = doc.getElementById("offline-banner");
+    assert.equal(offlineBanner.classList.contains("hidden"), true, "Offline banner hidden while online");
+
+    app.setOnline(false);
+    assert.equal(offlineBanner.classList.contains("hidden"), false, "Offline banner must be visible when offline");
+
+    app.setOnline(true);
+    assert.equal(offlineBanner.classList.contains("hidden"), true, "Offline banner must hide when back online");
+
+    // Initial offline boot test
+    const offlineBoot = createAppHarness({ storageMap: new Map(), online: false, failFetchWhenOffline: true });
+    try {
+      assert.equal(offlineBoot.doc.getElementById("offline-banner").classList.contains("hidden"), false, "Offline banner must appear immediately when launched offline");
+    } finally {
+      offlineBoot.cleanup();
+    }
+
+    // Save all 9 cities offline button (maintenance page only; removed from home)
+    doc.querySelector('[data-tab="home"]').click();
+    await app.flushMicrotasks();
+    assert.equal(doc.getElementById("home-offline-strip"), null, "Home must not have #home-offline-strip");
+    assert.equal(doc.getElementById("home-offline-status"), null, "Home must not have #home-offline-status");
+    assert.equal(doc.getElementById("btn-home-offline-save"), null, "Home must not have #btn-home-offline-save");
+    assert.equal(doc.querySelector("#view-home [data-offline-save-all]"), null, "Home must not contain any offline save all button");
+    assert.equal(doc.querySelectorAll("[data-offline-save-all]").length, 1, "Only the maintenance offline save button should exist");
+
+    doc.querySelector('[data-tab="maintenance"]').click();
+    await app.flushMicrotasks();
+    const saveAllBtn = doc.getElementById("btn-maint-offline-save");
+    assert.ok(saveAllBtn, "Maintenance page should have offline save all button");
+    assert.equal(saveAllBtn.textContent, "全9自治体をオフライン保存（約1.8MB）");
+    saveAllBtn.click();
+    await app.flushMicrotasks(15);
+    const maintBadge = doc.getElementById("maint-offline-badge");
+    assert.ok(maintBadge.textContent.includes("保存済み (9/9)"), "Maintenance badge should show all 9 cities saved");
+    assert.equal(maintBadge.classList.contains("meta-pill-ok"), true, "Maintenance badge should have meta-pill-ok class");
+    assert.ok(doc.getElementById("maint-offline-status").textContent.includes("全9自治体の議会詳細を保存済み"), "Maintenance status should show all 9 cities saved");
+    const savedSettings = JSON.parse(sharedStorage.get("msl_v254_settings") || "{}");
+    assert.equal(savedSettings.offlineCache.cities.length, 9, "Offline saved metadata should persist 9 cities in msl_v254_settings");
+    console.log("PASS [C-4 UI]: Persistent offline banner (toggle + cold offline boot), removed from Home & Save all 9 cities on Maintenance");
+
+    // -----------------------------------------------------------------------
+    // C-5: Import protection (reject invalid/empty, confirm UI merge/overwrite, 1-gen snapshot + 30s Undo)
+    // -----------------------------------------------------------------------
+    doc.querySelector('[data-tab="maintenance"]').click();
+    await app.flushMicrotasks();
+
+    const importInput = doc.getElementById("input-notes-import");
+    const sendFile = (name, content) => {
+      importInput.dispatchEvent({
+        type: "change",
+        bubbles: true,
+        target: { files: [{ name, _content: content }], value: name }
+      });
+    };
+
+    // Invalid & empty files rejected without altering notes
+    const beforeNotesSnapshot = sharedStorage.get("msl_v254_user_notes");
+    for (const bad of ["", "{}", "[]", "{invalid", JSON.stringify({ version: "3.0", layers: {} })]) {
+      sendFile("bad.json", bad);
+      assert.equal(doc.getElementById("notes-import-error").classList.contains("hidden"), false, "Invalid/empty JSON must show error");
+      assert.equal(doc.getElementById("notes-import-confirm").classList.contains("hidden"), true, "Invalid/empty JSON must not open confirm UI");
+      assert.equal(sharedStorage.get("msl_v254_user_notes"), beforeNotesSnapshot, "Invalid/empty JSON must not modify existing notes");
+    }
+
+    // Valid import file shows confirmation UI first (does NOT overwrite immediately)
+    const incomingPayload = {
+      kasukabe_2027_infra: {
+        decision: "nurture",
+        memo: "インポート案件A",
+        nextDate: "2027-02-01",
+        checked: [0],
+        updatedAt: "2026-12-29T00:00:00.000Z"
+      },
+      iruma_master_plan: {
+        decision: "watch",
+        memo: "インポート案件B",
+        nextDate: "",
+        checked: [],
+        updatedAt: "2026-12-29T00:00:00.000Z"
+      }
+    };
+    sendFile("backup.json", JSON.stringify(incomingPayload));
+    const confirmBox = doc.getElementById("notes-import-confirm");
+    assert.equal(confirmBox.classList.contains("hidden"), false, "Valid JSON must show confirmation UI");
+    assert.ok(confirmBox.textContent.includes("現在 1件 → ファイル 2件"), "Confirm UI must show '現在 N件 → ファイル M件'");
+    assert.equal(sharedStorage.get("msl_v254_user_notes"), beforeNotesSnapshot, "Notes must NOT be modified before confirmation");
+
+    // Execute MERGE (default radio) -> 1 existing + 2 new = 3 notes
+    doc.getElementById("btn-notes-import-exec").click();
+    let afterMerge = JSON.parse(sharedStorage.get("msl_v254_user_notes"));
+    assert.equal(Object.keys(afterMerge).length, 3, "Merge should keep existing note and add 2 incoming notes");
+    assert.ok(afterMerge[propId] && afterMerge.kasukabe_2027_infra && afterMerge.iruma_master_plan);
+
+    // Check 30s Undo toast duration and Undo button
+    assert.ok(app.recordedTimeouts.includes(30000), "Import Undo toast must have 30000ms duration");
+    const toastUndoBtn = doc.getElementById("btn-toast-undo");
+    assert.ok(toastUndoBtn, "Undo button must appear in toast after import");
+    toastUndoBtn.click();
+
+    const afterUndoMerge = JSON.parse(sharedStorage.get("msl_v254_user_notes"));
+    assert.deepEqual(Object.keys(afterUndoMerge), [propId], "Undo from toast must restore exact pre-import notes");
+
+    // Test OVERWRITE + Undo from Maintenance snapshot box
+    sendFile("backup.json", JSON.stringify(incomingPayload));
+    const overwriteRadio = doc.querySelector('input[name="notes-import-mode"][value="overwrite"]');
+    overwriteRadio.click();
+    doc.getElementById("btn-notes-import-exec").click();
+    const afterOverwrite = JSON.parse(sharedStorage.get("msl_v254_user_notes"));
+    assert.equal(Object.keys(afterOverwrite).length, 2, "Overwrite should replace notes with 2 file entries");
+    assert.equal(afterOverwrite[propId], undefined, "Overwrite should replace previous note");
+
+    const maintUndoBtn = doc.getElementById("btn-notes-import-undo");
+    assert.ok(maintUndoBtn, "Maintenance view must also show 1-gen snapshot Undo button");
+    maintUndoBtn.click();
+    const afterUndoOverwrite = JSON.parse(sharedStorage.get("msl_v254_user_notes"));
+    assert.deepEqual(Object.keys(afterUndoOverwrite), [propId], "Snapshot Undo must restore pre-overwrite notes");
+
+    console.log("PASS [C-5]: Invalid/empty JSON rejected, Confirm UI (N->M, merge/overwrite), 1-gen snapshot & 30s Undo");
+
+    // -----------------------------------------------------------------------
+    // Now-roadmap checks: internal notes folded, Japanese headings, council badge specificity
+    // -----------------------------------------------------------------------
+    // 1. City detail plan/mayorPolicy verificationNote folded & initially closed
+    doc.querySelector('[data-tab="home"]').click();
+    await app.flushMicrotasks();
+    doc.querySelector('[data-open-city="kasukabe"]').click();
+    await app.flushMicrotasks();
+    const cityPlanNoteDisclosures = doc.querySelectorAll("#city-plan-budget-accordion details.verification-note-disclosure");
+    assert.ok(cityPlanNoteDisclosures.length > 0, "City detail plan/policy verificationNote must be folded in details.verification-note-disclosure");
+    for (const d of cityPlanNoteDisclosures) {
+      assert.equal(d.open, false, "City detail verification note disclosures must be initially closed");
+    }
+
+    // 2. Proposal modal: Japanese headings + internalNote folded & initially closed
+    doc.querySelector('[data-open-proposal="kasukabe_2027_infra"]').click();
+    await app.flushMicrotasks();
+    const propModalText = doc.getElementById("modal-body").textContent;
+    assert.ok(!propModalText.includes("whyNow"), "Proposal modal must not show English label whyNow");
+    assert.ok(!propModalText.includes("policyBasis"), "Proposal modal must not show English label policyBasis");
+    assert.ok(!propModalText.includes("unknowns"), "Proposal modal must not show English label unknowns");
+    assert.ok(!propModalText.includes("データ検証注記（内部メモ）"), "Proposal modal must use '補足注記（データ確認メモ）' instead of '内部メモ'");
+    const propInternalNotes = doc.querySelectorAll("#modal-why-now-section details.verification-note-disclosure");
+    assert.equal(propInternalNotes.length, 1, "kasukabe_2027_infra modal must render internalNote inside folded disclosure");
+    assert.equal(propInternalNotes[0].open, false, "internalNote disclosure must be initially closed");
+    assert.ok(propInternalNotes[0].textContent.includes("172335"), "internalNote disclosure should hold the moved note text");
+    // Budget disclosure renders city budget list badge + linked budget items with PDF link
+    const budgetEvDisc = doc.querySelector('#modal-evidence-section [data-evidence-category="budgets"]');
+    assert.ok(budgetEvDisc, "Proposal modal should have budgets evidence disclosure");
+    assert.ok(budgetEvDisc.textContent.includes("一覧"), "Budget officialUrl in proposal modal must be badged as '一覧'");
+    assert.ok(budgetEvDisc.textContent.includes("関連する予算事業明細"), "Proposal modal should render matching budget items");
+    // Close modal cleanly via popstate
+    app.win.history.back();
+    await app.flushMicrotasks();
+
+    // 3. Bid modal: Japanese headings + verificationNote folded & initially closed
+    doc.querySelector('[data-tab="bids"]').click();
+    await app.flushMicrotasks();
+    const bidBtnWithNote = doc.querySelector('#bids-list [data-open-bid]');
+    assert.ok(bidBtnWithNote, "Should find bid detail button");
+    bidBtnWithNote.click();
+    await app.flushMicrotasks();
+    const bidModalText = doc.getElementById("modal-body").textContent;
+    assert.ok(!bidModalText.includes("RecordKey"), "Bid modal must not show English label RecordKey");
+    assert.ok(!bidModalText.includes("priceBasis"), "Bid modal must not show English label priceBasis");
+    const bidNoteDisclosures = doc.querySelectorAll("#modal-body details.verification-note-disclosure");
+    for (const d of bidNoteDisclosures) {
+      assert.equal(d.open, false, "Bid modal verification note disclosures must be initially closed");
+    }
+    app.win.history.back();
+    await app.flushMicrotasks();
+
+    // 4. Council detail modal: Japanese headings + strict '直リンク' badge whitelist
+    const ageoData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/ageo.json"), "utf8"));
+    const ageoMinute = ageoData.items.find((i) => i.officialUrl.includes("ssp.kaigiroku.net") && i.officialUrl.includes("SpMinuteView.html"));
+    const sayamaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/sayama.json"), "utf8"));
+    const sayamaView = sayamaData.items.find((i) => i.officialUrl.includes("g07_ShitsumonView.asp"));
+    const irumaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/iruma.json"), "utf8"));
+    const irumaDirect = irumaData.items.find((i) => i.officialUrl.includes("voiweb.exe") && i.officialUrl.includes("ACT=200"));
+    const hannoData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/hanno.json"), "utf8"));
+    const hannoPdf = hannoData.items.find((i) => i.officialUrl.includes("0812situmon.pdf"));
+    const hidakaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/hidaka.json"), "utf8"));
+    const hidaka12 = hidakaData.items.find((i) => i.sessionKey === "2026-12");
+
+    async function checkCouncilModalBadge(cityId, itemId, expectedCls, expectedLabel) {
+      doc.querySelector('[data-tab="council"]').click();
+      await app.flushMicrotasks();
+      const citySel = doc.getElementById("council-city");
+      citySel.value = cityId;
+      citySel.dispatchEvent({ type: "change", bubbles: true });
+      await app.flushMicrotasks();
+      // Reset query/presets if needed via selecting direct card button if visible, else fetch through proposal/city?
+      const qEl = doc.getElementById("council-q");
+      qEl.value = "";
+      doc.getElementById("council-session").value = "";
+      doc.getElementById("council-status").value = "";
+      doc.getElementById("council-field").value = "";
+      doc.getElementById("council-progress").value = "";
+      doc.getElementById("council-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+      await app.flushMicrotasks();
+      let btn = doc.querySelector(`[data-open-council="${itemId}"]`);
+      let tries = 0;
+      while (!btn && tries < 6) {
+        const more = doc.getElementById("btn-council-more");
+        if (!more || doc.getElementById("council-more-wrap").classList.contains("hidden")) break;
+        more.click();
+        await app.flushMicrotasks();
+        btn = doc.querySelector(`[data-open-council="${itemId}"]`);
+        tries += 1;
+      }
+      assert.ok(btn, `Should find council card button for ${itemId}`);
+      btn.click();
+      await app.flushMicrotasks(12);
+      const modalText = doc.getElementById("modal-body").textContent;
+      for (const eng of ["answererRole", "stance", "sourceTitle", "retrievedAt", "unknowns"]) {
+        assert.ok(!modalText.includes(eng), `Council modal (${itemId}) must not show English label ${eng}`);
+      }
+      const badge = doc.querySelector(`#modal-body .source-link-wrap .badge`);
+      assert.ok(badge, `Council modal (${itemId}) must render specificity badge`);
+      assert.equal(badge.classList.contains(expectedCls), true, `Expected ${expectedCls} for ${itemId}, got ${badge.className}`);
+      assert.equal(badge.textContent, expectedLabel, `Expected badge label ${expectedLabel} for ${itemId}, got ${badge.textContent}`);
+      app.win.history.back();
+      await app.flushMicrotasks();
+    }
+
+    await checkCouncilModalBadge("ageo", ageoMinute.id, "badge-spec-direct", "直リンク");
+    await checkCouncilModalBadge("sayama", sayamaView.id, "badge-spec-list", "一覧");
+    await checkCouncilModalBadge("iruma", irumaDirect.id, "badge-spec-direct", "直リンク");
+    await checkCouncilModalBadge("hanno", hannoPdf.id, "badge-spec-list", "一覧");
+    await checkCouncilModalBadge("hidaka", hidaka12.id, "badge-spec-list", "一覧");
+    console.log("PASS [Now-roadmap]: Folded verification/internal notes, Japanese headings, strict council '直リンク' badge");
+
+    // -----------------------------------------------------------------------
+    // P0 UI fixes: budget specificity table & self-diagnostics warn badge label
+    // -----------------------------------------------------------------------
+    doc.querySelector('[data-tab="maintenance"]').click();
+    await app.flushMicrotasks();
+    const specRows = doc.querySelectorAll("#maint-specificity-table tbody tr");
+    const budgetRow = specRows.find((tr) => tr.textContent.includes("予算"));
+    assert.ok(budgetRow, "Maintenance specificity table should include budget row");
+    assert.ok(!budgetRow.textContent.includes("予算原典URL未整備"), "Budget row must not show stale '予算原典URL未整備'");
+    assert.ok(budgetRow.textContent.includes("公式URL登録 9/9自治体"), "Budget row must show dynamic official URL count");
+    assert.ok(budgetRow.textContent.includes("直リンクPDF"), "Budget row must show direct PDF count");
+    assert.ok(budgetRow.textContent.includes("事業明細"), "Budget row must show budget item count");
+    const budgetCells = budgetRow.querySelectorAll("td").map((td) => td.textContent.trim());
+    // columns: label, total, direct, list, portal, none, directRate, note
+    assert.equal(budgetCells[2], "0", "Budget officialUrl list pages must not be miscounted as direct");
+    assert.equal(budgetCells[3], "9", "All 9 budget officialUrls are classified as list via sources[].specificity");
+
+    const skewHarness = createAppHarness({
+      storageMap: new Map(),
+      overrideJson: {
+        "data/proposals.json": (d) => { d.updatedAt = "2026-12-20"; }
+      }
+    });
+    try {
+      await skewHarness.flushMicrotasks();
+      skewHarness.doc.querySelector('[data-tab="maintenance"]').click();
+      await skewHarness.flushMicrotasks();
+      skewHarness.doc.getElementById("btn-run-diag").click();
+      await skewHarness.flushMicrotasks();
+      const diagItems = skewHarness.doc.querySelectorAll("#maint-diag-results .diag-item");
+      const diag3 = diagItems.find((el) => el.textContent.includes("3. 出典URL有無"));
+      const diag5 = diagItems.find((el) => el.textContent.includes("5. 営業仮説 evidenceRefs 整合性"));
+      assert.ok(diag3 && diag3.textContent.includes("一部未取得"), "Check 3 warn label should remain '一部未取得'");
+      assert.ok(diag5 && diag5.textContent.includes("要確認 (WARN)"), "Check 5 warn label must be '要確認 (WARN)'");
+      assert.ok(!diag5.textContent.includes("一部未取得"), "Check 5 must not mislabel date skew warn as '一部未取得'");
+    } finally {
+      skewHarness.cleanup();
+    }
+    console.log("PASS [P0 UI]: Budget row dynamic URL/PDF/items counts + list=9, diag warn label '要確認 (WARN)'");
+
+    // -----------------------------------------------------------------------
+    // Major/Minor UI fixes: budget sources/items, amountBasis, contractStatus, exception Japanese labels
+    // -----------------------------------------------------------------------
+    doc.querySelector('[data-tab="home"]').click();
+    await app.flushMicrotasks();
+    doc.querySelector('[data-open-city="kasukabe"]').click();
+    await app.flushMicrotasks();
+    const cityBudgetBlock = doc.querySelector("#city-plan-budget-accordion .city-budget-subblock");
+    assert.ok(cityBudgetBlock, "City detail should render budget block");
+    assert.ok(cityBudgetBlock.textContent.includes("公式予算ページ"), "City detail should render budget officialUrl link");
+    assert.ok(cityBudgetBlock.textContent.includes("主要事業明細"), "City detail should render budget items");
+    assert.ok(cityBudgetBlock.textContent.includes("公式予算資料PDF・関連ページ"), "City detail should render budget sources");
+    assert.ok(cityBudgetBlock.textContent.includes("一覧"), "City detail budget officialUrl should be badged as '一覧'");
+
+    doc.querySelector('[data-tab="bids"]').click();
+    await app.flushMicrotasks();
+    const bidExText = doc.getElementById("bids-exceptions-box").textContent;
+    assert.ok(!bidExText.includes("(UNKNOWN)"), "Bids exceptions must not expose raw '(UNKNOWN)'");
+    assert.ok(!bidExText.includes("(DELETED)"), "Bids exceptions must not expose raw '(DELETED)'");
+
+    const bidsListText = doc.getElementById("bids-list").textContent;
+    assert.ok(
+      bidsListText.includes("月額（総額ではない）") || bidsListText.includes("単価契約（総額ではない）") || bidsListText.includes("総額未確認（賃貸借等）"),
+      "Bids list should display non-total amountBasis warning tags"
+    );
+
+    // Search for Kasukabe individual contract bid page (契第16443-0号)
+    const bidQ = doc.getElementById("bid-q");
+    bidQ.value = "16443";
+    doc.getElementById("bid-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    await app.flushMicrotasks();
+    const kasukabeBidBtn = doc.querySelector('#bids-list [data-open-bid]');
+    assert.ok(kasukabeBidBtn, "Should find Kasukabe 16443 bid");
+    const kasukabeCardText = doc.getElementById("bids-list").textContent;
+    assert.ok(kasukabeCardText.includes("直リンク"), "Kasukabe individual bid result page should classify as '直リンク'");
+    assert.ok(kasukabeCardText.includes("調書に契約番号・契約金額記載あり"), "Kasukabe contract bid should render CONTRACT_AMOUNT_RECORDED Japanese text");
+    bidQ.value = "";
+    doc.getElementById("bid-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    await app.flushMicrotasks();
+    console.log("PASS [Major/Minor UI]: Budget sources/items, amountBasis tags, CONTRACT_AMOUNT_RECORDED, Japanese exception status");
+
+    // -----------------------------------------------------------------------
+    // Copilot Markdown Export (Maintenance + Proposals, Blob DL + Clipboard, Public-only)
+    // -----------------------------------------------------------------------
+    doc.querySelector('[data-tab="maintenance"]').click();
+    await app.flushMicrotasks();
+    const maintCopilotSection = doc.getElementById("maint-copilot-export");
+    assert.ok(maintCopilotSection, "Maintenance view must include #maint-copilot-export");
+    assert.ok(
+      maintCopilotSection.classList.contains("copilot-export-compact"),
+      "#maint-copilot-export must have .copilot-export-compact class"
+    );
+    assert.equal(
+      doc.getElementById("maint-copilot-title").textContent.trim(),
+      "Copilot用MD出力",
+      "#maint-copilot-title must be compact heading 'Copilot用MD出力'"
+    );
+    const maintCopilotText = maintCopilotSection.textContent;
+    assert.ok(
+      !maintCopilotText.includes("仮説（30秒サマリ"),
+      "Removed verbose description must not remain in #maint-copilot-export"
+    );
+    assert.ok(
+      !maintCopilotText.includes("社内Copilotで社内商材情報と掛け合わせるMarkdownとして出力します"),
+      "Removed verbose description must not remain in #maint-copilot-export"
+    );
+    const appCssText = fs.readFileSync(path.join(REPO_ROOT, "assets/app.css"), "utf8");
+    const compactCssIdx = appCssText.indexOf(".panel-block.copilot-export-compact");
+    assert.ok(compactCssIdx >= 0, "assets/app.css must define .panel-block.copilot-export-compact");
+    const compactCssSlice = appCssText.slice(compactCssIdx);
+    assert.ok(
+      compactCssSlice.includes("grid-template-columns: repeat(2, minmax(0, 1fr))"),
+      "Compact Copilot actions must use 2-column grid on mobile"
+    );
+    assert.ok(
+      compactCssSlice.includes("min-height: 44px"),
+      "Compact Copilot controls must enforce >=44px tap targets"
+    );
+    assert.ok(
+      compactCssSlice.includes(".copilot-export-compact .copilot-export-status:empty"),
+      "Compact Copilot empty status must be hidden"
+    );
+    const copilotCitySel = doc.getElementById("copilot-export-city");
+    assert.ok(copilotCitySel, "Maintenance view must include #copilot-export-city");
+    const copilotOpts = copilotCitySel.querySelectorAll("option");
+    assert.equal(copilotOpts.length, 10, "Copilot city selector must list all + 9 municipalities");
+
+    // All cities download (Blob)
+    copilotCitySel.value = "";
+    const beforeDlCount = app.downloads.length;
+    doc.getElementById("btn-copilot-dl-md").click();
+    await app.flushMicrotasks(15);
+    assert.equal(app.downloads.length, beforeDlCount + 1, "All-cities MD download should trigger Blob download");
+    const allDl = app.downloads[app.downloads.length - 1];
+    assert.match(allDl.filename, /^copilot_brief_all_\d{4}-\d{2}-\d{2}\.md$/);
+    assert.ok(allDl.type.includes("text/markdown"), `Expected text/markdown MIME, got ${allDl.type}`);
+
+    const proposalsJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/proposals.json"), "utf8"));
+    assert.equal(proposalsJson.items.length, 18);
+    for (const p of proposalsJson.items) {
+      assert.ok(allDl.content.includes("`" + p.id + "`"), `Exported MD missing proposal ${p.id}`);
+      if (p.internalNote && p.internalNote.length >= 8) {
+        assert.ok(!allDl.content.includes(p.internalNote), `Exported MD leaked internalNote for ${p.id}`);
+      }
+    }
+    assert.ok(allDl.content.includes("【既発注分離明示】"), "Exported MD must mark ordered separation");
+    assert.equal((allDl.content.match(/###### 【推測・仮説（公開情報からの整理）】/g) || []).length, 18);
+    assert.equal((allDl.content.match(/###### 【事実（根拠原典リンク・公開記録）】/g) || []).length, 18);
+    assert.ok(!allDl.content.includes("スワイプ戻り直前メモ"), "Exported MD must NEVER include localStorage visit notes");
+    assert.ok(!allDl.content.includes("旧記載"), "Exported MD must not contain forbidden internal tokens");
+    assert.ok(allDl.content.includes("検討（実施決定ではない）"), "Exported MD must preserve '検討（実施決定ではない）'");
+
+    // Validate all Markdown links in JS output
+    const mdLinkRe = /\[([^\]]*)\]\(([^)]+)\)/g;
+    let mLink;
+    let jsLinkCount = 0;
+    while ((mLink = mdLinkRe.exec(allDl.content)) !== null) {
+      jsLinkCount += 1;
+      assert.match(mLink[2], /^https?:\/\/\S+$/, `Invalid Markdown URL in JS export: ${mLink[2]}`);
+    }
+    assert.ok(jsLinkCount > 300, `Expected >300 links in full export, got ${jsLinkCount}`);
+    for (const line of allDl.content.split("\n")) {
+      if (line.includes("**施政方針**:")) {
+        assert.ok(!line.includes("#page="), `mayorPolicy must not contain #page=: ${line}`);
+      }
+    }
+
+    // Per-city copy (ageo)
+    copilotCitySel.value = "ageo";
+    const beforeCopyCount = app.copiedTexts.length;
+    doc.getElementById("btn-copilot-copy-md").click();
+    await app.flushMicrotasks(12);
+    assert.equal(app.copiedTexts.length, beforeCopyCount + 1, "Ageo MD copy should write to clipboard");
+    const ageoCopy = app.copiedTexts[app.copiedTexts.length - 1];
+    assert.ok(ageoCopy.includes("上尾市（ageo・4仮説）"));
+    assert.ok(ageoCopy.includes("`ageo_gis_ordered`"));
+    assert.ok(ageoCopy.includes("`ageo_sewer_tablet_link`"));
+    assert.ok(!ageoCopy.includes("`kasukabe_2027_infra`"));
+    assert.ok(!ageoCopy.includes("スワイプ戻り直前メモ"));
+
+    // Proposals tab shortcut follows #prop-city filter (iruma)
+    doc.querySelector('[data-tab="proposals"]').click();
+    await app.flushMicrotasks();
+    const propCitySel = doc.getElementById("prop-city");
+    propCitySel.value = "iruma";
+    propCitySel.dispatchEvent({ type: "change", bubbles: true });
+    await app.flushMicrotasks();
+    assert.ok(doc.getElementById("prop-copilot-target").textContent.includes("入間市"));
+    doc.getElementById("btn-prop-copilot-dl").click();
+    await app.flushMicrotasks(12);
+    const irumaDl = app.downloads[app.downloads.length - 1];
+    assert.match(irumaDl.filename, /^copilot_brief_iruma_\d{4}-\d{2}-\d{2}\.md$/);
+    assert.ok(irumaDl.content.includes("入間市（iruma・4仮説）"));
+    assert.ok(irumaDl.content.includes("`iruma_master_plan`"));
+    assert.ok(!irumaDl.content.includes("`ageo_sewer_tablet_link`"));
+
+    // Parity check between Python CLI output and JS output
+    const pyAllMd = execFileSync("python3", ["scripts/export_brief_md.py", "--generated-at", "FIXED"], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+      maxBuffer: 4 * 1024 * 1024
+    });
+    const extractIds = (s) => Array.from(s.matchAll(/^##### \[.*?\] .*?\(`([^`]+)`\)$/gm)).map((m) => m[1]).sort();
+    const extractCities = (s) => Array.from(s.matchAll(/^## \d+\. ([^（]+)（([^）]+)）$/gm)).map((m) => `${m[1]}:${m[2]}`);
+    assert.deepEqual(extractIds(allDl.content), extractIds(pyAllMd), "JS and Python exports must contain identical proposal IDs");
+    assert.deepEqual(extractCities(allDl.content), extractCities(pyAllMd), "JS and Python exports must contain identical city headings");
+    console.log(`PASS [Copilot MD Export]: 18 proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, JS/Python parity`);
+
+    // -----------------------------------------------------------------------
+    // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved
+    // -----------------------------------------------------------------------
+    assert.equal(doc.querySelector("[data-client-mode]"), null, "C-2 client mode must NOT be implemented");
+    doc.querySelector('[data-tab="council"]').click();
+    await app.flushMicrotasks();
+    assert.ok(
+      doc.getElementById("council-list").textContent.includes("検討（実施決定ではない）"),
+      "'検討（実施決定ではない）' display must be preserved"
+    );
+    console.log("PASS [Invariants]: C-2 excluded, '検討（実施決定ではない）' preserved, msl_v254_* keys intact");
+  } finally {
+    app.cleanup();
+  }
+}
+
+await runServiceWorkerTests();
+await runUiTests();
+console.log("ALL CRITICAL FIX SIMULATIONS PASSED");

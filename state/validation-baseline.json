@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29",
+  "reason": "C-04是正: 答弁本文未確定・別項目メモ混入のconfirmed 9件（鶴ヶ島2026-06: 4件、上尾2026-03: 5件）をprovisionalへ降格（confirmed 673->664）",
+  "layers": {
+    "plans": 9,
+    "budgets": 9,
+    "bids": 70,
+    "proposals": 18,
+    "council": 939
+  },
+  "council": {
+    "total": 939,
+    "confirmed": 664,
+    "byCity": {
+      "kasukabe": 138,
+      "ageo": 147,
+      "iruma": 86,
+      "tokorozawa": 247,
+      "hanno": 123,
+      "sayama": 65,
+      "tsurugashima": 50,
+      "hidaka": 51,
+      "kawajima": 32
+    }
+  }
+}

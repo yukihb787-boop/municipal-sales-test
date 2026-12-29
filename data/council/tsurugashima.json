@@ -1,0 +1,2053 @@
+{
+ "cityId": "tsurugashima",
+ "name": "鶴ヶ島市",
+ "updatedAt": "2026-12-29",
+ "counts": {
+  "total": 50,
+  "byStatus": {
+   "provisional": 16,
+   "confirmed": 34
+  },
+  "byCity": {
+   "kasukabe": 0,
+   "ageo": 0,
+   "iruma": 0,
+   "tokorozawa": 0,
+   "hanno": 0,
+   "sayama": 0,
+   "tsurugashima": 50,
+   "hidaka": 0,
+   "kawajima": 0
+  },
+  "bySessionKey": {
+   "2026-03": 11,
+   "2026-06": 15,
+   "2026-09": 12,
+   "2026-12": 12
+  }
+ },
+ "items": [
+  {
+   "id": "tsurugashima_20261215_e0f023789a",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-15",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "学力向上のための教育環境の整備と安全・安心な学校運営について",
+   "questionSummary": "出雲敏太郎議員：学力向上施策、中学生の不登校の実態と支援策、登下校中の安全対策、課外活動等における移動時の安全対策を問う（公式通告書で確認。答弁を求める者：市長、教育委員会教育長）。",
+   "answerSummary": "未確認（公式会議録本文・議会だより概要で確認できていない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "インフラ管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-15の一般質問として出雲敏太郎議員の大項目「学力向上のための教育環境の整備と安全・安心な学校運営について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27時点で、答弁内容を公式会議録本文等では確認できていない。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281878_doc_318_0.pdf",
+   "sourceTitle": "出雲議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261215_6a19ce989f",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-15",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "空き家と災害対策について",
+   "questionSummary": "大曽根英明議員：空き家の現状と把握、これまでの空家対策、空き家が災害時に及ぼす影響、課題と対策を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "未確認（公式会議録本文・議会だより概要で確認できていない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "国土管理",
+    "防災・減災"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-15の一般質問として大曽根英明議員の大項目「空き家と災害対策について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27時点で、答弁内容を公式会議録本文等では確認できていない。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281906_doc_318_0.pdf",
+   "sourceTitle": "大曽根議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261215_3aca59f9b5",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-15",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "東市民センター及び北市民センターのバリアフリー化について",
+   "questionSummary": "今野雄一議員：東市民センター及び北市民センターへのエレベーター設置の必要性と課題、両施設の今後の在り方を踏まえたバリアフリー化を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "未確認（公式会議録本文・議会だより概要で確認できていない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "インフラ管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-15の一般質問として今野雄一議員の大項目「東市民センター及び北市民センターのバリアフリー化について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27時点で、答弁内容を公式会議録本文等では確認できていない。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281720_doc_318_0.pdf",
+   "sourceTitle": "今野議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261214_f97d716575",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-14",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "地方選での電子投票の導入について",
+   "questionSummary": "山中基充議員：電子投票導入の検討状況、課題とメリット、現状の投票における市の課題、電子投票の導入自体を問う（公式通告書で確認。答弁を求める者：市長、選挙管理委員会委員長）。",
+   "answerSummary": "未確認（非公式記録では財政面・制度面の課題を研究する旨の断片があるが、公式答弁として断定しない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "DX・分析"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-14の一般質問として山中基充議員の大項目「地方選での電子投票の導入について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "質問内容の一部または関連情報を確認したが、答弁は未確認または部分確認である。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281874_doc_318_0.pdf",
+   "sourceTitle": "山中議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261214_ed77d651d2",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-14",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "一本松駅南口改札開設に向けた取組状況は",
+   "questionSummary": "高篠雅洋議員：一本松駅南口改札開設に向けた取組と、駅東側踏切の安全確保を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "未確認（非公式記録の断片のみ、公式答弁として断定しない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "国土管理",
+    "インフラ管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-14の一般質問として高篠雅洋議員の大項目「一本松駅南口改札開設に向けた取組状況は」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "質問内容の一部または関連情報を確認したが、答弁は未確認または部分確認である。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281927_doc_318_0.pdf",
+   "sourceTitle": "高篠議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261214_af92c0079f",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-14",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "サイバー攻撃への対策について",
+   "questionSummary": "高篠雅洋議員：庁内システムへのサイバー攻撃による被害・不正アクセス、小・中学校のGIGAスクール端末・ネットワークと校務支援システムへの被害・不正アクセス、PHP使用システムの脆弱性管理・セキュリティ診断、委託先・再委託先のセキュリティ対策・運用・管理と被害発生時の連絡体制・対処指針を問う（公式通告書で確認。答弁を求める者：市長、教育委員会教育長）。",
+   "answerSummary": "未確認（非公式記録では現時点で不正アクセス・被害はない旨等の断片があるが、公式答弁として断定しない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "DX・分析"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-14の一般質問として高篠雅洋議員の大項目「サイバー攻撃への対策について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "質問内容の一部または関連情報を確認したが、答弁は未確認または部分確認である。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281927_doc_318_0.pdf",
+   "sourceTitle": "高篠議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261214_36766ed16e",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-14",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "地域の資源と多様な主体を生かした事業の進め方について",
+   "questionSummary": "大野洋子議員：地域資源・人材を生かし多様な主体と連携して進めている事業の現状と成果、事業構想段階から多様な主体と共に考える手法の活用、多様な市民の参加機会を広げ小さな実践を次の活動・事業につなげる取組を問う（公式通告書で確認。答弁を求める者：市長、教育委員会教育長）。",
+   "answerSummary": "未確認（公式会議録本文・議会だより概要で確認できていない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "国土管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-14の一般質問として大野洋子議員の大項目「地域の資源と多様な主体を生かした事業の進め方について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27時点で、答弁内容を公式会議録本文等では確認できていない。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281911_doc_318_0.pdf",
+   "sourceTitle": "大野議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261214_1460a0c325",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-14",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "緑のまちづくり政策の継承と新たな展開について",
+   "questionSummary": "大野洋子議員：「つるがしま緑のまちづくり計画」の継承、現在の緑の保全・創出目標と評価、市内の樹林地・緑地の増減と課題、民有樹林地保全の具体策、市民意見等を踏まえた目標・施策の充実、都市緑地法に基づく「緑の基本計画」策定を問う（公式通告書で確認。答弁を求める者：市長、教育委員会教育長）。",
+   "answerSummary": "未確認（非公式記録では緑のまちづくり計画の経過等に触れる断片があるが、公式答弁として断定しない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "環境保全",
+    "国土管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-14の一般質問として大野洋子議員の大項目「緑のまちづくり政策の継承と新たな展開について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "質問内容の一部または関連情報を確認したが、答弁は未確認または部分確認である。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281911_doc_318_0.pdf",
+   "sourceTitle": "大野議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261211_953c251844",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-11",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "登下校時における児童・生徒の交通安全確保について",
+   "questionSummary": "小林ひとみ議員：第5期通学路整備計画の完了率・進捗、交通安全マップの分析活用、狭い信号待ちスペースや雑草・樹木による視界不良への対応、（新）鶴ヶ島中学校開校に伴う通学路整備・防犯灯・防犯カメラ・自転車安全教育、見守り体制、スクールゾーン規制と警察連携を問う（公式通告書で確認。答弁を求める者：市長、教育委員会教育長）。",
+   "answerSummary": "未確認（公式会議録本文・議会だより概要で確認できていない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "国土管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-11の一般質問として小林ひとみ議員の大項目「登下校時における児童・生徒の交通安全確保について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27時点で、答弁内容を公式会議録本文等では確認できていない。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281894_doc_318_0.pdf",
+   "sourceTitle": "小林議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261211_5e6cdd427f",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-11",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "市有地の適正な維持管理について",
+   "questionSummary": "瀧嶋正紀議員：行政目的で利用されていない普通財産と道路整備等で生じた残地について、保有状況と維持管理、市民からの問合せ・苦情、今後の適正な維持管理に向けた取組を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "未確認（公式会議録本文・議会だより概要で確認できていない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "国土管理",
+    "インフラ管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-11の一般質問として瀧嶋正紀議員の大項目「市有地の適正な維持管理について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27時点で、答弁内容を公式会議録本文等では確認できていない。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281915_doc_318_0.pdf",
+   "sourceTitle": "瀧嶋議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261211_4faa54261e",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-11",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "市長就任約1年の総括と、持続・発展する鶴ヶ島の将来像をどう描くか",
+   "questionSummary": "村上信吉議員：市長就任後約1年の施策・公約の進捗、成果と課題、20年後・30年後に目指す将来像と基本方針、市の長所・短所、優先施策・財源・公共施設維持・実施体制、将来像の総合計画等への反映と市民意見の活用を問う（公式通告書で確認。答弁を求める者：市長、教育委員会委員長（通告書表記のまま））。",
+   "answerSummary": "未確認（公式会議録本文・議会だより概要で確認できていない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "国土管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-11の一般質問として村上信吉議員の大項目「市長就任約1年の総括と、持続・発展する鶴ヶ島の将来像をどう描くか」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27時点で、答弁内容を公式会議録本文等では確認できていない。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281898_doc_318_0.pdf",
+   "sourceTitle": "村上議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20261211_24a21a4e4a",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-12-11",
+   "session": "令和8年第4回定例会（2026年12月）",
+   "sessionKey": "2026-12",
+   "category": "general-question",
+   "theme": "（新）鶴ヶ島中学校開校に向けた最終準備と今後の学校づくりについて",
+   "questionSummary": "小川茂議員：2026年3月定例会以降の開校準備の進捗、保護者の質問・不安への対応、大規模改修工事の進捗、生徒の不安・期待と西中学校生徒への支援、令和9年度の教職員体制、通学路・自転車通学の安全対策、開校までの作業と地域との関係を問う（公式通告書で確認。答弁を求める者：市長、教育委員会教育長）。",
+   "answerSummary": "未確認（公式会議録本文・議会だより概要で確認できていない）",
+   "answererRole": "未確認",
+   "stance": "未確認",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "インフラ管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-12-11の一般質問として小川茂議員の大項目「（新）鶴ヶ島中学校開校に向けた最終準備と今後の学校づくりについて」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27時点で、答弁内容を公式会議録本文等では確認できていない。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27補完確認: 公式議会だより第220号の発行を確認できず、公式会議録検索システムでも第4回定例会会議録を確認できなかった（公式FAQでは会議録作成は閉会後2か月程度）。答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1796281882_doc_318_0.pdf",
+   "sourceTitle": "小川議員・一般質問（公式通告書）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional"
+  },
+  {
+   "id": "tsurugashima_20260918_e6ffe1952c",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-18",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "災害時における応援職員の受入れ体制について",
+   "questionSummary": "今野雄一議員：質問題名「災害時における応援職員の受入れ体制について」のみ公式一般質問一覧で確認。質問本文の詳細は未確認。",
+   "answerSummary": "議会だより第219号の範囲では、大規模災害時の受援訓練は未実施だが災害対策本部運営訓練を実施し、被災状況の収集や外部への支援要請の手順を確認したこと、自治体相互応援協定に基づき担当者名簿を交換し被害の可能性がある場合は連絡して支援の要否を確認すること、今後も訓練等で受援計画の活動が円滑にできるよう検証し必要に応じて見直すことが示されている。",
+   "answererRole": "未確認",
+   "stance": "訓練による検証と受援計画の見直しを進める方向",
+   "progress": "進行中",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "防災・減災"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-09-18の一般質問として今野雄一議員の大項目「災害時における応援職員の受入れ体制について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式議会だより第219号（p11）で答弁要旨の一部を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第219号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248792_doc_318_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260918_c5bd00e706",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-18",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "備えて終わりにしない鶴ヶ島へ",
+   "questionSummary": "福島恵美議員：防災体制の検証と見直し、発災直後の情報伝達と支援の到達（通信途絶時・日本語を母語としない住民等への伝達含む）、災害後の生活回復に対する市の役割を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "地域防災計画・受援計画（令和4年4月策定の鶴ヶ島市受援計画等）に基づく体制を説明し、内水ハザードマップの周知、応援受入れ、外国語対応はホームページ翻訳機能の活用、デマ対策の啓発、避難者把握は避難所運営マニュアルの家族カード等で行う。体育館空調未整備校では協定事業者からのスポットクーラー借用を想定し、ペット避難は敷地内屋外（校庭等）を想定する。",
+   "answererRole": "市長・小川尋海（再質問は総務部長・武田行弘ほか）",
+   "stance": "計画運用・検証継続（新規の紙媒体外国語版等は未整備を認める）",
+   "progress": "継続",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "防災・減災"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-09-18の一般質問として福島恵美議員の大項目「備えて終わりにしない鶴ヶ島へ」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-18）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260918_a58725c8a8",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-18",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "地震災害等の緊急時でも、安心して受けられる医療体制を",
+   "questionSummary": "小島幸広議員：熊本地震での透析施設・患者への支援を踏まえ、市内の血液透析の病床・患者の状況、対象病院の災害時の電気・水道等の設備状況、インフラ復旧が困難な事態への対応を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "市内で血液透析を実施する医療機関は2機関、透析用病床数は合計135床であり、災害時の水確保や医療機関との連携、県の医療救護体制との連動により透析患者等の受療継続を図る。",
+   "answererRole": "市長・小川尋海（再質問は健康部長・白井克英）",
+   "stance": "連携による体制確保",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "防災・減災"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-09-18の一般質問として小島幸広議員の大項目「地震災害等の緊急時でも、安心して受けられる医療体制を」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-18）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260918_820a3077a3",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-18",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "生活道路における交通安全対策について",
+   "questionSummary": "今野雄一議員：令和8年9月1日からの生活道路法定速度60km/h→30km/h引下げとゾーン30プラスを踏まえ、通学路・学校周辺等の生活道路について危険箇所の把握方法と対策を問う（公式通告書で確認。答弁を求める者は市長）。",
+   "answerSummary": "危険箇所は通学路安全総点検、交通事故現場診断、自治会・住民要望で把握し、本年度のセーフティドライバーズコンテスト（参加270人、市内約10万kmの走行データ）でも急ブレーキ・速度超過箇所を把握した。対策は路面標示、カラー舗装、注意喚起看板、信号機・横断歩道の設置要望に加え、生活道路では人優先の下で「ゾーン30プラス」導入促進や速度抑制を進める。",
+   "answererRole": "市長・小川尋海（再質問は市民生活部長・永井昌和）",
+   "stance": "データ活用＋物理的対策を含む推進",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "インフラ管理",
+    "国土管理"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-09-18の一般質問として今野雄一議員の大項目「生活道路における交通安全対策について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27再精査で議員別公式通告書PDF（https://www.city.tsurugashima.lg.jp/data/doc/1788500851_doc_318_0.pdf）を特定し、質問詳細を確認した。関連公式情報として第12次鶴ヶ島市交通安全計画（令和8年度〜令和12年度）に生活道路における交通安全対策の推進が位置付けられている。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-18）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260918_3f450f50f0",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-18",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "市道758号線（共栄一本松線）の植樹帯の現状と歩行環境の改善について",
+   "questionSummary": "出雲敏太郎議員：下新田から大字脚折までの区間で木が植えられていない空の植樹帯が多数あり雑草が繁茂する現状について、植樹帯設置の経緯と木が植えられなかった理由、長年空のまま残る現状への市の見解を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "植樹帯の雑草繁茂により歩行環境が悪化していることを認め、除草・剪定等の維持管理を強化し見通しと歩行空間の確保に努める。田村部長は近年の雑草対応の厳しさに触れ計画的な管理を続けると答えた。",
+   "answererRole": "市長・小川尋海（再質問は都市整備部長・田村智）",
+   "stance": "維持管理強化（改善表明）",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "インフラ管理",
+    "環境保全"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-09-18の一般質問として出雲敏太郎議員の大項目「市道758号線（共栄一本松線）の植樹帯の現状と歩行環境の改善について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-18）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260917_433e20efb0",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-17",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "地域公共交通法改正とつるバス・つるワゴンの見直し",
+   "questionSummary": "山中基充議員：改正地域交通法を踏まえ、つるバス・つるワゴンのルート・ダイヤ改正の状況と予定、バスロケーションシステムのデータを活用したEBPM、共同運行解禁に伴う地域資源（スクールバス・福祉送迎車等）の把握と活用、連携促進団体の把握と協議参画体制、地域公共交通計画の作成を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "法改正の趣旨を踏まえ、つるバス・つるワゴンの運行実績、収支、利用者ニーズを検証し、地域公共交通計画の改定・見直しの中で路線再編や運行形態の最適化を検討する。交通空白・不便地域への配慮と持続可能性の両立を図る。",
+   "answererRole": "市長・小川尋海",
+   "stance": "見直し推進（計画改定に連動）",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "国土管理"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=5&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-09-17の一般質問として山中基充議員の大項目「地域公共交通法改正とつるバス・つるワゴンの見直し」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=5&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-17）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260917_22b7d607f2",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-17",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "電子請求書導入で内部事務の効率化を",
+   "questionSummary": "山中基充議員：質問題名「電子請求書導入で内部事務の効率化を」のみ公式一般質問一覧で確認。質問本文の詳細は未確認。",
+   "answerSummary": "議会だより第219号の範囲では、総合計画・DX推進計画に基づき行政事務効率化の手法の一つとして電子請求書導入を具体的に検討し、システム更新のタイミング、導入可能性、取引事業者への影響、運用体制や費用対効果を、国動向や他自治体の取組を注視して検証し、庁内横断的な組織体制の下で検討を進めるとされている。",
+   "answererRole": "未確認",
+   "stance": "導入に向け検証・検討を進める方向",
+   "progress": "検討",
+   "progressBucket": "検討",
+   "pascoFields": [
+    "DX・分析"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-09-17の一般質問として山中基充議員の大項目「電子請求書導入で内部事務の効率化を」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式議会だより第219号（p12）で答弁要旨の一部を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=5&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第219号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248796_doc_318_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260916_dd2afc13a4",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-16",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "鶴ヶ島の魅力を広域でどう発信し、人口減少時代のまちづくりにつなげるか",
+   "questionSummary": "村上信吉議員：広域発信と人口減少時代のまちづくり、つるバス・つるワゴン再編と広域周遊の連動等を問う。",
+   "answerSummary": "本年度から本格化したシティプロモーション／シティブランディング基本方針に基づき、若い世代・子育て世代を主なターゲットに交通利便性、災害リスクの低さ、住環境・子育て環境等の魅力を発信し転入・定住につなげる。認知度向上自体が目的ではなく選ばれるまちづくりと一体で進める。",
+   "answererRole": "市長・小川尋海",
+   "stance": "推進（新規事業として強化）",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "国土管理"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-09-16の一般質問として村上信吉議員の大項目「鶴ヶ島の魅力を広域でどう発信し、人口減少時代のまちづくりにつなげるか」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-16）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260916_9ed54f6792",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-16",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "「住まいは自己責任」から「住まいは人権」へ―安全・安心の住まいを",
+   "questionSummary": "太田忠芳議員：質問題名「「住まいは自己責任」から「住まいは人権」へ―安全・安心の住まいを」のみ公式一般質問一覧で確認。質問本文の詳細は未確認。",
+   "answerSummary": "議会だより第219号の範囲では、現役世代の親元同居は住宅取得・賃貸費用の負担、親の介護・見守り、子育てへの協力、生活設計など様々な事情により選択されているもので、住宅事情を一律に評価することは難しいと認識しているとされている。",
+   "answererRole": "未確認",
+   "stance": "親元同居の背景は多様で一律評価は困難との認識",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "国土管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-09-16の一般質問として太田忠芳議員の大項目「「住まいは自己責任」から「住まいは人権」へ―安全・安心の住まいを」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式議会だより第219号（p11）で答弁要旨の一部を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第219号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248792_doc_318_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260916_490b4aabd5",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-16",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "持続可能な地域公共交通の再構築について",
+   "questionSummary": "小川茂議員：平成28年以降の地域公共交通政策の検証、公共交通不便地域、つるバス・つるワゴンの利便性向上、市民参加による改善を問う（非公式の議員記録で質問項目と答弁断片を確認）。",
+   "answerSummary": "議会だより第219号の範囲では、駅・バス停からの距離で定義する公共交通不便地域は、つるバス・つるワゴンの運行により一部を除きおおむね解消されていると評価し、圏央鶴ヶ島インターチェンジ南側は集客施設・研究施設・企業立地で移動需要の増加が見込まれるため公共交通の充実を図っていくべき地域とされている。",
+   "answererRole": "未確認",
+   "stance": "不便地域は概ね解消との評価、IC南側の公共交通充実を図る方向",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "国土管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-09-16の一般質問として小川茂議員の大項目「持続可能な地域公共交通の再構築について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "質問内容の一部または関連情報を確認したが、答弁は未確認または部分確認である。",
+    "2026-12-27補完確認: 公式議会だより第219号（p11）で答弁要旨の一部を確認した。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第219号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248792_doc_318_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260916_4798957fa4",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-16",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "更なる防災対策に向けて",
+   "questionSummary": "高篠雅洋議員：質問題名「更なる防災対策に向けて」のみ公式一般質問一覧で確認。質問本文の詳細は未確認。",
+   "answerSummary": "議会だより第219号で読み取れる範囲では、避難所の非常電源設備（EVパワーステーション、太陽光発電・蓄電池等）の整備を進め、平時の管理・点検や操作の確保に取り組むとされている。",
+   "answererRole": "未確認",
+   "stance": "避難所の非常電源整備と平時管理を推進する方向",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "防災・減災"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-09-16の一般質問として高篠雅洋議員の大項目「更なる防災対策に向けて」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式議会だより第219号（p10）で答弁要旨の一部を確認した（PDF文字レイアウト確認のため対応関係を確定できる範囲のみ）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第219号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248788_doc_318_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260916_32e98b335d",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-09-16",
+   "session": "令和8年第3回定例会（2026年9月）",
+   "sessionKey": "2026-09",
+   "category": "general-question",
+   "theme": "通電火災を防ぐために",
+   "questionSummary": "小林ひとみ議員：質問題名「通電火災を防ぐために」のみ公式一般質問一覧で確認。質問本文の詳細は未確認。",
+   "answerSummary": "議会だより第219号で読み取れる範囲では、通電火災対策は命・財産を守る防災対策の一つであり、感震ブレーカーの普及・啓発を図り、助成制度等は検討していくとされている。",
+   "answererRole": "未確認",
+   "stance": "感震ブレーカーの普及啓発を進め、助成は検討する方向",
+   "progress": "検討",
+   "progressBucket": "検討",
+   "pascoFields": [
+    "防災・減災"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-09-16の一般質問として小林ひとみ議員の大項目「通電火災を防ぐために」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式議会だより第219号（p10）で答弁要旨の一部を確認した（PDF文字レイアウト確認のため対応関係を確定できる範囲のみ）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（質問の詳細内容および答弁内容・答弁者）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第219号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248788_doc_318_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260616_c561640eef",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-16",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "より実効性のある「防犯のまちづくり」について",
+   "questionSummary": "出雲敏太郎議員：防犯のまちづくり推進条例施行1年の実効性点検として、防犯カメラ設置状況、啓発・情報提供、脚折近隣公園トイレ周辺の死角対策、自治会防犯カメラ設置補助件数、防犯灯設置における自治会未加入者対応を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "防犯灯・防犯カメラ、青色防犯パトロール、自治会・警察との連携を組み合わせ、犯罪発生状況に応じた重点対策を進める。市民の防犯意識啓発も継続する。",
+   "answererRole": "市長・小川尋海",
+   "stance": "推進（連携強化）",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "防災・減災",
+    "国土管理"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-06-16の一般質問として出雲敏太郎議員の大項目「より実効性のある「防犯のまちづくり」について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認し、公式議会だより第218号目次で掲載（p6）を確認した（目次: https://www.city.tsurugashima.lg.jp/data/doc/1785466403_doc_318_0.pdf）。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-16）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260616_938a03be53",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-16",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "地球に優しく生活に便利、健康維持をもたらす自転車生活の充実を目指して",
+   "questionSummary": "小島幸広議員：交通反則通告制度の自転車適用で変わること・変わらないこと、ヘルメット着用実態と購入補助、自転車通行道路の整備・表示、歩行者と自転車の事故防止、交差点ルール徹底、カーブミラー点検を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "自転車の安全利用啓発、ヘルメット着用促進、駐輪環境や走行空間の整備を道路状況や財源を踏まえて段階的に進める。健康・環境面の意義は認めるが大規模な専用道整備等は長期課題。",
+   "answererRole": "市長・小川尋海",
+   "stance": "段階的推進",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "国土管理",
+    "環境保全"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-06-16の一般質問として小島幸広議員の大項目「地球に優しく生活に便利、健康維持をもたらす自転車生活の充実を目指して」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-16）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260616_2cb4ee5d5d",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-16",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "特定外来生物クビアカツヤカミキリに対する広域かつ能動的な防除について",
+   "questionSummary": "出雲敏太郎議員：前年度の被害状況と取組の進捗、成虫の移動能力を踏まえた近隣自治体との一斉防除に向けた連携現状を問う（公式通告書で確認。答弁を求める者：市長・教育委員会教育長）。",
+   "answerSummary": "市内での発生確認を踏まえ、被害木の調査・伐採等の防除を進めるとともに県・近隣自治体と情報共有し広域連携を図る。市民への通報協力の呼びかけも行う。",
+   "answererRole": "市長・小川尋海",
+   "stance": "能動的防除・広域連携に前向き",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "環境保全"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-06-16の一般質問として出雲敏太郎議員の大項目「特定外来生物クビアカツヤカミキリに対する広域かつ能動的な防除について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-16）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260615_9462225d77",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-15",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "緑を増やすまちづくりについて",
+   "questionSummary": "大野洋子議員：緑を増やすまちづくり、ゼロカーボンと緑地政策、協働による取組を問う。",
+   "answerSummary": "議会だより第218号概要の範囲では、ゼロカーボンと緑地政策、市民・団体との協働による緑の取組が示されている。",
+   "answererRole": "未確認",
+   "stance": "緑地政策と協働を進める方向",
+   "progress": "進行中",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "環境保全",
+    "国土管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-06-15の一般質問として大野洋子議員の大項目「緑を増やすまちづくりについて」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1785466419_doc_318_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第218号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466419_doc_318_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260615_8467c9221c",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-15",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "公共施設予約システムの運用と施設使用料の減免について",
+   "questionSummary": "高篠雅洋議員：新予約サービス「つ・る～む」への移行対応（操作説明会、アカウント登録）、新システム運用状況（現金以外の支払い、利用者サポート）、施設使用料減免対象団体数と登録更新状況を問う（公式通告書で確認。答弁を求める者：市長・教育委員会教育長）。",
+   "answerSummary": "予約システムは利便性向上のため運用改善を続け、施設使用料の減免は条例・基準に基づき公平性を確保しながら公益性の高い活動等への配慮を検討する。減免範囲の大幅拡大には慎重な姿勢。",
+   "answererRole": "市長・小川尋海",
+   "stance": "公平性重視・限定的見直し",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "DX・分析",
+    "インフラ管理"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-06-15の一般質問として高篠雅洋議員の大項目「公共施設予約システムの運用と施設使用料の減免について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-15）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260615_549b675aeb",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-15",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "持続可能な地域コミュニティへの転換について",
+   "questionSummary": "大野洋子議員：自治会アンケート結果等を踏まえ、地域コミュニティを取り巻く環境変化への課題認識、地域活動のデジタル化・持続可能性向上・多様な主体間連携、「無理なく自然に関われる仕組み」への転換、自治会・地域支え合い協議会・市民センター活動等の役割整理を問う（公式通告書で確認。答弁を求める者は市長・教育委員会教育長）。",
+   "answerSummary": "自治会加入率低下や担い手不足を踏まえ、地域の自主性を尊重しつつ活動支援、デジタル活用、世代間交流等により持続可能なコミュニティづくりを後押しする。行政主導の再編は行わず地域ごとの実情に応じた支援を行う。",
+   "answererRole": "市長・小川尋海",
+   "stance": "支援型・地域主体尊重",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "国土管理"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-06-15の一般質問として大野洋子議員の大項目「持続可能な地域コミュニティへの転換について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27再精査で議員別公式通告書PDF（https://www.city.tsurugashima.lg.jp/data/doc/1780566625_doc_318_0.pdf）を特定し、質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27再精査: 公式通告書で質問詳細を確認したが、公式議会だより第218号では同議員の別項目（緑を増やすまちづくり）のみ掲載で、公式会議録本文もJavaScript描画のため取得できず、答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-15）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260615_50c3e9d167",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-15",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "クビアカツヤカミキリ対策について",
+   "questionSummary": "高篠雅洋議員：クビアカツヤカミキリによる樹木被害の状況と防除対策を問う。",
+   "answerSummary": "議会だより第218号概要の範囲では、被害状況の把握・報告、防除の取組、県機関の情報提供等が示されている。",
+   "answererRole": "未確認",
+   "stance": "被害把握と防除を進める方向",
+   "progress": "進行中",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "環境保全"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-06-15の一般質問として高篠雅洋議員の大項目「クビアカツヤカミキリ対策について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第218号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260615_2fc7146ea3",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-15",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "災害発生時の廃棄物について",
+   "questionSummary": "瀧嶋正紀議員：災害発生時の廃棄物処理・仮置場等の対応を問う。",
+   "answerSummary": "議会だより第218号に「災害発生時の廃棄物について」の一般質問概要掲載を確認した。答弁の具体内容はPDF文字レイアウトの制約により確定できない範囲がある。",
+   "answererRole": "未確認",
+   "stance": "未確認（概要掲載の確認まで）",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "防災・減災",
+    "環境保全"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-06-15の一般質問として瀧嶋正紀議員の大項目「災害発生時の廃棄物について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-29是正: 議会だより第218号のPDF文字レイアウト確認乱れにより答弁具体内容が未確定のため確認済から暫定確認へ降格（公式会議録本文の要再確認）"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
+   "sourceTitle": "つるがしま市議会だより第218号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260615_063d459163",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-15",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "ごみ集積所の在り方について",
+   "questionSummary": "瀧嶋正紀議員：集積所維持管理における自治会・地域住民の役割認識、地域住民の負担認識、今後のごみ集積所についての見解を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "集積所の管理負担、カラス被害、分別不徹底等の課題に対し、自治会・管理者との協議、啓発、必要に応じた集積所の見直し・統合の相談に応じる。戸別収集への全面移行は費用等の面から直ちには行わない。",
+   "answererRole": "市長・小川尋海",
+   "stance": "現行方式維持＋個別改善",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "環境保全"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-06-15の一般質問として瀧嶋正紀議員の大項目「ごみ集積所の在り方について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-15）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260612_e1e3df48be",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-12",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "自治会未加入世帯の増加とごみ集積所管理の課題について",
+   "questionSummary": "小林ひとみ議員：自治会未加入世帯の増加に伴うごみ集積所管理の課題を問う。",
+   "answerSummary": "議会だより第218号に「自治会のごみ集積所管理の課題について」の一般質問概要掲載を確認した。答弁の具体内容はPDF文字レイアウトの制約により確定できない範囲がある。",
+   "answererRole": "未確認",
+   "stance": "未確認（概要掲載の確認まで）",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "環境保全"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-06-12の一般質問として小林ひとみ議員の大項目「自治会未加入世帯の増加とごみ集積所管理の課題について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1785466407_doc_318_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-29是正: 議会だより第218号のPDF文字レイアウト確認乱れにより答弁具体内容が未確定のため確認済から暫定確認へ降格（公式会議録本文の要再確認）"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466407_doc_318_0.pdf",
+   "sourceTitle": "つるがしま市議会だより第218号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466407_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260612_be5177e1b8",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-12",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "廃食油を航空燃料（SAF）へ",
+   "questionSummary": "山中基充議員：使用済み食用油をSAF（持続可能な航空燃料）として再資源化する取組について、東京都瑞穂町とジョイフル本田・IHI・日本航空の連携協定を例に、IHIを通じた連携による県内初の再資源化実施の考えを問う（公式通告書で確認。答弁を求める者は市長）。",
+   "answerSummary": "家庭系廃食油の回収・資源化の現状を踏まえ、SAF原料としての活用は脱炭素に資するが回収量、品質、事業者の受入体制等の課題があるため、民間事業者や近隣自治体の動向を情報収集し研究する。",
+   "answererRole": "市長・小川尋海",
+   "stance": "研究・検討段階",
+   "progress": "検討段階",
+   "progressBucket": "検討",
+   "pascoFields": [
+    "環境保全"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-06-12の一般質問として山中基充議員の大項目「廃食油を航空燃料（SAF）へ」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27再精査で議員別公式通告書PDF（https://www.city.tsurugashima.lg.jp/data/doc/1780565418_doc_318_0.pdf）を特定し、質問詳細（SAF取組への市の考え、IHI・瑞穂町との連携での実施）を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-27再精査: 公式通告書で質問詳細を確認したが、公式議会だより第218号目次に掲載はなく、公式会議録本文もJavaScript描画のため取得できず、答弁は未確認。"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-12）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260612_be320bb58b",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-12",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "鶴ヶ島の未来を支える“緑の力”をどう守り、どう活かすのか",
+   "questionSummary": "村上信吉議員：緑地・樹木等の保全と活用、ゼロカーボンとの関係を問う。",
+   "answerSummary": "議会だより第218号に「緑の力」の一般質問概要が掲載され、緑の保全・活用とゼロカーボン・緑地政策が論点として示されている範囲を確認した。",
+   "answererRole": "未確認",
+   "stance": "緑の保全と活用を進める方向（詳細は未確認）",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "環境保全",
+    "国土管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-06-12の一般質問として村上信吉議員の大項目「鶴ヶ島の未来を支える“緑の力”をどう守り、どう活かすのか」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-29是正: 議会だより第218号で論点概要のみ確認（答弁者・答弁詳細未確認）のため確認済から暫定確認へ降格（公式会議録本文の要再確認）"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
+   "sourceTitle": "つるがしま市議会だより第218号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260612_8d3cada045",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-12",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "移動の質がまちの未来を決める：鶴ヶ島の公共交通をどう再設計するか",
+   "questionSummary": "村上信吉議員：つるバス・つるワゴンのルート・ダイヤ見直しの進捗、企業立地による交通需要変化、西中跡地複合施設・新南市民センターとの接続性、免許返納者・高齢者の移動権保障、公共交通を「まちの魅力」とする戦略を問う（公式通告書で確認。答弁を求める者：市長・教育委員会教育長）。",
+   "answerSummary": "つるバス・つるワゴンを含む地域公共交通は利用実態や高齢化、運転手不足等を踏まえ、地域公共交通計画の見直しの中で路線・ダイヤ・役割分担を再検討する。デマンド型等の新手法も含め持続可能な形を探る方針。",
+   "answererRole": "市長・小川尋海",
+   "stance": "見直し推進",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "国土管理"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-06-12の一般質問として村上信吉議員の大項目「移動の質がまちの未来を決める：鶴ヶ島の公共交通をどう再設計するか」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-12）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260612_79124aa149",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-12",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "地域ごとの避難場所をどう明確化し、市民の“災害時の行動不安”を解消するのか",
+   "questionSummary": "村上信吉議員：地域ごとの避難場所の分かりやすさの現状評価、避難場所情報の提供方法改善、地域別避難行動計画（マイ・タイムライン）普及、移動弱者の避難行動支援、今後の市の方針を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "指定避難所・指定緊急避難場所の区別や地域ごとの避難先をハザードマップや防災訓練、自治会との連携を通じて周知し、市民が事前に行動を決められるよう啓発を強める。",
+   "answererRole": "市長・小川尋海",
+   "stance": "周知・啓発強化",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "防災・減災"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-06-12の一般質問として村上信吉議員の大項目「地域ごとの避難場所をどう明確化し、市民の“災害時の行動不安”を解消するのか」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-12）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260612_443218d302",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-06-12",
+   "session": "令和8年第2回定例会（2026年6月）",
+   "sessionKey": "2026-06",
+   "category": "general-question",
+   "theme": "複合施設（旧西中学校）整備計画の見直しと今後の進め方について",
+   "questionSummary": "小川茂議員：旧西中学校を活用する複合施設整備計画の見直しと今後の進め方を問う。",
+   "answerSummary": "議会だより第218号に「複合施設（旧西中学校）整備計画の見直しは」の一般質問概要掲載を確認した。答弁の具体内容はPDF文字レイアウトの制約により確定できない範囲がある。",
+   "answererRole": "未確認",
+   "stance": "計画見直しを論点とする（詳細は未確認）",
+   "progress": "未確認",
+   "progressBucket": "未確認",
+   "pascoFields": [
+    "インフラ管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-06-12の一般質問として小川茂議員の大項目「複合施設（旧西中学校）整備計画の見直しと今後の進め方について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1785466419_doc_318_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係",
+    "2026-12-29是正: 議会だより第218号のPDF文字レイアウト確認乱れにより答弁具体内容が未確定のため確認済から暫定確認へ降格（公式会議録本文の要再確認）"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466419_doc_318_0.pdf",
+   "sourceTitle": "つるがしま市議会だより第218号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "provisional",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466419_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260318_5ef08bb144",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-18",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "地方公共団体情報システム標準化について",
+   "questionSummary": "山中基充議員：近隣自治体の標準化状況、本市の取組、成果と今後の課題を問う（公式通告書で確認）。通告書では本市は前年11月4日に移行実施済みとされている。",
+   "answerSummary": "標準準拠システムへの移行を国の期限・仕様に沿って進め、業務継続と市民サービスの安定を優先する。移行に伴う費用・事務負担やベンダー依存への懸念には国支援の活用と庁内連携で対応する方針。",
+   "answererRole": "市長・小川尋海",
+   "stance": "推進（国の標準化に追随）",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "DX・分析"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-03-18の一般質問として山中基充議員の大項目「地方公共団体情報システム標準化について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-18）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260318_5c1249a352",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-18",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "小公園の遊具（自治会管理）の業者点検、検討状況はどうなってる？",
+   "questionSummary": "出雲敏太郎議員：前年に市が「検討する」と答弁した専門業者による点検代行・少額修繕補助改善の検討状況と、安全課題について議会答弁後の進捗フィードバックの在り方を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "自治会管理の小公園遊具について安全性確保のため業者点検の在り方を検討中であり、自治会の負担軽減と点検基準・頻度の整理を進めている。具体的な実施時期は明示されず関係団体との調整を続ける方針。",
+   "answererRole": "市長・小川尋海",
+   "stance": "前向き検討（時期未定）",
+   "progress": "検討",
+   "progressBucket": "検討",
+   "pascoFields": [
+    "インフラ管理"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-03-18の一般質問として出雲敏太郎議員の大項目「小公園の遊具（自治会管理）の業者点検、検討状況はどうなってる？」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-18）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260318_56e83d14f0",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-18",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "生成AIの導入と活用の推進を",
+   "questionSummary": "山中基充議員：人材育成と製品選定、研修と活用ポリシー、AI法の影響、会議録・報告書作成や福祉業務への活用を問う（公式通告書で確認）。",
+   "answerSummary": "議会だより概要の範囲では、鶴ヶ島市職員生成AI利用ガイドラインに触れつつ、生成AI活用の推進が示されている。",
+   "answererRole": "未確認",
+   "stance": "ガイドラインに基づき活用を推進する方向",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "DX・分析"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-03-18の一般質問として山中基充議員の大項目「生成AIの導入と活用の推進を」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1777521619_doc_586_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第217号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521619_doc_586_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260318_2c3bbddb53",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-18",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "防犯カメラの貸し出しを",
+   "questionSummary": "山中基充議員：自治会防犯カメラ設置補助の現状と課題（電源確保、個人情報配慮、役員交代下での継続性）、石巻市の充電式カメラ貸出を例に本市での実施を問う（公式通告書で確認。答弁を求める者：市長）。",
+   "answerSummary": "防犯カメラの設置支援・自治会等との連携は進めるが、個人・家庭への貸し出し制度の新設はプライバシー、維持管理、費用対効果の観点から直ちには実施せず他自治体の事例等を研究する。",
+   "answererRole": "市長・小川尋海（再質問は市民生活部長・永井昌和）",
+   "stance": "慎重・検討（即時実施は否定）",
+   "progress": "検討",
+   "progressBucket": "検討",
+   "pascoFields": [
+    "防災・減災",
+    "DX・分析"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-03-18の一般質問として山中基充議員の大項目「防犯カメラの貸し出しを」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-18）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260318_0254bf4d1a",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-18",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "誰もが歩きやすい歩道の整備について",
+   "questionSummary": "出雲敏太郎議員：歩道の劣化状況、点検体制、根上がり対策、バリアフリーの視点、予防保全、道路交通法改正に伴う改修を問う（公式通告書で確認。答弁を求める者：市長・教育委員会教育長）。",
+   "answerSummary": "段差解消、舗装の不陸是正、視覚障害者誘導用ブロックの整備等を利用状況や危険度を踏まえて優先順位を付け計画的に進める。要望箇所は現地確認のうえ対応を判断する。",
+   "answererRole": "市長・小川尋海",
+   "stance": "推進（優先順位付け）",
+   "progress": "推進",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "インフラ管理"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-03-18の一般質問として出雲敏太郎議員の大項目「誰もが歩きやすい歩道の整備について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "2026-12-27補完確認: 公式通告書で質問詳細を確認した。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-18）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260317_92afa7bc4b",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-17",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "都市計画道路、共栄鶴ヶ丘線について",
+   "questionSummary": "大曽根英明議員：令和8年度一部開通予定の共栄鶴ヶ丘線の進捗、鶴ヶ島駅通りとの交差部安全対策、その他交差点デザイン、信号機設置を問う（公式通告書で確認）。",
+   "answerSummary": "議会だより概要の範囲では、用地取得・物件補償を進め、工事発注・交差点改良・舗装・歩道確保等により完成を目指すことが示されている。",
+   "answererRole": "未確認",
+   "stance": "用地取得と交差点改良を進め完成を目指す方向",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "インフラ管理",
+    "国土管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-03-17の一般質問として大曽根英明議員の大項目「都市計画道路、共栄鶴ヶ丘線について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
+   "sourceTitle": "つるがしま市議会だより第217号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260317_1b537d5951",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-17",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "一本松駅周辺整備の進捗状況について",
+   "questionSummary": "高篠雅洋議員：一本松駅南口改札開設を含む駅周辺整備の進捗を問う。",
+   "answerSummary": "議会だより概要の範囲では、南口改札開設に向け東武鉄道との協議・交渉を進め、無人化・IC専用改札化等の条件や費用負担、周辺安全対策が論点となっていることが示されている。",
+   "answererRole": "未確認",
+   "stance": "鉄道事業者と協議を継続し開設を目指す方向",
+   "progress": "協議",
+   "progressBucket": "検討",
+   "pascoFields": [
+    "国土管理",
+    "インフラ管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-03-17の一般質問として高篠雅洋議員の大項目「一本松駅周辺整備の進捗状況について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
+   "sourceTitle": "つるがしま市議会だより第217号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260316_d4be6cb95a",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-16",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "住宅環境の保全について",
+   "questionSummary": "瀧嶋正紀議員：ごみ集積所の管理負担、分別・散乱防止、外国人向け周知、集積所設置・修繕等への支援を問う。",
+   "answerSummary": "議会だより概要の範囲では、集積所管理の負担や違反ごみへの対応、外国人向けごみ分別周知、令和8年度からの支援策・補助等の検討が示されている。",
+   "answererRole": "未確認",
+   "stance": "集積所管理負担の軽減に向け支援策を検討する方向が読み取れる範囲",
+   "progress": "検討",
+   "progressBucket": "検討",
+   "pascoFields": [
+    "国土管理",
+    "環境保全"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-03-16の一般質問として瀧嶋正紀議員の大項目「住宅環境の保全について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "公式議会だよりで答弁要旨の一部を確認した（https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf）。"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第217号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260316_a05f6579cd",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-16",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "（仮称）鶴ヶ島市地域交流施設によるまちづくりの活性化を",
+   "questionSummary": "村上信吉議員：公式議会だより第217号に同テーマの一般質問概要が掲載されていることを確認したが、PDF文字レイアウトの制約により答弁の対応関係を確定できない。",
+   "answerSummary": "議会だより第217号で読み取れる範囲では、基本設計（案）でも鶴ヶ島駅周辺まちづくり整備計画に定める地域交流を支える拠点施設という位置付けは変わらず、駅前通りリニューアルと連動し、多世代交流・回遊性を意識したにぎわい創出の環境づくりを進めるとされている。",
+   "answererRole": "未確認",
+   "stance": "計画変更後も駅周辺まちづくりの核として整備を進める方向",
+   "progress": "進行中",
+   "progressBucket": "推進・進行",
+   "pascoFields": [
+    "国土管理",
+    "インフラ管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-03-16の一般質問として村上信吉議員の大項目「（仮称）鶴ヶ島市地域交流施設によるまちづくりの活性化を」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "質問内容の一部または関連情報を確認したが、答弁は未確認または部分確認である。",
+    "2026-12-27補完確認: 公式議会だより第217号で答弁要旨の一部を確認した。公式通告書（答弁を求める者：市長）: https://www.city.tsurugashima.lg.jp/data/doc/1772006744_doc_507_0.pdf"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第217号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521611_doc_586_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260316_5e1f3d5319",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-16",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "中学校再編と（新）鶴ヶ島中学校開校に向けた取組について",
+   "questionSummary": "小川茂議員：公式議会だより第217号に「中学校再編等に向けた取組」の一般質問概要掲載を確認したが、答弁要旨の対応関係を確定できない。",
+   "answerSummary": "議会だより第217号で読み取れる範囲では、令和8年度予算に鶴ヶ島中学校大規模改修工事、物品運搬・備品購入、西中学校側通学路工事等の費用を計上し、閉校式は学校や地域住民で構成する実行委員会主催のイベント等として実施するなど、両校閉校と（新）鶴ヶ島中学校開校に向けた準備を進めるとされている。",
+   "answererRole": "未確認",
+   "stance": "開校約1年前の総仕上げ年度として予算計上し準備を進める方向",
+   "progress": "予算計上",
+   "progressBucket": "予算・発注",
+   "pascoFields": [
+    "インフラ管理"
+   ],
+   "facts": [
+    "公式一般質問一覧に、2026-03-16の一般質問として小川茂議員の大項目「中学校再編と（新）鶴ヶ島中学校開校に向けた取組について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。",
+    "質問内容の一部または関連情報を確認したが、答弁は未確認または部分確認である。",
+    "2026-12-27補完確認: 公式議会だより第217号で答弁要旨の一部を確認した。公式通告書（答弁を求める者：市長・教育委員会教育長）: https://www.city.tsurugashima.lg.jp/data/doc/1772006736_doc_507_0.pdf"
+   ],
+   "unknowns": [
+    "公式会議録本文（答弁内容・答弁者の詳細）",
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "つるがしま市議会だより第217号",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521607_doc_586_0.pdf",
+     "label": "市議会だよりPDF"
+    }
+   ]
+  },
+  {
+   "id": "tsurugashima_20260316_1c933f924d",
+   "cityId": "tsurugashima",
+   "meetingDate": "2026-03-16",
+   "session": "令和8年第1回定例会（2026年3月）",
+   "sessionKey": "2026-03",
+   "category": "general-question",
+   "theme": "除染土壌の再利用及び市内埋設土壌の管理について",
+   "questionSummary": "大野洋子議員：国の除染土壌再生利用の動向と公共工事への影響、市庁舎敷地内・太田ヶ谷地区に埋設された土壌の台帳共有、開発・掘削時の安全性、集約検討を問う（公式通告書で確認）。",
+   "answerSummary": "市内埋設土壌は放射線量が低いと認識し、国・県の指針に沿って管理・モニタリングを継続する一方、除染土壌の再利用は安全性・住民理解が前提で国の動向を注視する。再質問では埋設箇所の把握と定期確認の継続が示された。",
+   "answererRole": "市長・小川尋海（再質問は市民生活部長・永井昌和）",
+   "stance": "慎重・現状維持（国方針待ち）",
+   "progress": "記載あり（市の姿勢参照）",
+   "progressBucket": "記載あり",
+   "pascoFields": [
+    "環境保全"
+   ],
+   "facts": [
+    "2026-12-27公式会議録システム確認: 公式会議録本文（https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026）で答弁者・答弁要旨・市の姿勢/進捗を確認した。",
+    "公式一般質問一覧に、2026-03-16の一般質問として大野洋子議員の大項目「除染土壌の再利用及び市内埋設土壌の管理について」が掲載されている（https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html）。"
+   ],
+   "unknowns": [
+    "予算化、実施時期、担当部署の詳細（上記答弁要旨で確認できた範囲を除く）",
+    "関連計画・入札との関係"
+   ],
+   "closed": null,
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
+   "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-16）",
+   "retrievedAt": "2026-12-27T20:04:11+09:00",
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
+  }
+ ]
+}

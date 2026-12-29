@@ -1,0 +1,19 @@
+{
+  "background_color": "#f6f7f9",
+  "description": "担当9自治体の議会・計画・予算・入札・営業仮説を、移動中でも片手で確認できる営業支援ツール",
+  "display": "standalone",
+  "icons": [
+    {
+      "sizes": "any",
+      "src": "assets/icon.svg",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "ja",
+  "name": "自治体営業参謀",
+  "scope": "./",
+  "short_name": "営業参謀",
+  "start_url": "./",
+  "theme_color": "#143258"
+}

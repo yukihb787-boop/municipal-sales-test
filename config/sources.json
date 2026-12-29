@@ -1,0 +1,119 @@
+{
+ "councilSources": [
+  {
+   "alternate": "https://www.kasukabe-shigikai.jp/g07_Koho.asp",
+   "cityId": "kasukabe",
+   "method": "発言通告一覧で母集団を確認。会議録はキーワード検索で日別文書を特定して本文へ。議会だよりPDFも併用",
+   "minutes": "https://www.kasukabe-shigikai.jp/voices/",
+   "minutesSystem": "春日部市議会 会議録検索（voices/CGI）",
+   "name": "春日部市",
+   "questionList": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp"
+  },
+  {
+   "alternate": "教育委員会定例会資料の別冊（教育関連部分抜粋）",
+   "cityId": "ageo",
+   "maintenanceNote": "会議録検索は年末年始に停止する場合がある（2026-12-29〜2027-01-04停止予定を確認済み）",
+   "method": "質問事項ページ＋公式PDFで母集団確認（HTMLに欠ける項目がPDFにある場合あり）。会議録は公式会議録システム",
+   "minutes": "https://ssp.kaigiroku.net/tenant/ageo/pg/index.html",
+   "minutesSystem": "ssp.kaigiroku.net tenant=ageo",
+   "name": "上尾市",
+   "questionList": "https://www.city.ageo.lg.jp/site/shigikai/062116012107.html",
+   "questionListNote": "市公式サイトの定例会ごとの一般質問事項ページ（会期ごとにURLが変わる）"
+  },
+  {
+   "alternate": "いるま市議会だより",
+   "cityId": "iruma",
+   "method": "質問通告要旨で母集団確認。会議録は公式会議録システム",
+   "minutes": "https://www3.city.iruma.saitama.jp/voices/",
+   "minutesSystem": "入間市議会 会議録（VOICES系）",
+   "name": "入間市",
+   "questionList": "https://www3.city.iruma.saitama.jp/voices/g07_Shitsumon.asp",
+   "questionListNote": "www3.city.iruma.saitama.jp/voices の質問通告（VOICES系）"
+  },
+  {
+   "alternate": "議会だより、smart.discussvision.net（映像・発言）",
+   "cityId": "tokorozawa",
+   "method": "通告書で母集団確認。会議録は公式会議録システム。件数が多いので日別に分割して確認",
+   "minutes": "https://ssp.kaigiroku.net/tenant/tokorozawa/pg/index.html",
+   "minutesSystem": "ssp.kaigiroku.net tenant=tokorozawa",
+   "name": "所沢市",
+   "questionList": "https://www.city.tokorozawa.saitama.jp/shigikai/index.html",
+   "questionListNote": "市公式サイト議会ページの一般質問通告書"
+  },
+  {
+   "alternate": "議会だより",
+   "cityId": "hanno",
+   "method": "通告PDFは公式会議録システムで読む場合がある。会議録は公式会議録システム",
+   "minutes": "https://ssp.kaigiroku.net/tenant/hanno/pg/index.html",
+   "minutesSystem": "ssp.kaigiroku.net tenant=hanno",
+   "name": "飯能市",
+   "questionList": "https://www.city.hanno.lg.jp/shiseijoho/shigikai/kaigijoho/index.html",
+   "questionListNote": "市公式サイトの一般質問ページ／通告PDF"
+  },
+  {
+   "alternate": "さやま議会だより",
+   "cityId": "sayama",
+   "method": "会議録システムへの掲載が遅れる場合がある（2026年9月分8件が2026-12-27時点で未掲載）。未掲載はpending_publicationとして残す",
+   "minutes": "https://sayama.gijiroku.com/index.asp",
+   "minutesSystem": "sayama.gijiroku.com（VOICES/Web）",
+   "name": "狭山市",
+   "questionList": "https://sayama.gijiroku.com/g07_Shitsumon.asp",
+   "questionListNote": "sayama.gijiroku.com の一般質問要旨（VOICES/Web）"
+  },
+  {
+   "alternate": "つるがしま市議会だより",
+   "cityId": "tsurugashima",
+   "method": "公式通告PDFと会議録を突き合わせる",
+   "minutes": "https://ssp.kaigiroku.net/tenant/tsurugashima/pg/index.html",
+   "minutesSystem": "ssp.kaigiroku.net tenant=tsurugashima",
+   "name": "鶴ヶ島市",
+   "questionList": "https://www.city.tsurugashima.lg.jp/gikai/news/page012305.html",
+   "questionListNote": "市公式サイトの一般質問通告・議会だより"
+  },
+  {
+   "alternate": "日高市議会だより",
+   "cityId": "hidaka",
+   "method": "会議日が未確認の項目がある。日付を推測で埋めない",
+   "minutes": "https://ssp.kaigiroku.net/tenant/saihidaka/pg/index.html",
+   "minutesSystem": "ssp.kaigiroku.net tenant=saihidaka",
+   "name": "日高市",
+   "questionList": "https://www.city.hidaka.lg.jp/hidakacity_parliament/question/index.html",
+   "questionListNote": "市公式サイトの一般質問通告一覧表"
+  },
+  {
+   "alternate": "議会だよりPDF（ページ画像で読む場合がある）",
+   "cityId": "kawajima",
+   "method": "小規模自治体でも会議録システムの有無を先に確認する（川島町には存在した）",
+   "minutes": "https://ssp.kaigiroku.net/tenant/kawajima/pg/index.html",
+   "minutesSystem": "ssp.kaigiroku.net tenant=kawajima（町公式ページからリンク）",
+   "name": "川島町",
+   "questionList": "https://www.town.kawajima.saitama.jp/1840.htm",
+   "questionListNote": "町公式サイトの一般質問事項ページ／一覧PDF"
+  }
+ ],
+ "layers": {
+  "bids": {
+   "cadenceDays": 14,
+   "description": "埼玉県電子入札の差分、既知ID台帳で重複排除"
+  },
+  "budgets": {
+   "cadenceDays": 92,
+   "description": "当初・補正予算の公表時"
+  },
+  "council": {
+   "cadenceDays": 7,
+   "description": "定例会ごとに本収集、未確認は週次再確認"
+  },
+  "plans": {
+   "cadenceDays": 183,
+   "description": "施政方針・計画改訂の検知時"
+  },
+  "proposals": {
+   "cadenceDays": 31,
+   "description": "人の判断で更新。データ更新では自動変更しない"
+  }
+ },
+ "note": "公式情報源の台帳。minutesまたはquestionListがnullの自治体は次回巡回で入口URLを確認して埋める（推測でURLを作らない）。会議録システムはJS必須のため公式画面で確認する。",
+ "updatedAt": "2026-12-29",
+ "version": 1
+}

@@ -1,0 +1,92 @@
+# 自治体営業参謀 v3
+
+埼玉県内9自治体の公開情報（総合計画・DX計画・施政方針・予算・入札・営業仮説・議会記録）を統合した、ビルド不要の静的Webアプリです。外部CDN・外部フォント・外部APIは使用しません。
+
+## ファイル構成
+
+```text
+.
+├── index.html             # 画面骨格（ハッシュルーティング5タブ＋自治体詳細＋モーダル）
+├── assets/
+│   ├── app.css            # モバイル（340px〜）およびPC対応スタイル
+│   └── app.js             # データ読込・検索・詳細遅延取得・訪問メモ・自己診断
+├── data/                  # 公開データ層（読み取り専用）
+│   ├── manifest.json      # 各レイヤーの更新日・件数・集計
+│   ├── plans.json         # 総合計画・DX計画・施政方針
+│   ├── budgets.json       # 予算
+│   ├── bids.json          # 入札（落札結果・取得例外）
+│   ├── proposals.json     # 営業仮説（新規候補と既発注・フォローを分離）
+│   └── council/
+│       ├── index.json     # 議会一覧（初期読込対象）
+│       └── <cityId>.json  # 自治体別の議会詳細（モーダル表示時に遅延取得）
+├── config/sources.json    # 公式情報源と巡回周期の台帳
+├── state/
+│   ├── collection-ledger.json    # 自治体×会期の収集・試行記録台帳（schemaVersion 2）
+│   └── validation-baseline.json  # 検証ベースライン（件数・confirmed減少検知）
+├── docs/
+│   ├── update-pipeline.md        # 定期更新・取得漏れ防止の設計
+│   ├── council-data-schema.md    # 議会内部データ形式・ID規則（undated 20件含む）・再現手順
+│   ├── runbook-council.md        # ランブック: 議会更新
+│   ├── runbook-bids.md           # ランブック: 入札更新
+│   ├── runbook-budgets-plans.md  # ランブック: 予算・計画・施政方針更新
+│   └── runbook-proposals.md      # ランブック: 営業仮説見直し
+├── manifest.webmanifest / sw.js  # PWA（オフラインでも最後のデータを表示）
+└── scripts/
+    ├── build_council_data.py  # 内部議会データ→公開用データ変換（許可リスト方式）
+    ├── build_ledger.py        # 収集台帳の生成・試行記録更新（--record-attempt）
+    ├── check_freshness.py     # レイヤー鮮度（巡回周期超過）チェック
+    ├── diff_report.py         # 更新前後の件数・状態遷移・新規/削除Markdownレポート
+    ├── export_brief_md.py     # 社内Copilot掛け合わせ用ブリーフMD出力・検査（公開情報のみ）
+    └── validate_data.py       # manifest・新スキーマ・ベースライン減少検知の検証
+```
+
+## ローカル起動方法
+
+ブラウザのセキュリティ制約により `file://` で直接開くと `fetch` が失敗するため、リポジトリ直下でローカルHTTPサーバーを起動して開いてください。
+
+```bash
+python3 -m http.server 8000
+```
+
+起動後、ブラウザで `http://localhost:8000/` を開きます。
+
+## データ更新・検証手順
+
+1. 公開情報に基づき `data/` 配下のJSON（または議会生成スクリプト `scripts/build_council_data.py`）を更新し、`data/manifest.json` の件数・更新日を同期します。
+2. 定期更新の考え方・取得漏れ防止の仕組みは `docs/update-pipeline.md` を参照してください。更新はPR経由で、検証を通らないデータは公開しません。
+3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式（計画の公式URL/PDF URL含む）・営業仮説 `evidenceRefs` および `planSources`（計画PDFページ参照）の整合性・仮説と参照入札の更新日ズレ警告をチェックします。
+
+```bash
+node --check assets/app.js && node --check sw.js && node --check tests/test_ui_critical_fixes.mjs
+python3 scripts/validate_data.py
+python3 scripts/build_ledger.py
+python3 -m unittest discover -s tests -v
+node tests/test_ui_critical_fixes.mjs
+python3 scripts/check_freshness.py
+python3 scripts/diff_report.py --base HEAD --target WORKTREE
+python3 scripts/export_brief_md.py --check
+```
+
+### 社内Copilot掛け合わせ用MD出力
+
+- **アプリ内**: 「点検」（`#maintenance`）上部の **Copilot用MD出力**、または「営業仮説」（`#proposals`）上部の導線から、全自治体／自治体別を選んで `.md` ダウンロード（Blob）またはクリップボードコピーができます（端末内の訪問メモは除外）。
+- **CLI**: 定期更新時などに同じ構成のMDを再生成・検査できます。
+
+```bash
+python3 scripts/export_brief_md.py --check
+python3 scripts/export_brief_md.py -o copilot_brief_all.md
+python3 scripts/export_brief_md.py --city ageo -o copilot_brief_ageo.md
+```
+
+> 意図的な件数減少がある場合は、人の承認後に `python3 scripts/validate_data.py --update-baseline --reason "<理由>"` で `state/validation-baseline.json` を更新します。各層の更新手順は `docs/runbook-*.md` を参照してください。
+
+4. ブラウザでアプリの「メンテナンス」タブ（`#maintenance`）を開き、原典URL具体性集計および「自己診断を実行」／「全自治体の議会詳細を取得して診断」で画面側の照合結果を確認します。
+
+## 運用上の注意
+
+- 公開情報のみを扱ってください。訪問メモには社内機密・個人情報を入力しないでください。
+- 訪問メモは端末の `localStorage`（`msl_v254_user_notes`）に保存されます。バックアップJSONをGitHub等の公開場所へアップロードしないでください。
+- 議会 `status` の定義: `confirmed`＝答弁本文を確認済み、`provisional`＝質問内容まで確認（答弁未確認）、`unknown`＝質問タイトルまで。質問が取り下げ等（`closed === "withdrawn"`）の項目は表示側で未確認カウントから分離し「答弁なし（取り下げ等）」として集計します（`data/manifest.json` との集計差異はメンテナンス画面に説明を表示）。
+- 議会検索はデフォルトで答弁確認済み優先（新着順へ切替可）、自治体詳細は答弁確認済みの最新5件を表示し答弁待ち会期は折りたたみ分離しています。入札一覧は開札日（`openDate`）降順（日付不明は末尾）で表示します。
+- 入札の検索結果0件は「発注なし」の証明ではなく、契約状況 `UNKNOWN` は落札確認のみ（契約締結・履行は未確認）を意味します。
+- 営業仮説の根拠は `evidenceRefs`（計画・予算・入札・議会）で相互リンクされており、実在未確認フラグ付き入札は根拠へ紐付けません。出典リンクには具体性バッジ（直リンク／一覧／ポータルトップ）を併記し、電子入札ポータルトップ止まり案件は「管理番号コピー＋ポータルを開く」導線から検索できます。

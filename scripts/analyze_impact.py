@@ -1,0 +1,943 @@
+#!/usr/bin/env python3
+"""Analyze source-data updates and extract impacted sales proposals.
+
+Compares two snapshots (git refs or directories) across all 4 source layers
+(plans, budgets, bids, council), extracts:
+  1. Direct impacts (via evidenceRefs, planSources, budgets.items[].proposalIds,
+     and embedded bid control numbers).
+  2. Candidate impacts from newly added bids, budget items, and newly added or
+     promoted-to-confirmed council records (same cityId, keyword/service/dept/
+     domain matching). New bids matching non-ordered proposals set
+     orderedRisk=True.
+  3. Embedded scan across all proposals' visible text for bid control numbers
+     and monetary amounts, flagging nonexistent/unlinked controlNos and amounts
+     that do not match any referenced bid or budget amount (drift candidates).
+
+Optionally merges detected items idempotently into
+state/proposal-review-queue.json (--write-queue). Never modifies
+data/proposals.json.
+"""
+import argparse
+import collections
+import datetime
+import hashlib
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_data import (  # noqa: E402
+    DEFAULT_REVIEW_QUEUE_REL,
+    REVIEW_QUEUE_PRIORITIES,
+    REVIEW_QUEUE_STATUSES,
+    extract_bid_control_nos,
+    extract_proposal_visible_text,
+)
+
+SOURCE_FILES = {
+    "plans": "data/plans.json",
+    "budgets": "data/budgets.json",
+    "bids": "data/bids.json",
+    "proposals": "data/proposals.json",
+    "council_index": "data/council/index.json",
+}
+
+AMOUNT_RE = re.compile(r"(?<![A-Za-z0-9])([0-9][0-9,]*(?:\.[0-9]+)?)\s*(億円|万円|千円|円)")
+
+DOMAIN_TERMS = (
+    "道路台帳", "下水道台帳", "雨水台帳", "指定道路台帳", "台帳", "GIS", "ＧＩＳ",
+    "ハザード", "内水", "水防", "洪水", "浸水", "橋梁", "橋りょう", "舗装", "空洞",
+    "下水道", "上水道", "上下水道", "管路", "管渠", "耐震", "TVカメラ", "浄水場",
+    "公共施設", "再編", "学校", "旧高麗", "公民館", "廃校", "跡地",
+    "都市計画", "マスタープラン", "都市マス", "基礎調査", "区画整理", "駅北口",
+    "測量", "地籍", "固定資産", "航空写真", "家屋図", "3D", "MMS", "森林",
+    "RPA", "AI-OCR", "生成AI", "AI", "DX", "オープンデータ", "デジタル", "オンライン",
+    "Park-PFI", "PPP", "公民連携", "中核市", "防災", "タブレット",
+)
+
+CHECK_FIELDS_MATRIX = {
+    "bid_new": [
+        "aiState", "isAlreadyOrdered", "title", "policyBasis.connectionNote",
+        "whyNow.budgetBid", "summary30", "confidence.level", "confidence.reason",
+        "checkQuestions[]", "unknowns[]", "evidenceRefs.bids", "internalNote", "lastVerifiedAt",
+    ],
+    "bid_modified": [
+        "whyNow.budgetBid", "policyBasis.connectionNote", "summary30",
+        "confidence.level", "confidence.reason", "checkQuestions[]",
+        "evidenceRefs.bids", "internalNote", "lastVerifiedAt",
+    ],
+    "bid_removed": [
+        "evidenceRefs.bids", "whyNow.budgetBid", "summary30",
+        "confidence.level", "confidence.reason", "internalNote", "lastVerifiedAt",
+    ],
+    "council_confirmed": [
+        "evidenceRefs.councils", "policyBasis.connectionNote", "whyNow.planDx",
+        "summary30", "confidence.level", "confidence.reason",
+        "checkQuestions[]", "unknowns[]", "lastVerifiedAt",
+    ],
+    "council_modified": [
+        "evidenceRefs.councils", "policyBasis.connectionNote", "summary30",
+        "confidence.level", "confidence.reason", "unknowns[]", "lastVerifiedAt",
+    ],
+    "budget_changed": [
+        "evidenceRefs.budgets", "whyNow.budgetBid", "policyBasis.connectionNote",
+        "summary30", "confidence.level", "confidence.reason",
+        "unknowns[]", "checkQuestions[]", "lastVerifiedAt",
+    ],
+    "plan_changed": [
+        "planSources[]", "evidenceRefs.plans", "whyNow.planDx",
+        "policyBasis.policySummary", "summary30", "confidence.level", "confidence.reason",
+        "checkQuestions[]", "unknowns[]", "officialUrl", "lastVerifiedAt",
+    ],
+    "mayor_policy_changed": [
+        "policyBasis.status", "policyBasis.policySummary", "policyBasis.connectionNote",
+        "officialUrl", "planSources[]", "whyNow.planDx", "summary30",
+        "confidence.level", "confidence.reason", "unknowns[]", "lastVerifiedAt",
+    ],
+    "embedded_drift": [
+        "whyNow.budgetBid", "policyBasis.connectionNote", "summary30",
+        "confidence.reason", "evidenceRefs.bids", "lastVerifiedAt",
+    ],
+}
+
+PLAN_KEYS = ("comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods")
+
+
+def _canon_hash(obj):
+    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def _normalize_text(text):
+    import unicodedata
+    return unicodedata.normalize("NFKC", str(text or "")).lower()
+
+
+def _parse_amount_yen(num_str, unit):
+    try:
+        val = float(num_str.replace(",", ""))
+    except ValueError:
+        return None
+    mult = {"円": 1, "千円": 1_000, "万円": 10_000, "億円": 100_000_000}.get(unit)
+    if mult is None:
+        return None
+    return round(val * mult)
+
+
+def extract_amounts(text):
+    """Extract (raw_str, yen_int) tuples from text."""
+    results = []
+    for m in AMOUNT_RE.finditer(text or ""):
+        yen = _parse_amount_yen(m.group(1), m.group(2))
+        if yen is not None and yen > 0:
+            results.append((m.group(0), yen))
+    return results
+
+
+def _read_json_if_exists(path):
+    p = pathlib.Path(path)
+    if not p.exists():
+        return None
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _read_json_from_git(ref, rel_path, repo_root):
+    res = subprocess.run(
+        ["git", "show", f"{ref}:{rel_path}"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        return None
+    return json.loads(res.stdout)
+
+
+def load_snapshot_from_dir(root_dir):
+    root = pathlib.Path(root_dir)
+    snap = {k: _read_json_if_exists(root / rel) for k, rel in SOURCE_FILES.items()}
+    details = {}
+    ci = snap.get("council_index") or {}
+    for city in ci.get("cities") or []:
+        cid = city.get("cityId")
+        if cid:
+            d = _read_json_if_exists(root / f"data/council/{cid}.json")
+            if d:
+                details[cid] = d
+    snap["council_details"] = details
+    return snap
+
+
+def load_snapshot_from_git(ref, repo_root=ROOT):
+    snap = {k: _read_json_from_git(ref, rel, repo_root) for k, rel in SOURCE_FILES.items()}
+    details = {}
+    ci = snap.get("council_index") or {}
+    for city in ci.get("cities") or []:
+        cid = city.get("cityId")
+        if cid:
+            d = _read_json_from_git(ref, f"data/council/{cid}.json", repo_root)
+            if d:
+                details[cid] = d
+    snap["council_details"] = details
+    return snap
+
+
+def _build_council_map(snap):
+    """Merge council index items with detail fields when available."""
+    out = {}
+    for it in (snap.get("council_index") or {}).get("items") or []:
+        cid = it.get("id")
+        if cid:
+            out[cid] = dict(it)
+    for payload in (snap.get("council_details") or {}).values():
+        for it in (payload or {}).get("items") or []:
+            cid = it.get("id")
+            if cid:
+                merged = dict(out.get(cid) or {})
+                merged.update(it)
+                out[cid] = merged
+    return out
+
+
+def _budget_item_key(city_id, item):
+    return f"{city_id}:{item.get('name') or ''}"
+
+
+def _extract_source_changes(before, after):
+    changes = {
+        "bids": {"added": [], "removed": [], "modified": []},
+        "budgets": {"modified_cities": [], "added_items": [], "removed_items": [], "modified_items": []},
+        "plans": {"modified_sections": []},
+        "council": {"added": [], "removed": [], "promoted_confirmed": [], "modified": []},
+    }
+
+    # Bids
+    b_bids = {b.get("controlNo"): b for b in (before.get("bids") or {}).get("items") or [] if b.get("controlNo")}
+    a_bids = {b.get("controlNo"): b for b in (after.get("bids") or {}).get("items") or [] if b.get("controlNo")}
+    for cno in sorted(set(a_bids) - set(b_bids)):
+        changes["bids"]["added"].append(a_bids[cno])
+    for cno in sorted(set(b_bids) - set(a_bids)):
+        changes["bids"]["removed"].append(b_bids[cno])
+    for cno in sorted(set(b_bids) & set(a_bids)):
+        if _canon_hash(b_bids[cno]) != _canon_hash(a_bids[cno]):
+            changes["bids"]["modified"].append({"before": b_bids[cno], "after": a_bids[cno]})
+
+    # Budgets
+    b_bud = {b.get("cityId"): b for b in (before.get("budgets") or {}).get("items") or [] if b.get("cityId")}
+    a_bud = {b.get("cityId"): b for b in (after.get("budgets") or {}).get("items") or [] if b.get("cityId")}
+    for cid in sorted(set(a_bud)):
+        bi = b_bud.get(cid)
+        ai = a_bud[cid]
+        if bi is None or _canon_hash(bi) != _canon_hash(ai):
+            changes["budgets"]["modified_cities"].append({"cityId": cid, "before": bi, "after": ai})
+        b_items = {_budget_item_key(cid, it): it for it in (bi or {}).get("items") or []}
+        a_items = {_budget_item_key(cid, it): it for it in (ai or {}).get("items") or []}
+        for k in sorted(set(a_items) - set(b_items)):
+            changes["budgets"]["added_items"].append({"cityId": cid, "item": a_items[k]})
+        for k in sorted(set(b_items) - set(a_items)):
+            changes["budgets"]["removed_items"].append({"cityId": cid, "item": b_items[k]})
+        for k in sorted(set(b_items) & set(a_items)):
+            if _canon_hash(b_items[k]) != _canon_hash(a_items[k]):
+                changes["budgets"]["modified_items"].append(
+                    {"cityId": cid, "before": b_items[k], "after": a_items[k]}
+                )
+
+    # Plans (section level)
+    b_plans = {p.get("cityId"): p for p in (before.get("plans") or {}).get("items") or [] if p.get("cityId")}
+    a_plans = {p.get("cityId"): p for p in (after.get("plans") or {}).get("items") or [] if p.get("cityId")}
+    for cid in sorted(set(a_plans)):
+        bp = b_plans.get(cid) or {}
+        ap = a_plans[cid]
+        for key in PLAN_KEYS:
+            bs = bp.get(key)
+            as_ = ap.get(key)
+            if bs is None and as_ is None:
+                continue
+            if _canon_hash(bs) != _canon_hash(as_):
+                changes["plans"]["modified_sections"].append({
+                    "ref": f"{cid}:{key}",
+                    "cityId": cid,
+                    "planKey": key,
+                    "before": bs,
+                    "after": as_,
+                })
+
+    # Council
+    b_cou = _build_council_map(before)
+    a_cou = _build_council_map(after)
+    for cid in sorted(set(a_cou) - set(b_cou)):
+        changes["council"]["added"].append(a_cou[cid])
+    for cid in sorted(set(b_cou) - set(a_cou)):
+        changes["council"]["removed"].append(b_cou[cid])
+    for cid in sorted(set(b_cou) & set(a_cou)):
+        bc = b_cou[cid]
+        ac = a_cou[cid]
+        if bc.get("status") != "confirmed" and ac.get("status") == "confirmed":
+            changes["council"]["promoted_confirmed"].append({"before": bc, "after": ac})
+        elif _canon_hash(bc) != _canon_hash(ac):
+            changes["council"]["modified"].append({"before": bc, "after": ac})
+
+    return changes
+
+
+def _proposal_tokens(prop):
+    tokens = set()
+    for field in ("keywords", "services"):
+        for val in prop.get(field) or []:
+            norm = _normalize_text(val).strip()
+            if len(norm) >= 2:
+                tokens.add(norm)
+            for dt in DOMAIN_TERMS:
+                if _normalize_text(dt) in norm:
+                    tokens.add(_normalize_text(dt))
+    dept = _normalize_text(prop.get("targetDept") or "")
+    for seg in re.split(r"[・、,\s/（）()]+", dept):
+        if len(seg) >= 2:
+            tokens.add(seg)
+    title_norm = _normalize_text(prop.get("title") or "")
+    for dt in DOMAIN_TERMS:
+        ndt = _normalize_text(dt)
+        if ndt in title_norm:
+            tokens.add(ndt)
+    return tokens
+
+
+def _match_score(text, prop, extra_terms=None):
+    hay = _normalize_text(text)
+    if extra_terms:
+        hay += " " + " ".join(_normalize_text(x) for x in extra_terms if x)
+    prop_toks = _proposal_tokens(prop)
+    matched = sorted(tok for tok in prop_toks if tok and tok in hay)
+    score = 0
+    for tok in matched:
+        if any(_normalize_text(k) == tok for k in prop.get("keywords") or []):
+            score += 3
+        elif len(tok) >= 4:
+            score += 2
+        else:
+            score += 1
+    return score, matched
+
+
+def scan_embedded_references(after_snap):
+    """Scan all proposals' visible text for embedded bid controlNos and amounts."""
+    bids_by_cno = {
+        b.get("controlNo"): b
+        for b in (after_snap.get("bids") or {}).get("items") or []
+        if b.get("controlNo")
+    }
+    budgets_by_city = {
+        b.get("cityId"): b
+        for b in (after_snap.get("budgets") or {}).get("items") or []
+        if b.get("cityId")
+    }
+    proposals = (after_snap.get("proposals") or {}).get("items") or []
+
+    control_issues = []
+    amount_drifts = []
+    total_amounts_scanned = 0
+    total_control_nos_scanned = 0
+
+    for prop in proposals:
+        pid = prop.get("id")
+        pcity = prop.get("cityId")
+        refs = prop.get("evidenceRefs") or {}
+        ev_bids = set(refs.get("bids") or [])
+        ev_budgets = set(refs.get("budgets") or [])
+        visible = extract_proposal_visible_text(prop)
+
+        # Embedded control numbers
+        cnos = extract_bid_control_nos(visible)
+        total_control_nos_scanned += len(cnos)
+        for cno in cnos:
+            if cno not in bids_by_cno:
+                control_issues.append({
+                    "proposalId": pid,
+                    "cityId": pcity,
+                    "controlNo": cno,
+                    "issue": "nonexistent_in_bids",
+                })
+            elif cno not in ev_bids:
+                control_issues.append({
+                    "proposalId": pid,
+                    "cityId": pcity,
+                    "controlNo": cno,
+                    "issue": "missing_from_evidenceRefs_bids",
+                })
+
+        # Known reference amounts (bids + budgets for this proposal)
+        ref_bid_amounts = set()
+        ref_bid_exact = []
+        for cno in ev_bids:
+            b = bids_by_cno.get(cno)
+            if b:
+                amt = b.get("amount")
+                if isinstance(amt, (int, float)) and not isinstance(amt, bool):
+                    val = round(amt)
+                    ref_bid_amounts.add(val)
+                    ref_bid_exact.append(val)
+                for _, yen in extract_amounts(str(b.get("priceBasis") or "")):
+                    ref_bid_amounts.add(yen)
+        # Allow exact sums of referenced bids (e.g. "計713万円" for 3 survey bids)
+        if 2 <= len(ref_bid_exact) <= 8:
+            from itertools import combinations
+            for r in range(2, len(ref_bid_exact) + 1):
+                for combo in combinations(ref_bid_exact, r):
+                    ref_bid_amounts.add(sum(combo))
+
+        ref_budget_amounts = set()
+        bud_city_obj = budgets_by_city.get(pcity)
+        if bud_city_obj:
+            for field in ("title", "amount", "note"):
+                for _, yen in extract_amounts(str(bud_city_obj.get(field) or "")):
+                    ref_budget_amounts.add(yen)
+            for bit in bud_city_obj.get("items") or []:
+                for _, yen in extract_amounts(str(bit.get("amount") or "")):
+                    ref_budget_amounts.add(yen)
+
+        known_amounts = ref_bid_amounts | ref_budget_amounts
+        # Compare bid-specific amounts and budget-specific amounts in visible text
+        wn = prop.get("whyNow") if isinstance(prop.get("whyNow"), dict) else {}
+        pb = prop.get("policyBasis") if isinstance(prop.get("policyBasis"), dict) else {}
+        amount_texts = "\n".join([
+            str(wn.get("budgetBid") or ""),
+            str(pb.get("connectionNote") or ""),
+            str(prop.get("summary30") or ""),
+        ])
+        for raw_amt, yen in extract_amounts(amount_texts):
+            total_amounts_scanned += 1
+            if not known_amounts:
+                continue
+            # Check exact or within 0.5% rounding tolerance (e.g. 2,702.28万円 vs 27,022,800円)
+            matched = any(
+                k == yen or (k > 0 and abs(k - yen) / k <= 0.005)
+                for k in known_amounts
+            )
+            if not matched:
+                # Skip broad multi-year council estimates like "260億円" if not in bids/budgets
+                if yen >= 10_000_000_000 and raw_amt.endswith("億円"):
+                    continue
+                amount_drifts.append({
+                    "proposalId": pid,
+                    "cityId": pcity,
+                    "rawAmount": raw_amt,
+                    "amountYen": yen,
+                    "hasBudgetRef": bool(ev_budgets),
+                    "reason": "参照入札・予算の金額と一致しない本文埋め込み金額（旧値残存・未確認別資料の可能性）",
+                })
+
+    # Deduplicate amount_drifts by (proposalId, rawAmount)
+    seen_ad = set()
+    dedup_drifts = []
+    for d in amount_drifts:
+        key = (d["proposalId"], d["rawAmount"])
+        if key not in seen_ad:
+            seen_ad.add(key)
+            dedup_drifts.append(d)
+
+    return {
+        "totalControlNosScanned": total_control_nos_scanned,
+        "totalAmountsScanned": total_amounts_scanned,
+        "controlIssues": control_issues,
+        "amountDrifts": dedup_drifts,
+    }
+
+
+def analyze_impact(before, after, today=None):
+    today_str = today or datetime.date.today().isoformat()
+    changes = _extract_source_changes(before, after)
+    proposals = (after.get("proposals") or {}).get("items") or []
+    proposals_by_city = collections.defaultdict(list)
+    for p in proposals:
+        proposals_by_city[p.get("cityId")].append(p)
+
+    # Reverse index for budgets.items[].proposalIds
+    budget_item_proposals = collections.defaultdict(set)
+    for b in (after.get("budgets") or {}).get("items") or []:
+        cid = b.get("cityId")
+        for bit in b.get("items") or []:
+            for pid in bit.get("proposalIds") or []:
+                budget_item_proposals[cid].add(pid)
+
+    direct_impacts = []
+    candidate_impacts = []
+    seen_direct = set()
+    seen_cand = set()
+
+    def add_direct(prop, source_layer, source_id, trigger, reason, priority="high", ordered_risk=False):
+        pid = prop.get("id")
+        key = (pid, source_layer, source_id, trigger)
+        if key in seen_direct:
+            return
+        seen_direct.add(key)
+        direct_impacts.append({
+            "queueId": f"direct:{pid}:{source_layer}:{source_id}:{trigger}",
+            "kind": "direct",
+            "proposalId": pid,
+            "cityId": prop.get("cityId"),
+            "aiState": prop.get("aiState"),
+            "sourceLayer": source_layer,
+            "sourceId": source_id,
+            "trigger": trigger,
+            "priority": priority,
+            "orderedRisk": bool(ordered_risk),
+            "reason": reason,
+            "checkFields": CHECK_FIELDS_MATRIX.get(trigger, ["summary30", "lastVerifiedAt"]),
+            "detectedAt": today_str,
+        })
+
+    def add_candidate(prop, source_layer, source_id, trigger, score, matched, reason, ordered_risk=False):
+        pid = prop.get("id")
+        if any(d["proposalId"] == pid and d["sourceLayer"] == source_layer and d["sourceId"] == source_id for d in direct_impacts):
+            return
+        key = (pid, source_layer, source_id, trigger)
+        if key in seen_cand:
+            return
+        seen_cand.add(key)
+        priority = "high" if ordered_risk or score >= 5 else ("medium" if score >= 3 else "low")
+        candidate_impacts.append({
+            "queueId": f"cand:{pid}:{source_layer}:{source_id}:{trigger}",
+            "kind": "candidate_ordered_risk" if ordered_risk else "candidate",
+            "proposalId": pid,
+            "cityId": prop.get("cityId"),
+            "aiState": prop.get("aiState"),
+            "sourceLayer": source_layer,
+            "sourceId": source_id,
+            "trigger": trigger,
+            "priority": priority,
+            "orderedRisk": bool(ordered_risk),
+            "score": score,
+            "matchedTerms": matched,
+            "reason": reason,
+            "checkFields": CHECK_FIELDS_MATRIX.get(trigger, ["summary30", "lastVerifiedAt"]),
+            "detectedAt": today_str,
+        })
+
+    # 1. Bids changes
+    for b in changes["bids"]["added"]:
+        cno = b.get("controlNo")
+        bc = b.get("cityId")
+        match_text = f"{b.get('title') or ''} {b.get('office') or ''} {b.get('category') or ''}"
+        for prop in proposals_by_city.get(bc, []):
+            ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
+            visible = extract_proposal_visible_text(prop)
+            is_ordered = bool(prop.get("isAlreadyOrdered") or prop.get("aiState") == "ordered_follow")
+            if cno in ev_bids or cno in extract_bid_control_nos(visible):
+                add_direct(
+                    prop, "bids", cno, "bid_new",
+                    f"新規追加された入札 {cno}（{b.get('title')} / {b.get('winner')}）を参照しています。",
+                    priority="high",
+                    ordered_risk=(not is_ordered),
+                )
+            else:
+                score, matched = _match_score(match_text, prop)
+                if score >= 2:
+                    ordered_risk = not is_ordered
+                    add_candidate(
+                        prop, "bids", cno, "bid_new", score, matched,
+                        f"同一自治体の新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')} / 一致語: {', '.join(matched)}）。"
+                        + ("既発注化要注意。" if ordered_risk else "関連既発注案件の可能性。"),
+                        ordered_risk=ordered_risk,
+                    )
+
+    for pair in changes["bids"]["modified"]:
+        b = pair["after"]
+        cno = b.get("controlNo")
+        bc = b.get("cityId")
+        for prop in proposals_by_city.get(bc, []):
+            ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
+            visible = extract_proposal_visible_text(prop)
+            if cno in ev_bids or cno in extract_bid_control_nos(visible):
+                add_direct(
+                    prop, "bids", cno, "bid_modified",
+                    f"参照入札 {cno}（{b.get('title')}）の内容が変更されました。",
+                    priority="medium",
+                )
+
+    for b in changes["bids"]["removed"]:
+        cno = b.get("controlNo")
+        bc = b.get("cityId")
+        for prop in proposals_by_city.get(bc, []):
+            ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
+            if cno in ev_bids:
+                add_direct(
+                    prop, "bids", cno, "bid_removed",
+                    f"参照入札 {cno}（{b.get('title')}）が削除されています。",
+                    priority="high",
+                )
+
+    # 2. Budgets changes
+    for mod in changes["budgets"]["modified_cities"]:
+        cid = mod["cityId"]
+        for prop in proposals_by_city.get(cid, []):
+            ev_bud = set((prop.get("evidenceRefs") or {}).get("budgets") or [])
+            if cid in ev_bud or prop.get("id") in budget_item_proposals.get(cid, set()):
+                add_direct(
+                    prop, "budgets", cid, "budget_changed",
+                    f"参照予算（{cid}）が更新されました。金額・議決状況・items[]の整合を確認してください。",
+                    priority="high",
+                )
+
+    for entry in changes["budgets"]["added_items"]:
+        cid = entry["cityId"]
+        bit = entry["item"]
+        bname = bit.get("name") or ""
+        linked_pids = set(bit.get("proposalIds") or [])
+        for prop in proposals_by_city.get(cid, []):
+            if prop.get("id") in linked_pids:
+                add_direct(
+                    prop, "budgets", f"{cid}:{bname}", "budget_changed",
+                    f"予算明細「{bname}」({bit.get('amount')})が新規追加され、本仮説に紐付けられました。",
+                    priority="high",
+                )
+            else:
+                score, matched = _match_score(bname, prop)
+                if score >= 2:
+                    add_candidate(
+                        prop, "budgets", f"{cid}:{bname}", "budget_changed", score, matched,
+                        f"同一自治体の新規予算明細「{bname}」({bit.get('amount')})がキーワード一致（{', '.join(matched)}）。",
+                    )
+
+    # 3. Plans changes
+    for sec in changes["plans"]["modified_sections"]:
+        ref = sec["ref"]
+        cid = sec["cityId"]
+        key = sec["planKey"]
+        trigger = "mayor_policy_changed" if key == "mayorPolicy" else "plan_changed"
+        for prop in proposals_by_city.get(cid, []):
+            ev_plans = set((prop.get("evidenceRefs") or {}).get("plans") or [])
+            ps_refs = {ps.get("ref") for ps in prop.get("planSources") or [] if isinstance(ps, dict)}
+            if ref in ev_plans or ref in ps_refs:
+                add_direct(
+                    prop, "plans", ref, trigger,
+                    f"参照計画セクション {ref} が更新されました。頁・引用・status・本文要約を再照合してください。",
+                    priority="high" if key == "mayorPolicy" else "medium",
+                )
+
+    # 4. Council changes
+    for c_item in changes["council"]["added"]:
+        cid = c_item.get("id")
+        cc = c_item.get("cityId")
+        is_conf = c_item.get("status") == "confirmed"
+        text = f"{c_item.get('theme') or ''} {c_item.get('questionSummary') or ''} {c_item.get('answerSummary') or ''}"
+        for prop in proposals_by_city.get(cc, []):
+            ev_c = set((prop.get("evidenceRefs") or {}).get("councils") or [])
+            if cid in ev_c:
+                add_direct(
+                    prop, "council", cid, "council_confirmed" if is_conf else "council_modified",
+                    f"参照議会 {cid} が追加・更新されました（status={c_item.get('status')}）。",
+                    priority="high" if is_conf else "medium",
+                )
+            elif is_conf:
+                score, matched = _match_score(text, prop, c_item.get("pascoFields"))
+                if score >= 3:
+                    add_candidate(
+                        prop, "council", cid, "council_confirmed", score, matched,
+                        f"同一自治体の新規confirmed議会 {cid}（{c_item.get('theme')} / 一致語: {', '.join(matched)}）。",
+                    )
+
+    for pair in changes["council"]["promoted_confirmed"]:
+        c_item = pair["after"]
+        cid = c_item.get("id")
+        cc = c_item.get("cityId")
+        text = f"{c_item.get('theme') or ''} {c_item.get('questionSummary') or ''} {c_item.get('answerSummary') or ''}"
+        for prop in proposals_by_city.get(cc, []):
+            ev_c = set((prop.get("evidenceRefs") or {}).get("councils") or [])
+            if cid in ev_c:
+                add_direct(
+                    prop, "council", cid, "council_confirmed",
+                    f"参照議会 {cid}（{c_item.get('theme')}）が confirmed に昇格しました。答弁内容・確度・未確認事項を見直してください。",
+                    priority="high",
+                )
+            else:
+                score, matched = _match_score(text, prop, c_item.get("pascoFields"))
+                if score >= 3:
+                    add_candidate(
+                        prop, "council", cid, "council_confirmed", score, matched,
+                        f"同一自治体の議会 {cid}（{c_item.get('theme')}）が confirmed 昇格（一致語: {', '.join(matched)}）。",
+                    )
+
+    for pair in changes["council"]["modified"]:
+        c_item = pair["after"]
+        cid = c_item.get("id")
+        cc = c_item.get("cityId")
+        for prop in proposals_by_city.get(cc, []):
+            ev_c = set((prop.get("evidenceRefs") or {}).get("councils") or [])
+            if cid in ev_c:
+                add_direct(
+                    prop, "council", cid, "council_modified",
+                    f"参照議会 {cid}（{c_item.get('theme')}）の内容が更新されました（status={c_item.get('status')}）。",
+                    priority="medium",
+                )
+
+    for c_item in changes["council"]["removed"]:
+        cid = c_item.get("id")
+        cc = c_item.get("cityId")
+        for prop in proposals_by_city.get(cc, []):
+            ev_c = set((prop.get("evidenceRefs") or {}).get("councils") or [])
+            if cid in ev_c:
+                add_direct(
+                    prop, "council", cid, "council_modified",
+                    f"参照議会 {cid} が削除されています。",
+                    priority="high",
+                )
+
+    # 5. Embedded scan (always runs on target snapshot)
+    embedded = scan_embedded_references(after)
+    for issue in embedded["controlIssues"]:
+        pid = issue["proposalId"]
+        prop = next((p for p in proposals if p.get("id") == pid), None)
+        if prop:
+            add_direct(
+                prop, "bids", issue["controlNo"], "embedded_drift",
+                f"本文埋め込み管理番号 {issue['controlNo']} に不整合（{issue['issue']}）。",
+                priority="high",
+            )
+    for drift in embedded["amountDrifts"]:
+        pid = drift["proposalId"]
+        prop = next((p for p in proposals if p.get("id") == pid), None)
+        if prop:
+            add_direct(
+                prop, "budgets", f"amount:{drift['rawAmount']}", "embedded_drift",
+                f"本文埋め込み金額 {drift['rawAmount']} が参照入札・予算金額と一致しません（旧値残存・未確認別資料の可能性）。",
+                priority="medium",
+            )
+
+    # Sort deterministically
+    prio_rank = {"high": 0, "medium": 1, "low": 2}
+    direct_impacts.sort(key=lambda x: (prio_rank.get(x["priority"], 9), x["proposalId"], x["sourceLayer"], x["sourceId"]))
+    candidate_impacts.sort(key=lambda x: (0 if x["orderedRisk"] else 1, -x.get("score", 0), x["proposalId"], x["sourceId"]))
+
+    return {
+        "generatedAt": today_str,
+        "sourceChanges": {
+            "bids": {k: len(v) for k, v in changes["bids"].items()},
+            "budgets": {k: len(v) for k, v in changes["budgets"].items()},
+            "plans": {k: len(v) for k, v in changes["plans"].items()},
+            "council": {k: len(v) for k, v in changes["council"].items()},
+        },
+        "directImpacts": direct_impacts,
+        "candidateImpacts": candidate_impacts,
+        "embeddedScan": embedded,
+        "summary": {
+            "directCount": len(direct_impacts),
+            "candidateCount": len(candidate_impacts),
+            "orderedRiskCount": sum(1 for x in direct_impacts + candidate_impacts if x.get("orderedRisk")),
+            "controlIssueCount": len(embedded["controlIssues"]),
+            "amountDriftCount": len(embedded["amountDrifts"]),
+        },
+    }
+
+
+def _recompute_queue_summary(items):
+    counts = collections.Counter(it.get("status") for it in items)
+    ordered_risk_open = sum(
+        1 for it in items
+        if it.get("status") in ("open", "in_review") and it.get("orderedRisk")
+    )
+    return {
+        "total": len(items),
+        "open": counts.get("open", 0),
+        "in_review": counts.get("in_review", 0),
+        "resolved": counts.get("resolved", 0),
+        "dismissed": counts.get("dismissed", 0),
+        "orderedRiskOpen": ordered_risk_open,
+    }
+
+
+def merge_review_queue(existing_queue, report, base_label, target_label, today_str):
+    base_queue = existing_queue if isinstance(existing_queue, dict) else {}
+    existing_items = base_queue.get("items") if isinstance(base_queue.get("items"), list) else []
+    by_qid = {}
+    for it in existing_items:
+        if isinstance(it, dict) and it.get("queueId"):
+            by_qid[it["queueId"]] = dict(it)
+
+    for entry in report["directImpacts"] + report["candidateImpacts"]:
+        qid = entry["queueId"]
+        if qid in by_qid:
+            # Preserve manual status / resolution notes if already resolved/dismissed/in_review
+            prev = by_qid[qid]
+            if prev.get("status") in ("resolved", "dismissed"):
+                continue
+            prev["priority"] = entry["priority"]
+            prev["orderedRisk"] = entry["orderedRisk"]
+            prev["reason"] = entry["reason"]
+            prev["checkFields"] = entry["checkFields"]
+            prev["lastSeenAt"] = today_str
+            by_qid[qid] = prev
+        else:
+            by_qid[qid] = {
+                "queueId": qid,
+                "status": "open",
+                "priority": entry["priority"],
+                "kind": entry["kind"],
+                "proposalId": entry["proposalId"],
+                "cityId": entry["cityId"],
+                "sourceLayer": entry["sourceLayer"],
+                "sourceId": entry["sourceId"],
+                "trigger": entry["trigger"],
+                "orderedRisk": bool(entry.get("orderedRisk")),
+                "reason": entry["reason"],
+                "checkFields": entry["checkFields"],
+                "sourceDiff": f"{base_label} -> {target_label}",
+                "detectedAt": today_str,
+                "lastSeenAt": today_str,
+                "resolvedAt": None,
+                "resolutionNote": "",
+            }
+
+    merged_items = sorted(
+        by_qid.values(),
+        key=lambda x: (
+            0 if x.get("status") in ("open", "in_review") else 1,
+            0 if x.get("orderedRisk") else 1,
+            {"high": 0, "medium": 1, "low": 2}.get(x.get("priority"), 9),
+            x.get("proposalId") or "",
+            x.get("queueId") or "",
+        ),
+    )
+    return {
+        "schemaVersion": 1,
+        "updatedAt": today_str,
+        "statuses": sorted(REVIEW_QUEUE_STATUSES),
+        "priorities": sorted(REVIEW_QUEUE_PRIORITIES),
+        "description": base_queue.get("description") or (
+            "原典更新（計画・予算・入札・議会）により再確認が必要になった営業仮説の見直しキュー。"
+            "scripts/analyze_impact.py --write-queue が冪等に起票し、人が仮説判断・更新完了後に resolved / dismissed へ変更する。"
+        ),
+        "summary": _recompute_queue_summary(merged_items),
+        "items": merged_items,
+    }
+
+
+def render_markdown(report, base_label, target_label):
+    sc = report["sourceChanges"]
+    sm = report["summary"]
+    emb = report["embeddedScan"]
+    lines = [
+        "# 原典更新 影響分析レポート",
+        "",
+        f"- 比較元: `{base_label}`",
+        f"- 比較先: `{target_label}`",
+        f"- 基準日: `{report['generatedAt']}`",
+        "",
+        "## サマリー",
+        "",
+        "| 指標 | 件数 |",
+        "|---|---:|",
+        f"| 直接影響仮説 | {sm['directCount']} |",
+        f"| 候補影響仮説 | {sm['candidateCount']} |",
+        f"| 既発注化要注意 (`orderedRisk`) | {sm['orderedRiskCount']} |",
+        f"| 本文埋め込み管理番号不整合 | {sm['controlIssueCount']} |",
+        f"| 本文埋め込み金額ドリフト候補 | {sm['amountDriftCount']} |",
+        "",
+        "### 原典レイヤー差分件数",
+        f"- `bids`: 追加 {sc['bids']['added']} / 変更 {sc['bids']['modified']} / 削除 {sc['bids']['removed']}",
+        f"- `budgets`: 更新市 {sc['budgets']['modified_cities']} / 明細追加 {sc['budgets']['added_items']} / 明細変更 {sc['budgets']['modified_items']} / 明細削除 {sc['budgets']['removed_items']}",
+        f"- `plans`: セクション変更 {sc['plans']['modified_sections']}",
+        f"- `council`: 追加 {sc['council']['added']} / `confirmed`昇格 {sc['council']['promoted_confirmed']} / 変更 {sc['council']['modified']} / 削除 {sc['council']['removed']}",
+        "",
+        "## 直接影響仮説",
+        "",
+    ]
+    if not report["directImpacts"]:
+        lines.append("- なし")
+    else:
+        for d in report["directImpacts"]:
+            flag = " **[既発注化要注意]**" if d.get("orderedRisk") else ""
+            lines.append(
+                f"- `{d['proposalId']}` ({d['cityId']}, `{d['priority']}`, `{d['sourceLayer']}:{d['sourceId']}`){flag}: "
+                f"{d['reason']} / 要確認: `{', '.join(d['checkFields'][:6])}`"
+            )
+    lines.extend(["", "## 新規原典の候補影響仮説", ""])
+    if not report["candidateImpacts"]:
+        lines.append("- なし")
+    else:
+        for c in report["candidateImpacts"]:
+            flag = " **[既発注化要注意]**" if c.get("orderedRisk") else ""
+            lines.append(
+                f"- `{c['proposalId']}` ({c['cityId']}, score={c['score']}, `{c['sourceLayer']}:{c['sourceId']}`){flag}: "
+                f"{c['reason']}"
+            )
+    lines.extend(["", "## 本文埋め込み走査 (`embeddedScan`)", ""])
+    lines.append(
+        f"- 走査管理番号: {emb['totalControlNosScanned']}件（不整合 {len(emb['controlIssues'])}件）"
+    )
+    lines.append(
+        f"- 走査金額表現: {emb['totalAmountsScanned']}件（ドリフト候補 {len(emb['amountDrifts'])}件）"
+    )
+    for dr in emb["amountDrifts"]:
+        lines.append(f"  - `{dr['proposalId']}`: `{dr['rawAmount']}` — {dr['reason']}")
+    lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def parse_args(argv):
+    parser = argparse.ArgumentParser(description="Analyze source updates and extract impacted proposals.")
+    parser.add_argument("--base", default="HEAD", help="Base git ref (default: HEAD)")
+    parser.add_argument("--target", default="WORKTREE", help="Target git ref or WORKTREE (default: WORKTREE)")
+    parser.add_argument("--before-dir", help="Before snapshot directory (overrides --base)")
+    parser.add_argument("--after-dir", help="After snapshot directory (overrides --target)")
+    parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
+    parser.add_argument("--output", help="Write report output to file instead of stdout")
+    parser.add_argument(
+        "--write-queue", nargs="?", const=str(DEFAULT_REVIEW_QUEUE_REL), default=None,
+        help="Merge detected review items into queue JSON (default: state/proposal-review-queue.json)",
+    )
+    parser.add_argument("--today", default=datetime.date.today().isoformat())
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    if bool(args.before_dir) != bool(args.after_dir):
+        print("--before-dir and --after-dir must be specified together", file=sys.stderr)
+        return 2
+
+    if args.before_dir:
+        before = load_snapshot_from_dir(args.before_dir)
+        after = load_snapshot_from_dir(args.after_dir)
+        base_label = args.before_dir
+        target_label = args.after_dir
+        queue_root = pathlib.Path(args.after_dir)
+    else:
+        before = load_snapshot_from_git(args.base, ROOT)
+        if args.target.upper() == "WORKTREE":
+            after = load_snapshot_from_dir(ROOT)
+            target_label = "WORKTREE"
+        else:
+            after = load_snapshot_from_git(args.target, ROOT)
+            target_label = args.target
+        base_label = args.base
+        queue_root = ROOT
+
+    report = analyze_impact(before, after, today=args.today)
+
+    if args.write_queue:
+        q_arg = pathlib.Path(args.write_queue)
+        q_path = q_arg if q_arg.is_absolute() else (queue_root / q_arg)
+        existing = _read_json_if_exists(q_path)
+        merged = merge_review_queue(existing, report, base_label, target_label, args.today)
+        q_path.parent.mkdir(parents=True, exist_ok=True)
+        q_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    out_text = (
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+        if args.format == "json"
+        else render_markdown(report, base_label, target_label)
+    )
+    if args.output:
+        out_path = pathlib.Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(out_text, encoding="utf-8")
+    else:
+        sys.stdout.write(out_text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

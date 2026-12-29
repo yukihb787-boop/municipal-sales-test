@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29",
+  "statuses": [
+    "dismissed",
+    "in_review",
+    "open",
+    "resolved"
+  ],
+  "priorities": [
+    "high",
+    "low",
+    "medium"
+  ],
+  "description": "原典更新（計画・予算・入札・議会）により再確認が必要になった営業仮説の見直しキュー。scripts/analyze_impact.py --write-queue が冪等に起票し、人が仮説判断・更新完了後に resolved / dismissed へ変更する。",
+  "summary": {
+    "total": 0,
+    "open": 0,
+    "in_review": 0,
+    "resolved": 0,
+    "dismissed": 0,
+    "orderedRiskOpen": 0
+  },
+  "items": []
+}
