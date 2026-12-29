@@ -46,11 +46,12 @@
      --error-url "https://sayama.gijiroku.com/"
    ```
    既知ギャップが解消した場合は `config/known-gaps.json` から対象エントリを削除し、`python3 scripts/build_ledger.py` を再実行する。
-6. **差分レポート確認・検証**:
+6. **差分レポート確認・仮説影響キュー起票・検証**:
    ```bash
    python3 scripts/diff_report.py --base HEAD --target WORKTREE
+   python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue
    ```
-   削除・`confirmed` 減少がないこと、営業仮説が参照する議会ID（`evidenceRefs.councils`）が消えていないことを確認する。
+   削除・`confirmed` 減少がないこと、営業仮説が参照する議会ID（`evidenceRefs.councils`）が消えていないこと、新規 `confirmed` 答弁の影響候補が `state/proposal-review-queue.json` に起票されたことを確認する。
 
 ## 5. Antigravity依頼文例
 - 推奨モデル: 大量収集・照合は `gemini-helium-high`（自治体別の並列可）、変換・スクリプト修正を含む場合は `gemini-pro-orchestrator-neon`
@@ -74,6 +75,7 @@ python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
+python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
 ```
 - **意図的な件数減少がある場合**: 削除理由をPR本文に記載し、人の承認を得たうえで次を実行する。
   ```bash

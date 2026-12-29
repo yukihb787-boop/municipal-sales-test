@@ -28,7 +28,10 @@
 3. **直リンク判定**: 自治体公式PDFや固有案件URLが到達確認できた場合は `officialUrl` に設定し `directLinkStatus` を更新する。ポータルトップ止まりの場合は理由を明記する。
 4. **取得例外の記録**: 物品区分等で調達機関選択肢が無い・取得不可のケースは `exceptions[]` に理由と確認日を残す。
 5. **`bids.json`・`manifest.json` 更新**: 新規件数を反映し、両ファイルの `updatedAt`（および `manifest.json` の `generatedAt`、`layers.bids.count`）を同期する。
-6. **仮説影響キュー抽出**: 既存仮説のテーマに該当する既発注案件（特にパスコ・競合他社落札）を検出した場合、**このPRでは `proposals.json` を自動変更せず**、`docs/runbook-proposals.md` の見直しキューとしてPR本文に列挙する。
+6. **仮説影響キュー抽出**: 次を実行して直接影響・新規落札候補・既発注化要注意（`orderedRisk`）を抽出し、`state/proposal-review-queue.json` へ冪等に起票する。**このPRでは `proposals.json` を自動変更せず**、抽出結果と `orderedRisk` 候補をPR本文に列挙する。
+   ```bash
+   python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue
+   ```
 
 ## 5. Antigravity依頼文例
 - 推奨モデル: 大量照合は `gemini-helium-high`、検証・コード変更を含む場合は `gemini-pro-orchestrator-neon`
@@ -53,6 +56,7 @@ python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
+python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
 ```
 > 注意: `bids.updatedAt` が `proposals.updatedAt` より新しくなると `validate_data.py` が非致命 `WARN` を出す。これは仮説の見直し要否を知らせる正常な警告である。
 - **意図的な件数減少がある場合**（例: 実在未確認案件を人の承認で削除）:

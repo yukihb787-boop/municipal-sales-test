@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-29",
-  "reason": "照査マージ後第2弾 初期ベースライン確定",
+  "reason": "C-04是正: 答弁本文未確定・別項目メモ混入のconfirmed 9件（鶴ヶ島2026-06: 4件、上尾2026-03: 5件）をprovisionalへ降格（confirmed 673->664）",
   "layers": {
     "plans": 9,
     "budgets": 9,
@@ -11,7 +11,7 @@
   },
   "council": {
     "total": 939,
-    "confirmed": 673,
+    "confirmed": 664,
     "byCity": {
       "kasukabe": 138,
       "ageo": 147,

@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-29",
   "layers": {
     "plans": {
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "frequency": "年1回〜数年",
       "count": 9
     },
@@ -18,18 +18,18 @@
       "count": 70
     },
     "proposals": {
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "frequency": "月1回・随時",
       "count": 18
     },
     "council": {
-      "updatedAt": "2026-12-27",
+      "updatedAt": "2026-12-29",
       "frequency": "定例会ごと",
       "count": 939,
       "byStatus": {
-        "provisional": 168,
+        "provisional": 177,
         "unknown": 98,
-        "confirmed": 673
+        "confirmed": 664
       },
       "byCity": {
         "kasukabe": 138,

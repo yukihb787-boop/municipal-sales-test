@@ -76,6 +76,7 @@
 
 - **ベースライン比較**: `state/validation-baseline.json` に前回検証済み件数（各レイヤー・`confirmed`・市別）を保持し、`scripts/validate_data.py` が減少をエラーとして検出する。意図的な減少は人の承認後に `python3 scripts/validate_data.py --update-baseline --reason "<理由>"` で更新する。
 - **差分レポート生成**: `python3 scripts/diff_report.py --base HEAD --target WORKTREE` で更新前後の件数・状態遷移・新規/削除・減少警告をMarkdown出力する（PR本文へ貼付）。
+- **影響分析・仮説見直しキュー**: `python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue` で4原典レイヤー変更から影響仮説・既発注化要注意候補（`orderedRisk`）・本文埋め込み管理番号/金額ドリフトを抽出し、`state/proposal-review-queue.json` へ冪等に起票する（`proposals.json` は自動変更しない）。
 - **議会内部スキーマ・ID規則**: [council-data-schema.md](council-data-schema.md)（`undated` ID 20件一覧・再現手順を含む）
 - **運用ランブック（4本）**:
   - [runbook-council.md](runbook-council.md)（議会更新）

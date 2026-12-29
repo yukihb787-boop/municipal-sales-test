@@ -522,11 +522,15 @@ function createAppHarness(opts = {}) {
       return { ok: false, status: 404, statusText: "Not Found", async json() { return {}; } };
     }
     const text = fs.readFileSync(absPath, "utf8");
+    const parsed = JSON.parse(text);
+    if (opts.overrideJson && typeof opts.overrideJson[cleanPath] === "function") {
+      opts.overrideJson[cleanPath](parsed);
+    }
     return {
       ok: true,
       status: 200,
       statusText: "OK",
-      async json() { return JSON.parse(text); }
+      async json() { return parsed; }
     };
   }
 
@@ -636,7 +640,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-9", "sw.js VERSION must be bumped to v3-9");
+  assert.equal(versionMatch[1], "v3-10", "sw.js VERSION must be bumped to v3-10");
 
   const listeners = new Map();
   const cacheStore = new Map();
@@ -768,11 +772,11 @@ async function runUiTests() {
     // -----------------------------------------------------------------------
     const kasukabeCard = doc.querySelector('[data-city-card="kasukabe"]');
     assert.ok(kasukabeCard, "Home should render kasukabe city card");
-    assert.ok(kasukabeCard.querySelector("[data-city-urgent-count]"), "Home city card should display urgent proposal count badge");
     const budgetsData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/budgets.json"), "utf8"));
     const irumaBudget = budgetsData.items.find((b) => b.cityId === "iruma");
     const irumaCard = doc.querySelector('[data-city-card="iruma"]');
     assert.ok(irumaCard, "Home should render iruma city card");
+    assert.ok(irumaCard.querySelector("[data-city-urgent-count]"), "Home city card with urgent proposal should display urgent proposal count badge");
     assert.ok(!irumaCard.textContent.includes(irumaBudget.title), "Home city card must NOT include full budget summary text");
 
     // -----------------------------------------------------------------------
@@ -1136,7 +1140,7 @@ async function runUiTests() {
     const propInternalNotes = doc.querySelectorAll("#modal-why-now-section details.verification-note-disclosure");
     assert.equal(propInternalNotes.length, 1, "kasukabe_2027_infra modal must render internalNote inside folded disclosure");
     assert.equal(propInternalNotes[0].open, false, "internalNote disclosure must be initially closed");
-    assert.ok(propInternalNotes[0].textContent.includes("旧記載380112"), "internalNote disclosure should hold the moved note text");
+    assert.ok(propInternalNotes[0].textContent.includes("172335"), "internalNote disclosure should hold the moved note text");
     // Close modal cleanly via popstate
     app.win.history.back();
     await app.flushMicrotasks();
@@ -1217,6 +1221,46 @@ async function runUiTests() {
     await checkCouncilModalBadge("hanno", hannoPdf.id, "badge-spec-list", "一覧");
     await checkCouncilModalBadge("hidaka", hidaka12.id, "badge-spec-list", "一覧");
     console.log("PASS [Now-roadmap]: Folded verification/internal notes, Japanese headings, strict council '直リンク' badge");
+
+    // -----------------------------------------------------------------------
+    // P0 UI fixes: budget specificity table & self-diagnostics warn badge label
+    // -----------------------------------------------------------------------
+    doc.querySelector('[data-tab="maintenance"]').click();
+    await app.flushMicrotasks();
+    const specRows = doc.querySelectorAll("#maint-specificity-table tbody tr");
+    const budgetRow = specRows.find((tr) => tr.textContent.includes("予算"));
+    assert.ok(budgetRow, "Maintenance specificity table should include budget row");
+    assert.ok(!budgetRow.textContent.includes("予算原典URL未整備"), "Budget row must not show stale '予算原典URL未整備'");
+    assert.ok(budgetRow.textContent.includes("公式URL登録 9/9自治体"), "Budget row must show dynamic official URL count");
+    assert.ok(budgetRow.textContent.includes("直リンクPDF"), "Budget row must show direct PDF count");
+    assert.ok(budgetRow.textContent.includes("事業明細"), "Budget row must show budget item count");
+    const budgetCells = budgetRow.querySelectorAll("td").map((td) => td.textContent.trim());
+    // columns: label, total, direct, list, portal, none, directRate, note
+    assert.equal(budgetCells[2], "0", "Budget officialUrl list pages must not be miscounted as direct");
+    assert.equal(budgetCells[3], "9", "All 9 budget officialUrls are classified as list via sources[].specificity");
+
+    const skewHarness = createAppHarness({
+      storageMap: new Map(),
+      overrideJson: {
+        "data/proposals.json": (d) => { d.updatedAt = "2026-12-20"; }
+      }
+    });
+    try {
+      await skewHarness.flushMicrotasks();
+      skewHarness.doc.querySelector('[data-tab="maintenance"]').click();
+      await skewHarness.flushMicrotasks();
+      skewHarness.doc.getElementById("btn-run-diag").click();
+      await skewHarness.flushMicrotasks();
+      const diagItems = skewHarness.doc.querySelectorAll("#maint-diag-results .diag-item");
+      const diag3 = diagItems.find((el) => el.textContent.includes("3. 出典URL有無"));
+      const diag5 = diagItems.find((el) => el.textContent.includes("5. 営業仮説 evidenceRefs 整合性"));
+      assert.ok(diag3 && diag3.textContent.includes("一部未取得"), "Check 3 warn label should remain '一部未取得'");
+      assert.ok(diag5 && diag5.textContent.includes("要確認 (WARN)"), "Check 5 warn label must be '要確認 (WARN)'");
+      assert.ok(!diag5.textContent.includes("一部未取得"), "Check 5 must not mislabel date skew warn as '一部未取得'");
+    } finally {
+      skewHarness.cleanup();
+    }
+    console.log("PASS [P0 UI]: Budget row dynamic URL/PDF/items counts + list=9, diag warn label '要確認 (WARN)'");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved

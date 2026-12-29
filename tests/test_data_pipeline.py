@@ -8,6 +8,11 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from analyze_impact import (  # noqa: E402
+    analyze_impact,
+    load_snapshot_from_dir as load_impact_snapshot,
+    merge_review_queue,
+)
 from build_council_data import INDEX_FIELDS, PUBLIC_FIELDS, convert  # noqa: E402
 from build_ledger import build_ledger  # noqa: E402
 from diff_report import compute_diff, load_snapshot_from_dir, render_markdown  # noqa: E402
@@ -453,7 +458,9 @@ class After2SchemaLedgerBaselineDiffTest(unittest.TestCase):
         prop_path = after_dir / "data/proposals.json"
         props = json.loads(prop_path.read_text(encoding="utf-8"))
         props["items"][0]["confidence"]["level"] = "高"
-        props["items"][0]["aiState"] = "ordered_follow"
+        props["items"][0]["aiState"] = (
+            "urgent" if props["items"][0]["aiState"] == "ordered_follow" else "ordered_follow"
+        )
         removed_id = props["items"].pop()["id"]
         props["items"].append({
             "id": "kasukabe_new_test",
@@ -481,6 +488,193 @@ class After2SchemaLedgerBaselineDiffTest(unittest.TestCase):
         self.assertIn("confidence.level", md)
         self.assertIn("aiState", md)
         self.assertIn("confirmed -> provisional", md)
+
+
+class Fix5AndPropagationP0Test(unittest.TestCase):
+    def _copy_repo_tree(self):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="fix5p0_test_"))
+        shutil.copytree(ROOT / "data", tmp / "data")
+        shutil.copytree(ROOT / "state", tmp / "state")
+        shutil.copytree(ROOT / "config", tmp / "config")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return tmp
+
+    def test_critical_5_fixes_regressions(self):
+        # C-01: 4 previously ordered bids linked to ordered_follow proposals
+        proposals = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))["items"]
+        prop_map = {p["id"]: p for p in proposals}
+        for cno, pid in [
+            ("172335", "kasukabe_2027_infra"),
+            ("172333", "kasukabe_sewer_water_gis"),
+            ("371819", "hanno_gis_3d_forest"),
+            ("346996", "hanno_gis_3d_forest"),
+        ]:
+            p = prop_map[pid]
+            self.assertEqual(p["aiState"], "ordered_follow", pid)
+            self.assertTrue(p["isAlreadyOrdered"], pid)
+            self.assertIn(cno, p["evidenceRefs"]["bids"], f"{cno} missing from {pid}")
+
+        # C-02: Hidaka amount unified to 22,000千円 (no stale 24,600千円)
+        hidaka_p = prop_map["hidaka_komasho_gis"]
+        hidaka_text = json.dumps(hidaka_p, ensure_ascii=False)
+        self.assertIn("22,000千円", hidaka_text)
+        self.assertNotIn("24,600千円", hidaka_text)
+
+        # C-03: plans.json corrected across 4 cities
+        plans = {p["cityId"]: p for p in json.loads((ROOT / "data/plans.json").read_text(encoding="utf-8"))["items"]}
+        self.assertNotIn("統合型・公開型GIS更改", plans["ageo"]["dxPlan"]["summary"])
+        self.assertNotIn("下水道台帳タブレット運用", plans["ageo"]["dxPlan"]["summary"])
+        self.assertNotIn("道路維持管理支援システム", plans["ageo"]["dxPlan"]["summary"])
+        self.assertNotIn("AI-OCR/RPA", "\n".join(plans["ageo"]["mayorPolicy"]["keyPillars"]))
+        self.assertNotIn("指定道路台帳等電子化", plans["iruma"]["dxPlan"]["summary"])
+        self.assertNotIn("道路・上下水道台帳の一体管理", plans["iruma"]["dxPlan"]["summary"])
+        self.assertNotIn("庁内横断GIS整備", plans["tokorozawa"]["dxPlan"]["summary"])
+        self.assertNotIn("インフラ点検DX", plans["tokorozawa"]["dxPlan"]["summary"])
+        self.assertNotIn("公開型GIS活用", plans["hidaka"]["dxPlan"]["summary"])
+        self.assertNotIn("地籍調査電算処理", plans["hidaka"]["dxPlan"]["summary"])
+
+        # C-04: 4 tsurugashima + 5 ageo downgraded to provisional
+        tsuru_ids = {
+            "tsurugashima_20260615_2fc7146ea3", "tsurugashima_20260612_e1e3df48be",
+            "tsurugashima_20260612_443218d302", "tsurugashima_20260612_be320bb58b",
+        }
+        ageo_ids = {
+            "ageo_20260311_de840178fd", "ageo_20260311_6aa5563844",
+            "ageo_20260310_e17de8a03c", "ageo_20260310_a2a3bcc198",
+            "ageo_20260310_4a38981f0d",
+        }
+        tsuru = {it["id"]: it for it in json.loads((ROOT / "data/council/tsurugashima.json").read_text(encoding="utf-8"))["items"]}
+        for cid in tsuru_ids:
+            self.assertEqual(tsuru[cid]["status"], "provisional", cid)
+        ageo = {it["id"]: it for it in json.loads((ROOT / "data/council/ageo.json").read_text(encoding="utf-8"))["items"]}
+        for cid in ageo_ids:
+            self.assertEqual(ageo[cid]["status"], "provisional", cid)
+            self.assertNotIn("本項目の答弁ではない", ageo[cid]["stance"], cid)
+
+        # C-05: Kawajima mayor unified to 藤間隆町長
+        self.assertEqual(plans["kawajima"]["mayorPolicy"]["mayorName"], "藤間隆町長")
+        kawa = json.loads((ROOT / "data/council/kawajima.json").read_text(encoding="utf-8"))["items"]
+        kawa_rec = next(it for it in kawa if it["id"] == "kawajima_20260317_5bb1f87d6e")
+        self.assertIn("藤間隆町長", kawa_rec["answererRole"])
+        self.assertNotIn("飯島和夫", kawa_rec["answererRole"])
+
+    def test_validate_bidirectional_budgets_policy_status_and_embedded_control_nos(self):
+        tmp = self._copy_repo_tree()
+        prop_path = tmp / "data/proposals.json"
+        bud_path = tmp / "data/budgets.json"
+        props = json.loads(prop_path.read_text(encoding="utf-8"))
+        buds = json.loads(bud_path.read_text(encoding="utf-8"))
+
+        # 1. Remove 'ageo' from ageo_gis_ordered.evidenceRefs.budgets (reverse mismatch)
+        p_ageo = next(p for p in props["items"] if p["id"] == "ageo_gis_ordered")
+        p_ageo["evidenceRefs"]["budgets"] = []
+        # 2. Remove hidaka_komasho_gis from hidaka budget items proposalIds (forward mismatch)
+        b_hidaka = next(b for b in buds["items"] if b["cityId"] == "hidaka")
+        for bit in b_hidaka["items"]:
+            bit["proposalIds"] = []
+        # 3. Mismatch policyBasis.status
+        p_kasu = next(p for p in props["items"] if p["id"] == "kasukabe_2027_infra")
+        p_kasu["policyBasis"]["status"] = "UNACQUIRED"
+        # 4. Embed nonexistent controlNo and unlinked existing controlNo in visible text
+        p_toko = next(p for p in props["items"] if p["id"] == "tokorozawa_core_city_gis")
+        p_toko["whyNow"]["budgetBid"] += " / 999999 / 172335"
+
+        prop_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+        bud_path.write_text(json.dumps(buds, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("evidenceRefs.budgets does not include 'ageo'", joined)
+        self.assertIn("no budgets/hidaka.items[].proposalIds references 'hidaka_komasho_gis'", joined)
+        self.assertIn("policyBasis.status ('UNACQUIRED') != plans/kasukabe.mayorPolicy.status ('CONFIRMED')", joined)
+        self.assertIn("text references nonexistent bid controlNo '999999'", joined)
+        self.assertIn("text references bid controlNo '172335' missing from evidenceRefs.bids", joined)
+
+    def test_validate_per_proposal_last_verified_at_warnings_all_4_layers(self):
+        tmp = self._copy_repo_tree()
+        prop_path = tmp / "data/proposals.json"
+        props = json.loads(prop_path.read_text(encoding="utf-8"))
+        # Set one proposal's lastVerifiedAt older than all 4 layers (updatedAt stayed 2026-12-29)
+        target = next(p for p in props["items"] if p["id"] == "kawajima_flood_base_ppp")
+        target["lastVerifiedAt"] = "2026-12-20"
+        prop_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+
+        errors, warnings, _ = validate(tmp)
+        self.assertEqual(errors, [])
+        w_line = next((w for w in warnings if "kawajima_flood_base_ppp" in w and "要再確認" in w), "")
+        self.assertTrue(w_line, warnings)
+        self.assertIn("plan kawajima:", w_line)
+        self.assertIn("budgets", w_line)
+        self.assertIn("bids", w_line)
+        self.assertIn("council", w_line)
+
+    def test_analyze_impact_drift_ordered_risk_council_promotion_and_queue_idempotency(self):
+        before_dir = self._copy_repo_tree()
+        after_dir = self._copy_repo_tree()
+
+        # 1. Budget change + stale embedded amount drift in proposal
+        p_path = after_dir / "data/proposals.json"
+        props = json.loads(p_path.read_text(encoding="utf-8"))
+        hidaka_p = next(p for p in props["items"] if p["id"] == "hidaka_komasho_gis")
+        hidaka_p["whyNow"]["budgetBid"] += " / 旧額99,999千円"
+        p_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+
+        bud_path = after_dir / "data/budgets.json"
+        buds = json.loads(bud_path.read_text(encoding="utf-8"))
+        b_hidaka = next(b for b in buds["items"] if b["cityId"] == "hidaka")
+        b_hidaka["note"] = "テスト更新"
+        bud_path.write_text(json.dumps(buds, ensure_ascii=False), encoding="utf-8")
+
+        # 2. Add new bid matching urgent/nurture proposal (tokorozawa_core_city_gis) -> orderedRisk
+        bids_path = after_dir / "data/bids.json"
+        bids = json.loads(bids_path.read_text(encoding="utf-8"))
+        bids["items"].append({
+            "recordKey": "設計・調査・測量|所沢市|399999",
+            "controlNo": "399999",
+            "cityId": "tokorozawa",
+            "category": "設計・調査・測量",
+            "openDate": "2026-12-29",
+            "title": "庁内横断GIS整備業務委託",
+            "office": "所沢市 企画総務課",
+            "winner": "テスト株式会社",
+            "amount": 10000000,
+        })
+        bids_path.write_text(json.dumps(bids, ensure_ascii=False), encoding="utf-8")
+
+        # 3. Promote iruma provisional council referenced by iruma_hazard_ordered -> confirmed
+        idx_path = after_dir / "data/council/index.json"
+        idx = json.loads(idx_path.read_text(encoding="utf-8"))
+        iruma_idx = next(it for it in idx["items"] if it["id"] == "iruma_20261209_8f554c7637")
+        iruma_idx["status"] = "confirmed"
+        idx_path.write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
+        ci_path = after_dir / "data/council/iruma.json"
+        ci = json.loads(ci_path.read_text(encoding="utf-8"))
+        next(it for it in ci["items"] if it["id"] == "iruma_20261209_8f554c7637")["status"] = "confirmed"
+        ci_path.write_text(json.dumps(ci, ensure_ascii=False), encoding="utf-8")
+
+        report = analyze_impact(load_impact_snapshot(before_dir), load_impact_snapshot(after_dir), today="2026-12-29")
+        self.assertTrue(any(d["proposalId"] == "hidaka_komasho_gis" and d["sourceLayer"] == "budgets" for d in report["directImpacts"]))
+        self.assertTrue(any(d["rawAmount"] == "99,999千円" for d in report["embeddedScan"]["amountDrifts"]))
+        self.assertTrue(any(
+            c["proposalId"] == "tokorozawa_core_city_gis" and c["sourceId"] == "399999" and c["orderedRisk"]
+            for c in report["candidateImpacts"]
+        ))
+        self.assertTrue(any(
+            d["proposalId"] == "iruma_hazard_ordered" and d["sourceId"] == "iruma_20261209_8f554c7637" and d["trigger"] == "council_confirmed"
+            for d in report["directImpacts"]
+        ))
+
+        # Queue merge idempotency & preserving resolved items
+        q1 = merge_review_queue(None, report, "before", "after", "2026-12-29")
+        self.assertEqual(q1["schemaVersion"], 1)
+        self.assertGreater(q1["summary"]["open"], 0)
+        self.assertGreaterEqual(q1["summary"]["orderedRiskOpen"], 1)
+        q1["items"][0]["status"] = "resolved"
+        q1["items"][0]["resolvedAt"] = "2026-12-29"
+        resolved_qid = q1["items"][0]["queueId"]
+        q2 = merge_review_queue(q1, report, "before", "after", "2026-12-29")
+        self.assertEqual(len(q1["items"]), len(q2["items"]))
+        self.assertEqual(next(it for it in q2["items"] if it["queueId"] == resolved_qid)["status"], "resolved")
 
 
 if __name__ == "__main__":

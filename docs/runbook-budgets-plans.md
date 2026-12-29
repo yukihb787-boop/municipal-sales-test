@@ -36,8 +36,12 @@
 2. `retrievedAt`（ISO日付）を更新し、PDFがない・HTMLのみの資料は `pdfUrl: null`＋`verificationNote` で明示する。
 3. 仮説が参照する計画PDFが差し替わった場合は、`proposals.json` の `planSources[].pdfPage` / `printedPage` / `quote`（40文字以内）を再照合する（自動変更は最小限にし、内容変更は `docs/runbook-proposals.md` で人の判断を経る）。
 
-### C. manifest同期
+### C. manifest同期・仮説波及キュー起票
 - `data/manifest.json` の `layers.budgets` / `layers.plans` の `updatedAt`・`count` および `generatedAt` を同期する。
+- 次を実行して予算金額変更・計画差し替え・`mayorPolicy.status` 変更が影響する仮説および本文埋め込み金額ドリフト候補を `state/proposal-review-queue.json` に起票する（`proposals.json` の内容判断は `docs/runbook-proposals.md` に従い人が実施）。
+  ```bash
+  python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue
+  ```
 
 ## 5. Antigravity依頼文例
 - 推奨モデル: PDF確認・事業行照合は `gemini-helium-high`、スキーマ変更や横断整合修正は `gemini-pro-orchestrator-neon`
@@ -61,6 +65,7 @@ python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
+python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
 ```
 - 計画・予算のレコード数は通常9自治体固定のため減少しない。意図的な変更で減少する場合は人の承認後に `--update-baseline --reason "<理由>"` を実行する。
 

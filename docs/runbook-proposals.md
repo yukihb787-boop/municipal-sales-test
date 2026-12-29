@@ -3,7 +3,7 @@
 ## 1. 目的・周期・対象
 - **目的**: 議会・入札・予算・計画の更新結果を踏まえ、営業仮説（`data/proposals.json`）の区分・`summary30`・`confidence`・`lastVerifiedAt`・`evidenceRefs` を人の判断で更新する。
 - **周期**: 月1回＋重要イベント時（大型入札落札・12月議会答弁公表など、`cadenceDays: 31`）
-- **対象ファイル**: `data/proposals.json`, `data/manifest.json`, `state/validation-baseline.json`（廃止・統合等で件数が減る場合のみ）
+- **対象ファイル**: `data/proposals.json`, `data/manifest.json`, `state/proposal-review-queue.json`, `state/validation-baseline.json`（廃止・統合等で件数が減る場合のみ）
 
 ## 2. 所要時間目安（実測前の概算）
 | フェーズ | 目安 | 備考 |
@@ -29,15 +29,18 @@
 | **低** | 施政方針未取得（`UNACQUIRED`）、計画PDF頁特定なし、参照議会が `provisional`（答弁未確認）、または仮説の核心（GIS/台帳連携等）に直接記載がない。 |
 
 ## 4. 手順
-1. **更新差分の確認**: 直近の議会・入札・予算・計画の更新内容と、`validate_data.py` の日付ズレ警告（`proposals.updatedAt < bids.updatedAt`）を確認する。
-2. **既発注チェック**: 新規落札された案件が `urgent` / `nurture` 仮説の対象業務そのものであれば、`ordered_follow`（`isAlreadyOrdered: true`）への切替案を人に確認する。
-3. **根拠リンク更新**: 新規の `confirmed` 議会・入札・予算・計画を `evidenceRefs` と `planSources` に反映する（`mayorPolicy` は頁指定禁止、`quote` は40文字以内）。
-4. **30秒サマリ・確度・最終確認日の更新**:
+1. **見直しキュー・更新差分の確認**: `state/proposal-review-queue.json` の未処理項目（`open` / `in_review`）および `python3 scripts/analyze_impact.py --base HEAD --target WORKTREE` の出力を確認する。あわせて `validate_data.py` の全4原典×仮説個別 `lastVerifiedAt` 警告を確認する。
+2. **既発注チェック**: 新規落札された案件（`orderedRisk: true`）が `urgent` / `nurture` 仮説の対象業務そのものであれば、`ordered_follow`（`isAlreadyOrdered: true`）への切替案を人に確認する。
+3. **根拠リンク更新**: 新規の `confirmed` 議会・入札・予算・計画を `evidenceRefs` と `planSources` に反映する（`mayorPolicy` は頁指定禁止、`quote` は40文字以内）。予算は `budgets.items[].proposalIds` と `evidenceRefs.budgets` の双方向一致を守る。
+4. **関連14フィールドの連動確認・30秒サマリ・確度・最終確認日の更新**:
+   - 見直し対象: `aiState` / `isAlreadyOrdered`, `title`, `policyBasis.{status,policySummary,connectionNote}`, `whyNow.{planDx,budgetBid}`, `summary30`, `confidence.{level,reason}`, `checkQuestions[]`, `unknowns[]`, `officialUrl`, `evidenceRefs`, `planSources[]`, `internalNote`, `lastVerifiedAt`。
+   - `checkQuestions[]` は端末 `localStorage` のチェック状態が配列インデックスで保存されるため、既存質問の削除・並替を避け、原則として末尾追記または同位置更新とする。
    - `summary30`: なぜ今か・根拠の柱・確認すべきことを2〜3文で記載。
    - `confidence`: 上記基準表に従い `level` と具体的な `reason` を記載。
    - `lastVerifiedAt`: 実際に根拠を再照合した日付（ISO日付）を設定。未再確認の仮説は日付を推測で上げない。
-5. **廃止候補の扱い**: 計画根拠が失われた・重複統合された仮説は、勝手に消さず人の承認を得たうえで `exceptions[]` に `id`, `title`, `abolishedAt`, `reason` を記録して移す。
-6. **`updatedAt` / `manifest.json` 同期**: 全体再審査完了時のみ `proposals.json` の `updatedAt` と `manifest.json` の `layers.proposals` を同期する。
+5. **見直しキューのクローズ**: 反映・判断が完了した項目のみ `state/proposal-review-queue.json` で `status: "resolved"`（見送りは `"dismissed"`）へ変更し、`resolvedAt` と `resolutionNote` を記録する。
+6. **廃止候補の扱い**: 計画根拠が失われた・重複統合された仮説は、勝手に消さず人の承認を得たうえで `exceptions[]` に `id`, `title`, `abolishedAt`, `reason` を記録して移す。
+7. **`updatedAt` / `manifest.json` 同期**: 全体再審査完了時のみ `proposals.json` の `updatedAt` と `manifest.json` の `layers.proposals` を同期する。
 
 ## 5. Antigravity依頼文例
 - 推奨モデル: 仮説見直し案の作成・JSON反映は `gemini-pro-orchestrator-neon`、敵対的レビューは `claude-sonnet-5-5-high`
@@ -62,6 +65,7 @@ python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
+python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
 ```
 - **廃止・統合による意図的な件数減少がある場合**: 人の承認後に `exceptions[]` へ記録したうえで次を実行する。
   ```bash

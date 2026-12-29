@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "items": [
     {
       "cityId": "kasukabe",
@@ -49,10 +49,10 @@
       },
       "dxPlan": {
         "title": "上尾市DX推進計画",
-        "summary": "統合型・公開型GIS更改、下水道台帳タブレット運用、道路維持管理支援システム、AI-OCR/RPA等の行政DX",
+        "summary": "行政手続のオンライン化、フロントヤード改革（書かない窓口等）、AI利用推進（生成AI・AI-OCR・RPA等）、官民データ活用（オープンデータ）、行政事務デジタル化、システム標準化・デジタル人材育成（R8.12〜R9.1意見募集中の案・GIS等の直接記載なし）",
         "url": "https://www.city.ageo.lg.jp/page/434513.html",
         "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/123869.pdf",
-        "retrievedAt": "2026-12-28",
+        "retrievedAt": "2026-12-29",
         "verificationNote": "2026-12-28時点で「上尾市DX推進計画（案）」意見募集中（R8.12.7〜R9.1.7・PDF 50頁）。現行計画は「上尾市ICT化推進計画」（R4〜R8・page/304671.html）。"
       },
       "mayorPolicy": {
@@ -64,12 +64,12 @@
         "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116136.pdf",
         "verificationNote": "公式ページおよびPDF（4頁）確認済。個別事業予算明細は予算書再確認が必要。",
         "keyPillars": [
-          "人口・高齢化・子育て対応",
-          "老朽化する公共施設（学校・図書館・環境施設）の更新・再編",
-          "自然災害・内水ハザード対策・上下水道整備",
-          "AI-OCR/RPA等の行政DX"
+          "こどもまんなか社会の実現（子育て支援・教育環境充実・学校施設更新）",
+          "誰もが健康で暮らせるまちづくり（健康ポイントアプリAI機能追加・高齢者外出支援検討）",
+          "命と暮らしを守る防災・減災対策（雨水貯留施設・内水ハザードマップ全戸配布）",
+          "将来を見据えた持続可能なまちづくりの推進（公共施設・図書館改修、環境センター、上下水道整備）"
         ],
-        "retrievedAt": "2026-12-28"
+        "retrievedAt": "2026-12-29"
       },
       "officialUrl": "https://www.city.ageo.lg.jp/"
     },
@@ -85,10 +85,10 @@
       },
       "dxPlan": {
         "title": "入間市DX推進計画",
-        "summary": "地理空間データ整備、指定道路台帳等電子化、コンビニ交付システム切替、道路・上下水道台帳の一体管理",
+        "summary": "「デジタル技術とデータの活用で誰一人取り残さない入間市に」を掲げる指針（DXの心得5項目・BPR・データ活用・システム標準化・デジタルデバイド対策・別冊リーディングプロジェクトで防災DX等。指定道路台帳・上下水道台帳の直接記載なし）",
         "url": "https://www.city.iruma.saitama.jp/soshiki/digitalgyosesuishinshitsu/10/3201.html",
         "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/5/DXvision4.pdf",
-        "retrievedAt": "2026-12-28",
+        "retrievedAt": "2026-12-29",
         "verificationNote": "公式名称は「入間市DXビジョン」（本編PDF 36頁）。同ページ掲載の別冊リーディングプロジェクト（Leadingproject.pdf・10頁）に防災・危機管理DXを掲載。"
       },
       "masterPlanPeriods": {
@@ -129,10 +129,10 @@
       },
       "dxPlan": {
         "title": "所沢市DX推進計画",
-        "summary": "庁内横断GIS整備、市税・土地データ活用、証明書交付システム更新、インフラ点検DX",
+        "summary": "2040年ビジョン「人にやさしいデジタルが暮らしに浸透したまち」に向け、暮らしやすさUP（オンライン化・書かない窓口等）・まちの活力UP（オープンデータ拡充等）・行政サービス力UP（内部事務効率化）の3テーマを推進（庁内GIS・市税・インフラ点検の直接記載なし）",
         "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.html",
         "pdfUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.files/tokorozawaDXhoushin_2026kaitei.pdf",
-        "retrievedAt": "2026-12-28",
+        "retrievedAt": "2026-12-29",
         "verificationNote": "公式名称は「所沢市DX推進基本方針」（2026年改定版PDF 33頁・別冊キープロジェクトあり）を確認済。"
       },
       "mayorPolicy": {
@@ -263,18 +263,18 @@
       "cityId": "hidaka",
       "comprehensivePlan": {
         "title": "第6次日高市総合計画",
-        "summary": "旧高麗小学校跡地活用、学校・公民館・公共施設再編、防災都市づくり",
+        "summary": "教育施設統廃合に伴う公共施設・公有財産の質と量の最適化、公民館等の適正管理・老朽化対策、防災体制強化を推進（旧高麗小学校の個別名称は施政方針に記載）",
         "url": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/seisakuhisho/kikakuchosei/seisakuzaisei/sogokeikaku/dai6jisougoukeikaku/34626.html",
         "pdfUrl": "https://www.city.hidaka.lg.jp/material/files/group/4/06R8-12.pdf",
-        "retrievedAt": "2026-12-28",
+        "retrievedAt": "2026-12-29",
         "verificationNote": "第6次日高市総合計画後期基本計画（令和8〜12年度）は章別分割PDF公開（全編一括PDFなし）。代表PDFとして公共施設・公有財産管理を掲載する基本方針5〜7（06R8-12.pdf・21頁）を登録（防災は同ページ04R8-12.pdf）。"
       },
       "dxPlan": {
         "title": "日高市DX推進計画",
-        "summary": "GX・DX推進、庁内データ共通化、公開型GIS活用、地籍調査電算処理",
+        "summary": "ビジョン「MY HIDAKA」のもと、Ⅰ行政手続オンライン化・サービスデザイン、Ⅱ市民参加型のデータ収集とオープン化・地域社会デジタル化、ⅢBPR・業務集約化・ITソリューション導入・情報システム標準化等を推進（GIS・地籍調査の直接記載なし）",
         "url": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/shiseijoho/jyouhoukasuisinn/seisakuzaisei/johoseisaku/28062.html",
         "pdfUrl": "https://www.city.hidaka.lg.jp/material/files/group/5/DX_keikaku.pdf",
-        "retrievedAt": "2026-12-28",
+        "retrievedAt": "2026-12-29",
         "verificationNote": "日高市DX推進計画（令和6〜12年度）公式ページおよび本編PDF（55頁）を確認済。"
       },
       "mayorPolicy": {

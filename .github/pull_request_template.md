@@ -35,6 +35,7 @@
 - [ ] `python3 -m unittest discover -s tests -v`
 - [ ] `node tests/test_ui_critical_fixes.mjs`
 - [ ] `python3 scripts/check_freshness.py`
+- [ ] `python3 scripts/analyze_impact.py --base HEAD --target WORKTREE`（原典更新時は `--write-queue` で `state/proposal-review-queue.json` 更新を確認）
 - [ ] アプリシェル変更時（`index.html` / `assets/` / `sw.js`）は `sw.js` の `VERSION` を更新した
 
 ## 削除候補・未検証事項・人判断が必要な事項

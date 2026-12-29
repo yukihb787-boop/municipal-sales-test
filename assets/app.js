@@ -2626,6 +2626,26 @@
       const cpPdfCount = plans.filter(function (x) { return Boolean(safeHttpUrl(x.comprehensivePlan && x.comprehensivePlan.pdfUrl)); }).length;
       const dxPdfCount = plans.filter(function (x) { return Boolean(safeHttpUrl(x.dxPlan && x.dxPlan.pdfUrl)); }).length;
       const mpPdfCount = plans.filter(function (x) { return Boolean(safeHttpUrl(x.mayorPolicy && x.mayorPolicy.pdfUrl)); }).length;
+      const budgetUrlCount = budgets.filter(function (x) { return Boolean(safeHttpUrl(x && x.officialUrl)); }).length;
+      let budgetDirectPdfCount = 0;
+      let budgetItemsCount = 0;
+      budgets.forEach(function (b) {
+        const srcs = Array.isArray(b && b.sources) ? b.sources : [];
+        srcs.forEach(function (s) {
+          if (s && s.specificity === "direct" && safeHttpUrl(s.url)) budgetDirectPdfCount += 1;
+        });
+        if (Array.isArray(b && b.items)) budgetItemsCount += b.items.length;
+      });
+      const classifyBudgetSpecificity = function (x) {
+        const url = x && x.officialUrl;
+        if (Array.isArray(x && x.sources) && url) {
+          const matched = x.sources.find(function (s) {
+            return s && s.url === url && (s.specificity === "direct" || s.specificity === "list" || s.specificity === "portal");
+          });
+          if (matched) return matched.specificity;
+        }
+        return classifyUrlSpecificity(url, "budgets");
+      };
 
       const rows = [
       {
@@ -2654,8 +2674,10 @@
       },
       {
         label: "予算",
-        stat: tallySpecificity(budgets, function (x) { return classifyUrlSpecificity(x.officialUrl, "budgets"); }, "budgets"),
-        note: "予算原典URL未整備"
+        stat: tallySpecificity(budgets, classifyBudgetSpecificity, "budgets"),
+        note: budgetUrlCount > 0
+          ? ("公式URL登録 " + budgetUrlCount + "/" + budgets.length + "自治体（直リンクPDF " + budgetDirectPdfCount + "件・事業明細 " + budgetItemsCount + "件）")
+          : "予算原典URL未整備"
       },
       {
         label: "入札",
@@ -2702,8 +2724,8 @@
     if (!outEl) return;
 
     const checks = [];
-    const addCheck = function (name, status, detail) {
-      checks.push({ name: name, status: status, detail: detail });
+    const addCheck = function (name, status, detail, warnLabel) {
+      checks.push({ name: name, status: status, detail: detail, warnLabel: warnLabel || "" });
     };
 
     // 1. Manifest vs actual counts
@@ -2839,13 +2861,15 @@
       addCheck(
         "3. 出典URL有無（詳細取得済み範囲）",
         "warn",
-        "plans/bids/proposals の出典URLは全件有効。議会詳細は未取得（0/" + CITY_ORDER.length + "自治体）のため未検証。上の「全自治体の議会詳細を取得して診断」で全件検証できます。"
+        "plans/bids/proposals の出典URLは全件有効。議会詳細は未取得（0/" + CITY_ORDER.length + "自治体）のため未検証。上の「全自治体の議会詳細を取得して診断」で全件検証できます。",
+        "一部未取得"
       );
     } else {
       addCheck(
         "3. 出典URL有無（詳細取得済み範囲）",
         loadedCities.length === CITY_ORDER.length ? "pass" : "warn",
-        "plans/bids/proposals＋議会詳細 " + loadedCities.length + "/" + CITY_ORDER.length + "自治体（" + checkedCouncilDetailItems + "件）の出典URLすべて http/https 有効。"
+        "plans/bids/proposals＋議会詳細 " + loadedCities.length + "/" + CITY_ORDER.length + "自治体（" + checkedCouncilDetailItems + "件）の出典URLすべて http/https 有効。",
+        "一部未取得"
       );
     }
 
@@ -2957,7 +2981,8 @@
       addCheck(
         "5. 営業仮説 evidenceRefs 整合性",
         "warn",
-        "全" + proposalItems.length + "件の参照先は実在・検証済。ただし仮説と参照入札の更新日ズレが" + skewWarnings + "件あります。"
+        "全" + proposalItems.length + "件の参照先は実在・検証済。ただし仮説と参照入札の更新日ズレが" + skewWarnings + "件あります。",
+        "要確認 (WARN)"
       );
     } else {
       addCheck(
@@ -2977,7 +3002,7 @@
       '<div class="diag-list">' +
       checks.map(function (c) {
         const bCls = c.status === "pass" ? "badge-ok" : (c.status === "fail" ? "badge-fail" : "badge-warn");
-        const bTxt = c.status === "pass" ? "PASS" : (c.status === "fail" ? "FAIL" : "一部未取得");
+        const bTxt = c.status === "pass" ? "PASS" : (c.status === "fail" ? "FAIL" : (c.warnLabel || "要確認 (WARN)"));
         return '<div class="diag-item">' +
           '<div class="diag-item-head">' +
             '<span class="diag-item-name">' + escapeHtml(c.name) + '</span>' +

@@ -34,7 +34,39 @@ VALID_CONFIDENCE_LEVELS = {"高", "中", "低"}
 FORBIDDEN_VISIBLE_TOKENS = ("旧記載", "削除推奨", "既発注除外", "【2026-12-28判断】", "12/20新規")
 LEDGER_STATES_NEEDING_NEXT_CHECK = {"pending_publication", "partial", "fetch_error"}
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+BID_CONTROL_NO_RE = re.compile(
+    r"(?:契第\d+-\d+号|市HP-\d{8}-[A-Za-z0-9]+|(?<![0-9,\.\-])20\d{9}(?![0-9,\.\-])|(?<![0-9,\.\-])\d{6}(?![0-9,\.\-円千万億㎡％%件人名年]))"
+)
+REVIEW_QUEUE_STATUSES = {"open", "in_review", "resolved", "dismissed"}
+REVIEW_QUEUE_PRIORITIES = {"high", "medium", "low"}
 DEFAULT_BASELINE_REL = pathlib.Path("state") / "validation-baseline.json"
+DEFAULT_REVIEW_QUEUE_REL = pathlib.Path("state") / "proposal-review-queue.json"
+
+
+def extract_proposal_visible_text(prop):
+    """Return joined visible prose fields of a proposal (excludes internalNote)."""
+    pb = prop.get("policyBasis") if isinstance(prop.get("policyBasis"), dict) else {}
+    wn = prop.get("whyNow") if isinstance(prop.get("whyNow"), dict) else {}
+    conf = prop.get("confidence") if isinstance(prop.get("confidence"), dict) else {}
+    parts = [
+        str(prop.get("title") or ""),
+        str(pb.get("policySummary") or ""),
+        str(pb.get("connectionNote") or ""),
+        str(wn.get("planDx") or ""),
+        str(wn.get("budgetBid") or ""),
+        str(prop.get("summary30") or ""),
+        str(conf.get("reason") or ""),
+    ]
+    for list_key in ("checkQuestions", "unknowns", "keywords"):
+        val = prop.get(list_key)
+        if isinstance(val, list):
+            parts.extend(str(x) for x in val if isinstance(x, str))
+    return "\n".join(parts)
+
+
+def extract_bid_control_nos(text):
+    """Extract candidate bid control numbers embedded in visible text."""
+    return sorted(set(BID_CONTROL_NO_RE.findall(text or "")))
 
 
 def load(path):
@@ -184,6 +216,42 @@ def _validate_ledger(ledger_path, errors):
             errors.append(f"{ctx}: state='fetch_error' requires fetchError object")
 
 
+def _validate_review_queue(queue_path, proposals_by_id, errors):
+    queue = load(queue_path)
+    if queue.get("schemaVersion") != 1:
+        errors.append(f"review_queue: schemaVersion must be 1, got {queue.get('schemaVersion')!r}")
+    items = queue.get("items")
+    if not isinstance(items, list):
+        errors.append("review_queue: items must be a list")
+        return
+    valid_statuses = set(queue.get("statuses") or REVIEW_QUEUE_STATUSES)
+    valid_priorities = set(queue.get("priorities") or REVIEW_QUEUE_PRIORITIES)
+    seen_ids = set()
+    for idx, item in enumerate(items):
+        ctx = f"review_queue.items[{idx}]"
+        if not isinstance(item, dict):
+            errors.append(f"{ctx}: must be an object")
+            continue
+        qid = item.get("queueId")
+        if not isinstance(qid, str) or not qid.strip():
+            errors.append(f"{ctx}: missing or invalid queueId {qid!r}")
+        elif qid in seen_ids:
+            errors.append(f"{ctx}: duplicate queueId {qid!r}")
+        else:
+            seen_ids.add(qid)
+        status = item.get("status")
+        if status not in valid_statuses:
+            errors.append(f"{ctx}: invalid status {status!r}")
+        priority = item.get("priority")
+        if priority is not None and priority not in valid_priorities:
+            errors.append(f"{ctx}: invalid priority {priority!r}")
+        pid = item.get("proposalId")
+        if not isinstance(pid, str) or not pid.strip():
+            errors.append(f"{ctx}: proposalId must be a non-empty string, got {pid!r}")
+        elif proposals_by_id and pid not in proposals_by_id:
+            errors.append(f"{ctx}: proposalId {pid!r} not found in proposals.json")
+
+
 def _compare_baseline(current_metrics, baseline_data, errors):
     base = _extract_baseline_metrics(baseline_data)
     for name, prev_count in base["layers"].items():
@@ -324,12 +392,53 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             errors.append(f"bids.exceptions[{idx}]: invalid sourceUrl {ex.get('sourceUrl')!r}")
 
     council_by_id = {it["id"]: it for it in items}
+    proposals_by_id = {p.get("id"): p for p in layers["proposals"].get("items", []) if p.get("id")}
+
+    # Budget items validation + collect reverse references (proposalId -> set of budget cityIds)
+    budget_item_cities_by_proposal = {}
+    for cid, b in budgets_by_city.items():
+        b_items = b.get("items")
+        if not isinstance(b_items, list):
+            continue
+        for idx, bit in enumerate(b_items):
+            ctx = f"budgets/{cid}.items[{idx}]"
+            if not isinstance(bit, dict):
+                errors.append(f"{ctx}: must be an object")
+                continue
+            if bit.get("sourceUrl") and not is_valid_http_url(bit.get("sourceUrl")):
+                errors.append(f"{ctx}: invalid sourceUrl {bit.get('sourceUrl')!r}")
+            pids = bit.get("proposalIds")
+            if pids is None:
+                continue
+            if not isinstance(pids, list):
+                errors.append(f"{ctx}: proposalIds must be a list")
+                continue
+            for pid in pids:
+                if not isinstance(pid, str) or not pid.strip():
+                    errors.append(f"{ctx}: invalid proposalId {pid!r}")
+                    continue
+                target_prop = proposals_by_id.get(pid)
+                if not target_prop:
+                    errors.append(f"{ctx}: proposalIds references missing proposal {pid!r}")
+                    continue
+                if target_prop.get("cityId") != cid:
+                    errors.append(
+                        f"{ctx}: proposalIds {pid!r} cityId={target_prop.get('cityId')!r} != {cid!r}"
+                    )
+                budget_item_cities_by_proposal.setdefault(pid, set()).add(cid)
 
     # Proposals URL + evidenceRefs referential integrity + date skew warning
     proposals_updated_raw = layers["proposals"].get("updatedAt")
     bids_updated_raw = layers["bids"].get("updatedAt")
+    budgets_updated_raw = layers["budgets"].get("updatedAt")
+    plans_updated_raw = layers["plans"].get("updatedAt")
+    council_updated_raw = index.get("updatedAt")
+
     proposals_updated = parse_iso_date(proposals_updated_raw)
     bids_updated = parse_iso_date(bids_updated_raw)
+    budgets_updated = parse_iso_date(budgets_updated_raw)
+    plans_updated = parse_iso_date(plans_updated_raw)
+    council_updated = parse_iso_date(council_updated_raw)
 
     if proposals_updated and bids_updated and proposals_updated < bids_updated:
         warnings.append(
@@ -370,8 +479,22 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                         errors.append(f"proposals/{pid}: confidence.reason contains forbidden internal token {tok!r}")
 
         last_verified = prop.get("lastVerifiedAt")
-        if not parse_iso_date(last_verified):
+        lv_date = parse_iso_date(last_verified)
+        if not lv_date:
             errors.append(f"proposals/{pid}: lastVerifiedAt must be a valid ISO date, got {last_verified!r}")
+
+        # policyBasis.status must match plans[cityId].mayorPolicy.status
+        pb = prop.get("policyBasis")
+        plan_city_obj = plans_by_city.get(pcity)
+        mp_status = ((plan_city_obj or {}).get("mayorPolicy") or {}).get("status")
+        pb_status = pb.get("status") if isinstance(pb, dict) else None
+        if not isinstance(pb, dict) or not pb_status:
+            errors.append(f"proposals/{pid}: policyBasis.status must be a non-empty string")
+        elif mp_status and pb_status != mp_status:
+            errors.append(
+                f"proposals/{pid}: policyBasis.status ({pb_status!r}) != "
+                f"plans/{pcity}.mayorPolicy.status ({mp_status!r})"
+            )
 
         refs = prop.get("evidenceRefs")
         if not isinstance(refs, dict):
@@ -501,6 +624,84 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 errors.append(f"proposals/{pid}: evidenceRefs.budgets {bref!r} cityId != {pcity!r}")
             if bref not in budgets_by_city:
                 errors.append(f"proposals/{pid}: evidenceRefs.budgets missing city {bref!r}")
+            elif bref not in budget_item_cities_by_proposal.get(pid, set()):
+                errors.append(
+                    f"proposals/{pid}: evidenceRefs.budgets includes {bref!r} "
+                    f"but no budgets/{bref}.items[].proposalIds references {pid!r}"
+                )
+
+        # Reverse bidirectional check: budgets.items[].proposalIds -> proposals.evidenceRefs.budgets
+        ev_budget_set = set(refs.get("budgets", []))
+        for item_cid in sorted(budget_item_cities_by_proposal.get(pid, set())):
+            if item_cid not in ev_budget_set:
+                errors.append(
+                    f"proposals/{pid}: budgets/{item_cid}.items[].proposalIds references {pid!r} "
+                    f"but evidenceRefs.budgets does not include {item_cid!r}"
+                )
+
+        # Embedded bid control numbers in visible text must exist in bids.json and in evidenceRefs.bids
+        visible_text = extract_proposal_visible_text(prop)
+        ev_bid_set = set(refs.get("bids", []))
+        for cno in extract_bid_control_nos(visible_text):
+            if cno not in bids_by_control:
+                errors.append(f"proposals/{pid}: text references nonexistent bid controlNo {cno!r}")
+            elif cno not in ev_bid_set:
+                errors.append(
+                    f"proposals/{pid}: text references bid controlNo {cno!r} missing from evidenceRefs.bids"
+                )
+
+        # Per-proposal freshness warnings across all 4 source layers vs lastVerifiedAt
+        if lv_date:
+            stale_reasons = []
+            # 1. plans
+            for pref in refs.get("plans", []):
+                if isinstance(pref, str) and ":" in pref:
+                    rcity, rkey = pref.split(":", 1)
+                    sec = (plans_by_city.get(rcity) or {}).get(rkey)
+                    p_raw = (sec.get("retrievedAt") if isinstance(sec, dict) else None) or plans_updated_raw
+                    p_date = parse_iso_date(p_raw)
+                    if p_date and p_date > lv_date:
+                        stale_reasons.append(f"plan {pref} ({p_raw})")
+            if not refs.get("plans") and plans_updated and plans_updated > lv_date:
+                stale_reasons.append(f"plans ({plans_updated_raw})")
+            # 2. budgets
+            if budgets_updated and budgets_updated > lv_date:
+                if refs.get("budgets"):
+                    stale_reasons.append(f"参照予算 budgets ({budgets_updated_raw})")
+                elif pcity in budgets_by_city:
+                    stale_reasons.append(f"予算レイヤー budgets ({budgets_updated_raw})")
+            # 3. bids
+            if bids_updated and bids_updated > lv_date:
+                stale_reasons.append(f"bids ({bids_updated_raw})")
+            for cno in refs.get("bids", []):
+                bid = bids_by_control.get(cno)
+                bd = parse_iso_date(bid.get("openDate")) if bid else None
+                if bd and bd > lv_date:
+                    stale_reasons.append(f"bid {cno} openDate ({bid.get('openDate')})")
+            # 4. council
+            if council_updated and council_updated > lv_date:
+                stale_reasons.append(f"council ({council_updated_raw})")
+            for cid in refs.get("councils", []):
+                ci = council_by_id.get(cid)
+                ret = str(ci.get("retrievedAt") or "")[:10] if ci else ""
+                cd = parse_iso_date(ret)
+                if cd and cd > lv_date:
+                    stale_reasons.append(f"council {cid} ({ret})")
+            if stale_reasons:
+                warnings.append(
+                    f"proposals/{pid}: lastVerifiedAt ({last_verified}) 要再確認 — "
+                    f"更新原典: {', '.join(stale_reasons)}"
+                )
+
+        # Text state mismatch warning: all referenced councils confirmed, yet text claims unconfirmed/provisional
+        ref_councils = [council_by_id[cid] for cid in refs.get("councils", []) if cid in council_by_id]
+        if ref_councils and all(c.get("status") == "confirmed" for c in ref_councils):
+            check_prose = f"{summary30 or ''}\n{(confidence or {}).get('reason') or ''}"
+            if "答弁未確認" in check_prose or "provisional" in check_prose.lower():
+                warnings.append(
+                    f"proposals/{pid}: 参照議会が全件 confirmed なのに summary30/confidence.reason に "
+                    "'答弁未確認' または 'provisional' が残っています"
+                )
 
     prop_exceptions = layers["proposals"].get("exceptions", [])
     if not isinstance(prop_exceptions, list):
@@ -520,6 +721,10 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     ledger_path = root / "state" / "collection-ledger.json"
     if ledger_path.exists():
         _validate_ledger(ledger_path, errors)
+
+    queue_path = root / DEFAULT_REVIEW_QUEUE_REL
+    if queue_path.exists():
+        _validate_review_queue(queue_path, proposals_by_id, errors)
 
     current_metrics = {
         "layers": {

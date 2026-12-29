@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-29",
  "layer": "council",
  "states": [
   "complete",
@@ -91,13 +91,14 @@
    "fetchedCount": 34,
    "adopted": 34,
    "byStatus": {
-    "confirmed": 34
+    "confirmed": 29,
+    "provisional": 5
    },
-   "unconfirmed": 0,
+   "unconfirmed": 5,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "partial",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": null,
+   "nextCheckAt": "2027-01-05",
    "attempts": 1,
    "fetchError": null
   },
@@ -474,13 +475,14 @@
    "fetchedCount": 15,
    "adopted": 15,
    "byStatus": {
-    "confirmed": 15
+    "confirmed": 11,
+    "provisional": 4
    },
-   "unconfirmed": 0,
+   "unconfirmed": 4,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "partial",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": null,
+   "nextCheckAt": "2027-01-03",
    "attempts": 1,
    "fetchError": null
   },
@@ -702,9 +704,9 @@
  "totals": {
   "total": 939,
   "byStatus": {
-   "provisional": 168,
+   "provisional": 177,
    "unknown": 98,
-   "confirmed": 673
+   "confirmed": 664
   },
   "byCity": {
    "kasukabe": 138,

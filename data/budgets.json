@@ -515,6 +515,16 @@
           "proposalIds": [
             "kawajima_ordered_follow"
           ]
+        },
+        {
+          "name": "水防拠点整備事業（三保谷宿地区）",
+          "amount": "13,750千円（水防拠点関連計・12月一般会計補正第4・5号PDFは画像スキャンのため増減未照合）",
+          "sourceUrl": "https://www.town.kawajima.saitama.jp/9166.htm",
+          "pdfPage": null,
+          "proposalIds": [
+            "kawajima_flood_base_ppp",
+            "kawajima_ordered_follow"
+          ]
         }
       ],
       "note": "旧記述「12月補正は未確認」を更新。12月補正（一般会計第4・5号、水道・下水道第2・3号）は公式ページに公表済。一般会計第4・5号PDFは画像PDF（テキスト抽出不可）のため水防拠点関連の増減有無は目視未確認。"
