@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-29",
-  "reason": "C-04是正: 答弁本文未確定・別項目メモ混入のconfirmed 9件（鶴ヶ島2026-06: 4件、上尾2026-03: 5件）をprovisionalへ降格（confirmed 673->664）",
+  "reason": "新規仮説候補21件（C01〜C21）追加（18件→39件）",
   "layers": {
     "plans": 9,
     "budgets": 9,
     "bids": 70,
-    "proposals": 18,
+    "proposals": 39,
     "council": 939
   },
   "council": {

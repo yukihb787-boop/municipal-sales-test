@@ -24,7 +24,7 @@ from export_brief_md import (  # noqa: E402
     load_repo_data,
     render_brief_markdown,
 )
-from validate_data import validate  # noqa: E402
+from validate_data import match_product_keywords, validate  # noqa: E402
 
 
 def sample(**overrides):
@@ -342,7 +342,7 @@ class After2SchemaLedgerBaselineDiffTest(unittest.TestCase):
             for tok in forbidden:
                 self.assertNotIn(tok, prop["summary30"], pid)
                 self.assertNotIn(tok, conf["reason"], pid)
-        self.assertEqual(sum(counts.values()), 18)
+        self.assertEqual(sum(counts.values()), 39)
 
     def test_validate_rejects_invalid_summary30_confidence_and_last_verified(self):
         tmp = self._copy_repo_data_and_state()
@@ -767,7 +767,7 @@ class MajorMinorFixesRegressionTest(unittest.TestCase):
 
 
 class CopilotBriefMdExportTest(unittest.TestCase):
-    def test_full_export_covers_18_proposals_links_separation_and_no_leaks(self):
+    def test_full_export_covers_39_proposals_links_separation_and_no_leaks(self):
         data = load_repo_data(ROOT)
         md = render_brief_markdown(data, generated_at="2026-12-29 14:00:00 +09:00")
         errors = check_brief_markdown(md, data)
@@ -777,9 +777,9 @@ class CopilotBriefMdExportTest(unittest.TestCase):
         for marker in ("生成日時", "2026-12-29 14:00:00 +09:00", "データ基準日", "使い方", "社内Copilot", "商材情報", "公開情報のみ"):
             self.assertIn(marker, md)
 
-        # All 18 proposals & required fields present
+        # All 39 proposals & required fields present
         proposals = data["proposals"]["items"]
-        self.assertEqual(len(proposals), 18)
+        self.assertEqual(len(proposals), 39)
         ordered_count = 0
         new_count = 0
         for p in proposals:
@@ -797,9 +797,9 @@ class CopilotBriefMdExportTest(unittest.TestCase):
             else:
                 new_count += 1
         self.assertEqual(ordered_count, 10)
-        self.assertEqual(new_count, 8)
-        self.assertEqual(md.count("###### 【推測・仮説（公開情報からの整理）】"), 18)
-        self.assertEqual(md.count("###### 【事実（根拠原典リンク・公開記録）】"), 18)
+        self.assertEqual(new_count, 29)
+        self.assertEqual(md.count("###### 【推測・仮説（公開情報からの整理）】"), 39)
+        self.assertEqual(md.count("###### 【事実（根拠原典リンク・公開記録）】"), 39)
         self.assertEqual(md.count("【既発注分離明示】"), 9)
         self.assertIn("検討（実施決定ではない）", md)
 
@@ -834,7 +834,7 @@ class CopilotBriefMdExportTest(unittest.TestCase):
             )
             self.assertEqual(r_ok.returncode, 0, r_ok.stderr + r_ok.stdout)
             text = out_path.read_text(encoding="utf-8")
-            self.assertIn("上尾市（ageo・4仮説）", text)
+            self.assertIn("上尾市（ageo・7仮説）", text)
             self.assertIn("`ageo_gis_ordered`", text)
             self.assertIn("`ageo_sewer_tablet_link`", text)
             self.assertIn("`ageo_hazard_ordered`", text)
@@ -847,6 +847,125 @@ class CopilotBriefMdExportTest(unittest.TestCase):
                 cwd=ROOT, capture_output=True, text=True,
             )
             self.assertNotEqual(r_bad.returncode, 0)
+
+
+class ProductKeywordsLedgerTest(unittest.TestCase):
+    def _copy_repo_tree(self):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="pk_test_"))
+        shutil.copytree(ROOT / "data", tmp / "data")
+        shutil.copytree(ROOT / "state", tmp / "state")
+        shutil.copytree(ROOT / "config", tmp / "config")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return tmp
+
+    def test_committed_product_keywords_counts_and_integrity(self):
+        pk_path = ROOT / "config/product-keywords.json"
+        data = json.loads(pk_path.read_text(encoding="utf-8"))
+        self.assertEqual(data["schemaVersion"], 1)
+        items = data["items"]
+        self.assertEqual(data["count"], 214)
+        self.assertEqual(len(items), 214)
+        self.assertEqual(data["source"]["rawRows"], 246)
+        self.assertEqual(data["source"]["uniqueItems"], 214)
+        self.assertEqual(data["source"]["regularItems"], 213)
+        self.assertEqual(data["source"]["referenceItems"], 1)
+
+        regular = [it for it in items if "参考" not in it["categories"]]
+        refs = [it for it in items if "参考" in it["categories"]]
+        self.assertEqual(len(regular), 213)
+        self.assertEqual(len(refs), 1)
+        self.assertEqual(refs[0]["name"], "文化財の実測・資料整理")
+
+        self.assertEqual(sum(1 for it in items if it["officialListed"]), 75)
+        self.assertEqual(sum(1 for it in items if not it["officialListed"]), 139)
+        self.assertEqual(sum(1 for it in items if len(it["categories"]) > 1), 28)
+
+        ids = [it["id"] for it in items]
+        names = [it["name"] for it in items]
+        self.assertEqual(len(set(ids)), 214)
+        self.assertEqual(len(set(names)), 214)
+
+        by_name = {it["name"]: it for it in items}
+        self.assertEqual(
+            by_name["統合型GISの導入・更新"]["categories"],
+            ["道路・交通", "固定資産・地籍", "GIS・情報システム"],
+        )
+        self.assertEqual(
+            by_name["流域治水対策の検討"]["categories"],
+            ["上下水道", "河川・砂防", "防災"],
+        )
+        self.assertEqual(
+            by_name["インフラ包括管理の導入検討"]["categories"],
+            ["道路・交通", "公共施設・資産", "その他"],
+        )
+
+        for it in items:
+            self.assertEqual(it["priority"], "通常")
+            self.assertTrue(it["keywords"], it["id"])
+            self.assertTrue(it["source"]["origin"].strip(), it["id"])
+            self.assertTrue(it["source"]["permission"].strip(), it["id"])
+            self.assertRegex(it["source"]["retrievedAt"], r"^\d{4}-\d{2}-\d{2}$", it["id"])
+
+    def test_validate_rejects_product_keywords_schema_errors(self):
+        tmp = self._copy_repo_tree()
+        pk_path = tmp / "config/product-keywords.json"
+        data = json.loads(pk_path.read_text(encoding="utf-8"))
+        data["count"] = 999
+        data["items"][1]["id"] = data["items"][0]["id"]
+        data["items"][2]["name"] = data["items"][0]["name"]
+        data["items"][3]["keywords"] = []
+        data["items"][4]["keywords"].extend(["測量", "GIS", data["items"][4]["keywords"][0]])
+        data["items"][5]["priority"] = "最優先"
+        data["items"][6]["officialListed"] = "有"
+        data["items"][7]["categories"] = ["未知分類"]
+        data["items"][8]["source"]["retrievedAt"] = "2026-99-99"
+        data["items"][9]["source"]["permission"] = ""
+        pk_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("product_keywords: count (999) != actual (214)", joined)
+        self.assertIn("duplicate id", joined)
+        self.assertIn("duplicate name", joined)
+        self.assertIn("keywords must be a non-empty list", joined)
+        self.assertIn("overly generic keyword forbidden '測量'", joined)
+        self.assertIn("overly generic keyword forbidden 'GIS'", joined)
+        self.assertIn("duplicate keyword", joined)
+        self.assertIn("priority must be one of", joined)
+        self.assertIn("officialListed must be boolean", joined)
+        self.assertIn("invalid category '未知分類'", joined)
+        self.assertIn("source.retrievedAt must be a valid ISO date", joined)
+        self.assertIn("source.permission must be a non-empty string", joined)
+
+    def test_keyword_matching_normalization_and_priority_filter(self):
+        data = json.loads((ROOT / "config/product-keywords.json").read_text(encoding="utf-8"))
+        items = data["items"]
+
+        # Full-width/half-width normalization
+        m_forest = match_product_keywords("森林クラウド（森林ＧＩＳ）システム更新業務委託", items)
+        self.assertTrue(any(m["name"] == "森林台帳・GISシステムの整備" for m in m_forest), m_forest)
+
+        # Multiple item hits
+        m_multi = match_product_keywords("令和８年度航空写真作成及び家屋図更新等業務委託", items)
+        matched_names = {m["name"] for m in m_multi}
+        self.assertIn("航空写真撮影・オルソ画像作成", matched_names)
+        self.assertIn("家屋の経年異動判読", matched_names)
+
+        # Non-matching / no false positives
+        self.assertEqual(match_product_keywords("自動体外式除細動器（AED）賃貸借（長期継続契約）", items), [])
+        self.assertEqual(match_product_keywords("公共下水道汚水管埋設地盤変動影響事前調査（R8）業務委託", items), [])
+
+        # Priority exclusion filter
+        custom = [dict(it) for it in items]
+        for it in custom:
+            if it["name"] == "森林台帳・GISシステムの整備":
+                it["priority"] = "対象外"
+        m_excl = match_product_keywords("森林クラウド（森林ＧＩＳ）システム更新業務委託", custom)
+        self.assertFalse(any(m["name"] == "森林台帳・GISシステムの整備" for m in m_excl))
+        m_incl = match_product_keywords(
+            "森林クラウド（森林ＧＩＳ）システム更新業務委託", custom, include_excluded=True
+        )
+        self.assertTrue(any(m["name"] == "森林台帳・GISシステムの整備" for m in m_incl))
 
 
 if __name__ == "__main__":

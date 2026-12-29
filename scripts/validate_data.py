@@ -18,6 +18,7 @@ import json
 import pathlib
 import re
 import sys
+import unicodedata
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -48,6 +49,67 @@ REVIEW_QUEUE_STATUSES = {"open", "in_review", "resolved", "dismissed"}
 REVIEW_QUEUE_PRIORITIES = {"high", "medium", "low"}
 DEFAULT_BASELINE_REL = pathlib.Path("state") / "validation-baseline.json"
 DEFAULT_REVIEW_QUEUE_REL = pathlib.Path("state") / "proposal-review-queue.json"
+DEFAULT_PRODUCT_KEYWORDS_REL = pathlib.Path("config") / "product-keywords.json"
+VALID_PRODUCT_PRIORITIES = {"重点", "通常", "対象外"}
+VALID_PRODUCT_CATEGORIES = {
+    "都市計画・まちづくり",
+    "道路・交通",
+    "上下水道",
+    "固定資産・地籍",
+    "農業・森林",
+    "河川・砂防",
+    "防災",
+    "GIS・情報システム",
+    "公共施設・資産",
+    "その他",
+    "参考",
+}
+OVERLY_GENERIC_KEYWORDS = {
+    "測量", "調査", "設計", "計画", "点検", "整備", "更新", "作成", "導入", "保守", "運用",
+    "支援", "検討", "評価", "解析", "管理", "システム", "データ", "台帳", "地図", "電子化",
+    "公開", "提供", "活用", "委託", "業務", "施設", "基礎調査", "維持管理", "基本構想",
+    "情報システム", "gis",
+}
+
+
+def normalize_keyword_text(text):
+    """Normalize text with NFKC, trim, and lowercase for keyword matching."""
+    return unicodedata.normalize("NFKC", str(text or "")).strip().lower()
+
+
+def match_product_keywords(title, items, include_excluded=False):
+    """Match a bid title against product-keyword ledger items.
+
+    Returns a list of dicts containing matched item metadata and keywords.
+    Items with priority == '対象外' are skipped unless include_excluded=True.
+    """
+    norm_title = normalize_keyword_text(title)
+    if not norm_title:
+        return []
+    matches = []
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        priority = item.get("priority")
+        if not include_excluded and priority == "対象外":
+            continue
+        matched_kws = []
+        for kw in item.get("keywords") or []:
+            if not isinstance(kw, str):
+                continue
+            nkw = normalize_keyword_text(kw)
+            if nkw and nkw in norm_title:
+                matched_kws.append(kw)
+        if matched_kws:
+            matches.append({
+                "id": item.get("id"),
+                "name": item.get("name"),
+                "categories": list(item.get("categories") or []),
+                "officialListed": bool(item.get("officialListed")),
+                "priority": priority,
+                "matchedKeywords": matched_kws,
+            })
+    return matches
 
 
 def extract_proposal_visible_text(prop):
@@ -257,6 +319,132 @@ def _validate_review_queue(queue_path, proposals_by_id, errors):
             errors.append(f"{ctx}: proposalId must be a non-empty string, got {pid!r}")
         elif proposals_by_id and pid not in proposals_by_id:
             errors.append(f"{ctx}: proposalId {pid!r} not found in proposals.json")
+
+
+def _validate_product_keywords(pk_path, errors):
+    data = load(pk_path)
+    if not isinstance(data, dict):
+        errors.append("product_keywords: root must be an object")
+        return 0
+    if data.get("schemaVersion") != 1:
+        errors.append(f"product_keywords: schemaVersion must be 1, got {data.get('schemaVersion')!r}")
+    if not parse_iso_date(data.get("updatedAt")):
+        errors.append(f"product_keywords: updatedAt must be a valid ISO date, got {data.get('updatedAt')!r}")
+    top_source = data.get("source")
+    if not isinstance(top_source, dict):
+        errors.append("product_keywords: source must be an object")
+    else:
+        for req_k in ("name", "permission"):
+            val = top_source.get(req_k)
+            if not isinstance(val, str) or not val.strip():
+                errors.append(f"product_keywords: source.{req_k} must be a non-empty string")
+        if not parse_iso_date(top_source.get("retrievedAt")):
+            errors.append(f"product_keywords: source.retrievedAt must be a valid ISO date, got {top_source.get('retrievedAt')!r}")
+
+    items = data.get("items")
+    if not isinstance(items, list) or not items:
+        errors.append("product_keywords: items must be a non-empty list")
+        return 0
+
+    declared_count = data.get("count")
+    if isinstance(declared_count, bool) or not isinstance(declared_count, int) or declared_count != len(items):
+        errors.append(f"product_keywords: count ({declared_count!r}) != actual ({len(items)})")
+
+    if isinstance(top_source, dict):
+        u_items = top_source.get("uniqueItems")
+        if u_items is not None and (isinstance(u_items, bool) or u_items != len(items)):
+            errors.append(f"product_keywords: source.uniqueItems ({u_items!r}) != actual ({len(items)})")
+
+    seen_ids = set()
+    seen_names = set()
+    ref_count = 0
+    regular_count = 0
+
+    for idx, item in enumerate(items):
+        ctx = f"product_keywords.items[{idx}]"
+        if not isinstance(item, dict):
+            errors.append(f"{ctx}: must be an object")
+            continue
+        item_id = item.get("id")
+        if not isinstance(item_id, str) or not item_id.strip() or item_id != item_id.strip():
+            errors.append(f"{ctx}: invalid or missing id {item_id!r}")
+        elif item_id in seen_ids:
+            errors.append(f"{ctx}: duplicate id {item_id!r}")
+        else:
+            seen_ids.add(item_id)
+
+        name = item.get("name")
+        if not isinstance(name, str) or not name.strip() or name != name.strip():
+            errors.append(f"{ctx}: invalid or missing name {name!r}")
+        elif name in seen_names:
+            errors.append(f"{ctx}: duplicate name {name!r}")
+        else:
+            seen_names.add(name)
+
+        cats = item.get("categories")
+        if not isinstance(cats, list) or not cats:
+            errors.append(f"{ctx}: categories must be a non-empty list")
+        else:
+            seen_cats = set()
+            for cat in cats:
+                if not isinstance(cat, str) or cat not in VALID_PRODUCT_CATEGORIES:
+                    errors.append(f"{ctx}: invalid category {cat!r}")
+                elif cat in seen_cats:
+                    errors.append(f"{ctx}: duplicate category {cat!r}")
+                else:
+                    seen_cats.add(cat)
+            if "参考" in seen_cats:
+                ref_count += 1
+            else:
+                regular_count += 1
+
+        official = item.get("officialListed")
+        if not isinstance(official, bool):
+            errors.append(f"{ctx}: officialListed must be boolean, got {official!r}")
+
+        kws = item.get("keywords")
+        if not isinstance(kws, list) or not kws:
+            errors.append(f"{ctx}: keywords must be a non-empty list")
+        else:
+            seen_kws = set()
+            for kw in kws:
+                if not isinstance(kw, str) or len(kw.strip()) < 2:
+                    errors.append(f"{ctx}: keyword must be a string with at least 2 chars, got {kw!r}")
+                    continue
+                nkw = normalize_keyword_text(kw)
+                if nkw in OVERLY_GENERIC_KEYWORDS:
+                    errors.append(f"{ctx}: overly generic keyword forbidden {kw!r}")
+                elif nkw in seen_kws:
+                    errors.append(f"{ctx}: duplicate keyword {kw!r}")
+                else:
+                    seen_kws.add(nkw)
+
+        priority = item.get("priority")
+        if priority not in VALID_PRODUCT_PRIORITIES:
+            errors.append(
+                f"{ctx}: priority must be one of {sorted(VALID_PRODUCT_PRIORITIES)}, got {priority!r}"
+            )
+
+        src = item.get("source")
+        if not isinstance(src, dict):
+            errors.append(f"{ctx}: source must be an object")
+        else:
+            for req_k in ("origin", "permission"):
+                val = src.get(req_k)
+                if not isinstance(val, str) or not val.strip():
+                    errors.append(f"{ctx}: source.{req_k} must be a non-empty string")
+            if not parse_iso_date(src.get("retrievedAt")):
+                errors.append(f"{ctx}: source.retrievedAt must be a valid ISO date, got {src.get('retrievedAt')!r}")
+
+    if isinstance(top_source, dict):
+        reg_decl = top_source.get("regularItems")
+        if reg_decl is not None and (isinstance(reg_decl, bool) or reg_decl != regular_count):
+            errors.append(f"product_keywords: source.regularItems ({reg_decl!r}) != actual ({regular_count})")
+        ref_decl = top_source.get("referenceItems")
+        if ref_decl is not None and (isinstance(ref_decl, bool) or ref_decl != ref_count):
+            errors.append(f"product_keywords: source.referenceItems ({ref_decl!r}) != actual ({ref_count})")
+
+    return len(items)
 
 
 def _compare_baseline(current_metrics, baseline_data, errors):
@@ -774,6 +962,13 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     if queue_path.exists():
         _validate_review_queue(queue_path, proposals_by_id, errors)
 
+    pk_path = root / DEFAULT_PRODUCT_KEYWORDS_REL
+    pk_count = 0
+    if pk_path.exists():
+        pk_count = _validate_product_keywords(pk_path, errors)
+    elif root.resolve() == ROOT.resolve():
+        errors.append(f"product-keywords file missing: {pk_path}")
+
     current_metrics = {
         "layers": {
             "plans": len(layers["plans"].get("items", [])),
@@ -800,6 +995,7 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         "by_city": index["counts"]["byCity"],
         "layers": current_metrics["layers"],
         "proposals_total": len(layers["proposals"].get("items", [])),
+        "product_keywords_total": pk_count,
         "warnings": len(warnings),
     }
     return errors, warnings, summary
@@ -868,6 +1064,7 @@ def main(argv=None):
         return 1
     print(f"OK council={summary['council_total']} "
           f"proposals={summary['proposals_total']} "
+          f"product_keywords={summary['product_keywords_total']} "
           f"warnings={summary['warnings']} "
           f"status={summary['by_status']} "
           f"sessions={summary['by_session']}")

@@ -281,7 +281,8 @@
      "sourceUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/shichougian/reiwa8nendai5kaiteireikai.files/R8-gian-085.pdf",
      "pdfPage": 30,
      "proposalIds": [
-      "tokorozawa_core_city_gis"
+      "tokorozawa_core_city_gis",
+      "tokorozawa_ic_land_readjustment"
      ]
     }
    ],
@@ -513,7 +514,8 @@
      "sourceUrl": "https://www.town.kawajima.saitama.jp/secure/15765/R8_suidou-gesuihosei2gou.pdf",
      "pdfPage": 7,
      "proposalIds": [
-      "kawajima_ordered_follow"
+      "kawajima_ordered_follow",
+      "kawajima_water_ledger_gis"
      ]
     },
     {
