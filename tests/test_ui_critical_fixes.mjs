@@ -416,6 +416,8 @@ function parseHtmlInto(html, root, doc) {
 
 function createAppHarness(opts = {}) {
   const html = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const appMetaJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-meta.js"), "utf8");
+  const appExportJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-export.js"), "utf8");
   const appJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app.js"), "utf8");
 
   const storageMap = opts.storageMap || new Map();
@@ -649,6 +651,8 @@ function createAppHarness(opts = {}) {
     console
   };
 
+  vm.runInNewContext(appMetaJs, sandbox, { filename: "assets/app-meta.js" });
+  vm.runInNewContext(appExportJs, sandbox, { filename: "assets/app-export.js" });
   vm.runInNewContext(appJs, sandbox, { filename: "assets/app.js" });
   doc.dispatchEvent({ type: "DOMContentLoaded" });
 
@@ -692,6 +696,8 @@ async function runServiceWorkerTests() {
   assert.ok(swCode.includes('"./state/collection-ledger.json"'), "sw.js DATA must cache ./state/collection-ledger.json");
   assert.ok(swCode.includes('"./state/proposal-review-queue.json"'), "sw.js DATA must cache ./state/proposal-review-queue.json");
   assert.ok(swCode.includes('url.pathname.includes("/state/")'), "sw.js fetch handler must treat /state/ as data");
+  assert.ok(swCode.includes('"./assets/app-meta.js"'), "sw.js SHELL must cache ./assets/app-meta.js");
+  assert.ok(swCode.includes('"./assets/app-export.js"'), "sw.js SHELL must cache ./assets/app-export.js");
   assert.ok(swCode.includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
   for (const legacyPng of [
     "./assets/icon-192.png",
@@ -1556,7 +1562,16 @@ async function runUiTests() {
     assert.equal((allDl.content.match(/###### 【推測・仮説（公開情報からの整理）】/g) || []).length, propCount);
     assert.equal((allDl.content.match(/###### 【事実（根拠原典リンク・公開記録）】/g) || []).length, propCount);
     assert.ok(!allDl.content.includes("スワイプ戻り直前メモ"), "Exported MD must NEVER include localStorage visit notes");
-    assert.ok(!allDl.content.includes("旧記載"), "Exported MD must not contain forbidden internal tokens");
+    const appMetaJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "config/app-meta.json"), "utf8"));
+    assert.deepEqual(
+      JSON.parse(JSON.stringify(app.win.APP_META)),
+      appMetaJson,
+      "window.APP_META must match config/app-meta.json"
+    );
+    assert.equal(typeof app.win.PublicEyeExport?.buildCopilotBriefMarkdown, "function", "window.PublicEyeExport must be loaded");
+    for (const tok of appMetaJson.forbiddenVisibleTokens) {
+      assert.ok(!allDl.content.includes(tok), `Exported MD must not contain forbidden internal token: ${tok}`);
+    }
     assert.ok(allDl.content.includes("検討（実施決定ではない）"), "Exported MD must preserve '検討（実施決定ではない）'");
 
     // Validate all Markdown links in JS output
@@ -1632,8 +1647,12 @@ async function runUiTests() {
     });
     const extractIds = (s) => Array.from(s.matchAll(/^##### \[.*?\] .*?\(`([^`]+)`\)$/gm)).map((m) => m[1]).sort();
     const extractCities = (s) => Array.from(s.matchAll(/^## \d+\. ([^（]+)（([^）]+)）$/gm)).map((m) => `${m[1]}:${m[2]}`);
+    const extractSpecTags = (s) => Array.from(s.matchAll(/（(直リンク|一覧|ポータルトップ|URLなし)）/g)).map((m) => m[1]);
+    const pyLinkCount = (pyAllMd.match(/\[([^\]]*)\]\(([^)]+)\)/g) || []).length;
     assert.deepEqual(extractIds(allDl.content), extractIds(pyAllMd), "JS and Python exports must contain identical proposal IDs");
     assert.deepEqual(extractCities(allDl.content), extractCities(pyAllMd), "JS and Python exports must contain identical city headings");
+    assert.equal(jsLinkCount, pyLinkCount, "JS and Python exports must emit identical Markdown link counts");
+    assert.deepEqual(extractSpecTags(allDl.content), extractSpecTags(pyAllMd), "JS and Python exports must emit identical URL specificity labels");
     console.log(`PASS [Copilot MD Export]: ${propCount} proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, JS/Python parity`);
 
     // -----------------------------------------------------------------------

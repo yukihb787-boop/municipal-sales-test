@@ -29,6 +29,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from app_meta import PLAN_KEYS  # noqa: E402
 from atomic_io import atomic_write_json, atomic_write_text  # noqa: E402
 from sync_source_snapshots import (  # noqa: E402
     build_source_lookups,
@@ -113,8 +114,6 @@ CHECK_FIELDS_MATRIX = {
         "confidence.reason", "evidenceRefs.bids", "lastVerifiedAt",
     ],
 }
-
-PLAN_KEYS = ("comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods")
 
 
 def _canon_hash(obj):

@@ -24,7 +24,28 @@ from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from app_meta import (  # noqa: E402
+    BLOCKED_BID_VERIFICATION_STATUSES,
+    FORBIDDEN_LEGACY_NOTE_TOKENS,
+    FORBIDDEN_BID_URL_TOKENS,
+    FORBIDDEN_VISIBLE_TOKENS,
+    PLAN_KEYS as VALID_PLAN_KEYS,
+    REQUIRED_SOURCE_LAYER_KEYS,
+    VALID_BID_AMOUNT_BASES,
+    VALID_BID_CATEGORIES,
+    VALID_BID_CONTRACT_STATUSES,
+    VALID_BID_DIRECT_LINK_STATUSES,
+    VALID_BID_VERIFICATION_STATUSES,
+    VALID_CITY_IDS,
+    VALID_CONFIDENCE_LEVELS,
+    VALID_COUNCIL_SOURCE_KINDS,
+    VALID_LEDGER_STATES as _VALID_LEDGER_STATES_TUPLE,
+    VALID_PASCO_FIELDS,
+    VALID_PRODUCT_PRIORITIES,
+    VALID_PROPOSAL_AI_STATES,
+)
 from atomic_io import atomic_write_json  # noqa: E402
+from build_app_meta import OUT_REL as APP_META_JS_REL, SRC_REL as APP_META_JSON_REL, build_app_meta  # noqa: E402
 from build_council_data import (  # noqa: E402
     CITY_NAMES,
     INDEX_FIELDS,
@@ -43,47 +64,16 @@ FISCAL_YEAR_RE = re.compile(r"^\d{4}$")
 BUDGET_ITEM_ID_RE = re.compile(r"^[a-z0-9_]+$")
 VALID_EVENT_STATUSES = {"upcoming", "done", "cancelled"}
 
-VALID_CITY_IDS = set(CITY_NAMES)
-VALID_PROPOSAL_AI_STATES = {"urgent", "nurture", "ordered_follow"}
-VALID_BID_CATEGORIES = {"設計・調査・測量", "物品", "工事", "業務委託", "その他"}
-VALID_BID_CONTRACT_STATUSES = {"UNKNOWN", "CONTRACT_AMOUNT_RECORDED", "CONTRACTED", "COMPLETED"}
-VALID_BID_DIRECT_LINK_STATUSES = {
-    "direct_pdf_verified", "direct_page_verified", "list_page_verified", "portal_only",
-}
-VALID_BID_VERIFICATION_STATUSES = {
-    "VERIFIED", "VERIFIED_CORRECTED", "UNVERIFIED",
-    "NOT_FOUND_DELETE_RECOMMENDED", "SIMILAR_ONLY_HOLD",
-}
-VALID_PASCO_FIELDS = {"インフラ管理", "国土管理", "防災・減災", "環境保全", "DX・分析"}
 VALID_PROGRESS_BUCKETS = set(PROGRESS_BUCKETS.values())
-VALID_COUNCIL_SOURCE_KINDS = {"minutes", "question_notice", "list", "bulletin", "committee_doc"}
-VALID_LEDGER_STATES = {
-    "complete", "complete_unverified_population", "partial",
-    "pending_publication", "fetch_error", "not_attempted", "confirmed_zero",
-}
+VALID_LEDGER_STATES = set(_VALID_LEDGER_STATES_TUPLE)
 SESSION_KEY_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 MONTH_DAY_RE = re.compile(r"^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
 SOURCE_HASH_RE = re.compile(r"^[0-9a-f]{8}$")
 DEFAULT_SOURCES_CONFIG_REL = pathlib.Path("config") / "sources.json"
 DEFAULT_KNOWN_GAPS_REL = pathlib.Path("config") / "known-gaps.json"
 DEFAULT_SESSIONS_CONFIG_REL = pathlib.Path("config") / "sessions.json"
-REQUIRED_SOURCE_LAYER_KEYS = ("plans", "budgets", "bids", "proposals", "council")
 
 EVIDENCE_KEYS = ("bids", "councils", "plans", "budgets")
-VALID_PLAN_KEYS = ("comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods")
-BLOCKED_BID_VERIFICATION_STATUSES = {
-    "NOT_FOUND_DELETE_RECOMMENDED",
-    "SIMILAR_ONLY_HOLD",
-}
-VALID_CONFIDENCE_LEVELS = {"高", "中", "低"}
-FORBIDDEN_VISIBLE_TOKENS = ("旧記載", "削除推奨", "既発注除外", "【2026-12-28判断】", "12/20新規")
-FORBIDDEN_LEGACY_NOTE_TOKENS = (
-    "PublicBrief", "旧記載", "削除推奨", "旧開札日", "旧レコード",
-    "384210", "381055", "380112", "375201", "310421",
-    "要判断枠", "2026-12-20新規追加",
-)
-VALID_BID_AMOUNT_BASES = {"total", "monthly", "unit", "unknown"}
-FORBIDDEN_BID_URL_TOKENS = ("KK402ShowAction", "KF000ShowAction")
 LEDGER_STATES_NEEDING_NEXT_CHECK = {"pending_publication", "partial", "fetch_error"}
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 BID_CONTROL_NO_RE = re.compile(
@@ -94,7 +84,6 @@ REVIEW_QUEUE_PRIORITIES = {"high", "medium", "low"}
 DEFAULT_BASELINE_REL = pathlib.Path("state") / "validation-baseline.json"
 DEFAULT_REVIEW_QUEUE_REL = pathlib.Path("state") / "proposal-review-queue.json"
 DEFAULT_PRODUCT_KEYWORDS_REL = pathlib.Path("config") / "product-keywords.json"
-VALID_PRODUCT_PRIORITIES = {"重点", "通常", "対象外"}
 VALID_PRODUCT_CATEGORIES = {
     "都市計画・まちづくり",
     "道路・交通",
@@ -1692,6 +1681,29 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         _validate_sessions_config(sessions_path, errors)
     elif root.resolve() == ROOT.resolve():
         errors.append(f"sessions config file missing: {sessions_path}")
+
+    app_meta_path = root / APP_META_JSON_REL
+    if app_meta_path.exists() or root.resolve() == ROOT.resolve():
+        if not app_meta_path.exists():
+            errors.append(f"app-meta config file missing: {app_meta_path}")
+        else:
+            try:
+                am_data = json.loads(app_meta_path.read_text(encoding="utf-8"))
+                for req_k in ("cities", "storageKeys", "planKeys", "urlSpecificity", "forbiddenVisibleTokens"):
+                    if req_k not in am_data:
+                        errors.append(f"app-meta.json missing required key: {req_k}")
+                url_spec = am_data.get("urlSpecificity") or {}
+                if url_spec.get("defaultFallback") == "direct":
+                    errors.append("app-meta.json urlSpecificity.defaultFallback must not be 'direct'")
+                am_js_path = root / APP_META_JS_REL
+                if not am_js_path.exists():
+                    errors.append(f"generated JS missing: {am_js_path} (run scripts/build_app_meta.py)")
+                else:
+                    res = build_app_meta(root=root, check_only=True)
+                    if res["changed"]:
+                        errors.append("assets/app-meta.js is out of sync with config/app-meta.json (run scripts/build_app_meta.py)")
+            except (json.JSONDecodeError, OSError) as exc:
+                errors.append(f"app-meta validation failed: {exc}")
 
     if (root / "sw.js").exists():
         pwa_errors, pwa_warnings, _ = check_pwa_consistency(root)

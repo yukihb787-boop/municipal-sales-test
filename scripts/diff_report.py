@@ -28,6 +28,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from app_meta import PLAN_KEYS as PLAN_SECTIONS  # noqa: E402
 from atomic_io import atomic_write_text  # noqa: E402
 
 TARGET_FILES = {
@@ -53,7 +54,6 @@ DIFF_LAYERS = (
     "review_queue",
 )
 
-PLAN_SECTIONS = ("comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods")
 PLAN_SECTION_FIELDS = ("title", "summary", "url", "pdfUrl", "status", "keyPillars", "retrievedAt", "verificationNote")
 BUDGET_TRACK_FIELDS = ("fiscalYear", "status", "amount", "title", "officialUrl", "sources")
 BID_TRACK_FIELDS = (

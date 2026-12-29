@@ -16,7 +16,15 @@ from analyze_impact import (  # noqa: E402
     merge_review_queue,
     migrate_review_queue,
 )
+from app_meta import (  # noqa: E402
+    APP_META,
+    CITY_IDS,
+    FORBIDDEN_DEBUG_TOKENS,
+    FORBIDDEN_VISIBLE_TOKENS,
+    classify_url_specificity,
+)
 from atomic_io import StagingBatch, atomic_write_text  # noqa: E402
+from build_app_meta import build_app_meta  # noqa: E402
 from build_council_data import (  # noqa: E402
     INDEX_FIELDS,
     PUBLIC_FIELDS,
@@ -900,7 +908,6 @@ class CommittedDataTest(unittest.TestCase):
             self.assertNotEqual(b.get("amount"), "UNKNOWN", b["cityId"])
 
         index = json.loads((ROOT / "data/council/index.json").read_text(encoding="utf-8"))
-        forbidden_debug = ("実ブラウザ", "スニペット", "VOICES", "縦書き抽出", "抽出の乱れ", "statusはprovisional維持")
         for c in index["cities"]:
             cid = c["cityId"]
             items = json.loads((ROOT / f"data/council/{cid}.json").read_text(encoding="utf-8"))["items"]
@@ -916,7 +923,7 @@ class CommittedDataTest(unittest.TestCase):
                     {k: it.get(k) for k in ("facts", "unknowns", "answerSummary", "questionSummary", "answererRole", "stance")},
                     ensure_ascii=False,
                 )
-                for tok in forbidden_debug:
+                for tok in FORBIDDEN_DEBUG_TOKENS:
                     self.assertNotIn(tok, blob, f"{it['id']} contains {tok}")
 
     def test_committed_review_queue_schema_v2(self):
@@ -2738,6 +2745,106 @@ class Phase3MonitoringAndDiffTest(unittest.TestCase):
         self.assertIn("25,000千円", md)
         self.assertIn("重複キー", md)
         self.assertIn("product_keywords", md)
+
+
+class TestAppMetaAndPhase4(unittest.TestCase):
+    def test_app_meta_schema_and_city_order(self):
+        expected_cities = [
+            "kasukabe", "ageo", "iruma", "tokorozawa", "hanno",
+            "sayama", "tsurugashima", "hidaka", "kawajima",
+        ]
+        self.assertEqual(CITY_IDS, expected_cities)
+        self.assertEqual(APP_META["urlSpecificity"]["defaultFallback"], "list")
+        self.assertNotEqual(APP_META["urlSpecificity"]["defaultFallback"], "direct")
+        self.assertEqual(APP_META["storageKeys"]["notes"], "msl_v254_user_notes")
+        self.assertEqual(APP_META["storageKeys"]["reports"], "msl_v254_reports")
+        self.assertEqual(APP_META["storageKeys"]["settings"], "msl_v254_settings")
+        self.assertTrue(FORBIDDEN_VISIBLE_TOKENS)
+        self.assertTrue(FORBIDDEN_DEBUG_TOKENS)
+        # Ensure dead legacy bid actions are NOT in urlSpecificity rules
+        rules_blob = json.dumps(APP_META["urlSpecificity"], ensure_ascii=False).lower()
+        for dead in ("kk402showaction", "kb402showaction", "kf000showaction"):
+            self.assertNotIn(dead, rules_blob)
+
+    def test_build_app_meta_sync_and_idempotency(self):
+        self.assertFalse(build_app_meta(root=ROOT, check_only=True)["changed"])
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            (tmp / "config").mkdir()
+            (tmp / "assets").mkdir()
+            shutil.copy2(ROOT / "config/app-meta.json", tmp / "config/app-meta.json")
+            r1 = build_app_meta(root=tmp)
+            self.assertTrue(r1["written"])
+            c1 = (tmp / "assets/app-meta.js").read_text(encoding="utf-8")
+            r2 = build_app_meta(root=tmp)
+            self.assertFalse(r2["changed"])
+            self.assertFalse(r2["written"])
+            c2 = (tmp / "assets/app-meta.js").read_text(encoding="utf-8")
+            self.assertEqual(c1, c2)
+
+    def test_classify_url_specificity_safe_fallback_and_data_priority(self):
+        # Legacy dead electronic bidding action URLs must fall back safely to "list"
+        for action in ("KK402ShowAction", "KB402ShowAction", "KF000ShowAction"):
+            self.assertEqual(
+                classify_url_specificity(f"https://example.lg.jp/ebid/{action}?id=1", "bids"),
+                "list",
+                action,
+            )
+        # Unknown non-PDF URL must never default to "direct"
+        self.assertEqual(
+            classify_url_specificity("https://example.lg.jp/unknown/page.html", "plans"),
+            "list",
+        )
+        self.assertEqual(
+            classify_url_specificity("https://example.lg.jp/unknown/page.html", "proposals"),
+            "list",
+        )
+        # Non-council PDFs (including #page=N fragment) are "direct", council PDFs stay "list"
+        self.assertEqual(
+            classify_url_specificity("https://example.lg.jp/plan/dx.pdf#page=3", "plans"),
+            "direct",
+        )
+        self.assertEqual(
+            classify_url_specificity("https://www.city.hanno.lg.jp/0812situmon.pdf", "council"),
+            "list",
+        )
+        # Data-side directLinkStatus & sources[].specificity take priority over URL guessing
+        bid_item = {
+            "officialUrl": "https://example.lg.jp/unknown/result.html",
+            "directLinkStatus": "direct_page_verified",
+            "sources": [],
+        }
+        self.assertEqual(classify_url_specificity(bid_item["officialUrl"], "bids", item=bid_item), "direct")
+        bid_portal = {
+            "officialUrl": "https://example.lg.jp/docs/some.pdf",
+            "directLinkStatus": "portal_only",
+            "sources": [],
+        }
+        self.assertEqual(classify_url_specificity(bid_portal["officialUrl"], "bids", item=bid_portal), "portal")
+        src_item = {
+            "officialUrl": "https://example.lg.jp/docs/list.html",
+            "sources": [{"url": "https://example.lg.jp/docs/list.html", "specificity": "direct"}],
+        }
+        self.assertEqual(classify_url_specificity(src_item["officialUrl"], "council", item=src_item), "direct")
+
+    def test_validate_workflow_present_and_complete(self):
+        wf_path = ROOT / ".github" / "workflows" / "validate.yml"
+        self.assertTrue(wf_path.exists(), ".github/workflows/validate.yml must exist")
+        wf_text = wf_path.read_text(encoding="utf-8")
+        for token in (
+            "pull_request:",
+            "push:",
+            "schedule:",
+            "scripts/validate_data.py",
+            "scripts/build_app_meta.py --check",
+            "scripts/sync_manifest.py --check",
+            "scripts/check_pwa_cache.py",
+            "scripts/check_freshness.py",
+            "scripts/check_freshness.py --strict",
+            "python3 -m unittest discover -s tests -v",
+            "node tests/test_ui_critical_fixes.mjs",
+        ):
+            self.assertIn(token, wf_text, f"validate.yml missing {token!r}")
 
 
 if __name__ == "__main__":

@@ -49,20 +49,13 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from app_meta import PLAN_KEYS, VALID_LEDGER_STATES  # noqa: E402
 from atomic_io import FileLock, atomic_write_json  # noqa: E402
 
 KNOWN_GAPS_PATH = ROOT / "config" / "known-gaps.json"
 SESSIONS_CONFIG_REL = pathlib.Path("config") / "sessions.json"
 SOURCES_CONFIG_REL = pathlib.Path("config") / "sources.json"
-STATES = [
-    "complete",
-    "complete_unverified_population",
-    "partial",
-    "pending_publication",
-    "fetch_error",
-    "not_attempted",
-    "confirmed_zero",
-]
+STATES = list(VALID_LEDGER_STATES)
 SESSION_KEY_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 MONTH_DAY_RE = re.compile(r"^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
 
@@ -444,7 +437,7 @@ def _build_all_layer_summaries(root, cities, index, cells):
                 continue
             sections = {}
             sec_dates = []
-            for skey in ("comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods"):
+            for skey in PLAN_KEYS:
                 sec = obj.get(skey)
                 if not isinstance(sec, dict):
                     continue

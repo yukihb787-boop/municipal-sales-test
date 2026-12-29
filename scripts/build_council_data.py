@@ -28,21 +28,15 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from app_meta import (  # noqa: E402
+    CITIES,
+    CITY_NAMES,
+    COUNCIL_STATUSES as STATUSES,
+    PASCO_FIELD_ALIASES,
+    VALID_PASCO_FIELDS,
+)
 from atomic_io import StagingBatch  # noqa: E402
 from sync_manifest import build_manifest  # noqa: E402
-
-CITIES = [
-    ("kasukabe", "春日部市"),
-    ("ageo", "上尾市"),
-    ("iruma", "入間市"),
-    ("tokorozawa", "所沢市"),
-    ("hanno", "飯能市"),
-    ("sayama", "狭山市"),
-    ("tsurugashima", "鶴ヶ島市"),
-    ("hidaka", "日高市"),
-    ("kawajima", "川島町"),
-]
-CITY_NAMES = dict(CITIES)
 
 # Fields that may appear on the public site (official facts + summaries).
 PUBLIC_FIELDS = [
@@ -58,13 +52,7 @@ INDEX_FIELDS = [
     "pascoFields", "status", "closed",
 ]
 
-STATUSES = {"confirmed", "provisional", "unknown"}
 SESSION_KEY_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
-PASCO_FIELD_ALIASES = {
-    "GIS／空間情報システム": "DX・分析",
-    "測量・計測": "国土管理",
-}
-VALID_PASCO_FIELDS = {"インフラ管理", "国土管理", "防災・減災", "環境保全", "DX・分析"}
 
 # progress (21 source variants) -> filter bucket. Display keeps the original.
 PROGRESS_BUCKETS = {
