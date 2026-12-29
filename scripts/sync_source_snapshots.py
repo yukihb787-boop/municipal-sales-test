@@ -17,6 +17,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from atomic_io import atomic_write_json  # noqa: E402
+from council_loader import merge_council_maps  # noqa: E402
 
 SNAPSHOT_LAYERS = ("plans", "budgets", "bids", "councils")
 DEFAULT_SNAPSHOTS_REL = pathlib.Path("state") / "proposal-source-snapshots.json"
@@ -72,15 +73,10 @@ def build_source_lookups(snap):
         for b in ((snap.get("bids") or {}).get("items") or [])
         if isinstance(b, dict) and b.get("controlNo")
     }
-    council_by_id = {}
-    for it in ((snap.get("council_index") or {}).get("items") or []):
-        if isinstance(it, dict) and it.get("id"):
-            council_by_id[it["id"]] = it
-    # Prefer full detail object when available (so retrievedAt/answerSummary edits are tracked).
-    for payload in (snap.get("council_details") or {}).values():
-        for it in ((payload or {}).get("items") or []):
-            if isinstance(it, dict) and it.get("id"):
-                council_by_id[it["id"]] = it
+    council_by_id = merge_council_maps(
+        snap.get("council_index"),
+        snap.get("council_details"),
+    )
     return {
         "plans_by_city": plans_by_city,
         "budgets_by_city": budgets_by_city,

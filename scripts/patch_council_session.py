@@ -35,13 +35,19 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from atomic_io import StagingBatch  # noqa: E402
 from build_council_data import (  # noqa: E402
+    COUNCIL_DETAIL_SCHEMA_VERSION,
+    DETAIL_FIELDS,
     INDEX_FIELDS,
     PUBLIC_FIELDS,
     SESSION_KEY_RE,
     STATUSES,
     VALID_PASCO_FIELDS,
+    build_delta_city_payload,
     counts,
+    is_delta_city_payload,
+    load_merged_council_by_city,
     make_council_id,
+    merge_council_item,
     normalize_council_item,
     rebuild_index_from_public,
     sort_council_items,
@@ -96,9 +102,22 @@ def _semantic_payload(item):
 
 
 def _validate_staged_council(root, city_entries, updated_city_payloads, staged_index):
-    """Validate full cross-city council integrity before committing."""
+    """Validate full cross-city council integrity before committing (supports delta and legacy full)."""
     root = pathlib.Path(root)
     city_ids = [c["cityId"] for c in city_entries]
+    idx_items = staged_index.get("items") or []
+    idx_by_id = {}
+    for it in idx_items:
+        iid = it.get("id")
+        if not isinstance(iid, str) or not iid.strip():
+            raise ValueError(f"staged index: missing or invalid id {iid!r}")
+        if iid in idx_by_id:
+            raise ValueError(f"duplicate council id in staged index: {iid!r}")
+        extra = set(it) - set(INDEX_FIELDS)
+        if extra:
+            raise ValueError(f"staged index {iid}: non-allowlisted fields {sorted(extra)}")
+        idx_by_id[iid] = it
+
     detail_by_id = {}
     all_items = []
     for cid in city_ids:
@@ -107,19 +126,34 @@ def _validate_staged_council(root, city_entries, updated_city_payloads, staged_i
             payload = json.loads((root / "data" / "council" / f"{cid}.json").read_text(encoding="utf-8"))
         if payload.get("cityId") != cid:
             raise ValueError(f"council/{cid}: cityId mismatch {payload.get('cityId')!r}")
+        is_delta = is_delta_city_payload(payload)
+        if is_delta and payload.get("schemaVersion") != COUNCIL_DETAIL_SCHEMA_VERSION:
+            raise ValueError(
+                f"council/{cid}: expected schemaVersion={COUNCIL_DETAIL_SCHEMA_VERSION}, got {payload.get('schemaVersion')!r}"
+            )
         items = payload.get("items") or []
         p_counts = payload.get("counts") or {}
         if p_counts.get("total") != len(items):
             raise ValueError(f"council/{cid}: counts.total mismatch")
-        for it in items:
-            iid = it.get("id")
+        for raw_it in items:
+            iid = raw_it.get("id")
             if not isinstance(iid, str) or not iid.strip():
                 raise ValueError(f"council/{cid}: missing or invalid id {iid!r}")
             if iid in detail_by_id:
                 raise ValueError(f"duplicate council id across cities: {iid!r}")
-            extra = set(it) - set(PUBLIC_FIELDS)
-            if extra:
-                raise ValueError(f"council/{cid} {iid}: non-allowlisted fields {sorted(extra)}")
+            if is_delta:
+                extra = set(raw_it) - set(DETAIL_FIELDS)
+                if extra:
+                    raise ValueError(f"council/{cid} {iid}: non-delta fields {sorted(extra)}")
+                idx_it = idx_by_id.get(iid)
+                if idx_it is None:
+                    raise ValueError(f"council/{cid} {iid}: missing from staged index")
+                it = merge_council_item(idx_it, raw_it)
+            else:
+                extra = set(raw_it) - set(PUBLIC_FIELDS)
+                if extra:
+                    raise ValueError(f"council/{cid} {iid}: non-allowlisted fields {sorted(extra)}")
+                it = raw_it
             if it.get("cityId") != cid:
                 raise ValueError(f"council/{cid} {iid}: item cityId mismatch {it.get('cityId')!r}")
             if it.get("status") not in STATUSES:
@@ -138,17 +172,6 @@ def _validate_staged_council(root, city_entries, updated_city_payloads, staged_i
                     raise ValueError(f"council/{cid} {iid}: withdrawn item must have progress='未確認'")
             detail_by_id[iid] = it
             all_items.append(it)
-
-    idx_items = staged_index.get("items") or []
-    idx_by_id = {}
-    for it in idx_items:
-        iid = it.get("id")
-        if iid in idx_by_id:
-            raise ValueError(f"duplicate council id in staged index: {iid!r}")
-        extra = set(it) - set(INDEX_FIELDS)
-        if extra:
-            raise ValueError(f"staged index {iid}: non-allowlisted fields {sorted(extra)}")
-        idx_by_id[iid] = it
 
     if set(idx_by_id) != set(detail_by_id):
         raise ValueError("staged index/detail id set mismatch")
@@ -239,11 +262,12 @@ def patch_council_session(
         if patch_data.get("updatedAt") else None
     )
 
-    # Load all existing city IDs to guard against cross-city / cross-session ID collisions.
+    # Load all existing city records (merged index + delta or legacy full) to guard against collisions.
+    _, _, merged_by_city = load_merged_council_by_city(root, city_entries=city_entries)
     other_id_locations = {}
     target_payload = None
     for cid, _ in city_tuples:
-        payload = json.loads((root / "data" / "council" / f"{cid}.json").read_text(encoding="utf-8"))
+        payload = merged_by_city[cid]
         if cid == city_id:
             target_payload = payload
         for it in payload.get("items") or []:
@@ -388,23 +412,32 @@ def patch_council_session(
         if (requested_updated_at and (has_item_changes or updated_at))
         else target_payload.get("updatedAt")
     )
-    new_city_payload = {
+    new_city_counts = counts(new_city_items, cities=city_tuples)
+    new_city_full_payload = {
         "cityId": city_id,
         "name": target_payload["name"],
         "updatedAt": new_city_updated,
-        "counts": counts(new_city_items, cities=city_tuples),
+        "counts": new_city_counts,
         "items": new_city_items,
     }
+    new_city_payload = build_delta_city_payload(
+        city_id,
+        target_payload["name"],
+        new_city_updated,
+        new_city_counts,
+        new_city_items,
+    )
 
     city_rel = f"data/council/{city_id}.json"
     city_path = root / city_rel
     old_city_text = city_path.read_text(encoding="utf-8")
     new_city_text = json.dumps(new_city_payload, ensure_ascii=False, indent=1) + "\n"
 
-    overrides = {city_id: new_city_payload} if new_city_text != old_city_text else {}
+    index_overrides = {city_id: new_city_full_payload} if new_city_text != old_city_text else {}
+    validate_overrides = {city_id: new_city_payload} if new_city_text != old_city_text else {}
     staged_index, summary = rebuild_index_from_public(
         root=root,
-        city_payload_overrides=overrides,
+        city_payload_overrides=index_overrides,
     )
     staged_manifest = build_manifest(root=root, council_index=staged_index)
 
@@ -432,10 +465,10 @@ def patch_council_session(
             batch.stage_text("data/manifest.json", new_manifest_text)
         if not dry_run and staged_files:
             batch.commit(
-                validate_fn=lambda _: _validate_staged_council(root, city_entries, overrides, staged_index)
+                validate_fn=lambda _: _validate_staged_council(root, city_entries, validate_overrides, staged_index)
             )
         else:
-            _validate_staged_council(root, city_entries, overrides, staged_index)
+            _validate_staged_council(root, city_entries, validate_overrides, staged_index)
 
     return {
         "mode": "patch_session",

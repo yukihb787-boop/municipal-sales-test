@@ -1,17 +1,55 @@
 # 議会データ公開正本スキーマ・ID生成規則・部分更新手順
 
-正本: リポジトリ内の `data/council/<cityId>.json`（日常更新: `scripts/patch_council_session.py` / 互換・一括変換: `scripts/build_council_data.py`）
+正本: `data/council/index.json`（`INDEX_FIELDS` 13項目）＋ `data/council/<cityId>.json`（delta形式 `schemaVersion: 2`, `format: "delta"`, `DETAIL_FIELDS` 10項目）。共通ローダー: `scripts/council_loader.py`（日常更新: `scripts/patch_council_session.py` / 互換・一括変換: `scripts/build_council_data.py`）
 件数・状態内訳の最新値は `data/manifest.json` を正とする（この文書に固定件数を直書きしない）。
 
-## 1. 議会データの正本一本化と分離方針
+## 1. 議会データの正本一本化・delta形式と分離方針
 
-- **正本（Single Source of Truth）**: **リポジトリ内の公開ファイル `data/council/<cityId>.json`（9自治体分）を唯一の正本**とする。過去の直接修正（ステータス降格・表記正規化・URL修正等）が外部からの一括上書きで消失しないよう、日常更新は `scripts/patch_council_session.py` で自治体×会期単位に差分マージする。
-- **`scripts/build_council_data.py` の役割**: 外部の一括JSONデータセットからの互換変換・許可リストフィルタ・ラウンドトリップ冪等性検証用ツールとして維持する（日常の部分更新には使わない）。
-- **許可リスト制御**: `build_council_data.py` および `patch_council_session.py` は以下の項目だけをコピーして公開JSONを生成する。入力に `inferences` や `contentHash` 等の内部フィールドが含まれていても自動では漏洩しない。
-  - `PUBLIC_FIELDS`（22項目、`data/council/<cityId>.json` へ出力）:
+- **正本（Single Source of Truth）**: **リポジトリ内の公開ファイル `data/council/index.json` と `data/council/<cityId>.json`（9自治体分・delta形式）のペアを唯一の正本**とする。過去の直接修正（ステータス降格・表記正規化・URL修正等）が外部からの一括上書きで消失しないよう、日常更新は `scripts/patch_council_session.py` で自治体×会期単位に差分マージする。
+- **delta形式（`schemaVersion: 2`, `format: "delta"`）**: 2026-12-29 の Tier B 構造削減により、`index.json` と詳細9ファイルの全13項目重複を解消した。各自治体ファイルには `id` と詳細専用項目（`DETAIL_FIELDS` 10項目）のみを保存する。
+  - Python側は共通ローダー `scripts/council_loader.py`（`load_merged_council_by_city` / `merge_council_maps` / `merge_council_item`）で `index.json` と結合し、`PUBLIC_FIELDS`（22項目）を完全復元する。旧コミット比較等のためレガシーフル形式（`format: "delta"` なし）も後方互換で読込可能。
+  - フロントエンド（`assets/app.js` `loadCityCouncilDetail`）も詳細JSON取得時に `state.data.councilIndex.items` と `id` キーでマージし、完全レコードとして扱う。
+- **`scripts/build_council_data.py` の役割**: 外部の一括JSONデータセットからの互換変換・許可リストフィルタ・ラウンドトリップ冪等性検証用ツールとして維持する（出力は delta 形式。日常の部分更新には使わない）。
+- **許可リスト制御**: `council_loader.py` / `build_council_data.py` / `patch_council_session.py` は以下の項目だけをコピーして公開JSONを生成する。入力に `inferences` や `contentHash` 等の内部フィールドが含まれていても自動では漏洩しない。
+  - `PUBLIC_FIELDS`（22項目、合成後の完全レコード）:
     `id`, `cityId`, `meetingDate`, `session`, `sessionKey`, `category`, `theme`, `questionSummary`, `answerSummary`, `answererRole`, `stance`, `progress`, `progressBucket`, `pascoFields`, `facts`, `unknowns`, `closed`, `officialUrl`, `sources`, `sourceTitle`, `retrievedAt`, `status`
-  - `INDEX_FIELDS`（13項目、`data/council/index.json` へ出力）:
+  - `INDEX_FIELDS`（13項目、`data/council/index.json` へ出力。`closed: null` はキー省略）:
     `id`, `cityId`, `meetingDate`, `session`, `sessionKey`, `theme`, `questionSummary`, `answerSummary`, `progress`, `progressBucket`, `pascoFields`, `status`, `closed`
+  - `DETAIL_FIELDS`（10項目、`data/council/<cityId>.json` へ delta 出力。`category: "general-question"` は既定値として省略）:
+    `id`, `category`, `answererRole`, `stance`, `facts`, `unknowns`, `officialUrl`, `sources`, `sourceTitle`, `retrievedAt`
+
+### 公開 delta JSON 例（`data/council/<cityId>.json`）
+
+```json
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "ageo",
+ "name": "上尾市",
+ "updatedAt": "2026-12-29",
+ "counts": { "total": 147, "byStatus": { "...": 0 }, "byCity": { "...": 0 }, "bySessionKey": { "...": 0 } },
+ "items": [
+  {
+   "id": "ageo_20260916_0123456789",
+   "answererRole": "部長",
+   "stance": "推進",
+   "facts": ["確認済み事実"],
+   "unknowns": ["次年度予算額"],
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/ageo/...",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/ageo/...",
+     "label": "会議録本文"
+    }
+   ],
+   "sourceTitle": "上尾市議会会議録",
+   "retrievedAt": "2026-12-27T00:00:00+09:00"
+  }
+ ]
+}
+```
 
 ## 2. 入力JSONスキーマ
 
@@ -164,21 +202,22 @@ def make_council_id(city_id: str, session: str, meeting_date: str | None,
 
 ### A. 標準手順: 自治体×会期単位の部分更新（`patch_council_session.py`）
 
-他自治体・他会期・未言及レコード・パッチ未指定の手修正フィールドを保持したまま差分マージし、ステージング検証後に原子的置換する。
+他自治体・他会期・未言及レコード・パッチ未指定の手修正フィールドを保持したまま差分マージし、ステージング検証後に `data/council/<cityId>.json`（delta形式 `schemaVersion: 2`）・`data/council/index.json`・`data/manifest.json` を原子的置換する。
 
 ```bash
 # 事前検証のみ（ファイルは書き換えない）
 python3 scripts/patch_council_session.py \
   --city sayama --session 2026-09 --input patch.json --dry-run
 
-# 本反映（data/council/<cityId>.json, index.json, manifest.json を原子的更新）
+# 本反映（data/council/<cityId>.json [delta], index.json, manifest.json を原子的更新）
 python3 scripts/patch_council_session.py \
   --city sayama --session 2026-09 --input patch.json
 
-# 公開正本 9ファイルから index.json と manifest.json のみ再構築
+# 公開正本（index.json + delta 9ファイル）から index.json と manifest.json のみ再構築
 python3 scripts/patch_council_session.py --rebuild-index-only
 ```
 
+- 既存レコードの読込・再構築は `scripts/council_loader.py` の `load_merged_council_by_city()` 経由で `index.json` + delta を合成して行う。
 - 既存 `id` への更新は **フィールド単位マージ**（パッチ未指定キーの手修正を消さない）。
 - `confirmed` → `provisional` / `unknown` 等の降格は既定でブロックされる（意図的降格のみ `--allow-status-downgrade`）。
 - 同一パッチの2回実行は完全冪等（実質変更がなければ `retrievedAt` や `updatedAt` も更新しない）。
@@ -186,7 +225,7 @@ python3 scripts/patch_council_session.py --rebuild-index-only
 
 ### B. 互換・一括変換手順（`build_council_data.py`）
 
-外部一括JSONからの変換またはラウンドトリップ検証を行う場合のみ使用する。
+外部一括JSONからの変換またはラウンドトリップ検証を行う場合のみ使用する（`data/council/<cityId>.json` は delta 形式で出力される）。
 
 ```bash
 python3 scripts/build_council_data.py /path/to/internal-council.json

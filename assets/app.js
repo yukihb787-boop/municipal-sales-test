@@ -1444,12 +1444,22 @@
     entry.promise = (async function () {
       try {
         const json = await fetchJsonStrict(path);
+        const indexById = new Map();
+        const idxItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
+        idxItems.forEach(function (idxIt) {
+          if (idxIt && idxIt.id) indexById.set(idxIt.id, idxIt);
+        });
         const map = new Map();
-        (json.items || []).forEach(function (it) {
-          if (it && it.id) map.set(it.id, it);
+        const mergedItems = [];
+        (json.items || []).forEach(function (rawIt) {
+          if (!rawIt || !rawIt.id) return;
+          const base = indexById.get(rawIt.id);
+          const merged = base ? Object.assign({}, base, rawIt) : rawIt;
+          map.set(merged.id, merged);
+          mergedItems.push(merged);
         });
         entry.status = "loaded";
-        entry.data = json;
+        entry.data = Object.assign({}, json, { items: mergedItems });
         entry.map = map;
         entry.error = "";
 
@@ -4513,7 +4523,7 @@
     }
 
     const detailItem = detailEntry.status === "loaded" ? detailEntry.map.get(itemId) : null;
-    const item = detailItem || baseItem;
+    const item = (baseItem && detailItem) ? Object.assign({}, baseItem, detailItem) : (detailItem || baseItem);
 
     if (!item) {
       openModal(

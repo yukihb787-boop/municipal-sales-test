@@ -1,4 +1,5 @@
 import collections
+import importlib.util
 import json
 import pathlib
 import re
@@ -9,6 +10,16 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def _has_pdf_text_extractor():
+    """Return True when real-PDF verification can extract text and page counts."""
+    return bool(
+        (shutil.which("pdftotext") and shutil.which("pdfinfo"))
+        or importlib.util.find_spec("pypdf") is not None
+    )
+
+
 sys.path.insert(0, str(ROOT / "scripts"))
 from analyze_impact import (  # noqa: E402
     analyze_impact,
@@ -35,6 +46,14 @@ from build_council_data import (  # noqa: E402
 from build_ledger import build_ledger, default_next_check_at  # noqa: E402
 from check_freshness import check_freshness  # noqa: E402
 from check_pwa_cache import check_pwa_consistency, check_pwa_diff  # noqa: E402
+from council_loader import (  # noqa: E402
+    COUNCIL_DETAIL_FORMAT,
+    COUNCIL_DETAIL_SCHEMA_VERSION,
+    DETAIL_FIELDS,
+    build_delta_city_payload,
+    is_delta_city_payload,
+    load_merged_council_by_city,
+)
 from diff_report import compute_diff, load_snapshot_from_dir, render_markdown  # noqa: E402
 from sync_source_snapshots import sync_source_snapshots  # noqa: E402
 from verify_plan_pages import verify_plan_pages  # noqa: E402
@@ -58,6 +77,7 @@ from validate_data import (  # noqa: E402
     VALID_PRODUCT_PRIORITIES,
     match_product_keywords,
     validate,
+    write_baseline,
 )
 
 
@@ -920,10 +940,9 @@ class CommittedDataTest(unittest.TestCase):
         for b in budgets:
             self.assertNotEqual(b.get("amount"), "UNKNOWN", b["cityId"])
 
-        index = json.loads((ROOT / "data/council/index.json").read_text(encoding="utf-8"))
-        for c in index["cities"]:
-            cid = c["cityId"]
-            items = json.loads((ROOT / f"data/council/{cid}.json").read_text(encoding="utf-8"))["items"]
+        _, _, merged_by_city = load_merged_council_by_city(ROOT)
+        for cid, payload in merged_by_city.items():
+            items = payload["items"]
             for it in items:
                 if it.get("closed") == "withdrawn":
                     self.assertEqual(it["progress"], "未確認", it["id"])
@@ -994,9 +1013,39 @@ class CommittedDataTest(unittest.TestCase):
         for c in index["cities"]:
             det = json.loads((ROOT / f"data/council/{c['cityId']}.json").read_text(encoding="utf-8"))
             for it in det["items"]:
-                if "closed" in it:
-                    self.assertEqual(it["closed"], "withdrawn")
+                self.assertNotIn("closed", it)
                 self.assertNotEqual(it.get("category"), "general-question")
+
+    def test_tier_b_council_delta_format_and_indent1(self):
+        index = json.loads((ROOT / "data/council/index.json").read_text(encoding="utf-8"))
+        allowed_detail = set(DETAIL_FIELDS)
+        detail_count = 0
+        for c in index["cities"]:
+            det_path = ROOT / f"data/council/{c['cityId']}.json"
+            det = json.loads(det_path.read_text(encoding="utf-8"))
+            self.assertEqual(det.get("schemaVersion"), COUNCIL_DETAIL_SCHEMA_VERSION, c["cityId"])
+            self.assertEqual(det.get("format"), COUNCIL_DETAIL_FORMAT, c["cityId"])
+            self.assertEqual(len(det["items"]), det["counts"]["total"], c["cityId"])
+            for it in det["items"]:
+                self.assertTrue(set(it).issubset(allowed_detail), f"{c['cityId']}/{it.get('id')}: {set(it) - allowed_detail}")
+            detail_count += len(det["items"])
+        self.assertEqual(detail_count, len(index["items"]))
+
+        _, _, merged_by_city = load_merged_council_by_city(ROOT)
+        merged_items = [it for payload in merged_by_city.values() for it in payload["items"]]
+        self.assertEqual(len(merged_items), len(index["items"]))
+        self.assertEqual(sum(1 for it in merged_items if it.get("closed") == "withdrawn"), 4)
+        for it in merged_items:
+            self.assertTrue(it.get("officialUrl"), it.get("id"))
+            self.assertIn("questionSummary", it, it.get("id"))
+            self.assertIn("answerSummary", it, it.get("id"))
+
+        # P-09: generated state JSONs use indent=1
+        for rel in ("state/proposal-review-queue.json", "state/validation-baseline.json"):
+            raw = (ROOT / rel).read_text(encoding="utf-8")
+            parsed = json.loads(raw)
+            expected = json.dumps(parsed, ensure_ascii=False, indent=1) + "\n"
+            self.assertEqual(raw, expected, f"{rel} must use indent=1")
 
 
 class SyntheticValidationLogicTest(unittest.TestCase):
@@ -2196,7 +2245,11 @@ const DATA = [
 
         # Other city file byte-identical
         self.assertEqual((tmp / "data/council/kasukabe.json").read_text(encoding="utf-8"), kasukabe_before)
-        ageo_after = json.loads(ageo_path.read_text(encoding="utf-8"))
+        ageo_raw = json.loads(ageo_path.read_text(encoding="utf-8"))
+        self.assertTrue(is_delta_city_payload(ageo_raw))
+        self.assertEqual(ageo_raw.get("schemaVersion"), COUNCIL_DETAIL_SCHEMA_VERSION)
+        _, _, merged_after = load_merged_council_by_city(tmp)
+        ageo_after = merged_after["ageo"]
         # Other session hand edit preserved
         kept_09 = next(i for i in ageo_after["items"] if i["sessionKey"] == "2026-09")
         self.assertIn("過去の手修正メモ", kept_09["facts"])
@@ -2271,6 +2324,76 @@ const DATA = [
                 patch_data={"items": [{"id": expected_id, "officialUrl": "javascript:alert(1)"}]},
             )
         self.assertEqual((tmp / "data/council/ageo.json").read_text(encoding="utf-8"), ageo_before)
+
+    def test_tier_b_delta_validation_patch_diff_and_indent1_writers(self):
+        legacy_dir = self._make_repo()
+        # Normalize legacy_dir with Tier A default omissions (category/closed) first so comparison isolates delta format
+        for cid in ("kasukabe", "ageo"):
+            lp = legacy_dir / f"data/council/{cid}.json"
+            lraw = json.loads(lp.read_text(encoding="utf-8"))
+            for it in lraw["items"]:
+                if it.get("category") in (None, "", "general-question"):
+                    it.pop("category", None)
+                if it.get("closed") is None:
+                    it.pop("closed", None)
+            lp.write_text(json.dumps(lraw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        l_idx_p = legacy_dir / "data/council/index.json"
+        l_idx = json.loads(l_idx_p.read_text(encoding="utf-8"))
+        for it in l_idx["items"]:
+            if it.get("closed") is None:
+                it.pop("closed", None)
+        l_idx_p.write_text(json.dumps(l_idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        sync_source_snapshots(root=legacy_dir, write=True)
+
+        delta_dir = pathlib.Path(tempfile.mkdtemp(prefix="syn_delta_"))
+        self._tmpdirs.append(delta_dir)
+        shutil.copytree(legacy_dir, delta_dir, dirs_exist_ok=True)
+
+        # Convert delta_dir city files to delta format
+        for cid in ("kasukabe", "ageo"):
+            cp = delta_dir / f"data/council/{cid}.json"
+            raw = json.loads(cp.read_text(encoding="utf-8"))
+            delta = build_delta_city_payload(raw["cityId"], raw["name"], raw["updatedAt"], raw["counts"], raw["items"])
+            cp.write_text(json.dumps(delta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        # Validate passes cleanly on delta repo
+        errs, warns, summary = validate(delta_dir)
+        self.assertEqual(errs, [], f"unexpected delta validation errors: {errs}")
+        self.assertEqual(warns, [], f"unexpected delta validation warnings: {warns}")
+
+        # Legacy vs delta diff_report produces zero council content/count changes
+        diff_same = compute_diff(load_snapshot_from_dir(legacy_dir), load_snapshot_from_dir(delta_dir))
+        self.assertEqual(diff_same["layers"]["council"]["added"], 0)
+        self.assertEqual(diff_same["layers"]["council"]["removed"], 0)
+        self.assertEqual(diff_same["layers"]["council"]["modified"], 0)
+
+        # sync_source_snapshots reports 0 drifts on delta repo
+        snap_res = sync_source_snapshots(root=delta_dir, check=True)
+        self.assertEqual(snap_res["driftCount"], 0)
+
+        # rebuild-index-only is strictly idempotent on delta repo (first call canonicalizes fixture sort order)
+        patch_council_session(root=delta_dir, rebuild_index_only=True)
+        idx_before = (delta_dir / "data/council/index.json").read_text(encoding="utf-8")
+        rb = patch_council_session(root=delta_dir, rebuild_index_only=True)
+        self.assertFalse(rb["changed"])
+        self.assertEqual((delta_dir / "data/council/index.json").read_text(encoding="utf-8"), idx_before)
+
+        # Duplicate index field injected into delta file must fail validation
+        bad_dir = pathlib.Path(tempfile.mkdtemp(prefix="syn_delta_bad_"))
+        self._tmpdirs.append(bad_dir)
+        shutil.copytree(delta_dir, bad_dir, dirs_exist_ok=True)
+        kp = bad_dir / "data/council/kasukabe.json"
+        kdata = json.loads(kp.read_text(encoding="utf-8"))
+        kdata["items"][0]["theme"] = "重複注入"
+        kp.write_text(json.dumps(kdata, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        bad_errs, _, _ = validate(bad_dir)
+        self.assertTrue(any("leaked or duplicated fields" in e for e in bad_errs), bad_errs)
+
+        # write_baseline outputs indent=1
+        bl_path = delta_dir / "state/validation-baseline.json"
+        write_baseline(summary, bl_path, reason="indent=1 test")
+        bl_raw = bl_path.read_text(encoding="utf-8")
+        self.assertEqual(bl_raw, json.dumps(json.loads(bl_raw), ensure_ascii=False, indent=1) + "\n")
 
     def test_f02_build_council_data_undated_withdrawn_and_manifest_no_rollback(self):
         [undated] = convert([sample(id="ageo_undated_1", meetingDate=None, sessionKey="2027-03")])
@@ -2658,6 +2781,10 @@ class Phase3MonitoringAndDiffTest(unittest.TestCase):
         snap_c2 = sync_source_snapshots(root=after_dir, check=True)
         self.assertEqual(snap_c2["driftCount"], 0)
 
+    @unittest.skipUnless(
+        _has_pdf_text_extractor(),
+        "requires pdftotext/pdfinfo or pypdf for real-PDF text extraction",
+    )
     def test_m06_verify_plan_pages_with_real_pdfs(self):
         repo = self._make_repo()
         pdf_dir = repo / "tmp_pdfs"

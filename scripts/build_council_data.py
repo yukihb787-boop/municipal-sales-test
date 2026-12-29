@@ -36,21 +36,20 @@ from app_meta import (  # noqa: E402
     VALID_PASCO_FIELDS,
 )
 from atomic_io import StagingBatch  # noqa: E402
+from council_loader import (  # noqa: E402
+    COUNCIL_DETAIL_FORMAT,
+    COUNCIL_DETAIL_SCHEMA_VERSION,
+    DETAIL_FIELDS,
+    INDEX_FIELDS,
+    PUBLIC_FIELDS,
+    build_delta_city_payload,
+    is_delta_city_payload,
+    load_merged_council_by_city,
+    merge_council_item,
+    project_detail_item,
+    project_index_item,
+)
 from sync_manifest import build_manifest  # noqa: E402
-
-# Fields that may appear on the public site (official facts + summaries).
-PUBLIC_FIELDS = [
-    "id", "cityId", "meetingDate", "session", "sessionKey", "category",
-    "theme", "questionSummary", "answerSummary", "answererRole", "stance",
-    "progress", "progressBucket", "pascoFields", "facts", "unknowns", "closed",
-    "officialUrl", "sources", "sourceTitle", "retrievedAt", "status",
-]
-# Slim subset loaded up front for cross-city search.
-INDEX_FIELDS = [
-    "id", "cityId", "meetingDate", "session", "sessionKey", "theme",
-    "questionSummary", "answerSummary", "progress", "progressBucket",
-    "pascoFields", "status", "closed",
-]
 
 SESSION_KEY_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
@@ -200,13 +199,7 @@ def normalize_council_item(item, session_key=None, default_session_key=None, pre
     }
 
 
-def _project_index_item(item):
-    """Project a council item to INDEX_FIELDS, omitting closed when absent/null."""
-    return {
-        field: item.get(field)
-        for field in INDEX_FIELDS
-        if field != "closed" or item.get("closed") is not None
-    }
+_project_index_item = project_index_item
 
 
 def sort_council_items(items):
@@ -242,28 +235,26 @@ def counts(items, cities=None):
 
 
 def rebuild_index_from_public(root=ROOT, updated_at=None, city_payload_overrides=None):
-    """Build index.json from public ``data/council/<cityId>.json`` files.
+    """Build index.json from public ``data/council/<cityId>.json`` files (delta or legacy).
 
     ``city_payload_overrides`` allows computing the index inside a staging pass
     before committing updated city files to disk.
     """
     root = pathlib.Path(root)
-    overrides = city_payload_overrides or {}
-    index_path = root / "data" / "council" / "index.json"
-    if index_path.exists():
-        existing_index = json.loads(index_path.read_text(encoding="utf-8"))
-        city_entries = existing_index.get("cities") or [{"cityId": c, "name": n} for c, n in CITIES]
-    else:
+    _, city_entries, merged_by_city = load_merged_council_by_city(
+        root,
+        city_payload_overrides=city_payload_overrides,
+    )
+    if not city_entries:
         city_entries = [{"cityId": c, "name": n} for c, n in CITIES]
     city_tuples = [(c["cityId"], c["name"]) for c in city_entries]
 
     all_items = []
     city_dates = []
     for cid, _ in city_tuples:
-        if cid in overrides:
-            payload = overrides[cid]
-        else:
-            payload = json.loads((root / "data" / "council" / f"{cid}.json").read_text(encoding="utf-8"))
+        payload = merged_by_city.get(cid)
+        if not payload:
+            continue
         if payload.get("updatedAt"):
             city_dates.append(payload["updatedAt"])
         all_items.extend(payload.get("items") or [])
@@ -280,7 +271,7 @@ def rebuild_index_from_public(root=ROOT, updated_at=None, city_payload_overrides
         "updatedAt": resolved_updated,
         "counts": summary,
         "cities": city_entries,
-        "items": [_project_index_item(item) for item in sorted_items],
+        "items": [project_index_item(item) for item in sorted_items],
     }
     return index, summary
 
@@ -325,13 +316,9 @@ def main(argv=None):
         batch.stage_json("data/council/index.json", index, indent=1)
         for city, name in CITIES:
             city_items = [i for i in public if i["cityId"] == city]
-            payload = {
-                "cityId": city,
-                "name": name,
-                "updatedAt": source_updated,
-                "counts": counts(city_items),
-                "items": city_items,
-            }
+            payload = build_delta_city_payload(
+                city, name, source_updated, counts(city_items), city_items
+            )
             batch.stage_json(f"data/council/{city}.json", payload, indent=1)
         manifest = build_manifest(root=root, council_index=index)
         batch.stage_json("data/manifest.json", manifest, indent=1)

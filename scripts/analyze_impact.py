@@ -31,6 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import PLAN_KEYS  # noqa: E402
 from atomic_io import atomic_write_json, atomic_write_text  # noqa: E402
+from council_loader import merge_council_maps  # noqa: E402
 from sync_source_snapshots import (  # noqa: E402
     DEFAULT_SNAPSHOTS_REL,
     build_source_lookups,
@@ -229,20 +230,8 @@ def load_snapshot_from_git(ref, repo_root=ROOT):
 
 
 def _build_council_map(snap):
-    """Merge council index items with detail fields when available."""
-    out = {}
-    for it in (snap.get("council_index") or {}).get("items") or []:
-        cid = it.get("id")
-        if cid:
-            out[cid] = dict(it)
-    for payload in (snap.get("council_details") or {}).values():
-        for it in (payload or {}).get("items") or []:
-            cid = it.get("id")
-            if cid:
-                merged = dict(out.get(cid) or {})
-                merged.update(it)
-                out[cid] = merged
-    return out
+    """Merge council index items with detail fields when available (delta or legacy)."""
+    return merge_council_maps(snap.get("council_index"), snap.get("council_details"))
 
 
 def _budget_item_key(city_id, item):
@@ -1271,7 +1260,7 @@ def main(argv=None):
         q_path = q_arg if q_arg.is_absolute() else (queue_root / q_arg)
         existing = _read_json_if_exists(q_path)
         merged = merge_review_queue(existing, report, base_label, target_label, args.today)
-        atomic_write_json(q_path, merged, indent=2)
+        atomic_write_json(q_path, merged, indent=1)
 
     out_text = (
         json.dumps(report, ensure_ascii=False, indent=2) + "\n"
