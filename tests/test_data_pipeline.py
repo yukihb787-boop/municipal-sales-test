@@ -342,7 +342,7 @@ class After2SchemaLedgerBaselineDiffTest(unittest.TestCase):
             for tok in forbidden:
                 self.assertNotIn(tok, prop["summary30"], pid)
                 self.assertNotIn(tok, conf["reason"], pid)
-        self.assertEqual(sum(counts.values()), 18)
+        self.assertEqual(sum(counts.values()), 39)
 
     def test_validate_rejects_invalid_summary30_confidence_and_last_verified(self):
         tmp = self._copy_repo_data_and_state()
@@ -767,7 +767,7 @@ class MajorMinorFixesRegressionTest(unittest.TestCase):
 
 
 class CopilotBriefMdExportTest(unittest.TestCase):
-    def test_full_export_covers_18_proposals_links_separation_and_no_leaks(self):
+    def test_full_export_covers_39_proposals_links_separation_and_no_leaks(self):
         data = load_repo_data(ROOT)
         md = render_brief_markdown(data, generated_at="2026-12-29 14:00:00 +09:00")
         errors = check_brief_markdown(md, data)
@@ -777,9 +777,9 @@ class CopilotBriefMdExportTest(unittest.TestCase):
         for marker in ("生成日時", "2026-12-29 14:00:00 +09:00", "データ基準日", "使い方", "社内Copilot", "商材情報", "公開情報のみ"):
             self.assertIn(marker, md)
 
-        # All 18 proposals & required fields present
+        # All 39 proposals & required fields present
         proposals = data["proposals"]["items"]
-        self.assertEqual(len(proposals), 18)
+        self.assertEqual(len(proposals), 39)
         ordered_count = 0
         new_count = 0
         for p in proposals:
@@ -797,9 +797,9 @@ class CopilotBriefMdExportTest(unittest.TestCase):
             else:
                 new_count += 1
         self.assertEqual(ordered_count, 10)
-        self.assertEqual(new_count, 8)
-        self.assertEqual(md.count("###### 【推測・仮説（公開情報からの整理）】"), 18)
-        self.assertEqual(md.count("###### 【事実（根拠原典リンク・公開記録）】"), 18)
+        self.assertEqual(new_count, 29)
+        self.assertEqual(md.count("###### 【推測・仮説（公開情報からの整理）】"), 39)
+        self.assertEqual(md.count("###### 【事実（根拠原典リンク・公開記録）】"), 39)
         self.assertEqual(md.count("【既発注分離明示】"), 9)
         self.assertIn("検討（実施決定ではない）", md)
 
@@ -834,7 +834,7 @@ class CopilotBriefMdExportTest(unittest.TestCase):
             )
             self.assertEqual(r_ok.returncode, 0, r_ok.stderr + r_ok.stdout)
             text = out_path.read_text(encoding="utf-8")
-            self.assertIn("上尾市（ageo・4仮説）", text)
+            self.assertIn("上尾市（ageo・7仮説）", text)
             self.assertIn("`ageo_gis_ordered`", text)
             self.assertIn("`ageo_sewer_tablet_link`", text)
             self.assertIn("`ageo_hazard_ordered`", text)

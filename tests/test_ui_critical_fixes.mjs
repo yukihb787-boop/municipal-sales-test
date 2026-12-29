@@ -1410,7 +1410,7 @@ async function runUiTests() {
     assert.ok(allDl.type.includes("text/markdown"), `Expected text/markdown MIME, got ${allDl.type}`);
 
     const proposalsJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/proposals.json"), "utf8"));
-    assert.equal(proposalsJson.items.length, 18);
+    assert.equal(proposalsJson.items.length, 39);
     for (const p of proposalsJson.items) {
       assert.ok(allDl.content.includes("`" + p.id + "`"), `Exported MD missing proposal ${p.id}`);
       if (p.internalNote && p.internalNote.length >= 8) {
@@ -1418,8 +1418,8 @@ async function runUiTests() {
       }
     }
     assert.ok(allDl.content.includes("【既発注分離明示】"), "Exported MD must mark ordered separation");
-    assert.equal((allDl.content.match(/###### 【推測・仮説（公開情報からの整理）】/g) || []).length, 18);
-    assert.equal((allDl.content.match(/###### 【事実（根拠原典リンク・公開記録）】/g) || []).length, 18);
+    assert.equal((allDl.content.match(/###### 【推測・仮説（公開情報からの整理）】/g) || []).length, 39);
+    assert.equal((allDl.content.match(/###### 【事実（根拠原典リンク・公開記録）】/g) || []).length, 39);
     assert.ok(!allDl.content.includes("スワイプ戻り直前メモ"), "Exported MD must NEVER include localStorage visit notes");
     assert.ok(!allDl.content.includes("旧記載"), "Exported MD must not contain forbidden internal tokens");
     assert.ok(allDl.content.includes("検討（実施決定ではない）"), "Exported MD must preserve '検討（実施決定ではない）'");
@@ -1446,7 +1446,7 @@ async function runUiTests() {
     await app.flushMicrotasks(12);
     assert.equal(app.copiedTexts.length, beforeCopyCount + 1, "Ageo MD copy should write to clipboard");
     const ageoCopy = app.copiedTexts[app.copiedTexts.length - 1];
-    assert.ok(ageoCopy.includes("上尾市（ageo・4仮説）"));
+    assert.ok(ageoCopy.includes("上尾市（ageo・7仮説）"));
     assert.ok(ageoCopy.includes("`ageo_gis_ordered`"));
     assert.ok(ageoCopy.includes("`ageo_sewer_tablet_link`"));
     assert.ok(!ageoCopy.includes("`kasukabe_2027_infra`"));
@@ -1464,7 +1464,7 @@ async function runUiTests() {
     await app.flushMicrotasks(12);
     const irumaDl = app.downloads[app.downloads.length - 1];
     assert.match(irumaDl.filename, /^copilot_brief_iruma_\d{4}-\d{2}-\d{2}\.md$/);
-    assert.ok(irumaDl.content.includes("入間市（iruma・4仮説）"));
+    assert.ok(irumaDl.content.includes("入間市（iruma・5仮説）"));
     assert.ok(irumaDl.content.includes("`iruma_master_plan`"));
     assert.ok(!irumaDl.content.includes("`ageo_sewer_tablet_link`"));
 
@@ -1478,7 +1478,7 @@ async function runUiTests() {
     const extractCities = (s) => Array.from(s.matchAll(/^## \d+\. ([^（]+)（([^）]+)）$/gm)).map((m) => `${m[1]}:${m[2]}`);
     assert.deepEqual(extractIds(allDl.content), extractIds(pyAllMd), "JS and Python exports must contain identical proposal IDs");
     assert.deepEqual(extractCities(allDl.content), extractCities(pyAllMd), "JS and Python exports must contain identical city headings");
-    console.log(`PASS [Copilot MD Export]: 18 proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, JS/Python parity`);
+    console.log(`PASS [Copilot MD Export]: 39 proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, JS/Python parity`);
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved
