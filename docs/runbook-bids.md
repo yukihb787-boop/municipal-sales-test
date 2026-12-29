@@ -32,7 +32,7 @@
    - 重複判定は `recordKey`（`区分|市|管理番号`）および `controlNo` で行う。
 3. **直リンク判定**: 自治体公式PDFや固有案件URLが到達確認できた場合は `officialUrl` に設定し `directLinkStatus` を更新する。ポータルトップ止まりの場合は理由を明記する。
 4. **取得例外の記録**: 物品区分等で調達機関選択肢が無い・取得不可のケースは `exceptions[]` に理由と確認日を残す。
-5. **`bids.json`・`manifest.json` 更新**: 新規件数を反映し、両ファイルの `updatedAt`（および `manifest.json` の `generatedAt`、`layers.bids.count`）を同期する。
+5. **`bids.json`・`manifest.json` 更新**: 新規件数を反映して `bids.json` の `updatedAt` を更新し、`python3 scripts/sync_manifest.py` で `data/manifest.json`（件数・`updatedAt`・`generatedAt`）を統一同期する。
 6. **仮説影響キュー抽出**: 次を実行して直接影響・新規落札候補・既発注化要注意（`orderedRisk`）を抽出し、`state/proposal-review-queue.json` へ冪等に起票する。**このPRでは `proposals.json` を自動変更せず**、抽出結果と `orderedRisk` 候補をPR本文に列挙する。
    ```bash
    python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue

@@ -13,6 +13,14 @@
    "alternate": "教育委員会定例会資料の別冊（教育関連部分抜粋）",
    "cityId": "ageo",
    "maintenanceNote": "会議録検索は年末年始に停止する場合がある（2026-12-29〜2027-01-04停止予定を確認済み）",
+   "maintenanceWindows": [
+    {
+     "monthDayStart": "12-29",
+     "monthDayEnd": "01-04",
+     "resumeMonthDay": "01-05",
+     "note": "会議録検索システムの年末年始停止期間"
+    }
+   ],
    "method": "質問事項ページ＋公式PDFで母集団確認（HTMLに欠ける項目がPDFにある場合あり）。会議録は公式会議録システム",
    "minutes": "https://ssp.kaigiroku.net/tenant/ageo/pg/index.html",
    "minutesSystem": "ssp.kaigiroku.net tenant=ageo",

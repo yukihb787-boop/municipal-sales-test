@@ -37,7 +37,7 @@
 3. 仮説が参照する計画PDFが差し替わった場合は、`proposals.json` の `planSources[].pdfPage` / `printedPage` / `quote`（40文字以内）を再照合する（自動変更は最小限にし、内容変更は `docs/runbook-proposals.md` で人の判断を経る）。
 
 ### C. manifest同期・仮説波及キュー起票
-- `data/manifest.json` の `layers.budgets` / `layers.plans` の `updatedAt`・`count` および `generatedAt` を同期する。
+- `python3 scripts/sync_manifest.py` を実行して `data/manifest.json` の `layers.budgets` / `layers.plans` の `updatedAt`・`count` および `generatedAt` を統一同期する。
 - 次を実行して予算金額変更・計画差し替え・`mayorPolicy.status` 変更が影響する仮説および本文埋め込み金額ドリフト候補を `state/proposal-review-queue.json` に起票する（`proposals.json` の内容判断は `docs/runbook-proposals.md` に従い人が実施）。
   ```bash
   python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue

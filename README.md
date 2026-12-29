@@ -19,7 +19,11 @@
 │   └── council/
 │       ├── index.json     # 議会一覧（初期読込対象）
 │       └── <cityId>.json  # 自治体別の議会詳細（モーダル表示時に遅延取得）
-├── config/sources.json    # 公式情報源と巡回周期の台帳
+├── config/
+│   ├── known-gaps.json    # 議会の既知ギャップ定義
+│   ├── product-keywords.json  # 商材キーワード台帳
+│   ├── sessions.json      # 予定会期マスタ（build_ledger先行生成用）
+│   └── sources.json       # 公式情報源・巡回周期・停止窓の台帳
 ├── state/
 │   ├── collection-ledger.json    # 自治体×会期の収集・試行記録台帳（schemaVersion 2）
 │   └── validation-baseline.json  # 検証ベースライン（件数・confirmed減少検知）
@@ -32,11 +36,16 @@
 │   └── runbook-proposals.md      # ランブック: 営業仮説見直し
 ├── manifest.webmanifest / sw.js  # PWA（オフラインでも最後のデータを表示）
 └── scripts/
-    ├── build_council_data.py  # 内部議会データ→公開用データ変換（許可リスト方式）
-    ├── build_ledger.py        # 収集台帳の生成・試行記録更新（--record-attempt）
+    ├── atomic_io.py           # 原子的書き込み・排他ロック・ステージング基盤
+    ├── analyze_impact.py      # 原典変更の影響分析・見直しキュー起票
+    ├── build_council_data.py  # 外部一括議会JSON→公開変換（互換・ラウンドトリップ用）
+    ├── build_ledger.py        # 収集台帳の生成・試行記録更新（排他ロック・冪等）
     ├── check_freshness.py     # レイヤー鮮度（巡回周期超過）チェック
+    ├── check_pwa_cache.py     # sw.js VERSIONとデータ世代の整合チェック
     ├── diff_report.py         # 更新前後の件数・状態遷移・新規/削除Markdownレポート
     ├── export_brief_md.py     # 社内Copilot掛け合わせ用ブリーフMD出力・検査（公開情報のみ）
+    ├── patch_council_session.py  # 議会公開正本の自治体×会期部分差分マージCLI
+    ├── sync_manifest.py       # data/manifest.json の決定論的統一同期
     └── validate_data.py       # manifest・新スキーマ・ベースライン減少検知の検証
 ```
 
@@ -52,7 +61,7 @@ python3 -m http.server 8000
 
 ## データ更新・検証手順
 
-1. 公開情報に基づき `data/` 配下のJSON（または議会生成スクリプト `scripts/build_council_data.py`）を更新し、`data/manifest.json` の件数・更新日を同期します。
+1. 公開情報に基づき `data/` 配下のJSON（議会は `scripts/patch_council_session.py` で自治体×会期単位に部分更新）を更新し、`python3 scripts/sync_manifest.py` で `data/manifest.json` の件数・更新日を統一同期します。
 2. 定期更新の考え方・取得漏れ防止の仕組みは `docs/update-pipeline.md` を参照してください。更新はPR経由で、検証を通らないデータは公開しません。
 3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式（計画の公式URL/PDF URL含む）・営業仮説 `evidenceRefs` および `planSources`（計画PDFページ参照）の整合性・仮説と参照入札の更新日ズレ警告をチェックします。
 
@@ -60,6 +69,8 @@ python3 -m http.server 8000
 node --check assets/app.js && node --check sw.js && node --check tests/test_ui_critical_fixes.mjs
 python3 scripts/validate_data.py
 python3 scripts/build_ledger.py
+python3 scripts/sync_manifest.py --check
+python3 scripts/check_pwa_cache.py --base HEAD --target WORKTREE
 python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
