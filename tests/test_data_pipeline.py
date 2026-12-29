@@ -789,7 +789,7 @@ class CopilotBriefMdExportTest(unittest.TestCase):
             self.assertIn(p["whyNow"]["planDx"], md)
             self.assertIn(p["whyNow"]["budgetBid"], md)
             for q in p.get("checkQuestions") or []:
-                self.assertIn(q, md)
+                self.assertIn(q["text"], md)
             for u in p.get("unknowns") or []:
                 self.assertIn(u, md)
             if p.get("isAlreadyOrdered") or p.get("aiState") == "ordered_follow":
@@ -849,6 +849,49 @@ class CopilotBriefMdExportTest(unittest.TestCase):
             self.assertNotEqual(r_bad.returncode, 0)
 
 
+    def test_committed_check_questions_have_stable_ids(self):
+        proposals = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))["items"]
+        self.assertEqual(len(proposals), 39)
+        seen_ids = set()
+        total_q = 0
+        for p in proposals:
+            pid = p["id"]
+            qs = p.get("checkQuestions")
+            self.assertIsInstance(qs, list, pid)
+            for idx, q in enumerate(qs, 1):
+                self.assertIsInstance(q, dict, f"{pid}[{idx}]")
+                expected_id = f"{pid}_q{idx:02d}"
+                self.assertEqual(q.get("id"), expected_id)
+                self.assertNotIn(q["id"], seen_ids)
+                seen_ids.add(q["id"])
+                self.assertIsInstance(q.get("text"), str)
+                self.assertTrue(q["text"].strip(), expected_id)
+                total_q += 1
+        self.assertEqual(total_q, 71)
+
+    def test_validate_rejects_invalid_check_questions(self):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="cq_test_"))
+        shutil.copytree(ROOT / "data", tmp / "data")
+        shutil.copytree(ROOT / "state", tmp / "state")
+        shutil.copytree(ROOT / "config", tmp / "config")
+        self.addCleanup(shutil.rmtree, tmp, True)
+
+        prop_path = tmp / "data/proposals.json"
+        data = json.loads(prop_path.read_text(encoding="utf-8"))
+        data["items"][0]["checkQuestions"][0] = "legacy string question"
+        data["items"][0]["checkQuestions"][1]["id"] = ""
+        data["items"][0]["checkQuestions"][2]["text"] = "   "
+        data["items"][1]["checkQuestions"][0]["id"] = data["items"][1]["checkQuestions"][1]["id"]
+        prop_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("must be an object with id and text", joined)
+        self.assertIn("invalid or missing id", joined)
+        self.assertIn("text must be a non-empty string", joined)
+        self.assertIn("duplicate id", joined)
+
+
 class ProductKeywordsLedgerTest(unittest.TestCase):
     def _copy_repo_tree(self):
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="pk_test_"))
@@ -863,10 +906,10 @@ class ProductKeywordsLedgerTest(unittest.TestCase):
         data = json.loads(pk_path.read_text(encoding="utf-8"))
         self.assertEqual(data["schemaVersion"], 1)
         items = data["items"]
-        self.assertEqual(data["count"], 214)
-        self.assertEqual(len(items), 214)
+        self.assertEqual(data["count"], 221)
+        self.assertEqual(len(items), 221)
         self.assertEqual(data["source"]["rawRows"], 246)
-        self.assertEqual(data["source"]["uniqueItems"], 214)
+        self.assertEqual(data["source"]["uniqueItems"], 221)
         self.assertNotIn("regularItems", data["source"])
         self.assertNotIn("referenceItems", data["source"])
 
@@ -878,16 +921,16 @@ class ProductKeywordsLedgerTest(unittest.TestCase):
         self.assertEqual(by_id["pk_214"]["name"], "文化財の実測・資料整理")
         self.assertEqual(by_id["pk_214"]["categories"], ["その他"])
         self.assertEqual(sum(1 for it in items if "その他" in it["categories"]), 55)
-        self.assertEqual(sum(len(it["categories"]) for it in items), 246)
+        self.assertEqual(sum(len(it["categories"]) for it in items), 259)
 
         self.assertEqual(sum(1 for it in items if it["officialListed"]), 75)
-        self.assertEqual(sum(1 for it in items if not it["officialListed"]), 139)
-        self.assertEqual(sum(1 for it in items if len(it["categories"]) > 1), 28)
+        self.assertEqual(sum(1 for it in items if not it["officialListed"]), 146)
+        self.assertEqual(sum(1 for it in items if len(it["categories"]) > 1), 34)
 
         ids = [it["id"] for it in items]
         names = [it["name"] for it in items]
-        self.assertEqual(len(set(ids)), 214)
-        self.assertEqual(len(set(names)), 214)
+        self.assertEqual(len(set(ids)), 221)
+        self.assertEqual(len(set(names)), 221)
 
         by_name = {it["name"]: it for it in items}
         self.assertEqual(
@@ -903,12 +946,26 @@ class ProductKeywordsLedgerTest(unittest.TestCase):
             ["道路・交通", "公共施設・資産", "その他"],
         )
 
+        prio_counts = {"重点": 0, "通常": 0, "対象外": 0}
         for it in items:
-            self.assertEqual(it["priority"], "通常")
+            self.assertIn(it["priority"], prio_counts, it["id"])
+            prio_counts[it["priority"]] += 1
             self.assertTrue(it["keywords"], it["id"])
             self.assertTrue(it["source"]["origin"].strip(), it["id"])
             self.assertTrue(it["source"]["permission"].strip(), it["id"])
             self.assertRegex(it["source"]["retrievedAt"], r"^\d{4}-\d{2}-\d{2}$", it["id"])
+        self.assertEqual(prio_counts, {"重点": 62, "通常": 130, "対象外": 29})
+
+        for new_id in ("pk_215", "pk_216", "pk_217", "pk_218", "pk_219", "pk_220", "pk_221"):
+            self.assertIn(new_id, by_id)
+            self.assertEqual(by_id[new_id]["priority"], "重点")
+            self.assertFalse(by_id[new_id]["officialListed"])
+            self.assertIn("自社入札実績由来", by_id[new_id]["source"]["origin"])
+
+        bids = json.loads((ROOT / "data/bids.json").read_text(encoding="utf-8"))["items"]
+        matched_bids = sum(1 for b in bids if match_product_keywords(b["title"], items))
+        self.assertEqual(matched_bids, 45)
+        self.assertEqual(len(bids), 70)
 
     def test_validate_rejects_product_keywords_schema_errors(self):
         tmp = self._copy_repo_tree()
@@ -928,7 +985,7 @@ class ProductKeywordsLedgerTest(unittest.TestCase):
 
         errors, _, _ = validate(tmp)
         joined = "\n".join(errors)
-        self.assertIn("product_keywords: count (999) != actual (214)", joined)
+        self.assertIn("product_keywords: count (999) != actual (221)", joined)
         self.assertIn("duplicate id", joined)
         self.assertIn("duplicate name", joined)
         self.assertIn("keywords must be a non-empty list", joined)

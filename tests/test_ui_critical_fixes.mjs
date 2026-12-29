@@ -687,7 +687,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-19", "sw.js VERSION must be bumped to v3-19");
+  assert.equal(versionMatch[1], "v3-20", "sw.js VERSION must be bumped to v3-20");
   assert.ok(swCode.includes('"./config/product-keywords.json"'), "sw.js DATA must cache ./config/product-keywords.json");
   assert.ok(swCode.includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
   for (const legacyPng of [
@@ -809,7 +809,7 @@ async function runServiceWorkerTests() {
   const pkMissBody = await pkMiss.json();
   assert.equal(pkMissBody.error, "offline_unavailable");
 
-  mockFetchImpl = async () => new Response(JSON.stringify({ count: 214, items: [] }), {
+  mockFetchImpl = async () => new Response(JSON.stringify({ count: 221, items: [] }), {
     status: 200,
     headers: { "Content-Type": "application/json; charset=utf-8" }
   });
@@ -824,7 +824,7 @@ async function runServiceWorkerTests() {
   const pkAfter502 = await dispatchSwFetch(pkUrl);
   assert.equal(pkAfter502.status, 200, "product-keywords.json 502 must fall back to cached JSON");
   const pkCachedJson = await pkAfter502.clone().json();
-  assert.equal(pkCachedJson.count, 214, "product-keywords.json cache must not be poisoned by 502");
+  assert.equal(pkCachedJson.count, 221, "product-keywords.json cache must not be poisoned by 502");
 
   // 5. Lie-Fi hang (>2.5s) must timeout around 2.5s and return cached good JSON
   mockFetchImpl = (_req, init) => new Promise((_resolve, reject) => {
@@ -990,12 +990,14 @@ async function runUiTests() {
       assert.equal(d.open, false, "Evidence category disclosures must be initially closed");
     }
 
-    // C-3: Immediate auto-save on checkbox, decision chip, nextDate
+    // C-3: Immediate auto-save on checkbox (stable ID), decision chip, nextDate
     const firstCheckbox = doc.querySelector('#modal-check-questions input[type="checkbox"]');
     assert.ok(firstCheckbox, "Should find check question checkbox");
+    const firstQId = firstCheckbox.getAttribute("data-q-id");
+    assert.ok(firstQId && firstQId.startsWith(propId + "_q"), `Expected stable q-id for ${propId}, got ${firstQId}`);
     firstCheckbox.click();
     let savedNotes = JSON.parse(sharedStorage.get("msl_v254_user_notes") || "{}");
-    assert.ok(savedNotes[propId] && savedNotes[propId].checked.includes(0), "Checkbox change must immediately save to msl_v254_user_notes");
+    assert.ok(savedNotes[propId] && savedNotes[propId].checked.includes(firstQId), "Checkbox change must immediately save stable ID to msl_v254_user_notes");
 
     const statusText1 = doc.getElementById("modal-autosave-status").textContent;
     assert.match(statusText1, /^保存済み \d{2}:\d{2}$/, "Autosave status should display '保存済み HH:MM'");
@@ -1585,7 +1587,7 @@ async function runUiTests() {
     const pkJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "config/product-keywords.json"), "utf8"));
     const pkSection = doc.getElementById("maint-product-keywords");
     assert.ok(pkSection, "Maintenance tab must render #maint-product-keywords");
-    assert.equal(doc.getElementById("maint-pk-count").textContent.trim(), "214件", "#maint-pk-count must show 214件");
+    assert.equal(doc.getElementById("maint-pk-count").textContent.trim(), "221件", "#maint-pk-count must show 221件");
 
     const pkDisclosures = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
     assert.equal(pkDisclosures.length, pkJson.categories.length, "All 10 categories must render as disclosures");
@@ -1596,16 +1598,21 @@ async function runUiTests() {
       "Reference category disclosure must be removed"
     );
     assert.ok(
-      doc.getElementById("maint-pk-meta").textContent.includes("全214件（10分類"),
-      "#maint-pk-meta must show 全214件（10分類"
+      doc.getElementById("maint-pk-meta").textContent.includes("全221件（10分類"),
+      "#maint-pk-meta must show 全221件（10分類"
     );
     assert.ok(
-      doc.getElementById("maint-pk-result-meta").textContent.includes("全214件（10分類"),
-      "#maint-pk-result-meta must show 全214件（10分類"
+      doc.getElementById("maint-pk-meta").textContent.includes("重点 62件 / 通常 130件 / 対象外 29件"),
+      "#maint-pk-meta must show priority breakdown"
+    );
+    assert.ok(
+      doc.getElementById("maint-pk-result-meta").textContent.includes("全221件（10分類"),
+      "#maint-pk-result-meta must show 全221件（10分類"
     );
     let pkEntrySum = 0;
     for (const cat of pkJson.categories) {
       const expectedItems = pkJson.items.filter((it) => it.categories.includes(cat));
+      const expectedFocusCount = expectedItems.filter((it) => it.priority === "重点").length;
       const disc = pkDisclosures.find((d) => d.getAttribute("data-pk-category") === cat);
       assert.ok(disc, `Missing category disclosure for ${cat}`);
       assert.equal(disc.open, false, `Category disclosure ${cat} must be initially closed`);
@@ -1615,9 +1622,18 @@ async function runUiTests() {
         disc.querySelector(".pk-category-count").textContent.trim() === `${expectedItems.length}件`,
         `Category ${cat} count pill mismatch`
       );
+      const focusCatBadge = disc.querySelector("[data-pk-cat-focus-count]");
+      if (expectedFocusCount > 0) {
+        assert.ok(focusCatBadge, `Category ${cat} should show focus count badge`);
+        assert.equal(focusCatBadge.getAttribute("data-pk-cat-focus-count"), String(expectedFocusCount));
+        assert.equal(focusCatBadge.textContent.trim(), `重点 ${expectedFocusCount}件`);
+        assert.ok(renderedItems[0].classList.contains("pk-item-focus"), `Category ${cat} must sort focus items first`);
+      } else {
+        assert.equal(focusCatBadge, null, `Category ${cat} should not show focus badge when 0`);
+      }
       pkEntrySum += renderedItems.length;
     }
-    assert.equal(pkEntrySum, 246, "Total category entries across 10 categories must equal 246");
+    assert.equal(pkEntrySum, 259, "Total category entries across 10 categories must equal 259");
 
     // Verify pk_214 merged into その他 with no 参考 label
     const otherDisc = pkDisclosures.find((d) => d.getAttribute("data-pk-category") === "その他");
@@ -1642,8 +1658,51 @@ async function runUiTests() {
     assert.ok(pk002.textContent.includes("3D都市モデル作成・活用"));
     assert.equal(pk002.querySelector("[data-pk-official]").textContent.trim(), "公式未掲載");
     assert.equal(pk002.querySelector("[data-pk-official]").getAttribute("data-pk-official"), "false");
-    assert.equal(pk002.querySelector("[data-pk-priority]").textContent.trim(), "通常");
+    assert.equal(pk002.querySelector("[data-pk-priority]").textContent.trim(), "重点");
+    assert.ok(pk002.classList.contains("pk-item-focus"), "pk_002 must have .pk-item-focus class");
     assert.ok(pk002.textContent.includes("都市デジタルツイン"));
+
+    for (const newId of ["pk_215", "pk_216", "pk_217", "pk_218", "pk_219", "pk_220", "pk_221"]) {
+      const el = doc.querySelector(`#maint-pk-body li.pk-item[data-pk-id="${newId}"]`);
+      assert.ok(el, `Should render new item ${newId}`);
+      assert.equal(el.querySelector("[data-pk-priority]").textContent.trim(), "重点");
+      assert.ok(el.classList.contains("pk-item-focus"));
+    }
+
+    // Priority filter chips
+    const prioFocusBtn = doc.querySelector('#maint-pk-priority-filters [data-pk-priority-filter="重点"]');
+    const prioExcludedBtn = doc.querySelector('#maint-pk-priority-filters [data-pk-priority-filter="対象外"]');
+    const prioAllBtn = doc.querySelector('#maint-pk-priority-filters [data-pk-priority-filter="all"]');
+    assert.ok(prioFocusBtn && prioExcludedBtn && prioAllBtn, "Priority filter chips must exist");
+
+    prioFocusBtn.click();
+    assert.equal(prioFocusBtn.getAttribute("aria-pressed"), "true");
+    assert.ok(doc.getElementById("maint-pk-result-meta").textContent.includes("絞り込み結果: 62件 / 全221件"));
+    const focusDiscs = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
+    for (const d of focusDiscs) {
+      assert.equal(d.open, true, "Focus-filtered category disclosure must open");
+      for (const li of d.querySelectorAll("li.pk-item")) {
+        assert.equal(li.getAttribute("data-pk-item-priority"), "重点");
+      }
+    }
+
+    prioExcludedBtn.click();
+    assert.equal(prioExcludedBtn.getAttribute("aria-pressed"), "true");
+    assert.ok(doc.getElementById("maint-pk-result-meta").textContent.includes("絞り込み結果: 29件 / 全221件"));
+    const exclItems = doc.querySelectorAll("#maint-pk-body li.pk-item");
+    assert.ok(exclItems.length >= 29);
+    for (const li of exclItems) {
+      assert.equal(li.getAttribute("data-pk-item-priority"), "対象外");
+      assert.ok(li.classList.contains("pk-item-excluded"));
+    }
+
+    prioAllBtn.click();
+    assert.equal(prioAllBtn.getAttribute("aria-pressed"), "true");
+    const resetAllDiscs = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
+    assert.equal(resetAllDiscs.length, 10);
+    for (const d of resetAllDiscs) {
+      assert.equal(d.open, false, "All category disclosures must close after returning to all priority");
+    }
 
     // Verify CSS requirements: 16px+ input, 44px+ tap targets
     const pkCssSlice = appCssText.slice(appCssText.indexOf(".pk-search-wrap"));
@@ -1733,7 +1792,7 @@ async function runUiTests() {
       retryBtn.click();
       await pkRetryHarness.flushMicrotasks(12);
       assert.equal(pkRetryHarness.doc.getElementById("maint-pk-error"), null, "Retry success must clear error box");
-      assert.equal(pkRetryHarness.doc.getElementById("maint-pk-count").textContent.trim(), "214件");
+      assert.equal(pkRetryHarness.doc.getElementById("maint-pk-count").textContent.trim(), "221件");
       const retriedDiscs = pkRetryHarness.doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
       assert.equal(retriedDiscs.length, 10);
       for (const d of retriedDiscs) {
@@ -1743,12 +1802,142 @@ async function runUiTests() {
       pkRetryHarness.cleanup();
     }
 
+    // -----------------------------------------------------------------------
+    // checkQuestions Stable ID migration tests (legacy index -> stable ID, idempotency, reorder, import)
+    // -----------------------------------------------------------------------
+    const legacyStorage = new Map([
+      ["msl_v254_user_notes", JSON.stringify({
+        kasukabe_2027_infra: {
+          decision: "attack",
+          memo: "移行前メモ保持確認",
+          nextDate: "2027-03-01",
+          checked: [0, 1],
+          updatedAt: "2026-12-20T10:00:00.000Z"
+        },
+        ageo_gis_ordered: {
+          decision: "watch",
+          memo: "混在・範囲外インデックス確認",
+          nextDate: "",
+          checked: [0, "ageo_gis_ordered_q02", 99, 0],
+          updatedAt: "2026-12-21T10:00:00.000Z"
+        }
+      })]
+    ]);
+    const migHarness = createAppHarness({ storageMap: legacyStorage });
+    try {
+      await migHarness.flushMicrotasks();
+      const migratedNotes = JSON.parse(legacyStorage.get("msl_v254_user_notes"));
+      assert.deepEqual(
+        migratedNotes.kasukabe_2027_infra.checked,
+        ["kasukabe_2027_infra_q01", "kasukabe_2027_infra_q02"],
+        "Legacy index array [0, 1] must migrate to stable IDs"
+      );
+      assert.equal(migratedNotes.kasukabe_2027_infra.memo, "移行前メモ保持確認");
+      assert.equal(migratedNotes.kasukabe_2027_infra.decision, "attack");
+      assert.equal(migratedNotes.kasukabe_2027_infra.nextDate, "2027-03-01");
+      assert.equal(migratedNotes.kasukabe_2027_infra.updatedAt, "2026-12-20T10:00:00.000Z");
+
+      assert.deepEqual(
+        migratedNotes.ageo_gis_ordered.checked,
+        ["ageo_gis_ordered_q01", "ageo_gis_ordered_q02"],
+        "Mixed/out-of-range/duplicate indices must safely migrate and dedupe"
+      );
+
+      // UI shows migrated checkboxes as checked
+      migHarness.doc.querySelector('[data-open-city="kasukabe"]').click();
+      await migHarness.flushMicrotasks();
+      migHarness.doc.querySelector('[data-open-proposal="kasukabe_2027_infra"]').click();
+      await migHarness.flushMicrotasks();
+      const cbs = migHarness.doc.querySelectorAll('#modal-check-questions input[type="checkbox"]');
+      assert.equal(cbs.length, 4);
+      assert.equal(cbs[0].checked, true);
+      assert.equal(cbs[1].checked, true);
+      assert.equal(cbs[2].checked, false);
+      assert.equal(cbs[3].checked, false);
+    } finally {
+      migHarness.cleanup();
+    }
+
+    // Idempotency + Reorder & wording change invariance test
+    const reorderedStorage = new Map(legacyStorage);
+    const reorderHarness = createAppHarness({
+      storageMap: reorderedStorage,
+      overrideJson: {
+        "data/proposals.json": (d) => {
+          const target = d.items.find((x) => x.id === "kasukabe_2027_infra");
+          target.checkQuestions = target.checkQuestions.slice().reverse().map((q) => ({
+            id: q.id,
+            text: "改訂:" + q.text
+          }));
+        }
+      }
+    });
+    try {
+      await reorderHarness.flushMicrotasks();
+      const afterIdemp = JSON.parse(reorderedStorage.get("msl_v254_user_notes"));
+      assert.deepEqual(
+        afterIdemp.kasukabe_2027_infra.checked,
+        ["kasukabe_2027_infra_q01", "kasukabe_2027_infra_q02"],
+        "Migration must be idempotent on reload"
+      );
+      reorderHarness.doc.querySelector('[data-open-city="kasukabe"]').click();
+      await reorderHarness.flushMicrotasks();
+      reorderHarness.doc.querySelector('[data-open-proposal="kasukabe_2027_infra"]').click();
+      await reorderHarness.flushMicrotasks();
+      const rcbs = reorderHarness.doc.querySelectorAll('#modal-check-questions input[type="checkbox"]');
+      assert.equal(rcbs.length, 4);
+      // After reverse, q04, q03, q02, q01
+      assert.equal(rcbs[0].getAttribute("data-q-id"), "kasukabe_2027_infra_q04");
+      assert.equal(rcbs[0].checked, false);
+      assert.equal(rcbs[1].getAttribute("data-q-id"), "kasukabe_2027_infra_q03");
+      assert.equal(rcbs[1].checked, false);
+      assert.equal(rcbs[2].getAttribute("data-q-id"), "kasukabe_2027_infra_q02");
+      assert.equal(rcbs[2].checked, true);
+      assert.equal(rcbs[3].getAttribute("data-q-id"), "kasukabe_2027_infra_q01");
+      assert.equal(rcbs[3].checked, true);
+
+      // JSON import converts legacy index checked: [0] and keeps stable ID checked: ["..._q01"]
+      reorderHarness.win.history.back();
+      await reorderHarness.flushMicrotasks();
+      reorderHarness.doc.querySelector('[data-tab="maintenance"]').click();
+      await reorderHarness.flushMicrotasks();
+      const impInput = reorderHarness.doc.getElementById("input-notes-import");
+      const importPayload = {
+        iruma_road_ordered: {
+          decision: "watch",
+          memo: "旧形式バックアップ",
+          nextDate: "",
+          checked: [0],
+          updatedAt: "2026-12-29T00:00:00.000Z"
+        },
+        sayama_road_ordered: {
+          decision: "nurture",
+          memo: "新形式バックアップ",
+          nextDate: "",
+          checked: ["sayama_road_ordered_q01"],
+          updatedAt: "2026-12-29T00:00:00.000Z"
+        }
+      };
+      impInput.dispatchEvent({
+        type: "change",
+        bubbles: true,
+        target: { files: [{ name: "mig.json", _content: JSON.stringify(importPayload) }], value: "mig.json" }
+      });
+      reorderHarness.doc.getElementById("btn-notes-import-exec").click();
+      const afterImp = JSON.parse(reorderedStorage.get("msl_v254_user_notes"));
+      assert.deepEqual(afterImp.iruma_road_ordered.checked, ["iruma_road_ordered_q01"]);
+      assert.deepEqual(afterImp.sayama_road_ordered.checked, ["sayama_road_ordered_q01"]);
+    } finally {
+      reorderHarness.cleanup();
+    }
+    console.log("PASS [checkQuestions Stable ID]: legacy index->ID migration, dedupe/OOB, idempotency, reorder+text-change invariance, JSON import conversion");
+
     // Invariant: no new localStorage keys added
     const allowedKeys = new Set(["msl_v254_user_notes", "msl_v254_reports", "msl_v254_settings"]);
     for (const k of sharedStorage.keys()) {
       assert.ok(allowedKeys.has(k), `Unexpected localStorage key: ${k}`);
     }
-    console.log("PASS [Product Keywords Ledger]: 214 items / 10 categories (246 entries, initially closed), search/AND/FW/clear, error->retry, SW & offline save");
+    console.log("PASS [Product Keywords Ledger]: 221 items / 10 categories (259 entries, initially closed), priority focus/filter/sort, search/AND/FW/clear, error->retry, SW & offline save");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved

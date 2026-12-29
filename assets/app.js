@@ -97,6 +97,7 @@
     "通常": { label: "通常", cls: "badge-info" },
     "対象外": { label: "対象外", cls: "badge-unknown" }
   };
+  const PRODUCT_PRIORITY_RANK = { "重点": 0, "通常": 1, "対象外": 2 };
 
   /* ==========================================================================
      2. Safe Storage Wrapper (msl_v254_* compatible)
@@ -186,6 +187,7 @@
     councilDetails: {}, // cityId -> { status, data, map, error }
     productKeywords: { status: "idle", data: null, error: "", promise: null },
     productKeywordsQuery: "",
+    productKeywordsPriority: "all",
     route: { view: "home", cityId: "", params: {} },
     councilFilter: { city: "", session: "", status: "", field: "", progress: "", q: "", sort: COUNCIL_SORT_DEFAULT },
     councilLimit: COUNCIL_PAGE_SIZE,
@@ -964,6 +966,102 @@
     return await res.json();
   }
 
+  function normalizeCheckQuestions(prop) {
+    const raw = prop && Array.isArray(prop.checkQuestions) ? prop.checkQuestions : [];
+    const pid = prop && typeof prop.id === "string" && prop.id ? prop.id : "proposal";
+    const out = [];
+    raw.forEach(function (q, idx) {
+      if (q && typeof q === "object") {
+        const text = typeof q.text === "string" ? q.text : "";
+        if (!text.trim()) return;
+        const id = typeof q.id === "string" && q.id.trim()
+          ? q.id.trim()
+          : pid + "_q" + String(idx + 1).padStart(2, "0");
+        out.push({ id: id, text: text });
+      } else if (typeof q === "string" && q.trim()) {
+        out.push({ id: pid + "_q" + String(idx + 1).padStart(2, "0"), text: q });
+      }
+    });
+    return out;
+  }
+
+  function migrateCheckedArrayForProposal(prop, checkedArr) {
+    if (!Array.isArray(checkedArr)) {
+      return { checked: [], changed: false };
+    }
+    const questions = prop ? normalizeCheckQuestions(prop) : null;
+    const seen = new Set();
+    const out = [];
+    let changed = false;
+
+    checkedArr.forEach(function (entry) {
+      let resolved = null;
+      const isLegacyNumeric =
+        (typeof entry === "number" && Number.isInteger(entry) && entry >= 0) ||
+        (typeof entry === "string" && /^\d+$/.test(entry.trim()));
+
+      if (isLegacyNumeric) {
+        const idx = typeof entry === "number" ? entry : Number(entry.trim());
+        if (questions) {
+          changed = true;
+          if (idx >= 0 && idx < questions.length) {
+            resolved = questions[idx].id;
+          } else {
+            return;
+          }
+        } else {
+          // Unknown proposal: keep entry intact without destroying data
+          resolved = entry;
+        }
+      } else if (typeof entry === "string" && entry.trim()) {
+        resolved = entry.trim();
+        if (resolved !== entry) changed = true;
+      } else {
+        changed = true;
+        return;
+      }
+
+      const dedupeKey = typeof resolved === "string" ? "s:" + resolved : "n:" + String(resolved);
+      if (seen.has(dedupeKey)) {
+        changed = true;
+        return;
+      }
+      seen.add(dedupeKey);
+      out.push(resolved);
+    });
+
+    if (out.length !== checkedArr.length) changed = true;
+    return { checked: out, changed: changed };
+  }
+
+  function migrateAllNotesCheckedToStableIds() {
+    const items = (state.data.proposals && Array.isArray(state.data.proposals.items))
+      ? state.data.proposals.items
+      : [];
+    if (items.length === 0) return false;
+    const propMap = new Map();
+    items.forEach(function (p) {
+      if (p && p.id) propMap.set(p.id, p);
+    });
+
+    let anyChanged = false;
+    Object.keys(state.notes || {}).forEach(function (pid) {
+      const note = state.notes[pid];
+      if (!note || typeof note !== "object" || !Array.isArray(note.checked)) return;
+      const prop = propMap.get(pid) || null;
+      const res = migrateCheckedArrayForProposal(prop, note.checked);
+      if (res.changed) {
+        note.checked = res.checked;
+        anyChanged = true;
+      }
+    });
+
+    if (anyChanged) {
+      saveJsonStorage(STORAGE_KEYS.notes, state.notes);
+    }
+    return anyChanged;
+  }
+
   async function loadInitialLayers(onlyFailed) {
     const loadingEl = document.getElementById("loading-indicator");
     if (!state.initialLoaded && loadingEl) {
@@ -1007,6 +1105,7 @@
     state.initialLoaded = true;
     if (loadingEl) loadingEl.classList.add("hidden");
 
+    migrateAllNotesCheckedToStableIds();
     buildEvidenceBacklinks();
     populateStaticFilterOptions();
     renderHeaderMeta();
@@ -2271,12 +2370,16 @@
     if (note && note.nextDate) noteBadges.push('<span class="tag">次回確認: ' + escapeHtml(note.nextDate) + '</span>');
     if (note && note.memo) noteBadges.push('<span class="tag">メモ記載あり</span>');
 
-    const checkQuestions = Array.isArray(p.checkQuestions) ? p.checkQuestions : [];
-    const checkedCount = note && Array.isArray(note.checked) ? note.checked.length : 0;
+    const checkQuestions = normalizeCheckQuestions(p);
+    const validQIds = new Set(checkQuestions.map(function (q) { return q.id; }));
+    const noteChecked = note && Array.isArray(note.checked)
+      ? migrateCheckedArrayForProposal(p, note.checked).checked
+      : [];
+    const checkedCount = noteChecked.filter(function (id) { return validQIds.has(id); }).length;
     const questionPreviewHtml = checkQuestions.length > 0
       ? '<div class="proposal-question-preview" data-question-count="' + escapeHtml(String(checkQuestions.length)) + '">' +
           '<p class="proposal-question-label">確認質問（全' + escapeHtml(String(checkQuestions.length)) + '問' + (checkedCount > 0 ? '・確認済' + escapeHtml(String(checkedCount)) : '') + '）</p>' +
-          '<p class="proposal-question-first">' + escapeHtml(checkQuestions[0]) + '</p>' +
+          '<p class="proposal-question-first">' + escapeHtml(checkQuestions[0].text) + '</p>' +
         '</div>'
       : "";
 
@@ -2605,15 +2708,41 @@
 
     const tokens = splitQueryTokens(query);
     const isSearching = tokens.length > 0;
-    const filteredItems = isSearching
-      ? allItems.filter(function (item) {
-          const kwText = Array.isArray(item && item.keywords)
-            ? item.keywords.map(normalizeText).join(" ")
-            : "";
-          const haystack = normalizeText(item && item.name) + " " + kwText;
-          return tokens.every(function (t) { return haystack.indexOf(t) !== -1; });
-        })
-      : allItems;
+    const activePriority = state.productKeywordsPriority || "all";
+    const isPriorityFiltering = activePriority !== "all";
+    const shouldOpen = isSearching || isPriorityFiltering;
+
+    const prioCounts = { "重点": 0, "通常": 0, "対象外": 0 };
+    allItems.forEach(function (item) {
+      const pkVal = item && typeof item.priority === "string" ? item.priority : "";
+      if (Object.prototype.hasOwnProperty.call(prioCounts, pkVal)) {
+        prioCounts[pkVal] += 1;
+      }
+    });
+
+    const prioFilterGroup = document.getElementById("maint-pk-priority-filters");
+    if (prioFilterGroup) {
+      prioFilterGroup.querySelectorAll("[data-pk-priority-filter]").forEach(function (btn) {
+        const val = btn.getAttribute("data-pk-priority-filter") || "all";
+        btn.setAttribute("aria-pressed", val === activePriority ? "true" : "false");
+        if (val === "all") btn.textContent = "すべて (" + allItems.length + ")";
+        else if (val === "重点") btn.textContent = "重点のみ (" + prioCounts["重点"] + ")";
+        else if (val === "通常") btn.textContent = "通常 (" + prioCounts["通常"] + ")";
+        else if (val === "対象外") btn.textContent = "対象外 (" + prioCounts["対象外"] + ")";
+      });
+    }
+
+    const filteredItems = allItems.filter(function (item) {
+      if (isPriorityFiltering && (!item || item.priority !== activePriority)) {
+        return false;
+      }
+      if (!isSearching) return true;
+      const kwText = Array.isArray(item && item.keywords)
+        ? item.keywords.map(normalizeText).join(" ")
+        : "";
+      const haystack = normalizeText(item && item.name) + " " + kwText;
+      return tokens.every(function (t) { return haystack.indexOf(t) !== -1; });
+    });
 
     const grouped = {};
     categoryOrder.forEach(function (cat) {
@@ -2628,6 +2757,23 @@
       });
     });
 
+    // Stable sort within each category: 重点 -> 通常 -> 対象外
+    categoryOrder.forEach(function (cat) {
+      grouped[cat] = grouped[cat]
+        .map(function (it, idx) { return { it: it, idx: idx }; })
+        .sort(function (a, b) {
+          const ra = Object.prototype.hasOwnProperty.call(PRODUCT_PRIORITY_RANK, a.it && a.it.priority)
+            ? PRODUCT_PRIORITY_RANK[a.it.priority]
+            : 9;
+          const rb = Object.prototype.hasOwnProperty.call(PRODUCT_PRIORITY_RANK, b.it && b.it.priority)
+            ? PRODUCT_PRIORITY_RANK[b.it.priority]
+            : 9;
+          if (ra !== rb) return ra - rb;
+          return a.idx - b.idx;
+        })
+        .map(function (pair) { return pair.it; });
+    });
+
     const visibleCategories = categoryOrder.filter(function (cat) {
       return grouped[cat].length > 0;
     });
@@ -2639,11 +2785,11 @@
       metaEl.textContent =
         "更新日: " + (data.updatedAt || "未確認") +
         " ／ 全" + allItems.length + "件（" + categoryOrder.length +
-        "分類・複数分類に該当する業務は各分類に表示）";
+        "分類・重点 " + prioCounts["重点"] + "件 / 通常 " + prioCounts["通常"] + "件 / 対象外 " + prioCounts["対象外"] + "件）";
     }
     if (resultMetaEl) {
-      resultMetaEl.textContent = isSearching
-        ? "検索結果: " + filteredItems.length + "件 / 全" + allItems.length + "件（該当 " + visibleCategories.length + "分類）"
+      resultMetaEl.textContent = shouldOpen
+        ? "絞り込み結果: " + filteredItems.length + "件 / 全" + allItems.length + "件（該当 " + visibleCategories.length + "分類" + (isPriorityFiltering ? "・優先度: " + activePriority : "") + "）"
         : "全" + allItems.length + "件（" + visibleCategories.length + "分類・分類をタップして展開）";
     }
 
@@ -2659,7 +2805,11 @@
       '<div class="pk-category-stack">' +
       visibleCategories.map(function (cat) {
         const catItems = grouped[cat];
-        const countLabel = isSearching
+        const catFocusCount = catItems.filter(function (it) { return it && it.priority === "重点"; }).length;
+        const focusCatBadgeHtml = catFocusCount > 0
+          ? '<span class="badge badge-urgent pk-category-focus-badge" data-pk-cat-focus-count="' + escapeHtml(String(catFocusCount)) + '">重点 ' + escapeHtml(String(catFocusCount)) + '件</span>'
+          : "";
+        const countLabel = shouldOpen
           ? catItems.length + "件 / 全" + totalByCategory[cat] + "件"
           : catItems.length + "件";
         const itemsHtml = catItems.map(function (item) {
@@ -2670,13 +2820,16 @@
           const prioKey = item && typeof item.priority === "string" ? item.priority : "";
           const prioMeta = PRODUCT_PRIORITY_META[prioKey] || { label: prioKey || "未設定", cls: "badge-neutral" };
           const prioBadge = '<span class="badge ' + escapeHtml(prioMeta.cls) + '" data-pk-priority="' + escapeHtml(prioKey) + '">' + escapeHtml(prioMeta.label) + '</span>';
+          const itemCls = prioKey === "重点"
+            ? "pk-item pk-item-focus"
+            : (prioKey === "対象外" ? "pk-item pk-item-excluded" : "pk-item");
           const kws = Array.isArray(item && item.keywords) ? item.keywords : [];
           const kwHtml = kws.length > 0
             ? kws.map(function (kw) {
                 return '<span class="tag pk-keyword-tag">' + escapeHtml(kw) + '</span>';
               }).join("")
             : '<span class="muted-text">キーワード未登録</span>';
-          return '<li class="pk-item" data-pk-id="' + escapeHtml((item && item.id) || "") + '">' +
+          return '<li class="' + itemCls + '" data-pk-id="' + escapeHtml((item && item.id) || "") + '" data-pk-item-priority="' + escapeHtml(prioKey) + '">' +
             '<div class="pk-item-head">' +
               '<span class="pk-item-name">' + escapeHtml((item && item.name) || "業務名未記載") + '</span>' +
               '<div class="badge-row pk-item-badges">' + officialBadge + prioBadge + '</div>' +
@@ -2685,10 +2838,10 @@
           '</li>';
         }).join("");
 
-        return '<details class="disclosure pk-category-disclosure" data-pk-category="' + escapeHtml(cat) + '"' + (isSearching ? " open" : "") + '>' +
+        return '<details class="disclosure pk-category-disclosure" data-pk-category="' + escapeHtml(cat) + '"' + (shouldOpen ? " open" : "") + '>' +
           '<summary class="pk-category-summary">' +
             '<span class="pk-category-title">' + escapeHtml(cat) + '</span>' +
-            '<span class="meta-pill pk-category-count">' + escapeHtml(countLabel) + '</span>' +
+            '<span class="pk-category-badges">' + focusCatBadgeHtml + '<span class="meta-pill pk-category-count">' + escapeHtml(countLabel) + '</span></span>' +
           '</summary>' +
           '<div class="disclosure-body">' +
             '<ul class="pk-item-list">' + itemsHtml + '</ul>' +
@@ -3215,7 +3368,7 @@
       const prevSettingsRaw = SafeStorage.getItem(STORAGE_KEYS.settings);
 
       const tempNotes = loadJsonStorage(STORAGE_KEYS.notes, {});
-      tempNotes[testPropId] = { decision: "watch", memo: "diag-ok", nextDate: "2026-12-31", checked: [0] };
+      tempNotes[testPropId] = { decision: "watch", memo: "diag-ok", nextDate: "2026-12-31", checked: ["__diag_q01"] };
       saveJsonStorage(STORAGE_KEYS.notes, tempNotes);
       const readBackNotes = loadJsonStorage(STORAGE_KEYS.notes, {});
       const notesOk = Boolean(readBackNotes[testPropId] && readBackNotes[testPropId].memo === "diag-ok");
@@ -3641,9 +3794,7 @@
     lines.push("- **なぜ今か（予算・入札）**: " + mdSingleLine(wn.budgetBid));
     lines.push("- **政策方針との接続**: " + mdSingleLine(pb.connectionNote));
 
-    const questions = (Array.isArray(prop.checkQuestions) ? prop.checkQuestions : []).filter(function (q) {
-      return typeof q === "string" && q.trim();
-    });
+    const questions = normalizeCheckQuestions(prop).map(function (q) { return q.text; });
     lines.push("- **確認質問（ヒアリング項目）**:");
     if (questions.length) {
       questions.forEach(function (q, idx) {
@@ -4174,6 +4325,14 @@
       return { ok: false, error: "インポート対象の訪問メモが空（0件）です。" };
     }
 
+    const propListForMigration = (state.data.proposals && Array.isArray(state.data.proposals.items))
+      ? state.data.proposals.items
+      : [];
+    const propMapForMigration = new Map();
+    propListForMigration.forEach(function (p) {
+      if (p && p.id) propMapForMigration.set(p.id, p);
+    });
+
     const cleaned = {};
     keys.forEach(function (k) {
       const item = parsed[k];
@@ -4185,13 +4344,14 @@
         Object.prototype.hasOwnProperty.call(item, "checked");
       if (!hasKnownField) return;
 
+      const migratedChecked = Array.isArray(item.checked)
+        ? migrateCheckedArrayForProposal(propMapForMigration.get(k) || null, item.checked).checked
+        : [];
       const entry = {
         decision: normalizeDecisionId(item.decision),
         memo: typeof item.memo === "string" ? item.memo : "",
         nextDate: typeof item.nextDate === "string" ? item.nextDate : "",
-        checked: Array.isArray(item.checked)
-          ? item.checked.map(Number).filter(function (x) { return !Number.isNaN(x); })
-          : [],
+        checked: migratedChecked,
         updatedAt: typeof item.updatedAt === "string" && item.updatedAt ? item.updatedAt : new Date().toISOString()
       };
       const isNonEmpty = Boolean(entry.decision || entry.memo.trim() || entry.nextDate || entry.checked.length > 0);
@@ -4490,7 +4650,10 @@
     const selectedChip = document.querySelector('#modal-decision-chips [aria-pressed="true"]');
     const checked = [];
     document.querySelectorAll('#modal-check-questions input[type="checkbox"]').forEach(function (cb) {
-      if (cb.checked) checked.push(Number(cb.getAttribute("data-q-idx")));
+      if (cb.checked) {
+        const qId = cb.getAttribute("data-q-id");
+        if (qId) checked.push(qId);
+      }
     });
     const memoEl = document.getElementById("modal-memo-text");
     const dateEl = document.getElementById("modal-next-date");
@@ -5109,7 +5272,9 @@
     const savedNote = state.notes[p.id] || { decision: "", memo: "", nextDate: "", checked: [] };
     const note = options.draftNote ? options.draftNote : savedNote;
     const currentDecision = normalizeDecisionId(note.decision);
-    const checkedSet = new Set(Array.isArray(note.checked) ? note.checked.map(Number) : []);
+    const checkQuestions = normalizeCheckQuestions(p);
+    const migratedChecked = migrateCheckedArrayForProposal(p, note.checked);
+    const checkedSet = new Set(migratedChecked.checked);
 
     let bodyHtml = "";
 
@@ -5145,17 +5310,16 @@
     bodyHtml += '</div>';
 
     // ② ヒアリング確認事項
-    const checkQuestions = Array.isArray(p.checkQuestions) ? p.checkQuestions : [];
     bodyHtml +=
       '<div class="modal-section" id="modal-questions-section" data-proposal-section="questions">' +
         '<h3 class="modal-section-title">ヒアリング確認事項（全' + escapeHtml(String(checkQuestions.length)) + '問・チェック自動保存）</h3>' +
         (checkQuestions.length
           ? '<div id="modal-check-questions">' +
             checkQuestions.map(function (q, idx) {
-              const checkedAttr = checkedSet.has(idx) ? " checked" : "";
+              const checkedAttr = checkedSet.has(q.id) ? " checked" : "";
               return '<label class="check-question-item">' +
-                '<input type="checkbox" data-q-idx="' + idx + '"' + checkedAttr + '>' +
-                '<span>' + escapeHtml(q) + '</span>' +
+                '<input type="checkbox" data-q-id="' + escapeHtml(q.id) + '" data-q-idx="' + idx + '"' + checkedAttr + '>' +
+                '<span>' + escapeHtml(q.text) + '</span>' +
               '</label>';
             }).join("") +
             '</div>'
@@ -5738,6 +5902,15 @@
           state.debounceTimers.productKeywords = null;
         }
         state.productKeywordsQuery = "";
+        renderProductKeywordsSection();
+      });
+    }
+    const pkPriorityFilters = document.getElementById("maint-pk-priority-filters");
+    if (pkPriorityFilters) {
+      pkPriorityFilters.addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-pk-priority-filter]");
+        if (!btn) return;
+        state.productKeywordsPriority = btn.getAttribute("data-pk-priority-filter") || "all";
         renderProductKeywordsSection();
       });
     }

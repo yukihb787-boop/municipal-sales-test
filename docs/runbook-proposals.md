@@ -34,7 +34,7 @@
 3. **根拠リンク更新**: 新規の `confirmed` 議会・入札・予算・計画を `evidenceRefs` と `planSources` に反映する（`mayorPolicy` は頁指定禁止、`quote` は40文字以内）。予算は `budgets.items[].proposalIds` と `evidenceRefs.budgets` の双方向一致を守る。
 4. **関連14フィールドの連動確認・30秒サマリ・確度・最終確認日の更新**:
    - 見直し対象: `aiState` / `isAlreadyOrdered`, `title`, `policyBasis.{status,policySummary,connectionNote}`, `whyNow.{planDx,budgetBid}`, `summary30`, `confidence.{level,reason}`, `checkQuestions[]`, `unknowns[]`, `officialUrl`, `evidenceRefs`, `planSources[]`, `internalNote`, `lastVerifiedAt`。
-   - `checkQuestions[]` は端末 `localStorage` のチェック状態が配列インデックスで保存されるため、既存質問の削除・並替を避け、原則として末尾追記または同位置更新とする。
+   - `checkQuestions[]` は `{ id, text }` の安定ID形式（例: `<proposalId>_q01`）とし、端末 `localStorage` のチェック状態は `id` で保持される。並び替え・文言修正時は `id` を維持し、新規追加時は仮説ID＋未使用連番を付与する（削除した `id` は再利用しない）。
    - `summary30`: なぜ今か・根拠の柱・確認すべきことを2〜3文で記載。
    - `confidence`: 上記基準表に従い `level` と具体的な `reason` を記載。
    - `lastVerifiedAt`: 実際に根拠を再照合した日付（ISO日付）を設定。未再確認の仮説は日付を推測で上げない。

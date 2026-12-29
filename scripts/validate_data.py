@@ -125,10 +125,17 @@ def extract_proposal_visible_text(prop):
         str(prop.get("summary30") or ""),
         str(conf.get("reason") or ""),
     ]
-    for list_key in ("checkQuestions", "unknowns", "keywords"):
+    for list_key in ("unknowns", "keywords"):
         val = prop.get(list_key)
         if isinstance(val, list):
             parts.extend(str(x) for x in val if isinstance(x, str))
+    check_qs = prop.get("checkQuestions")
+    if isinstance(check_qs, list):
+        for q in check_qs:
+            if isinstance(q, dict) and isinstance(q.get("text"), str):
+                parts.append(q["text"])
+            elif isinstance(q, str):
+                parts.append(q)
     return "\n".join(parts)
 
 
@@ -679,12 +686,41 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             "仮説データが最新入札より古い可能性があります"
         )
 
+    seen_check_q_ids = set()
     for prop in layers["proposals"].get("items", []):
         pid = prop.get("id", "?")
         pcity = prop.get("cityId")
         if not is_valid_http_url(prop.get("officialUrl")):
             errors.append(f"proposals/{pid}: invalid or missing officialUrl {prop.get('officialUrl')!r}")
         _check_sources_urls(prop.get("sources"), f"proposals/{pid}", errors)
+
+        check_qs = prop.get("checkQuestions")
+        if not isinstance(check_qs, list):
+            errors.append(f"proposals/{pid}: checkQuestions must be a list")
+        else:
+            seen_prop_q_ids = set()
+            for q_idx, q_item in enumerate(check_qs):
+                q_ctx = f"proposals/{pid}.checkQuestions[{q_idx}]"
+                if not isinstance(q_item, dict):
+                    errors.append(f"{q_ctx}: must be an object with id and text")
+                    continue
+                q_id = q_item.get("id")
+                q_text = q_item.get("text")
+                if not isinstance(q_id, str) or not q_id.strip() or q_id != q_id.strip() or any(ch.isspace() for ch in q_id):
+                    errors.append(f"{q_ctx}: invalid or missing id {q_id!r}")
+                elif q_id in seen_prop_q_ids:
+                    errors.append(f"{q_ctx}: duplicate id {q_id!r} in proposal")
+                elif q_id in seen_check_q_ids:
+                    errors.append(f"{q_ctx}: duplicate id {q_id!r} across proposals")
+                else:
+                    seen_prop_q_ids.add(q_id)
+                    seen_check_q_ids.add(q_id)
+                if not isinstance(q_text, str) or not q_text.strip():
+                    errors.append(f"{q_ctx}: text must be a non-empty string")
+                else:
+                    for tok in FORBIDDEN_VISIBLE_TOKENS:
+                        if tok in q_text:
+                            errors.append(f"{q_ctx}: text contains forbidden internal token {tok!r}")
 
         summary30 = prop.get("summary30")
         if not isinstance(summary30, str) or len(summary30.strip()) < 20:
