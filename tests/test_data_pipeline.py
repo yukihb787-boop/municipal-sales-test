@@ -1,4 +1,5 @@
 import collections
+import importlib.util
 import json
 import pathlib
 import re
@@ -9,6 +10,16 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def _has_pdf_text_extractor():
+    """Return True when real-PDF verification can extract text and page counts."""
+    return bool(
+        (shutil.which("pdftotext") and shutil.which("pdfinfo"))
+        or importlib.util.find_spec("pypdf") is not None
+    )
+
+
 sys.path.insert(0, str(ROOT / "scripts"))
 from analyze_impact import (  # noqa: E402
     analyze_impact,
@@ -2770,6 +2781,10 @@ class Phase3MonitoringAndDiffTest(unittest.TestCase):
         snap_c2 = sync_source_snapshots(root=after_dir, check=True)
         self.assertEqual(snap_c2["driftCount"], 0)
 
+    @unittest.skipUnless(
+        _has_pdf_text_extractor(),
+        "requires pdftotext/pdfinfo or pypdf for real-PDF text extraction",
+    )
     def test_m06_verify_plan_pages_with_real_pdfs(self):
         repo = self._make_repo()
         pdf_dir = repo / "tmp_pdfs"
