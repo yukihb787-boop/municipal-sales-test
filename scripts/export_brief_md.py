@@ -20,68 +20,25 @@ from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from app_meta import (  # noqa: E402
+    AMOUNT_BASIS_FALLBACK,
+    AMOUNT_BASIS_LABELS,
+    BLOCKED_BID_VERIFICATION_STATUSES as BLOCKED_BID_STATUSES,
+    BUDGET_STATUS_LABELS,
+    CITIES as CITY_ORDER,
+    CITY_IDS,
+    CITY_NAMES as CITY_NAME_MAP,
+    CONTRACT_STATUS_LABELS,
+    COUNCIL_STATUS_LABELS,
+    EXCEPTION_STATUS_LABELS,
+    FORBIDDEN_VISIBLE_TOKENS,
+    PLAN_KEY_LABELS,
+    POLICY_STATUS_LABELS,
+    SPECIFICITY_LABELS,
+    classify_url_specificity as _meta_classify_url_specificity,
+)
 from atomic_io import atomic_write_text  # noqa: E402
 
-CITY_ORDER = [
-    ("kasukabe", "春日部市"),
-    ("ageo", "上尾市"),
-    ("iruma", "入間市"),
-    ("tokorozawa", "所沢市"),
-    ("hanno", "飯能市"),
-    ("sayama", "狭山市"),
-    ("tsurugashima", "鶴ヶ島市"),
-    ("hidaka", "日高市"),
-    ("kawajima", "川島町"),
-]
-CITY_NAME_MAP = dict(CITY_ORDER)
-CITY_IDS = [cid for cid, _ in CITY_ORDER]
-
-POLICY_STATUS_LABELS = {
-    "CONFIRMED": "施政方針: 確認済",
-    "ACCEPTED_ALTERNATIVE": "施政方針: 代替資料",
-    "UNACQUIRED": "施政方針: 未確認",
-}
-BUDGET_STATUS_LABELS = {
-    "VERIFIED": "予算: 確認済",
-    "NEEDS_REVALIDATION": "予算: 要再確認",
-    "UNVERIFIED_CANDIDATE": "予算: 未特定",
-    "UNKNOWN": "予算: 未確認",
-}
-COUNCIL_STATUS_LABELS = {
-    "confirmed": "答弁確認済",
-    "provisional": "質問まで確認（答弁未確認）",
-    "unknown": "題名のみ確認（答弁未確認）",
-    "withdrawn": "答弁なし（取り下げ等）",
-}
-AMOUNT_BASIS_LABELS = {
-    "total": "総額ベース",
-    "monthly": "月額（総額ではない）",
-    "unit": "単価契約（総額ではない）",
-    "unknown": "総額未確認（賃貸借等）",
-}
-SPECIFICITY_LABELS = {
-    "direct": "直リンク",
-    "list": "一覧",
-    "portal": "ポータルトップ",
-    "none": "URLなし",
-}
-PLAN_KEY_LABELS = {
-    "comprehensivePlan": "総合計画",
-    "dxPlan": "DX推進計画",
-    "mayorPolicy": "施政方針",
-    "masterPlanPeriods": "都市計画マスタープラン期間",
-}
-BLOCKED_BID_STATUSES = {
-    "NOT_FOUND_DELETE_RECOMMENDED",
-    "SIMILAR_ONLY_HOLD",
-}
-FORBIDDEN_VISIBLE_TOKENS = (
-    "旧記載",
-    "削除推奨",
-    "既発注除外",
-    "【2026-12-28判断】",
-    "12/20新規",
-)
 MD_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 ISO_DATE_PREFIX_RE = re.compile(r"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$")
 
@@ -133,69 +90,19 @@ def _md_link(url, label=None):
     return f"[{text}]({encoded})"
 
 
-def _classify_url_specificity(url, layer, budget_items=None):
-    safe = _safe_http_url(url)
-    if not safe:
-        return "none"
-    try:
-        parsed = urlparse(safe)
-    except ValueError:
-        return "none"
-    path = (parsed.path or "/").lower()
-    host = (parsed.hostname or "").lower()
-    full = safe.lower()
-
-    if path in ("", "/", "/index.html", "/index.htm"):
-        return "portal"
-    if "densinyusatsu" in path and (path.endswith("/") or path.endswith("/index.html")):
-        return "portal"
-    if "kf000showaction" in full or path.endswith("/1840.htm"):
-        return "portal"
-    if "kk402showaction" in full or "kb402showaction" in full:
-        return "direct"
-    if "g07_shitsumon.asp" in full:
-        return "list"
-    if re.search(r"/nyusatsukekkaichiran/\d+/\d+\.html$", path, re.IGNORECASE):
-        return "direct"
-    if any(
-        tok in path
-        for tok in (
-            "nyusatsukekkaichiran",
-            "nyusatsu_keiyaku",
-            "nyusatsu-keiyaku/kekka",
-            "itaku_nyuusatsu",
-        )
-    ):
-        return "list"
-    if layer == "budgets":
-        for b_obj in (budget_items or []):
-            for src in (b_obj.get("sources") or []):
-                if isinstance(src, dict) and src.get("url") == safe:
-                    spec = src.get("specificity")
-                    if spec in ("direct", "list", "portal"):
-                        return spec
-            if b_obj.get("officialUrl") == safe:
-                return "list"
-        return "direct" if path.endswith(".pdf") else "list"
-    if layer == "council":
-        if path.endswith("/pg/index.html") or path == "/hidakacity_parliament/index.html":
-            return "portal"
-        if (host == "ssp.kaigiroku.net" or host.endswith(".kaigiroku.net")) and (
-            "minuteview" in path or "spminuteview" in path
-        ):
-            return "direct"
-        if "voices2/minutes.html" in full or "voiweb.exe" in path:
-            return "direct"
-        if (host == "smart.discussvision.net" or host.endswith(".discussvision.net")) and (
-            "speech.html" in path
-        ):
-            return "direct"
-        return "list"
-    return "direct"
+def _classify_url_specificity(url, layer, item=None, budget_items=None, bid_items=None, council_items=None):
+    return _meta_classify_url_specificity(
+        url,
+        layer,
+        item=item,
+        budget_items=budget_items,
+        bid_items=bid_items,
+        council_items=council_items,
+    )
 
 
-def _spec_label(url, layer, budget_items=None):
-    code = _classify_url_specificity(url, layer, budget_items=budget_items)
+def _spec_label(url, layer, item=None, budget_items=None):
+    code = _classify_url_specificity(url, layer, item=item, budget_items=budget_items)
     return SPECIFICITY_LABELS.get(code, "URLなし")
 
 
@@ -270,23 +177,17 @@ def _format_bid_amount(amount):
 
 
 def _format_amount_basis(basis):
-    return AMOUNT_BASIS_LABELS.get(basis or "", "金額形態未確認")
+    return AMOUNT_BASIS_LABELS.get(basis or "", AMOUNT_BASIS_FALLBACK)
 
 
 def _format_contract_status(status):
-    if not status or status == "UNKNOWN":
-        return "契約状況未確認（落札確認のみ・契約締結/履行は未確認）"
-    if status == "CONTRACT_AMOUNT_RECORDED":
-        return "調書に契約番号・契約金額記載あり（契約締結・履行状況は未確認）"
-    return str(status)
+    key = status or "UNKNOWN"
+    return CONTRACT_STATUS_LABELS.get(key, str(status))
 
 
 def _format_exception_status(status):
-    if not status or status == "UNKNOWN":
-        return "未確認"
-    if status == "DELETED":
-        return "削除済"
-    return str(status)
+    key = status or "UNKNOWN"
+    return EXCEPTION_STATUS_LABELS.get(key, str(status))
 
 
 def _is_bid_flagged(bid):
@@ -453,7 +354,7 @@ def _render_plan_budget_block(city_id, city_name, plan_obj, budget_obj, budget_i
         if _safe_http_url(budget_obj.get("officialUrl")):
             b_link = (
                 f" — {_md_link(budget_obj['officialUrl'], '公式予算ページ')}"
-                f"（{_spec_label(budget_obj['officialUrl'], 'budgets', budget_items_all)}）"
+                f"（{_spec_label(budget_obj['officialUrl'], 'budgets', item=budget_obj, budget_items=budget_items_all)}）"
             )
         lines.append(f"- {bst}（{b_type}）: {b_title} / 金額記載: {b_amt}{b_link}")
         direct_pdfs = [
@@ -640,7 +541,7 @@ def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_
             if _safe_http_url(budget_obj.get("officialUrl")):
                 b_link = (
                     f" — {_md_link(budget_obj['officialUrl'], '公式予算資料')}"
-                    f"（{_spec_label(budget_obj['officialUrl'], 'budgets', budget_items_all)}）"
+                    f"（{_spec_label(budget_obj['officialUrl'], 'budgets', item=budget_obj, budget_items=budget_items_all)}）"
                 )
             lines.append(
                 f"  - {bst}｜{_single_line(budget_obj.get('title'))}（金額記載: {_single_line(budget_obj.get('amount'), '未確認')}）{b_link}"
@@ -673,7 +574,7 @@ def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_
             if not bid:
                 lines.append(f"  - 参照先未確認: 管理番号 `{cno}`")
                 continue
-            spec = _classify_url_specificity(bid.get("officialUrl"), "bids")
+            spec = _classify_url_specificity(bid.get("officialUrl"), "bids", item=bid)
             spec_lbl = SPECIFICITY_LABELS.get(spec, "URLなし")
             portal_note = f" ※ポータルトップのため管理番号 `{bid.get('controlNo')}` で検索" if spec == "portal" else ""
             lines.append(
@@ -707,7 +608,7 @@ def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_
             if not src_title and detail and detail.get("sources"):
                 src_title = detail["sources"][0].get("label")
             if src_url:
-                src_part = f"{_md_link(src_url, src_title or '議会出典')}（{_spec_label(src_url, 'council')}）"
+                src_part = f"{_md_link(src_url, src_title or '議会出典')}（{_spec_label(src_url, 'council', item=detail)}）"
             else:
                 src_part = "出典URL未確認（詳細JSON未読込）"
             lines.append(
@@ -771,7 +672,7 @@ def _render_city_council_summary(city_council_items, council_detail_by_id):
             if not src_title and detail and detail.get("sources"):
                 src_title = detail["sources"][0].get("label")
             src_part = (
-                f"{_md_link(src_url, src_title or '議会出典')}（{_spec_label(src_url, 'council')}）"
+                f"{_md_link(src_url, src_title or '議会出典')}（{_spec_label(src_url, 'council', item=detail)}）"
                 if src_url
                 else "出典URL未確認（詳細JSON未読込）"
             )
@@ -800,7 +701,7 @@ def _render_city_bid_summary(city_bids, city_exceptions):
         lines.append(f"**直近の公開入札結果（開札日降順・最新{len(top5)}件）**:")
         lines.append("")
         for b in top5:
-            spec = _classify_url_specificity(b.get("officialUrl"), "bids")
+            spec = _classify_url_specificity(b.get("officialUrl"), "bids", item=b)
             spec_lbl = SPECIFICITY_LABELS.get(spec, "URLなし")
             portal_note = f" ※管理番号 `{b.get('controlNo')}` で検索" if spec == "portal" else ""
             lines.append(
