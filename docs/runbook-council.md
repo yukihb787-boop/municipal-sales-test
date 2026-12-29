@@ -5,7 +5,7 @@
 - **周期**:
   - 本収集: 定例会ごと（3月・6月・9月・12月）
   - 未確認再確認: 週1回（`nextCheckAt` が到来した `pending_publication` / `partial` / `fetch_error` セル）
-- **対象ファイル**: `data/council/index.json`, `data/council/<cityId>.json`, `data/manifest.json`, `state/collection-ledger.json`, `config/known-gaps.json`, `state/validation-baseline.json`（意図的減少時のみ）
+- **対象ファイル**: `data/council/index.json`, `data/council/<cityId>.json`, `data/manifest.json`, `state/collection-ledger.json`, `config/sessions.json`, `config/known-gaps.json`, `state/validation-baseline.json`（意図的減少時のみ）
 - **関連文書**: `docs/council-data-schema.md`, `docs/update-pipeline.md`, `config/sources.json`
 
 ## 2. 所要時間目安（実測前の概算）
@@ -28,22 +28,30 @@
 1. **期限到来セルの確認**: `state/collection-ledger.json` から `nextCheckAt <= 本日` かつ `state != "complete"` のセルを抽出する（例: `ageo/2026-12` は年末年始停止 2026-12-29〜2027-01-04 を回避して `2027-01-05` 以降）。
 2. **母集団件数の確認**: `config/sources.json` の各自治体公式ページ・質問通告一覧を開き、母集団件数（`populationCount`）を確認する。
 3. **会議録本文の確認**: JS必須システム（`ssp.kaigiroku.net` 等、非ブラウザ503）は実ブラウザで確認する。到達できた `confirmed` 項目は `sources[]` に `kind: "minutes"` の本文URLを記録する。
-4. **内部JSON更新と変換**: `docs/council-data-schema.md` に従い内部議会JSONを更新し、変換を実行する。
+4. **自治体×会期の部分差分マージ（公開正本更新）**: `docs/council-data-schema.md` に従いパッチJSONを作成し、`patch_council_session.py` で対象セルのみ更新する（他自治体・他会期・手修正フィールドを消さない）。
    ```bash
-   python3 scripts/build_council_data.py /path/to/internal-council.json
+   python3 scripts/patch_council_session.py \
+     --city sayama --session 2026-09 --input patch.json --dry-run
+   python3 scripts/patch_council_session.py \
+     --city sayama --session 2026-09 --input patch.json
    ```
-5. **台帳への試行記録反映**: 各確認セルの母集団・取得件数・次回確認日・エラー状態を記録する。
+   > 外部一括JSONからの互換変換を行う場合のみ `scripts/build_council_data.py <source.json>` を使用する。
+5. **台帳への試行記録反映**: 新会期は `config/sessions.json` 追記または `--add-session YYYY-MM` で先行生成（`not_attempted`）する。`build_ledger.py` は排他ロック＋原子的置換で並列実行安全かつ `--attempt-id`（または内容シグネチャ）で冪等。母集団未確認のまま `complete` にならず `complete_unverified_population` として区別される。
    ```bash
    # 例: 正常に母集団・取得件数を確認した場合
    python3 scripts/build_ledger.py --record-attempt \
      --city kasukabe --session 2026-12 \
-     --population 42 --fetched 39 --checked-at 2027-01-05 --next-check 2027-01-12
+     --population 42 --fetched 39 --checked-at 2027-01-05 --next-check 2027-01-12 \
+     --attempt-id 2027-01-05-kasukabe-1
 
-   # 例: 取得失敗した場合（既存データは保持し fetch_error を記録）
+   # 例: 取得失敗した場合（既存データは保持し fetch_error を記録。未収集新会期も可）
    python3 scripts/build_ledger.py --record-attempt \
-     --city sayama --session 2026-09 \
-     --checked-at 2027-01-05 --fetch-error "503一時停止" --error-code HTTP_503 \
+     --city sayama --session 2027-03 \
+     --checked-at 2027-03-01 --fetch-error "503一時停止" --error-code HTTP_503 \
      --error-url "https://sayama.gijiroku.com/"
+
+   # 例: 並列収集した自治体別JSONを一括マージ
+   python3 scripts/build_ledger.py --merge-attempts-dir /path/to/attempt_jsons/
    ```
    既知ギャップが解消した場合は `config/known-gaps.json` から対象エントリを削除し、`python3 scripts/build_ledger.py` を再実行する。
 6. **差分レポート確認・仮説影響キュー起票・検証**:
@@ -62,7 +70,7 @@
 【完了条件】
 - 答弁本文を読めたものだけ confirmed とし、sources[] に種別付きURL（https優先）を保持
 - 既存ID（undated ID含む）を変更しない
-- build_council_data.py と build_ledger.py --record-attempt で公開JSON・台帳を更新
+- patch_council_session.py（自治体×会期部分マージ）と build_ledger.py --record-attempt で公開JSON・台帳を更新
 - validate_data.py / unittest / test_ui_critical_fixes.mjs / diff_report.py がPASS
 - push/PR/マージ禁止。最終報告はJSONのみ（件数前後、confirmed増減、残未確認、fetch_error、未検証点）
 ```
@@ -70,6 +78,8 @@
 ## 6. 検証コマンド・ベースライン更新手順
 ```bash
 python3 scripts/build_ledger.py
+python3 scripts/sync_manifest.py --check
+python3 scripts/check_pwa_cache.py --base HEAD --target WORKTREE
 python3 scripts/validate_data.py
 python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs

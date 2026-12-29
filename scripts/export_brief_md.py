@@ -19,6 +19,8 @@ import sys
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from atomic_io import atomic_write_text  # noqa: E402
 
 CITY_ORDER = [
     ("kasukabe", "春日部市"),
@@ -1149,8 +1151,7 @@ def main():
 
     if args.output:
         out_path = pathlib.Path(args.output)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(md, encoding="utf-8")
+        atomic_write_text(out_path, md, encoding="utf-8")
         target_count = len(
             [
                 p for p in ((data.get("proposals") or {}).get("items") or [])

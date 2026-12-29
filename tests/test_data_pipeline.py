@@ -16,8 +16,16 @@ from analyze_impact import (  # noqa: E402
     merge_review_queue,
     migrate_review_queue,
 )
-from build_council_data import INDEX_FIELDS, PUBLIC_FIELDS, convert  # noqa: E402
-from build_ledger import build_ledger  # noqa: E402
+from atomic_io import StagingBatch, atomic_write_text  # noqa: E402
+from build_council_data import (  # noqa: E402
+    INDEX_FIELDS,
+    PUBLIC_FIELDS,
+    convert,
+    make_council_id,
+    main as build_council_main,
+)
+from build_ledger import build_ledger, default_next_check_at  # noqa: E402
+from check_pwa_cache import check_pwa_consistency, check_pwa_diff  # noqa: E402
 from diff_report import compute_diff, load_snapshot_from_dir, render_markdown  # noqa: E402
 from export_brief_md import (  # noqa: E402
     CITY_IDS,
@@ -27,6 +35,8 @@ from export_brief_md import (  # noqa: E402
     load_repo_data,
     render_brief_markdown,
 )
+from patch_council_session import patch_council_session  # noqa: E402
+from sync_manifest import build_manifest, sync_manifest  # noqa: E402
 from validate_data import (  # noqa: E402
     BLOCKED_BID_VERIFICATION_STATUSES,
     FORBIDDEN_BID_URL_TOKENS,
@@ -1800,6 +1810,509 @@ class SyntheticValidationLogicTest(unittest.TestCase):
         self.assertEqual(summary["layers"]["proposals"], 4)
         self.assertEqual(summary["product_keywords_total"], 6)
         self.assertIn("2027-03", summary["by_session"])
+
+
+class Phase2AutomationSafetyTest(unittest.TestCase):
+    """Tests for Phase 2 fixes: F-05 (ledger), F-02 (council SSOT/patch), M-04 (atomic/manifest/PWA)."""
+
+    def setUp(self):
+        self._tmpdirs = []
+
+    def tearDown(self):
+        for td in self._tmpdirs:
+            shutil.rmtree(td, ignore_errors=True)
+
+    def _make_repo(self):
+        tmp = build_synthetic_repo()
+        self._tmpdirs.append(tmp)
+        return tmp
+
+    def _write_sw_fixture(self, root, sw_version="v3-1", extra_shell=""):
+        for rel in ("index.html", "assets/app.css", "assets/app.js", "manifest.webmanifest", "assets/icon.svg"):
+            p = root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(f"/* fixture {rel} */\n{extra_shell}", encoding="utf-8")
+        sw = f'''const VERSION = "{sw_version}";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./assets/app.css",
+  "./assets/app.js",
+  "./manifest.webmanifest",
+  "./assets/icon.svg",
+];
+const DATA = [
+  "./data/manifest.json",
+  "./data/plans.json",
+  "./data/budgets.json",
+  "./data/bids.json",
+  "./data/proposals.json",
+  "./data/council/index.json",
+  "./config/product-keywords.json",
+];
+'''
+        (root / "sw.js").write_text(sw, encoding="utf-8")
+
+    # ---- F-05 tests ----
+    def test_f05_pre_generate_new_session_and_record_attempt_without_crash(self):
+        tmp = self._make_repo()
+        # config/sessions.json pre-generates 2027-03 as not_attempted
+        (tmp / "config/sessions.json").write_text(
+            json.dumps({
+                "schemaVersion": 1,
+                "updatedAt": "2026-12-29",
+                "sessions": ["2026-09", "2026-12", "2027-03"],
+            }, ensure_ascii=False, indent=1) + "\n",
+            encoding="utf-8",
+        )
+        r0 = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/build_ledger.py"), "--root", str(tmp)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r0.returncode, 0, r0.stderr)
+        led = json.loads((tmp / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        new_cells = [c for c in led["cells"] if c["sessionKey"] == "2027-03"]
+        self.assertEqual(len(new_cells), 2)
+        for c in new_cells:
+            self.assertEqual(c["state"], "not_attempted")
+            self.assertEqual(c["adopted"], 0)
+            self.assertEqual(c["fetchedCount"], 0)
+            self.assertTrue(c["nextCheckAt"])
+
+        # Direct --record-attempt on an unseen session (2027-06) with fetch_error works
+        r1 = subprocess.run(
+            [
+                sys.executable, str(ROOT / "scripts/build_ledger.py"),
+                "--root", str(tmp),
+                "--record-attempt",
+                "--city", "ageo", "--session", "2027-06",
+                "--checked-at", "2027-06-01",
+                "--fetch-error", "503 temporary",
+                "--error-code", "HTTP_503",
+                "--error-url", "https://www.city.ageo.lg.jp/",
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r1.returncode, 0, r1.stderr)
+        led2 = json.loads((tmp / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        target = next(c for c in led2["cells"] if c["cityId"] == "ageo" and c["sessionKey"] == "2027-06")
+        self.assertEqual(target["state"], "fetch_error")
+        self.assertEqual(target["attempts"], 1)
+        errors, _, _ = validate(tmp)
+        self.assertEqual(errors, [])
+
+        # Invalid sessionKey must fail
+        r_bad = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/build_ledger.py"), "--root", str(tmp), "--add-session", "2027-13"],
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(r_bad.returncode, 0)
+
+    def test_f05_no_false_complete_on_unverified_pop_gap_or_fetch_error(self):
+        tmp = self._make_repo()
+        # 1. Without populationCount, all-confirmed cell must be complete_unverified_population
+        led = build_ledger(root=tmp)
+        cell_k = next(c for c in led["cells"] if c["cityId"] == "kasukabe" and c["sessionKey"] == "2026-09")
+        self.assertEqual(cell_k["state"], "complete_unverified_population")
+        self.assertIsNone(cell_k["populationCount"])
+
+        # 2. With population=2 > fetched=1 (and confirmed), state must be partial
+        led2 = build_ledger(root=tmp, attempt_update={
+            "cityId": "kasukabe", "sessionKey": "2026-09",
+            "population": 2, "fetched": 1, "checkedAt": "2027-01-05",
+        })
+        (tmp / "state/collection-ledger.json").write_text(json.dumps(led2, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        c2 = next(c for c in led2["cells"] if c["cityId"] == "kasukabe" and c["sessionKey"] == "2026-09")
+        self.assertEqual(c2["state"], "partial")
+        self.assertTrue(c2["nextCheckAt"])
+
+        # 3. With fetchError on an all-confirmed cell, state must be fetch_error and error preserved
+        led3 = build_ledger(root=tmp, attempt_update={
+            "cityId": "kasukabe", "sessionKey": "2026-09",
+            "population": 1, "fetched": 1, "checkedAt": "2027-01-06",
+            "fetchError": "timeout", "errorCode": "TIMEOUT",
+        })
+        (tmp / "state/collection-ledger.json").write_text(json.dumps(led3, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        c3 = next(c for c in led3["cells"] if c["cityId"] == "kasukabe" and c["sessionKey"] == "2026-09")
+        self.assertEqual(c3["state"], "fetch_error")
+        self.assertIsNotNone(c3["fetchError"])
+
+        # Rebuilding without --clear-error preserves fetch_error
+        led3b = build_ledger(root=tmp)
+        c3b = next(c for c in led3b["cells"] if c["cityId"] == "kasukabe" and c["sessionKey"] == "2026-09")
+        self.assertEqual(c3b["state"], "fetch_error")
+        self.assertIsNotNone(c3b["fetchError"])
+
+        # 4. Clearing error with population == fetched transitions to complete
+        led4 = build_ledger(root=tmp, attempt_update={
+            "cityId": "kasukabe", "sessionKey": "2026-09",
+            "population": 1, "fetched": 1, "checkedAt": "2027-01-07",
+            "clearError": True,
+        })
+        (tmp / "state/collection-ledger.json").write_text(json.dumps(led4, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        c4 = next(c for c in led4["cells"] if c["cityId"] == "kasukabe" and c["sessionKey"] == "2026-09")
+        self.assertEqual(c4["state"], "complete")
+        self.assertIsNone(c4["fetchError"])
+        self.assertIsNone(c4["nextCheckAt"])
+        errors, _, _ = validate(tmp)
+        self.assertEqual(errors, [])
+
+        # 5. validate_data rejects forged state='complete' with null population
+        bad_led = json.loads((tmp / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        for c in bad_led["cells"]:
+            if c["cityId"] == "kasukabe" and c["sessionKey"] == "2026-09":
+                c["populationCount"] = None
+                c["state"] = "complete"
+        (tmp / "state/collection-ledger.json").write_text(json.dumps(bad_led, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        v_errs, _, _ = validate(tmp)
+        self.assertTrue(any("requires verified populationCount" in e for e in v_errs), v_errs)
+
+    def test_f05_fetched_count_follows_growth_and_rejects_under_adopted(self):
+        tmp = self._make_repo()
+        # Add a new council item to kasukabe/2026-09 without touching ledger fetchedCount
+        patch = {
+            "items": [{
+                "session": "令和8年9月定例会",
+                "meetingDate": "2026-09-12",
+                "theme": "追加質問でadopted増加",
+                "questionSummary": "質問",
+                "answerSummary": "答弁",
+                "officialUrl": "https://www.kasukabe-shigikai.jp/voices/20260912",
+                "status": "confirmed",
+            }]
+        }
+        patch_council_session(root=tmp, city_id="kasukabe", session_key="2026-09", patch_data=patch)
+        led = build_ledger(root=tmp)
+        cell = next(c for c in led["cells"] if c["cityId"] == "kasukabe" and c["sessionKey"] == "2026-09")
+        self.assertEqual(cell["adopted"], 2)
+        self.assertEqual(cell["fetchedCount"], 2)
+
+        with self.assertRaises(ValueError):
+            build_ledger(root=tmp, attempt_update={
+                "cityId": "kasukabe", "sessionKey": "2026-09",
+                "fetched": 1, "checkedAt": "2027-01-05",
+            })
+
+    def test_f05_idempotency_and_recurring_maintenance_window(self):
+        tmp = self._make_repo()
+        cmd = [
+            sys.executable, str(ROOT / "scripts/build_ledger.py"),
+            "--root", str(tmp),
+            "--record-attempt",
+            "--city", "ageo", "--session", "2026-12",
+            "--population", "1", "--fetched", "1",
+            "--checked-at", "2026-12-27",
+            "--attempt-id", "run-001",
+        ]
+        r1 = subprocess.run(cmd, capture_output=True, text=True)
+        self.assertEqual(r1.returncode, 0, r1.stderr)
+        snap1 = (tmp / "state/collection-ledger.json").read_text(encoding="utf-8")
+        c1 = next(c for c in json.loads(snap1)["cells"] if c["cityId"] == "ageo" and c["sessionKey"] == "2026-12")
+        self.assertEqual(c1["attempts"], 2)
+        self.assertEqual(c1["lastAttemptKey"], "id:run-001")
+
+        # Repeating the exact same attempt must be byte-identical and not bump attempts
+        r2 = subprocess.run(cmd, capture_output=True, text=True)
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        snap2 = (tmp / "state/collection-ledger.json").read_text(encoding="utf-8")
+        self.assertEqual(snap1, snap2)
+
+        # A distinct attempt-id increments attempts
+        cmd3 = list(cmd[:-1]) + ["run-002"]
+        r3 = subprocess.run(cmd3, capture_output=True, text=True)
+        self.assertEqual(r3.returncode, 0, r3.stderr)
+        c3 = next(c for c in json.loads((tmp / "state/collection-ledger.json").read_text(encoding="utf-8"))["cells"]
+                  if c["cityId"] == "ageo" and c["sessionKey"] == "2026-12")
+        self.assertEqual(c3["attempts"], 3)
+
+        # Recurring maintenance window shifts both 2026/2027 and 2027/2028 year-end dates
+        self.assertEqual(default_next_check_at("ageo", "2026-12-25"), "2027-01-05")
+        self.assertEqual(default_next_check_at("ageo", "2027-12-25"), "2028-01-05")
+
+    def test_f05_parallel_record_attempts_and_merge_dir_no_lost_updates(self):
+        tmp = self._make_repo()
+        p1 = subprocess.Popen(
+            [
+                sys.executable, str(ROOT / "scripts/build_ledger.py"),
+                "--root", str(tmp), "--record-attempt",
+                "--city", "kasukabe", "--session", "2026-12",
+                "--checked-at", "2027-01-05", "--population", "1", "--fetched", "1",
+                "--attempt-id", "par-k-1",
+            ],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        )
+        p2 = subprocess.Popen(
+            [
+                sys.executable, str(ROOT / "scripts/build_ledger.py"),
+                "--root", str(tmp), "--record-attempt",
+                "--city", "ageo", "--session", "2026-12",
+                "--checked-at", "2027-01-06", "--population", "1", "--fetched", "1",
+                "--attempt-id", "par-a-1",
+            ],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        )
+        out1, err1 = p1.communicate()
+        out2, err2 = p2.communicate()
+        self.assertEqual(p1.returncode, 0, err1 + out1)
+        self.assertEqual(p2.returncode, 0, err2 + out2)
+
+        led = json.loads((tmp / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        ck = next(c for c in led["cells"] if c["cityId"] == "kasukabe" and c["sessionKey"] == "2026-12")
+        ca = next(c for c in led["cells"] if c["cityId"] == "ageo" and c["sessionKey"] == "2026-12")
+        self.assertEqual(ck["lastAttemptKey"], "id:par-k-1")
+        self.assertEqual(ca["lastAttemptKey"], "id:par-a-1")
+
+        # --merge-attempts-dir merges multiple files idempotently
+        mdir = tmp / "attempts_dir"
+        mdir.mkdir()
+        (mdir / "k.json").write_text(json.dumps({
+            "cityId": "kasukabe", "sessionKey": "2027-03", "checkedAt": "2027-03-01",
+            "attemptId": "merge-k-1", "fetchError": "maintenance",
+        }), encoding="utf-8")
+        (mdir / "a.json").write_text(json.dumps({
+            "cityId": "ageo", "sessionKey": "2027-03", "checkedAt": "2027-03-01",
+            "attemptId": "merge-a-1", "population": 0, "fetched": 0, "confirmedZero": True,
+        }), encoding="utf-8")
+        r_m = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/build_ledger.py"), "--root", str(tmp), "--merge-attempts-dir", str(mdir)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_m.returncode, 0, r_m.stderr)
+        snap_m1 = (tmp / "state/collection-ledger.json").read_text(encoding="utf-8")
+        r_m2 = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/build_ledger.py"), "--root", str(tmp), "--merge-attempts-dir", str(mdir)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_m2.returncode, 0, r_m2.stderr)
+        self.assertEqual(snap_m1, (tmp / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        led_m = json.loads(snap_m1)
+        self.assertEqual(
+            next(c for c in led_m["cells"] if c["cityId"] == "kasukabe" and c["sessionKey"] == "2027-03")["state"],
+            "fetch_error",
+        )
+        self.assertEqual(
+            next(c for c in led_m["cells"] if c["cityId"] == "ageo" and c["sessionKey"] == "2027-03")["state"],
+            "confirmed_zero",
+        )
+
+    # ---- F-02 tests ----
+    def test_f02_patch_council_preserves_hand_edits_other_cities_and_is_idempotent(self):
+        tmp = self._make_repo()
+        # Simulate a prior hand edit on ageo/2026-09 (custom pascoFields + facts)
+        ageo_path = tmp / "data/council/ageo.json"
+        kasukabe_before = (tmp / "data/council/kasukabe.json").read_text(encoding="utf-8")
+        ageo_data = json.loads(ageo_path.read_text(encoding="utf-8"))
+        ageo_202609 = next(i for i in ageo_data["items"] if i["sessionKey"] == "2026-09")
+        ageo_202609["facts"].append("過去の手修正メモ")
+        ageo_202612 = next(i for i in ageo_data["items"] if i["id"] == "ageo_20261208_dddddddddd")
+        ageo_202612["pascoFields"] = ["DX・分析"]
+        ageo_path.write_text(json.dumps(ageo_data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        patch_council_session(root=tmp, rebuild_index_only=True)
+
+        # Patch only ageo/2026-12; omit facts/sources/pascoFields and include internal leak key
+        patch = {
+            "updatedAt": "2026-12-30",
+            "retrievedAt": "2026-12-30T09:00:00+09:00",
+            "items": [{
+                "id": "ageo_20261208_dddddddddd",
+                "answerSummary": "公式会議録で空洞調査を継続実施と答弁。",
+                "status": "confirmed",
+                "inferences": ["非公開メモは除去される"],
+            }],
+        }
+        res1 = patch_council_session(root=tmp, city_id="ageo", session_key="2026-12", patch_data=patch)
+        self.assertTrue(res1["changed"])
+        self.assertEqual(res1["updated"], 1)
+        self.assertNotIn("data/council/kasukabe.json", res1["writtenFiles"])
+
+        # Other city file byte-identical
+        self.assertEqual((tmp / "data/council/kasukabe.json").read_text(encoding="utf-8"), kasukabe_before)
+        ageo_after = json.loads(ageo_path.read_text(encoding="utf-8"))
+        # Other session hand edit preserved
+        kept_09 = next(i for i in ageo_after["items"] if i["sessionKey"] == "2026-09")
+        self.assertIn("過去の手修正メモ", kept_09["facts"])
+        # Omitted field on patched record preserved, internal field dropped
+        patched_12 = next(i for i in ageo_after["items"] if i["id"] == "ageo_20261208_dddddddddd")
+        self.assertEqual(patched_12["status"], "confirmed")
+        self.assertEqual(patched_12["pascoFields"], ["DX・分析"])
+        self.assertNotIn("inferences", patched_12)
+        self.assertTrue(patched_12["sources"])
+
+        # Second identical run must be strictly idempotent (zero changes)
+        snap_ageo = ageo_path.read_text(encoding="utf-8")
+        snap_idx = (tmp / "data/council/index.json").read_text(encoding="utf-8")
+        snap_man = (tmp / "data/manifest.json").read_text(encoding="utf-8")
+        res2 = patch_council_session(root=tmp, city_id="ageo", session_key="2026-12", patch_data=patch)
+        self.assertFalse(res2["changed"])
+        self.assertEqual(res2["unchanged"], 1)
+        self.assertEqual(ageo_path.read_text(encoding="utf-8"), snap_ageo)
+        self.assertEqual((tmp / "data/council/index.json").read_text(encoding="utf-8"), snap_idx)
+        self.assertEqual((tmp / "data/manifest.json").read_text(encoding="utf-8"), snap_man)
+
+        # Validation passes after ledger rebuild
+        led = build_ledger(root=tmp)
+        (tmp / "state/collection-ledger.json").write_text(json.dumps(led, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        errors, _, _ = validate(tmp)
+        self.assertEqual(errors, [])
+
+    def test_f02_patch_undated_new_session_downgrade_guard_and_rollback(self):
+        tmp = self._make_repo()
+        # All-undated new session patch must succeed and be idempotent
+        undated_patch = {
+            "session": "令和9年3月定例会",
+            "updatedAt": "2027-03-01",
+            "items": [{
+                "meetingDate": None,
+                "theme": "日程未確定のテスト通告",
+                "questionSummary": "通告のみ確認",
+                "answerSummary": "未確認",
+                "officialUrl": "https://www.city.ageo.lg.jp/site/shigikai/062116012107.html",
+                "status": "unknown",
+            }],
+        }
+        r1 = patch_council_session(root=tmp, city_id="ageo", session_key="2027-03", patch_data=undated_patch)
+        self.assertEqual(r1["added"], 1)
+        expected_id = make_council_id("ageo", "令和9年3月定例会", None, "日程未確定のテスト通告", seq=0)
+        self.assertEqual(r1["addedIds"], [expected_id])
+
+        r2 = patch_council_session(root=tmp, city_id="ageo", session_key="2027-03", patch_data=undated_patch)
+        self.assertFalse(r2["changed"])
+        self.assertEqual(r2["unchanged"], 1)
+
+        # Status downgrade blocked by default and leaves files untouched
+        ageo_before = (tmp / "data/council/ageo.json").read_text(encoding="utf-8")
+        with self.assertRaises(ValueError):
+            patch_council_session(
+                root=tmp, city_id="ageo", session_key="2026-09",
+                patch_data={"items": [{"id": "ageo_20260915_cccccccccc", "status": "provisional"}]},
+            )
+        self.assertEqual((tmp / "data/council/ageo.json").read_text(encoding="utf-8"), ageo_before)
+
+        # Cross-session ID collision rejected
+        with self.assertRaises(ValueError):
+            patch_council_session(
+                root=tmp, city_id="ageo", session_key="2026-12",
+                patch_data={"items": [{"id": "ageo_20260915_cccccccccc", "theme": "別会期誤爆"}]},
+            )
+
+        # Invalid URL rolls back staged batch without altering any committed file
+        with self.assertRaises(ValueError):
+            patch_council_session(
+                root=tmp, city_id="ageo", session_key="2027-03",
+                patch_data={"items": [{"id": expected_id, "officialUrl": "javascript:alert(1)"}]},
+            )
+        self.assertEqual((tmp / "data/council/ageo.json").read_text(encoding="utf-8"), ageo_before)
+
+    def test_f02_build_council_data_undated_withdrawn_and_manifest_no_rollback(self):
+        [undated] = convert([sample(id="ageo_undated_1", meetingDate=None, sessionKey="2027-03")])
+        self.assertEqual(undated["sessionKey"], "2027-03")
+        [withdrawn] = convert([sample(
+            id="ageo_wd_1",
+            status="provisional",
+            progress="検討中",
+            answerSummary="質問取り下げのため答弁なし。",
+        )])
+        self.assertEqual(withdrawn["closed"], "withdrawn")
+        self.assertEqual(withdrawn["progress"], "未確認")
+        self.assertEqual(withdrawn["progressBucket"], "未確認")
+
+        # manifest.generatedAt must not roll back when council input updatedAt < bids.updatedAt
+        tmp = self._make_repo()
+        bp = tmp / "data/bids.json"
+        bids = json.loads(bp.read_text(encoding="utf-8"))
+        bids["updatedAt"] = "2027-01-20"
+        bp.write_text(json.dumps(bids, ensure_ascii=False), encoding="utf-8")
+        src_path = tmp / "ext_council.json"
+        src_path.write_text(json.dumps({
+            "updatedAt": "2026-12-27",
+            "items": [sample(id="kasukabe_ext_1", cityId="kasukabe", sessionKey="2026-12")],
+        }, ensure_ascii=False), encoding="utf-8")
+        rc = build_council_main(["build_council_data.py", "--root", str(tmp), str(src_path)])
+        self.assertEqual(rc, 0)
+        man = json.loads((tmp / "data/manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(man["generatedAt"], "2027-01-20")
+        self.assertEqual(man["layers"]["council"]["updatedAt"], "2026-12-27")
+
+    # ---- M-04 tests ----
+    def test_m04_staging_rollback_and_atomic_write_leaves_no_tmp(self):
+        tmp = self._make_repo()
+        target = tmp / "data/bids.json"
+        original = target.read_text(encoding="utf-8")
+        with self.assertRaises(RuntimeError):
+            with StagingBatch(tmp) as batch:
+                batch.stage_text("data/bids.json", '{"broken": true}\n')
+                raise RuntimeError("simulated mid-flight failure")
+        self.assertEqual(target.read_text(encoding="utf-8"), original)
+        self.assertEqual(list((tmp / "data").glob("*.tmp")), [])
+
+        atomic_write_text(target, original)
+        self.assertEqual(target.read_text(encoding="utf-8"), original)
+        self.assertEqual(list((tmp / "data").glob("*.tmp")), [])
+
+    def test_m04_sync_manifest_check_update_and_idempotency(self):
+        tmp = self._make_repo()
+        bp = tmp / "data/bids.json"
+        bids = json.loads(bp.read_text(encoding="utf-8"))
+        bids["updatedAt"] = "2027-02-01"
+        bp.write_text(json.dumps(bids, ensure_ascii=False), encoding="utf-8")
+
+        chk_fail = sync_manifest(root=tmp, check_only=True)
+        self.assertTrue(chk_fail["changed"])
+        self.assertFalse(chk_fail["written"])
+
+        upd = sync_manifest(root=tmp, check_only=False)
+        self.assertTrue(upd["written"])
+        self.assertEqual(upd["generatedAt"], "2027-02-01")
+        snap1 = (tmp / "data/manifest.json").read_text(encoding="utf-8")
+
+        upd2 = sync_manifest(root=tmp, check_only=False)
+        self.assertFalse(upd2["changed"])
+        self.assertEqual((tmp / "data/manifest.json").read_text(encoding="utf-8"), snap1)
+        errors, _, _ = validate(tmp)
+        self.assertEqual(errors, [])
+
+    def test_m04_pwa_cache_consistency_and_diff_checks(self):
+        tmp = self._make_repo()
+        self._write_sw_fixture(tmp, sw_version="v3-1")
+        errors, _, info = check_pwa_consistency(tmp)
+        self.assertEqual(errors, [])
+        self.assertEqual(info["swVersion"], "v3-1")
+        self.assertTrue(info["dataGeneration"].startswith("2026-12-29:"))
+
+        # Major version mismatch must fail
+        self._write_sw_fixture(tmp, sw_version="v2-99")
+        errs_maj, _, _ = check_pwa_consistency(tmp)
+        self.assertTrue(any("major=" in e for e in errs_maj), errs_maj)
+
+        # Missing required DATA cache entry must fail
+        self._write_sw_fixture(tmp, sw_version="v3-1")
+        sw_txt = (tmp / "sw.js").read_text(encoding="utf-8").replace('"./data/bids.json",\n', "")
+        (tmp / "sw.js").write_text(sw_txt, encoding="utf-8")
+        errs_data, _, _ = check_pwa_consistency(tmp)
+        self.assertTrue(any("./data/bids.json" in e for e in errs_data), errs_data)
+
+        # Diff check: shell change without VERSION bump fails; bumping VERSION passes
+        before_dir = self._make_repo()
+        after_dir = self._make_repo()
+        self._write_sw_fixture(before_dir, sw_version="v3-1")
+        self._write_sw_fixture(after_dir, sw_version="v3-1", extra_shell="// changed\n")
+        before_files = {rel: (before_dir / rel).read_text(encoding="utf-8") for rel in ("sw.js", "assets/app.js", "data/manifest.json")}
+        after_files = {rel: (after_dir / rel).read_text(encoding="utf-8") for rel in ("sw.js", "assets/app.js", "data/manifest.json")}
+        d_err, _, _ = check_pwa_diff(before_files, after_files)
+        self.assertTrue(any("VERSION must strictly increase" in e for e in d_err), d_err)
+
+        self._write_sw_fixture(after_dir, sw_version="v3-2", extra_shell="// changed\n")
+        after_files["sw.js"] = (after_dir / "sw.js").read_text(encoding="utf-8")
+        d_ok, _, _ = check_pwa_diff(before_files, after_files)
+        self.assertEqual(d_ok, [])
+
+        # Diff check: manifest.generatedAt regression fails
+        man_old = json.loads(before_files["data/manifest.json"])
+        man_old["generatedAt"] = "2026-12-01"
+        after_files_reg = dict(after_files)
+        after_files_reg["data/manifest.json"] = json.dumps(man_old)
+        d_reg, _, _ = check_pwa_diff(before_files, after_files_reg)
+        self.assertTrue(any("generatedAt regressed" in e for e in d_reg), d_reg)
 
 
 class CopilotBriefMdExportTest(unittest.TestCase):

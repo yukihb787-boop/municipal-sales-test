@@ -4,6 +4,7 @@
  "layer": "council",
  "states": [
   "complete",
+  "complete_unverified_population",
   "partial",
   "pending_publication",
   "fetch_error",
@@ -23,11 +24,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "kasukabe",
@@ -41,11 +43,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "kasukabe",
@@ -59,11 +62,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "kasukabe",
@@ -81,7 +85,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "ageo",
@@ -100,7 +105,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-05",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "ageo",
@@ -115,11 +121,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 1,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "ageo",
@@ -134,11 +141,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 1,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "ageo",
@@ -156,7 +164,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-05",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "iruma",
@@ -170,11 +179,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "iruma",
@@ -188,11 +198,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "iruma",
@@ -206,11 +217,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "iruma",
@@ -228,7 +240,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "tokorozawa",
@@ -243,11 +256,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 1,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "tokorozawa",
@@ -262,11 +276,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 1,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "tokorozawa",
@@ -280,11 +295,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "tokorozawa",
@@ -302,7 +318,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "hanno",
@@ -316,11 +333,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "hanno",
@@ -334,11 +352,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "hanno",
@@ -352,11 +371,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "hanno",
@@ -374,7 +394,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "sayama",
@@ -388,11 +409,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "sayama",
@@ -406,11 +428,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "sayama",
@@ -429,7 +452,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "sayama",
@@ -447,7 +471,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "tsurugashima",
@@ -461,11 +486,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "tsurugashima",
@@ -484,7 +510,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "tsurugashima",
@@ -498,11 +525,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "tsurugashima",
@@ -520,7 +548,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "hidaka",
@@ -534,11 +563,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "hidaka",
@@ -552,11 +582,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "hidaka",
@@ -570,11 +601,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "hidaka",
@@ -592,7 +624,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "kawajima",
@@ -606,11 +639,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "kawajima",
@@ -624,11 +658,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "kawajima",
@@ -642,11 +677,12 @@
    },
    "unconfirmed": 0,
    "closedWithdrawn": 0,
-   "state": "complete",
+   "state": "complete_unverified_population",
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": null,
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   },
   {
    "cityId": "kawajima",
@@ -664,7 +700,8 @@
    "lastCheckedAt": "2026-12-27",
    "nextCheckAt": "2027-01-03",
    "attempts": 1,
-   "fetchError": null
+   "fetchError": null,
+   "lastAttemptKey": null
   }
  ],
  "knownGaps": [

@@ -25,10 +25,10 @@
 ## 取得漏れを防ぐ仕組み
 
 1. **台帳が先**（`state/collection-ledger.json`）
-   自治体×会期×レイヤーの全セルを先に作る。セルは必ず次のどれか:
-   `complete` / `partial` / `pending_publication` / `fetch_error` /
+   `config/sessions.json`（または `--add-session YYYY-MM`）により新会期を先行登録し、自治体×会期×レイヤーの全セルを先に作る。セルは必ず次のどれか:
+   `complete` / `complete_unverified_population`（全採用確認済だが母集団未照合） / `partial` / `pending_publication` / `fetch_error` /
    `not_attempted` / `confirmed_zero`。空欄は存在しない。
-   「0件だった」と「まだ見ていない」を絶対に混同しない。
+   「0件だった」と「まだ見ていない」を絶対に混同しない。また `fetchError` が残るセル・母集団未確認セルは `complete` にできない。
 2. **母集団との照合**
    公式の質問一覧の総数（母集団）と、関連性フィルタで採用した件数を分けて記録する。
    説明できない差があるセルは `complete` にできない。
@@ -74,6 +74,9 @@
 
 ## 運用ドキュメント・検証ツール（2026-12-29追加）
 
+- **議会データ正本一本化・部分更新**: `data/council/<cityId>.json` を公開正本とし、`scripts/patch_council_session.py` で自治体×会期単位に差分マージする（手修正を消さない）。`scripts/build_council_data.py` は互換・一括変換用。
+- **原子的書き込み・ステージング**: `scripts/atomic_io.py`（`atomic_write_text` / `atomic_write_json` / `FileLock` / `StagingBatch`）により、全更新スクリプトがステージング検証→一時ファイル→`fsync`→`os.replace` で反映する。
+- **manifest統一同期 & PWAキャッシュ世代整合**: `scripts/sync_manifest.py` が全5レイヤーから `data/manifest.json`（`generatedAt = max()`）を決定論的に同期し、`scripts/check_pwa_cache.py` が `sw.js` `VERSION`・`manifest.version`・データ世代・シェル変更時の `VERSION` 更新漏れを検査する。
 - **ベースライン比較**: `state/validation-baseline.json` に前回検証済み件数（各レイヤー・`confirmed`・市別）を保持し、`scripts/validate_data.py` が減少をエラーとして検出する。意図的な減少は人の承認後に `python3 scripts/validate_data.py --update-baseline --reason "<理由>"` で更新する。
 - **差分レポート生成**: `python3 scripts/diff_report.py --base HEAD --target WORKTREE` で更新前後の件数・状態遷移・新規/削除・減少警告をMarkdown出力する（PR本文へ貼付）。
 - **影響分析・仮説見直しキュー**: `python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue` で4原典レイヤー変更から影響仮説・既発注化要注意候補（`orderedRisk`）・本文埋め込み管理番号/金額ドリフトを抽出し、`state/proposal-review-queue.json` へ冪等に起票する（`proposals.json` は自動変更しない）。

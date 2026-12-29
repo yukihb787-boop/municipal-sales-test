@@ -29,6 +29,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from atomic_io import atomic_write_json, atomic_write_text  # noqa: E402
 from validate_data import (  # noqa: E402
     DEFAULT_PRODUCT_KEYWORDS_REL,
     DEFAULT_REVIEW_QUEUE_REL,
@@ -1190,8 +1191,7 @@ def main(argv=None):
         q_path = q_arg if q_arg.is_absolute() else (queue_root / q_arg)
         existing = _read_json_if_exists(q_path)
         merged = merge_review_queue(existing, report, base_label, target_label, args.today)
-        q_path.parent.mkdir(parents=True, exist_ok=True)
-        q_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        atomic_write_json(q_path, merged, indent=2)
 
     out_text = (
         json.dumps(report, ensure_ascii=False, indent=2) + "\n"
@@ -1199,9 +1199,7 @@ def main(argv=None):
         else render_markdown(report, base_label, target_label)
     )
     if args.output:
-        out_path = pathlib.Path(args.output)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(out_text, encoding="utf-8")
+        atomic_write_text(args.output, out_text, encoding="utf-8")
     else:
         sys.stdout.write(out_text)
     return 0

@@ -24,6 +24,7 @@ from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from atomic_io import atomic_write_json  # noqa: E402
 from build_council_data import (  # noqa: E402
     CITY_NAMES,
     INDEX_FIELDS,
@@ -31,6 +32,7 @@ from build_council_data import (  # noqa: E402
     PUBLIC_FIELDS,
     STATUSES,
 )
+from check_pwa_cache import check_pwa_consistency  # noqa: E402
 
 VALID_CITY_IDS = set(CITY_NAMES)
 VALID_PROPOSAL_AI_STATES = {"urgent", "nurture", "ordered_follow"}
@@ -47,13 +49,15 @@ VALID_PASCO_FIELDS = {"インフラ管理", "国土管理", "防災・減災", "
 VALID_PROGRESS_BUCKETS = set(PROGRESS_BUCKETS.values())
 VALID_COUNCIL_SOURCE_KINDS = {"minutes", "question_notice", "list", "bulletin", "committee_doc"}
 VALID_LEDGER_STATES = {
-    "complete", "partial", "pending_publication",
-    "fetch_error", "not_attempted", "confirmed_zero",
+    "complete", "complete_unverified_population", "partial",
+    "pending_publication", "fetch_error", "not_attempted", "confirmed_zero",
 }
-SESSION_KEY_RE = re.compile(r"^\d{4}-\d{2}$")
+SESSION_KEY_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+MONTH_DAY_RE = re.compile(r"^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
 SOURCE_HASH_RE = re.compile(r"^[0-9a-f]{8}$")
 DEFAULT_SOURCES_CONFIG_REL = pathlib.Path("config") / "sources.json"
 DEFAULT_KNOWN_GAPS_REL = pathlib.Path("config") / "known-gaps.json"
+DEFAULT_SESSIONS_CONFIG_REL = pathlib.Path("config") / "sessions.json"
 REQUIRED_SOURCE_LAYER_KEYS = ("plans", "budgets", "bids", "proposals", "council")
 
 EVIDENCE_KEYS = ("bids", "councils", "plans", "budgets")
@@ -350,6 +354,29 @@ def _validate_ledger(ledger_path, errors, council_index=None):
         if state == "fetch_error" and not isinstance(fetch_error, dict):
             errors.append(f"{ctx}: state='fetch_error' requires fetchError object")
 
+        unconfirmed = cell.get("unconfirmed")
+        if state == "complete":
+            if fetch_error is not None:
+                errors.append(f"{ctx}: state='complete' must not have fetchError")
+            if isinstance(unconfirmed, int) and not isinstance(unconfirmed, bool) and unconfirmed > 0:
+                errors.append(f"{ctx}: state='complete' must have unconfirmed==0, got {unconfirmed}")
+            if pop is None:
+                errors.append(f"{ctx}: state='complete' requires verified populationCount (use 'complete_unverified_population' when null)")
+            elif isinstance(pop, int) and not isinstance(pop, bool) and isinstance(fetched, int) and not isinstance(fetched, bool) and fetched < pop:
+                errors.append(f"{ctx}: state='complete' with fetchedCount ({fetched}) < populationCount ({pop})")
+        elif state == "complete_unverified_population":
+            if fetch_error is not None:
+                errors.append(f"{ctx}: state='complete_unverified_population' must not have fetchError")
+            if isinstance(unconfirmed, int) and not isinstance(unconfirmed, bool) and unconfirmed > 0:
+                errors.append(f"{ctx}: state='complete_unverified_population' must have unconfirmed==0, got {unconfirmed}")
+            if pop is not None:
+                errors.append(f"{ctx}: state='complete_unverified_population' must have populationCount=null, got {pop!r}")
+
+        if "lastAttemptKey" in cell:
+            lak = cell.get("lastAttemptKey")
+            if lak is not None and (not isinstance(lak, str) or not lak.strip()):
+                errors.append(f"{ctx}: lastAttemptKey must be null or non-empty string, got {lak!r}")
+
     if isinstance(council_index, dict) and isinstance(council_index.get("items"), list):
         grouped = collections.defaultdict(list)
         for it in council_index["items"]:
@@ -498,6 +525,30 @@ def _validate_sources_config(sources_path, errors, expected_city_ids=None):
                 uval = row.get(ufield)
                 if uval is not None and not is_valid_http_url(uval):
                     errors.append(f"{ctx}.{ufield}: invalid http/https URL {uval!r}")
+            mws = row.get("maintenanceWindows")
+            if mws is not None:
+                if not isinstance(mws, list):
+                    errors.append(f"{ctx}.maintenanceWindows: must be a list")
+                else:
+                    for mw_idx, mw in enumerate(mws):
+                        mw_ctx = f"{ctx}.maintenanceWindows[{mw_idx}]"
+                        if not isinstance(mw, dict):
+                            errors.append(f"{mw_ctx}: must be an object")
+                            continue
+                        has_md = all(k in mw for k in ("monthDayStart", "monthDayEnd", "resumeMonthDay"))
+                        has_iso = all(k in mw for k in ("start", "end", "resume"))
+                        if has_md:
+                            for mk in ("monthDayStart", "monthDayEnd", "resumeMonthDay"):
+                                if not isinstance(mw.get(mk), str) or not MONTH_DAY_RE.match(mw.get(mk)):
+                                    errors.append(f"{mw_ctx}.{mk}: invalid MM-DD {mw.get(mk)!r}")
+                        elif has_iso:
+                            for ik in ("start", "end", "resume"):
+                                if not parse_iso_date(mw.get(ik)):
+                                    errors.append(f"{mw_ctx}.{ik}: invalid ISO date {mw.get(ik)!r}")
+                        else:
+                            errors.append(
+                                f"{mw_ctx}: must define monthDayStart/monthDayEnd/resumeMonthDay or start/end/resume"
+                            )
         if expected_city_ids:
             missing = sorted(set(expected_city_ids) - seen_cities)
             if missing:
@@ -517,6 +568,29 @@ def _validate_sources_config(sources_path, errors, expected_city_ids=None):
                 errors.append(
                     f"sources_config.layers.{req_key}.cadenceDays: must be positive int, got {cadence!r}"
                 )
+
+
+def _validate_sessions_config(sessions_path, errors):
+    data = load(sessions_path)
+    if not isinstance(data, dict):
+        errors.append("sessions_config: root must be an object")
+        return
+    if data.get("schemaVersion") != 1:
+        errors.append(f"sessions_config: schemaVersion must be 1, got {data.get('schemaVersion')!r}")
+    if not parse_iso_date(data.get("updatedAt")):
+        errors.append(f"sessions_config: updatedAt must be a valid ISO date, got {data.get('updatedAt')!r}")
+    sessions = data.get("sessions")
+    if not isinstance(sessions, list) or not sessions:
+        errors.append("sessions_config: sessions must be a non-empty list")
+        return
+    seen = set()
+    for idx, sk in enumerate(sessions):
+        if not isinstance(sk, str) or not SESSION_KEY_RE.match(sk):
+            errors.append(f"sessions_config.sessions[{idx}]: invalid sessionKey {sk!r}")
+        elif sk in seen:
+            errors.append(f"sessions_config.sessions[{idx}]: duplicate sessionKey {sk!r}")
+        else:
+            seen.add(sk)
 
 
 def _validate_known_gaps_config(gaps_path, errors):
@@ -706,8 +780,10 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     warnings = []
 
     manifest = load(root / "data" / "manifest.json")
-    if not parse_iso_date(manifest.get("generatedAt")):
-        errors.append(f"manifest: invalid or missing generatedAt {manifest.get('generatedAt')!r}")
+    manifest_generated_at = manifest.get("generatedAt")
+    if not parse_iso_date(manifest_generated_at):
+        errors.append(f"manifest: invalid or missing generatedAt {manifest_generated_at!r}")
+    layer_updated_dates = []
     layers = {}
     for name in ["plans", "budgets", "bids", "proposals"]:
         data = load(root / "data" / f"{name}.json")
@@ -720,6 +796,8 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         manifest_updated = manifest["layers"][name].get("updatedAt")
         if not parse_iso_date(data_updated):
             errors.append(f"{name}: invalid or missing updatedAt {data_updated!r}")
+        else:
+            layer_updated_dates.append(data_updated)
         if not parse_iso_date(manifest_updated):
             errors.append(f"manifest.layers.{name}: invalid or missing updatedAt {manifest_updated!r}")
         elif parse_iso_date(data_updated) and data_updated != manifest_updated:
@@ -736,6 +814,14 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     manifest_council_updated = manifest["layers"]["council"].get("updatedAt")
     if not parse_iso_date(idx_updated):
         errors.append(f"council index: invalid or missing updatedAt {idx_updated!r}")
+    else:
+        layer_updated_dates.append(idx_updated)
+    if parse_iso_date(manifest_generated_at) and layer_updated_dates:
+        expected_gen = max(layer_updated_dates)
+        if manifest_generated_at != expected_gen:
+            errors.append(
+                f"manifest: generatedAt ({manifest_generated_at!r}) != max(layer.updatedAt) ({expected_gen!r})"
+            )
     if not parse_iso_date(manifest_council_updated):
         errors.append(f"manifest.layers.council: invalid or missing updatedAt {manifest_council_updated!r}")
     elif parse_iso_date(idx_updated) and idx_updated != manifest_council_updated:
@@ -1442,6 +1528,17 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     elif root.resolve() == ROOT.resolve():
         errors.append(f"known-gaps config file missing: {gaps_path}")
 
+    sessions_path = root / DEFAULT_SESSIONS_CONFIG_REL
+    if sessions_path.exists():
+        _validate_sessions_config(sessions_path, errors)
+    elif root.resolve() == ROOT.resolve():
+        errors.append(f"sessions config file missing: {sessions_path}")
+
+    if (root / "sw.js").exists():
+        pwa_errors, pwa_warnings, _ = check_pwa_consistency(root)
+        errors.extend(pwa_errors)
+        warnings.extend(pwa_warnings)
+
     current_metrics = {
         "layers": {
             "plans": len(layers["plans"].get("items", [])),
@@ -1487,8 +1584,7 @@ def write_baseline(summary, out_path, reason):
         },
     }
     out_path = pathlib.Path(out_path)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(out_path, payload, indent=2)
 
 
 def parse_args(argv):

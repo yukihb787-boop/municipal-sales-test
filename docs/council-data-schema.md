@@ -1,13 +1,13 @@
-# 議会データ内部スキーマ・ID生成規則・再現手順
+# 議会データ公開正本スキーマ・ID生成規則・部分更新手順
 
-対象スクリプト: `scripts/build_council_data.py`
-最終確認日: 2026-12-29（現行データ: 9自治体・939件、`confirmed: 673` / `provisional: 168` / `unknown: 98`）
+正本: リポジトリ内の `data/council/<cityId>.json`（日常更新: `scripts/patch_council_session.py` / 互換・一括変換: `scripts/build_council_data.py`）
+件数・状態内訳の最新値は `data/manifest.json` を正とする（この文書に固定件数を直書きしない）。
 
-## 1. 内部議会データの所在と分離方針
+## 1. 議会データの正本一本化と分離方針
 
-- **所在**: 内部議会データ（`build_council_data.py` の入力JSON）は**本リポジトリ外で管理**されており、Gitリポジトリには含まれない（2026-12-29時点、ワークスペース内にも未配置）。
-- **分離理由**: 内部データには `inferences`（推論メモ）や `contentHash` 等の公開サイトへ出さないフィールドが含まれうるため、公開リポジトリと分離し、変換時に許可リスト（allowlist）で遮断する。
-- **許可リスト制御**: `scripts/build_council_data.py` は以下の項目だけをコピーして公開JSONを生成する。入力に未知の内部フィールドが追加されても自動では漏洩しない。
+- **正本（Single Source of Truth）**: **リポジトリ内の公開ファイル `data/council/<cityId>.json`（9自治体分）を唯一の正本**とする。過去の直接修正（ステータス降格・表記正規化・URL修正等）が外部からの一括上書きで消失しないよう、日常更新は `scripts/patch_council_session.py` で自治体×会期単位に差分マージする。
+- **`scripts/build_council_data.py` の役割**: 外部の一括JSONデータセットからの互換変換・許可リストフィルタ・ラウンドトリップ冪等性検証用ツールとして維持する（日常の部分更新には使わない）。
+- **許可リスト制御**: `build_council_data.py` および `patch_council_session.py` は以下の項目だけをコピーして公開JSONを生成する。入力に `inferences` や `contentHash` 等の内部フィールドが含まれていても自動では漏洩しない。
   - `PUBLIC_FIELDS`（22項目、`data/council/<cityId>.json` へ出力）:
     `id`, `cityId`, `meetingDate`, `session`, `sessionKey`, `category`, `theme`, `questionSummary`, `answerSummary`, `answererRole`, `stance`, `progress`, `progressBucket`, `pascoFields`, `facts`, `unknowns`, `closed`, `officialUrl`, `sources`, `sourceTitle`, `retrievedAt`, `status`
   - `INDEX_FIELDS`（13項目、`data/council/index.json` へ出力）:
@@ -74,7 +74,7 @@
 | `facts` | 任意 | string[] | 公式資料で確認できた事実 |
 | `unknowns` | 任意 | string[] | 未確認事項 |
 | `officialUrl` | 必須 | string | `http://` または `https://`（新規は `https://` を優先） |
-| `sources` | 任意 | object[] | `kind`（`minutes` / `question_notice` / `list`）, `specificity`, `url`, `label`（`confirmed` 673件に付与済） |
+| `sources` | 任意 | object[] | `kind`（`minutes` / `question_notice` / `list` / `bulletin` / `committee_doc`）, `specificity`, `url`, `label` |
 | `sourceTitle` | 任意 | string | 出典名 |
 | `retrievedAt` | 任意 | string | 取得日時（ISO 8601） |
 | `status` | 必須 | string | `confirmed`（答弁本文確認済） / `provisional`（質問内容まで） / `unknown`（題名のみ） |
@@ -82,7 +82,7 @@
 
 ### 自動導出フィールド
 
-1. `sessionKey`: 同一 `(cityId, session)` グループ内の `meetingDate[:7]` の最頻値（`YYYY-MM`）。`meetingDate` が `null` の項目も同じ会期グループのキーを継承する。
+1. `sessionKey`: 同一 `(cityId, session)` グループ内の `meetingDate[:7]` の最頻値（`YYYY-MM`）。全件 `meetingDate: null`（日程未確定の新会期）の場合は、アイテム側の明示 `sessionKey` または `--default-session-key` / `--session` 指定値を使用する。
 2. `progressBucket`: `progress`（21表記）を6区分へ集約する（表示では元の `progress` も保持）。
    - `未確認`: `未確認`
    - `検討`: `検討`, `検討中`, `検討段階`, `協議`, `協議中`, `動向注視`, `要望継続`
@@ -92,6 +92,7 @@
    - `記載あり`: `記載あり（市の姿勢参照）`
 3. `closed`: `answerSummary` または `unknowns` に以下の6語のいずれかが含まれる場合 `"withdrawn"`（答弁なし・取り下げ等）を付与、それ以外は `null`。
    `質問取り消し`, `質問取り下げ`, `質問取り止め`, `取り消したため`, `取り下げのため`, `取り止めたため`
+   `closed == "withdrawn"` の場合は `progress` / `progressBucket` を一律 `"未確認"` へ正規化する。
 
 ### 並び順
 
@@ -159,9 +160,33 @@ def make_council_id(city_id: str, session: str, meeting_date: str | None,
 | 19 | `kawajima_undated_be95088e05` | `kawajima` | `2026-12` | 令和8年第6回定例会（12月） | `unknown` | ホテルの進出による町への税収と周辺整備について |
 | 20 | `kawajima_undated_1b574d62e5` | `kawajima` | `2026-12` | 令和8年第6回定例会（12月） | `unknown` | 公共施設等へのネーミングライツ導入について |
 
-## 4. 再現・再生成手順
+## 4. 更新・再構築手順
 
-### A. 内部議会JSONがある場合の通常再生成
+### A. 標準手順: 自治体×会期単位の部分更新（`patch_council_session.py`）
+
+他自治体・他会期・未言及レコード・パッチ未指定の手修正フィールドを保持したまま差分マージし、ステージング検証後に原子的置換する。
+
+```bash
+# 事前検証のみ（ファイルは書き換えない）
+python3 scripts/patch_council_session.py \
+  --city sayama --session 2026-09 --input patch.json --dry-run
+
+# 本反映（data/council/<cityId>.json, index.json, manifest.json を原子的更新）
+python3 scripts/patch_council_session.py \
+  --city sayama --session 2026-09 --input patch.json
+
+# 公開正本 9ファイルから index.json と manifest.json のみ再構築
+python3 scripts/patch_council_session.py --rebuild-index-only
+```
+
+- 既存 `id` への更新は **フィールド単位マージ**（パッチ未指定キーの手修正を消さない）。
+- `confirmed` → `provisional` / `unknown` 等の降格は既定でブロックされる（意図的降格のみ `--allow-status-downgrade`）。
+- 同一パッチの2回実行は完全冪等（実質変更がなければ `retrievedAt` や `updatedAt` も更新しない）。
+- `data/manifest.json` の `generatedAt` は `sync_manifest.build_manifest()` 経由で全5レイヤー `updatedAt` の最大値（`max()`）に統一される。
+
+### B. 互換・一括変換手順（`build_council_data.py`）
+
+外部一括JSONからの変換またはラウンドトリップ検証を行う場合のみ使用する。
 
 ```bash
 python3 scripts/build_council_data.py /path/to/internal-council.json
@@ -172,31 +197,17 @@ node tests/test_ui_critical_fixes.mjs
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
 ```
 
-> **注意**: `build_council_data.py` は `data/manifest.json` の `generatedAt` および `layers.council.updatedAt` を入力JSONの `updatedAt` で再生成する。`data/plans.json` / `budgets.json` / `bids.json` / `proposals.json` の `updatedAt` と件数は各ファイルから読み取って同期する。
+> **注意**: `build_council_data.py` もステージング＋原子的置換で書き込み、`data/manifest.json` の `generatedAt` は全5レイヤーの `updatedAt` の最大値（`max()`）として算出する（過去日付への巻き戻りを防ぐ）。
 
-### B. 公開ファイルからの冪等性検証（内部JSONが無い環境）
-
-公開 `data/council/<cityId>.json` 9ファイルから入力互換JSONを一時ファイルへ再合成し、変換結果が完全一致するか検証できる。
+### C. 公開正本からの冪等性検証
 
 ```bash
-python3 - <<'EOF'
-import json, pathlib, tempfile
-root = pathlib.Path("data/council")
-items = []
-updated = None
-for city in json.loads((root / "index.json").read_text(encoding="utf-8"))["cities"]:
-    d = json.loads((root / f"{city['cityId']}.json").read_text(encoding="utf-8"))
-    updated = d.get("updatedAt")
-    items.extend(d["items"])
-out = pathlib.Path(tempfile.gettempdir()) / "council_roundtrip.json"
-out.write_text(json.dumps({"updatedAt": updated, "items": items}, ensure_ascii=False), encoding="utf-8")
-print("wrote", out, len(items), "updatedAt=", updated)
-EOF
-python3 scripts/build_council_data.py /tmp/council_roundtrip.json
+python3 scripts/patch_council_session.py --rebuild-index-only
+python3 scripts/sync_manifest.py --check
 git diff --stat data/council/ data/manifest.json
 ```
 
-差分が空であれば変換ロジックは完全冪等（再実行後は `/tmp/council_roundtrip.json` を削除する）。
+差分が空であれば `data/council/index.json` および `data/manifest.json` は公開正本から完全冪等に再現されている。
 
 ## 5. 表記・メタデータ正規化ルール（2026-12-29追記）
 - **`retrievedAt`**: 現行データセットでは一括生成（エクスポート）日時を記録している。個別レコードの最新確認日は会期単位の `state/collection-ledger.json`（`lastCheckedAt`）で管理し、次回更新以降に個別取得日時を導入する。

@@ -19,6 +19,8 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from atomic_io import atomic_write_text  # noqa: E402
 
 TARGET_FILES = {
     "plans": "data/plans.json",
@@ -329,8 +331,7 @@ def main(argv=None):
     md = render_markdown(diff, base_label, target_label, max_items=max(1, args.max_items))
     if args.output:
         out_path = pathlib.Path(args.output)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(md, encoding="utf-8")
+        atomic_write_text(out_path, md, encoding="utf-8")
         print(f"Wrote diff report to {out_path}")
     else:
         sys.stdout.write(md)
