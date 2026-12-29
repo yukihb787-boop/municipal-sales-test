@@ -91,4 +91,5 @@ jobs:
         run: |
           {
             echo "## Weekly Freshness Check"
-            echo '
+                        python3 scripts/check_freshness.py --strict
+          } >> "$GITHUB_STEP_SUMMARY"
