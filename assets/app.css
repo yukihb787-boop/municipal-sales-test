@@ -2119,3 +2119,110 @@ textarea {
     width: auto;
   }
 }
+
+.panel-block.copilot-export-compact {
+  padding: 9px 10px;
+}
+
+.copilot-export-compact .copilot-export-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.copilot-export-compact .section-title {
+  font-size: 0.94rem;
+  line-height: 1.25;
+}
+
+.copilot-export-compact .meta-pill {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+.copilot-export-compact .copilot-export-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.copilot-export-compact .copilot-export-target {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.copilot-export-compact .copilot-export-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  white-space: nowrap;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.copilot-export-compact .select-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.copilot-export-compact .copilot-export-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.copilot-export-compact .copilot-export-actions .btn {
+  width: 100%;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 8px;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.copilot-export-compact .copilot-export-status {
+  margin: 6px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+
+.copilot-export-compact .copilot-export-status:empty {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .copilot-export-compact .copilot-export-controls {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .copilot-export-compact .copilot-export-target {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+
+  .copilot-export-compact .copilot-export-actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  .copilot-export-compact .copilot-export-actions .btn {
+    width: auto;
+    padding: 6px 12px;
+  }
+}

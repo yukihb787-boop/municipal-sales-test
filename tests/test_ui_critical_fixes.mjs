@@ -684,7 +684,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-12", "sw.js VERSION must be bumped to v3-12");
+  assert.equal(versionMatch[1], "v3-13", "sw.js VERSION must be bumped to v3-13");
 
   const listeners = new Map();
   const cacheStore = new Map();
@@ -1358,6 +1358,42 @@ async function runUiTests() {
     // -----------------------------------------------------------------------
     doc.querySelector('[data-tab="maintenance"]').click();
     await app.flushMicrotasks();
+    const maintCopilotSection = doc.getElementById("maint-copilot-export");
+    assert.ok(maintCopilotSection, "Maintenance view must include #maint-copilot-export");
+    assert.ok(
+      maintCopilotSection.classList.contains("copilot-export-compact"),
+      "#maint-copilot-export must have .copilot-export-compact class"
+    );
+    assert.equal(
+      doc.getElementById("maint-copilot-title").textContent.trim(),
+      "Copilot用MD出力",
+      "#maint-copilot-title must be compact heading 'Copilot用MD出力'"
+    );
+    const maintCopilotText = maintCopilotSection.textContent;
+    assert.ok(
+      !maintCopilotText.includes("仮説（30秒サマリ"),
+      "Removed verbose description must not remain in #maint-copilot-export"
+    );
+    assert.ok(
+      !maintCopilotText.includes("社内Copilotで社内商材情報と掛け合わせるMarkdownとして出力します"),
+      "Removed verbose description must not remain in #maint-copilot-export"
+    );
+    const appCssText = fs.readFileSync(path.join(REPO_ROOT, "assets/app.css"), "utf8");
+    const compactCssIdx = appCssText.indexOf(".panel-block.copilot-export-compact");
+    assert.ok(compactCssIdx >= 0, "assets/app.css must define .panel-block.copilot-export-compact");
+    const compactCssSlice = appCssText.slice(compactCssIdx);
+    assert.ok(
+      compactCssSlice.includes("grid-template-columns: repeat(2, minmax(0, 1fr))"),
+      "Compact Copilot actions must use 2-column grid on mobile"
+    );
+    assert.ok(
+      compactCssSlice.includes("min-height: 44px"),
+      "Compact Copilot controls must enforce >=44px tap targets"
+    );
+    assert.ok(
+      compactCssSlice.includes(".copilot-export-compact .copilot-export-status:empty"),
+      "Compact Copilot empty status must be hidden"
+    );
     const copilotCitySel = doc.getElementById("copilot-export-city");
     assert.ok(copilotCitySel, "Maintenance view must include #copilot-export-city");
     const copilotOpts = copilotCitySel.querySelectorAll("option");

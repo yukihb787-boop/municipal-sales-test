@@ -252,23 +252,22 @@
         <p class="page-lead">レイヤー別更新状況、議会カバレッジ、自己診断、訪問メモのバックアップ・復元を行えます。</p>
       </div>
 
-      <section class="panel-block" id="maint-copilot-export" aria-labelledby="maint-copilot-title">
-        <div class="panel-head-row">
-          <h2 id="maint-copilot-title" class="section-title">Copilot用MD出力（社内Copilot掛け合わせ用）</h2>
-          <span class="meta-pill" id="copilot-export-meta">公開情報のみ</span>
+      <section class="panel-block copilot-export-compact" id="maint-copilot-export" aria-labelledby="maint-copilot-title">
+        <div class="copilot-export-head">
+          <h2 id="maint-copilot-title" class="section-title">Copilot用MD出力</h2>
+          <span class="meta-pill" id="copilot-export-meta">公開情報のみ・メモ除外</span>
         </div>
-        <p class="muted-text mb-8">仮説（30秒サマリ・確度・なぜ今か・確認質問・未確認事項・既発注分離）・根拠原典リンク・直近の議会／入札動向を、社内Copilotで社内商材情報と掛け合わせるMarkdownとして出力します。端末内の訪問メモは含めません（公開情報のみ）。</p>
         <div class="copilot-export-controls">
-          <div class="filter-field">
-            <label for="copilot-export-city" class="field-label">出力対象</label>
+          <div class="copilot-export-target">
+            <label for="copilot-export-city" class="copilot-export-label">対象</label>
             <select id="copilot-export-city" class="select-input"></select>
           </div>
           <div class="copilot-export-actions">
-            <button type="button" class="btn btn-primary" id="btn-copilot-dl-md" data-copilot-export="download">MDダウンロード (.md)</button>
-            <button type="button" class="btn btn-secondary" id="btn-copilot-copy-md" data-copilot-export="copy">クリップボードコピー</button>
+            <button type="button" class="btn btn-primary" id="btn-copilot-dl-md" data-copilot-export="download">MDダウンロード</button>
+            <button type="button" class="btn btn-secondary" id="btn-copilot-copy-md" data-copilot-export="copy">MDコピー</button>
           </div>
         </div>
-        <p class="muted-text mt-8" id="copilot-export-status" aria-live="polite"></p>
+        <p class="copilot-export-status" id="copilot-export-status" aria-live="polite"></p>
       </section>
 
       <section class="panel-block" aria-labelledby="maint-offline-title">
