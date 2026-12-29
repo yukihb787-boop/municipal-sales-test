@@ -2279,6 +2279,10 @@ textarea {
   flex: 0 0 auto;
 }
 
+.pk-priority-filters {
+  margin-top: 8px;
+}
+
 .pk-category-stack {
   display: flex;
   flex-direction: column;
@@ -2302,6 +2306,17 @@ textarea {
   overflow-wrap: anywhere;
 }
 
+.pk-category-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.pk-category-focus-badge {
+  white-space: nowrap;
+}
+
 .pk-category-count {
   flex: 0 0 auto;
   white-space: nowrap;
@@ -2322,6 +2337,15 @@ textarea {
   border-radius: var(--radius-sm);
   padding: 10px;
   overflow-wrap: anywhere;
+}
+
+.pk-item-focus {
+  border-left: 4px solid var(--urgent-fg);
+  background: #fffafa;
+}
+
+.pk-item-excluded {
+  opacity: 0.72;
 }
 
 .pk-item-head {

@@ -475,6 +475,15 @@ def _render_plan_budget_block(city_id, city_name, plan_obj, budget_obj, budget_i
     return lines
 
 
+def _extract_question_text(q):
+    if isinstance(q, dict):
+        text = q.get("text")
+        return text if isinstance(text, str) and text.strip() else ""
+    if isinstance(q, str) and q.strip():
+        return q
+    return ""
+
+
 def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_cno, council_idx_by_id, council_detail_by_id):
     ordered = _is_ordered_proposal(prop)
     if ordered:
@@ -519,7 +528,7 @@ def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_
     lines.append(f"- **なぜ今か（予算・入札）**: {_single_line(wn.get('budgetBid'))}")
     lines.append(f"- **政策方針との接続**: {_single_line(pb.get('connectionNote'))}")
 
-    questions = [q for q in (prop.get("checkQuestions") or []) if isinstance(q, str) and q.strip()]
+    questions = [t for t in (_extract_question_text(q) for q in (prop.get("checkQuestions") or [])) if t]
     lines.append("- **確認質問（ヒアリング項目）**:")
     if questions:
         for idx, q in enumerate(questions, 1):
