@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Validate every public data layer against the manifest.
+"""Validate every public data layer against the manifest and baseline.
 
 Fails (exit 1) when counts disagree, council ids duplicate, a layer item
 has a missing or invalid http/https URL, a status is outside the enum,
-an internal field has leaked into the public council files, or proposal
-evidenceRefs point to missing/unverified targets.
+an internal field has leaked into the public council files, proposal
+evidenceRefs point to missing/unverified targets, proposal 30s summary /
+confidence / lastVerifiedAt fields are invalid, ledger attempt-tracking
+fields are malformed, or counts / confirmed counts decrease relative to
+the validation baseline (state/validation-baseline.json or manifest).
 
 Emits non-fatal warnings when proposals.updatedAt lags behind bids.updatedAt
 or behind a referenced bid's openDate.
 """
+import argparse
 import datetime
 import json
 import pathlib
@@ -26,7 +30,11 @@ BLOCKED_BID_VERIFICATION_STATUSES = {
     "NOT_FOUND_DELETE_RECOMMENDED",
     "SIMILAR_ONLY_HOLD",
 }
+VALID_CONFIDENCE_LEVELS = {"高", "中", "低"}
+FORBIDDEN_VISIBLE_TOKENS = ("旧記載", "削除推奨", "既発注除外", "【2026-12-28判断】", "12/20新規")
+LEDGER_STATES_NEEDING_NEXT_CHECK = {"pending_publication", "partial", "fetch_error"}
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+DEFAULT_BASELINE_REL = pathlib.Path("state") / "validation-baseline.json"
 
 
 def load(path):
@@ -93,7 +101,115 @@ def _check_sources_urls(sources, ctx, errors):
                 errors.append(f"{ctx}.sources[{idx}]: invalid http/https URL {src.get('url')!r}")
 
 
-def validate(root=ROOT):
+def _extract_baseline_metrics(data):
+    """Extract comparable counts from either validation-baseline.json or manifest.json."""
+    layers = data.get("layers") or {}
+    layer_counts = {}
+    for name in ("plans", "budgets", "bids", "proposals", "council"):
+        val = layers.get(name)
+        if isinstance(val, int) and not isinstance(val, bool):
+            layer_counts[name] = val
+        elif isinstance(val, dict) and isinstance(val.get("count"), int):
+            layer_counts[name] = val["count"]
+
+    council_sec = data.get("council") or {}
+    manifest_council = layers.get("council") if isinstance(layers.get("council"), dict) else {}
+
+    confirmed = None
+    if isinstance(council_sec.get("confirmed"), int) and not isinstance(council_sec.get("confirmed"), bool):
+        confirmed = council_sec["confirmed"]
+    elif isinstance((manifest_council.get("byStatus") or {}).get("confirmed"), int):
+        confirmed = manifest_council["byStatus"]["confirmed"]
+
+    by_city = {}
+    raw_by_city = council_sec.get("byCity") if isinstance(council_sec.get("byCity"), dict) else manifest_council.get("byCity")
+    if isinstance(raw_by_city, dict):
+        for city_id, cnt in raw_by_city.items():
+            if isinstance(cnt, int) and not isinstance(cnt, bool):
+                by_city[city_id] = cnt
+
+    return {
+        "layers": layer_counts,
+        "confirmed": confirmed,
+        "byCity": by_city,
+    }
+
+
+def _validate_ledger(ledger_path, errors):
+    ledger = load(ledger_path)
+    cells = ledger.get("cells")
+    if not isinstance(cells, list):
+        errors.append("ledger: cells must be a list")
+        return
+    valid_states = set(ledger.get("states") or [])
+    for idx, cell in enumerate(cells):
+        ctx = f"ledger.cells[{idx}]({cell.get('cityId')}/{cell.get('sessionKey')})"
+        if not isinstance(cell, dict):
+            errors.append(f"{ctx}: must be an object")
+            continue
+        state = cell.get("state")
+        if valid_states and state not in valid_states:
+            errors.append(f"{ctx}: invalid state {state!r}")
+
+        pop = cell.get("populationCount")
+        if pop is not None and (isinstance(pop, bool) or not isinstance(pop, int) or pop < 0):
+            errors.append(f"{ctx}: populationCount must be null or non-negative int, got {pop!r}")
+
+        fetched = cell.get("fetchedCount")
+        if isinstance(fetched, bool) or not isinstance(fetched, int) or fetched < 0:
+            errors.append(f"{ctx}: fetchedCount must be non-negative int, got {fetched!r}")
+
+        attempts = cell.get("attempts")
+        if isinstance(attempts, bool) or not isinstance(attempts, int) or attempts < 0:
+            errors.append(f"{ctx}: attempts must be non-negative int, got {attempts!r}")
+
+        next_check = cell.get("nextCheckAt")
+        if next_check is not None and not parse_iso_date(next_check):
+            errors.append(f"{ctx}: nextCheckAt must be null or ISO date, got {next_check!r}")
+        if state in LEDGER_STATES_NEEDING_NEXT_CHECK and not next_check:
+            errors.append(f"{ctx}: state={state!r} requires nextCheckAt")
+
+        fetch_error = cell.get("fetchError")
+        if fetch_error is not None:
+            if not isinstance(fetch_error, dict):
+                errors.append(f"{ctx}: fetchError must be null or object")
+            else:
+                if not parse_iso_date(fetch_error.get("occurredAt")):
+                    errors.append(f"{ctx}: fetchError.occurredAt must be ISO date")
+                if not isinstance(fetch_error.get("message"), str) or not fetch_error.get("message").strip():
+                    errors.append(f"{ctx}: fetchError.message must be non-empty string")
+                if fetch_error.get("url") is not None and not is_valid_http_url(fetch_error.get("url")):
+                    errors.append(f"{ctx}: fetchError.url invalid http/https URL {fetch_error.get('url')!r}")
+        if state == "fetch_error" and not isinstance(fetch_error, dict):
+            errors.append(f"{ctx}: state='fetch_error' requires fetchError object")
+
+
+def _compare_baseline(current_metrics, baseline_data, errors):
+    base = _extract_baseline_metrics(baseline_data)
+    for name, prev_count in base["layers"].items():
+        cur_count = current_metrics["layers"].get(name)
+        if cur_count is not None and cur_count < prev_count:
+            errors.append(
+                f"baseline regression: layers.{name} decreased {prev_count} -> {cur_count} "
+                "(if intentional, update state/validation-baseline.json with --update-baseline --reason)"
+            )
+    if base["confirmed"] is not None:
+        cur_conf = current_metrics["confirmed"]
+        if cur_conf is not None and cur_conf < base["confirmed"]:
+            errors.append(
+                f"baseline regression: council.confirmed decreased {base['confirmed']} -> {cur_conf} "
+                "(if intentional, update state/validation-baseline.json with --update-baseline --reason)"
+            )
+    for city_id, prev_count in base["byCity"].items():
+        cur_count = current_metrics["byCity"].get(city_id, 0)
+        if cur_count < prev_count:
+            errors.append(
+                f"baseline regression: council.byCity.{city_id} decreased {prev_count} -> {cur_count} "
+                "(if intentional, update state/validation-baseline.json with --update-baseline --reason)"
+            )
+
+
+def validate(root=ROOT, baseline_path=None, check_baseline=True):
     root = pathlib.Path(root)
     errors = []
     warnings = []
@@ -227,6 +343,35 @@ def validate(root=ROOT):
         if not is_valid_http_url(prop.get("officialUrl")):
             errors.append(f"proposals/{pid}: invalid or missing officialUrl {prop.get('officialUrl')!r}")
         _check_sources_urls(prop.get("sources"), f"proposals/{pid}", errors)
+
+        summary30 = prop.get("summary30")
+        if not isinstance(summary30, str) or len(summary30.strip()) < 20:
+            errors.append(f"proposals/{pid}: summary30 must be a string with at least 20 chars")
+        else:
+            for tok in FORBIDDEN_VISIBLE_TOKENS:
+                if tok in summary30:
+                    errors.append(f"proposals/{pid}: summary30 contains forbidden internal token {tok!r}")
+
+        confidence = prop.get("confidence")
+        if not isinstance(confidence, dict):
+            errors.append(f"proposals/{pid}: confidence must be an object with level and reason")
+        else:
+            c_level = confidence.get("level")
+            c_reason = confidence.get("reason")
+            if c_level not in VALID_CONFIDENCE_LEVELS:
+                errors.append(
+                    f"proposals/{pid}: confidence.level must be one of {sorted(VALID_CONFIDENCE_LEVELS)}, got {c_level!r}"
+                )
+            if not isinstance(c_reason, str) or not c_reason.strip():
+                errors.append(f"proposals/{pid}: confidence.reason must be a non-empty string")
+            else:
+                for tok in FORBIDDEN_VISIBLE_TOKENS:
+                    if tok in c_reason:
+                        errors.append(f"proposals/{pid}: confidence.reason contains forbidden internal token {tok!r}")
+
+        last_verified = prop.get("lastVerifiedAt")
+        if not parse_iso_date(last_verified):
+            errors.append(f"proposals/{pid}: lastVerifiedAt must be a valid ISO date, got {last_verified!r}")
 
         refs = prop.get("evidenceRefs")
         if not isinstance(refs, dict):
@@ -372,18 +517,95 @@ def validate(root=ROOT):
             if ex.get("abolishedAt") and not parse_iso_date(ex.get("abolishedAt")):
                 errors.append(f"{ctx}: abolishedAt must be ISO date")
 
+    ledger_path = root / "state" / "collection-ledger.json"
+    if ledger_path.exists():
+        _validate_ledger(ledger_path, errors)
+
+    current_metrics = {
+        "layers": {
+            "plans": len(layers["plans"].get("items", [])),
+            "budgets": len(layers["budgets"].get("items", [])),
+            "bids": len(layers["bids"].get("items", [])),
+            "proposals": len(layers["proposals"].get("items", [])),
+            "council": len(items),
+        },
+        "confirmed": index["counts"]["byStatus"].get("confirmed", 0),
+        "byCity": dict(index["counts"].get("byCity") or {}),
+    }
+
+    if check_baseline:
+        resolved_baseline = pathlib.Path(baseline_path) if baseline_path else (root / DEFAULT_BASELINE_REL)
+        if resolved_baseline.exists():
+            _compare_baseline(current_metrics, load(resolved_baseline), errors)
+        elif baseline_path is not None or root.resolve() == ROOT.resolve():
+            errors.append(f"baseline file missing: {resolved_baseline}")
+
     summary = {
         "council_total": len(items),
         "by_status": index["counts"]["byStatus"],
         "by_session": index["counts"]["bySessionKey"],
+        "by_city": index["counts"]["byCity"],
+        "layers": current_metrics["layers"],
         "proposals_total": len(layers["proposals"].get("items", [])),
         "warnings": len(warnings),
     }
     return errors, warnings, summary
 
 
-def main():
-    errors, warnings, summary = validate(ROOT)
+def write_baseline(summary, out_path, reason):
+    payload = {
+        "schemaVersion": 1,
+        "updatedAt": datetime.date.today().isoformat(),
+        "reason": reason.strip(),
+        "layers": summary["layers"],
+        "council": {
+            "total": summary["council_total"],
+            "confirmed": summary["by_status"].get("confirmed", 0),
+            "byCity": summary["by_city"],
+        },
+    }
+    out_path = pathlib.Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def parse_args(argv):
+    parser = argparse.ArgumentParser(description="Validate all public data layers and baseline.")
+    parser.add_argument("--root", default=str(ROOT), help="Repository root path")
+    parser.add_argument("--baseline", help="Path to baseline JSON (validation-baseline.json or manifest.json)")
+    parser.add_argument("--no-baseline", action="store_true", help="Skip baseline comparison (debug only)")
+    parser.add_argument("--update-baseline", action="store_true",
+                        help="Update state/validation-baseline.json after passing non-baseline checks")
+    parser.add_argument("--reason", default="", help="Reason required when using --update-baseline")
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    root = pathlib.Path(args.root)
+    if args.update_baseline:
+        if not args.reason.strip():
+            print("FAIL: --update-baseline requires non-empty --reason", file=sys.stderr)
+            return 2
+        errors, warnings, summary = validate(root, baseline_path=args.baseline, check_baseline=False)
+        for warn in warnings:
+            print("WARN:", warn)
+        if errors:
+            print("FAIL")
+            for error in errors:
+                print("-", error)
+            return 1
+        target = pathlib.Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE_REL)
+        write_baseline(summary, target, args.reason)
+        print(f"UPDATED baseline={target} reason={args.reason.strip()!r} "
+              f"council={summary['council_total']} confirmed={summary['by_status'].get('confirmed', 0)}")
+        return 0
+
+    errors, warnings, summary = validate(
+        root,
+        baseline_path=args.baseline,
+        check_baseline=not args.no_baseline,
+    )
     for warn in warnings:
         print("WARN:", warn)
     if errors:

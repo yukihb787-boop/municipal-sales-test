@@ -71,3 +71,14 @@
 - 2026年12月定例会254件: 答弁未公表・未到達が大半。会議録公表後に確定させる。
 - 狭山市2026年9月: 会議録システム未掲載のため8件が未確認。掲載後に再確認。
 - 取り下げ・取り消し4件（所沢2・上尾2）: 答弁なしとして確定済み。追跡不要。
+
+## 運用ドキュメント・検証ツール（2026-12-29追加）
+
+- **ベースライン比較**: `state/validation-baseline.json` に前回検証済み件数（各レイヤー・`confirmed`・市別）を保持し、`scripts/validate_data.py` が減少をエラーとして検出する。意図的な減少は人の承認後に `python3 scripts/validate_data.py --update-baseline --reason "<理由>"` で更新する。
+- **差分レポート生成**: `python3 scripts/diff_report.py --base HEAD --target WORKTREE` で更新前後の件数・状態遷移・新規/削除・減少警告をMarkdown出力する（PR本文へ貼付）。
+- **議会内部スキーマ・ID規則**: [council-data-schema.md](council-data-schema.md)（`undated` ID 20件一覧・再現手順を含む）
+- **運用ランブック（4本）**:
+  - [runbook-council.md](runbook-council.md)（議会更新）
+  - [runbook-bids.md](runbook-bids.md)（入札更新）
+  - [runbook-budgets-plans.md](runbook-budgets-plans.md)（予算・計画・施政方針更新）
+  - [runbook-proposals.md](runbook-proposals.md)（営業仮説見直し）

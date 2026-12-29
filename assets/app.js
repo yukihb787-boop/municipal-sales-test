@@ -84,6 +84,12 @@
     ordered_follow: { label: "既発注・フォロー（新規提案除外）", cls: "badge-ordered" }
   };
 
+  const CONFIDENCE_META = {
+    "高": { label: "確度: 高", cls: "badge-conf-high" },
+    "中": { label: "確度: 中", cls: "badge-conf-mid" },
+    "低": { label: "確度: 低", cls: "badge-conf-low" }
+  };
+
   const COUNCIL_PAGE_SIZE = 50;
 
   /* ==========================================================================
@@ -736,6 +742,39 @@
       cls: "badge-unknown"
     };
     return '<span class="badge ' + escapeHtml(meta.cls) + '">' + escapeHtml(meta.label) + '</span>';
+  }
+
+  function renderConfidenceBadge(confidence) {
+    const level = confidence && typeof confidence === "object" ? confidence.level : "";
+    const meta = CONFIDENCE_META[level];
+    if (!meta) {
+      return '<span class="badge badge-conf-low">確度: 未確認</span>';
+    }
+    return '<span class="badge ' + escapeHtml(meta.cls) + '" data-confidence-badge="' + escapeHtml(level) + '">' + escapeHtml(meta.label) + '</span>';
+  }
+
+  function renderProposalSummary30Html(p, variant) {
+    if (!p) return "";
+    const summaryText = typeof p.summary30 === "string" ? p.summary30.trim() : "";
+    const conf = p.confidence && typeof p.confidence === "object" ? p.confidence : null;
+    const confLevel = conf && conf.level ? String(conf.level) : "";
+    const confReason = conf && conf.reason ? String(conf.reason).trim() : "";
+    const lastVerified = typeof p.lastVerifiedAt === "string" ? p.lastVerifiedAt.trim() : "";
+    if (!summaryText && !confLevel && !lastVerified) return "";
+
+    const mode = variant === "modal" ? "modal" : "card";
+    return '<div class="proposal-summary30 proposal-summary30-' + mode + '"' +
+      ' data-proposal-summary30="' + mode + '"' +
+      ' data-confidence-level="' + escapeHtml(confLevel) + '"' +
+      ' data-last-verified-at="' + escapeHtml(lastVerified) + '">' +
+      '<div class="proposal-summary30-head">' +
+        '<span class="proposal-summary30-label">30秒サマリ</span>' +
+        renderConfidenceBadge(conf) +
+        (lastVerified ? '<span class="proposal-summary30-date">最終確認: ' + escapeHtml(lastVerified) + '</span>' : "") +
+      '</div>' +
+      (summaryText ? '<p class="proposal-summary30-text">' + escapeHtml(summaryText) + '</p>' : "") +
+      (confReason ? '<p class="proposal-summary30-reason"><strong>確度の理由:</strong> ' + escapeHtml(confReason) + '</p>' : "") +
+    '</div>';
   }
 
   function showToast(msg, options) {
@@ -2107,10 +2146,12 @@
       '<div class="badge-row">' +
         '<span class="badge badge-info">' + escapeHtml(getCityName(p.cityId)) + '</span>' +
         renderProposalStateBadge(p) +
+        renderConfidenceBadge(p.confidence) +
         (p.policyBasis && p.policyBasis.status ? renderPolicyStatusBadge(p.policyBasis.status) : "") +
       '</div>' +
       '<h3 class="item-card-title">' + escapeHtml(p.title || "無題") + '</h3>' +
       '<p class="item-body-sub"><strong>対象部署:</strong> ' + escapeHtml(p.targetDept || "未記載") + '</p>' +
+      renderProposalSummary30Html(p, "card") +
       questionPreviewHtml +
       (p.whyNow && p.whyNow.budgetBid ? '<p class="item-body-text"><strong>予算・入札状況:</strong> ' + escapeHtml(p.whyNow.budgetBid) + '</p>' : "") +
       evidenceChipsHtml +
@@ -3990,8 +4031,11 @@
       '<div class="badge-row mb-8">' +
         '<span class="badge badge-info">' + escapeHtml(getCityName(p.cityId)) + '</span>' +
         renderProposalStateBadge(p) +
+        renderConfidenceBadge(p.confidence) +
         (p.policyBasis && p.policyBasis.status ? renderPolicyStatusBadge(p.policyBasis.status) : "") +
       '</div>';
+
+    bodyHtml += renderProposalSummary30Html(p, "modal");
 
     bodyHtml +=
       '<div class="modal-section">' +

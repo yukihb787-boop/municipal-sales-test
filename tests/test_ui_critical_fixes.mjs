@@ -636,7 +636,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-8", "sw.js VERSION must be bumped to v3-8");
+  assert.equal(versionMatch[1], "v3-9", "sw.js VERSION must be bumped to v3-9");
 
   const listeners = new Map();
   const cacheStore = new Map();
@@ -809,9 +809,17 @@ async function runUiTests() {
     assert.ok(planBudgetAcc, "City detail should have plan-budget accordion");
     assert.equal(planBudgetAcc.open, false, "Plan-budget accordion must be initially closed");
 
-    // Proposal card has first check question + count
+    // Proposal card has 30s summary + confidence badge + lastVerifiedAt + first check question
     const firstPropCard = doc.querySelector("#city-sec-proposals [data-proposal-card]");
     assert.ok(firstPropCard, "Ageo should have proposal card");
+    const cardSummary30 = firstPropCard.querySelector('[data-proposal-summary30="card"]');
+    assert.ok(cardSummary30, "Proposal card should display 30s summary block");
+    assert.ok(cardSummary30.textContent.includes("30秒サマリ"), "Card summary should show Japanese label '30秒サマリ'");
+    assert.ok(cardSummary30.textContent.includes("確度: "), "Card summary should show confidence badge");
+    assert.ok(cardSummary30.textContent.includes("最終確認: "), "Card summary should show last verified date");
+    assert.ok(cardSummary30.textContent.includes("確度の理由:"), "Card summary should show confidence reason");
+    assert.match(cardSummary30.getAttribute("data-confidence-level") || "", /^(高|中|低)$/);
+    assert.match(cardSummary30.getAttribute("data-last-verified-at") || "", /^\d{4}-\d{2}-\d{2}$/);
     const qPreview = firstPropCard.querySelector(".proposal-question-preview");
     assert.ok(qPreview, "Proposal card should display question preview");
     assert.ok(qPreview.textContent.includes("確認質問（全"), "Proposal card should show question count");
@@ -838,6 +846,14 @@ async function runUiTests() {
       ["alert-dept", "questions", "why-now", "evidence", "memo"],
       "Proposal modal section order must be alert-dept -> questions -> why-now -> evidence -> memo"
     );
+    const modalSummary30 = modalBody.querySelector('[data-proposal-section="alert-dept"] [data-proposal-summary30="modal"]');
+    assert.ok(modalSummary30, "Proposal modal must display 30s summary at top inside alert-dept section");
+    assert.ok(modalSummary30.textContent.includes("30秒サマリ"), "Modal summary must show '30秒サマリ'");
+    assert.ok(modalSummary30.textContent.includes("確度の理由:"), "Modal summary must show confidence reason");
+    assert.ok(modalSummary30.textContent.includes("最終確認: "), "Modal summary must show last verified date");
+    assert.ok(!modalBody.textContent.includes("summary30"), "Proposal modal must not expose English key summary30");
+    assert.ok(!modalBody.textContent.includes("confidence"), "Proposal modal must not expose English key confidence");
+    assert.ok(!modalBody.textContent.includes("lastVerifiedAt"), "Proposal modal must not expose English key lastVerifiedAt");
     assert.ok(
       propSections.indexOf("questions") < propSections.indexOf("evidence"),
       "Check questions must appear before evidence in proposal modal"

@@ -1,4 +1,5 @@
 {
+ "schemaVersion": 2,
  "updatedAt": "2026-12-27",
  "layer": "council",
  "states": [
@@ -14,6 +15,8 @@
    "cityId": "kasukabe",
    "name": "春日部市",
    "sessionKey": "2026-03",
+   "populationCount": null,
+   "fetchedCount": 24,
    "adopted": 24,
    "byStatus": {
     "confirmed": 24
@@ -21,12 +24,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "kasukabe",
    "name": "春日部市",
    "sessionKey": "2026-06",
+   "populationCount": null,
+   "fetchedCount": 32,
    "adopted": 32,
    "byStatus": {
     "confirmed": 32
@@ -34,12 +42,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "kasukabe",
    "name": "春日部市",
    "sessionKey": "2026-09",
+   "populationCount": null,
+   "fetchedCount": 43,
    "adopted": 43,
    "byStatus": {
     "confirmed": 43
@@ -47,12 +60,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "kasukabe",
    "name": "春日部市",
    "sessionKey": "2026-12",
+   "populationCount": null,
+   "fetchedCount": 39,
    "adopted": 39,
    "byStatus": {
     "unknown": 39
@@ -60,12 +78,17 @@
    "unconfirmed": 39,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-03",
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "ageo",
    "name": "上尾市",
    "sessionKey": "2026-03",
+   "populationCount": null,
+   "fetchedCount": 34,
    "adopted": 34,
    "byStatus": {
     "confirmed": 34
@@ -73,12 +96,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "ageo",
    "name": "上尾市",
    "sessionKey": "2026-06",
+   "populationCount": null,
+   "fetchedCount": 38,
    "adopted": 38,
    "byStatus": {
     "provisional": 1,
@@ -87,12 +115,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 1,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "ageo",
    "name": "上尾市",
    "sessionKey": "2026-09",
+   "populationCount": null,
+   "fetchedCount": 41,
    "adopted": 41,
    "byStatus": {
     "confirmed": 40,
@@ -101,12 +134,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 1,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "ageo",
    "name": "上尾市",
    "sessionKey": "2026-12",
+   "populationCount": null,
+   "fetchedCount": 34,
    "adopted": 34,
    "byStatus": {
     "unknown": 34
@@ -114,12 +152,17 @@
    "unconfirmed": 34,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-05",
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "iruma",
    "name": "入間市",
    "sessionKey": "2026-03",
+   "populationCount": null,
+   "fetchedCount": 23,
    "adopted": 23,
    "byStatus": {
     "confirmed": 23
@@ -127,12 +170,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "iruma",
    "name": "入間市",
    "sessionKey": "2026-06",
+   "populationCount": null,
+   "fetchedCount": 17,
    "adopted": 17,
    "byStatus": {
     "confirmed": 17
@@ -140,12 +188,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "iruma",
    "name": "入間市",
    "sessionKey": "2026-09",
+   "populationCount": null,
+   "fetchedCount": 18,
    "adopted": 18,
    "byStatus": {
     "confirmed": 18
@@ -153,12 +206,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "iruma",
    "name": "入間市",
    "sessionKey": "2026-12",
+   "populationCount": null,
+   "fetchedCount": 28,
    "adopted": 28,
    "byStatus": {
     "provisional": 28
@@ -166,12 +224,17 @@
    "unconfirmed": 28,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-03",
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "tokorozawa",
    "name": "所沢市",
    "sessionKey": "2026-03",
+   "populationCount": null,
+   "fetchedCount": 52,
    "adopted": 52,
    "byStatus": {
     "confirmed": 51,
@@ -180,12 +243,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 1,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "tokorozawa",
    "name": "所沢市",
    "sessionKey": "2026-06",
+   "populationCount": null,
+   "fetchedCount": 65,
    "adopted": 65,
    "byStatus": {
     "confirmed": 64,
@@ -194,12 +262,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 1,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "tokorozawa",
    "name": "所沢市",
    "sessionKey": "2026-09",
+   "populationCount": null,
+   "fetchedCount": 66,
    "adopted": 66,
    "byStatus": {
     "confirmed": 66
@@ -207,12 +280,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "tokorozawa",
    "name": "所沢市",
    "sessionKey": "2026-12",
+   "populationCount": null,
+   "fetchedCount": 64,
    "adopted": 64,
    "byStatus": {
     "provisional": 64
@@ -220,12 +298,17 @@
    "unconfirmed": 64,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-03",
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "hanno",
    "name": "飯能市",
    "sessionKey": "2026-03",
+   "populationCount": null,
+   "fetchedCount": 22,
    "adopted": 22,
    "byStatus": {
     "confirmed": 22
@@ -233,12 +316,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "hanno",
    "name": "飯能市",
    "sessionKey": "2026-06",
+   "populationCount": null,
+   "fetchedCount": 27,
    "adopted": 27,
    "byStatus": {
     "confirmed": 27
@@ -246,12 +334,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "hanno",
    "name": "飯能市",
    "sessionKey": "2026-09",
+   "populationCount": null,
+   "fetchedCount": 36,
    "adopted": 36,
    "byStatus": {
     "confirmed": 36
@@ -259,12 +352,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "hanno",
    "name": "飯能市",
    "sessionKey": "2026-12",
+   "populationCount": null,
+   "fetchedCount": 38,
    "adopted": 38,
    "byStatus": {
     "provisional": 38
@@ -272,12 +370,17 @@
    "unconfirmed": 38,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-03",
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "sayama",
    "name": "狭山市",
    "sessionKey": "2026-03",
+   "populationCount": null,
+   "fetchedCount": 15,
    "adopted": 15,
    "byStatus": {
     "confirmed": 15
@@ -285,12 +388,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "sayama",
    "name": "狭山市",
    "sessionKey": "2026-06",
+   "populationCount": null,
+   "fetchedCount": 16,
    "adopted": 16,
    "byStatus": {
     "confirmed": 16
@@ -298,12 +406,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "sayama",
    "name": "狭山市",
    "sessionKey": "2026-09",
+   "populationCount": null,
+   "fetchedCount": 19,
    "adopted": 19,
    "byStatus": {
     "confirmed": 11,
@@ -312,12 +425,17 @@
    "unconfirmed": 8,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-03",
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "sayama",
    "name": "狭山市",
    "sessionKey": "2026-12",
+   "populationCount": null,
+   "fetchedCount": 15,
    "adopted": 15,
    "byStatus": {
     "provisional": 15
@@ -325,12 +443,17 @@
    "unconfirmed": 15,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-03",
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "tsurugashima",
    "name": "鶴ヶ島市",
    "sessionKey": "2026-03",
+   "populationCount": null,
+   "fetchedCount": 11,
    "adopted": 11,
    "byStatus": {
     "confirmed": 11
@@ -338,12 +461,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "tsurugashima",
    "name": "鶴ヶ島市",
    "sessionKey": "2026-06",
+   "populationCount": null,
+   "fetchedCount": 15,
    "adopted": 15,
    "byStatus": {
     "confirmed": 15
@@ -351,12 +479,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "tsurugashima",
    "name": "鶴ヶ島市",
    "sessionKey": "2026-09",
+   "populationCount": null,
+   "fetchedCount": 12,
    "adopted": 12,
    "byStatus": {
     "confirmed": 12
@@ -364,12 +497,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "tsurugashima",
    "name": "鶴ヶ島市",
    "sessionKey": "2026-12",
+   "populationCount": null,
+   "fetchedCount": 12,
    "adopted": 12,
    "byStatus": {
     "provisional": 12
@@ -377,12 +515,17 @@
    "unconfirmed": 12,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-03",
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "hidaka",
    "name": "日高市",
    "sessionKey": "2026-03",
+   "populationCount": null,
+   "fetchedCount": 12,
    "adopted": 12,
    "byStatus": {
     "confirmed": 12
@@ -390,12 +533,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "hidaka",
    "name": "日高市",
    "sessionKey": "2026-06",
+   "populationCount": null,
+   "fetchedCount": 10,
    "adopted": 10,
    "byStatus": {
     "confirmed": 10
@@ -403,12 +551,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "hidaka",
    "name": "日高市",
    "sessionKey": "2026-09",
+   "populationCount": null,
+   "fetchedCount": 14,
    "adopted": 14,
    "byStatus": {
     "confirmed": 14
@@ -416,12 +569,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "hidaka",
    "name": "日高市",
    "sessionKey": "2026-12",
+   "populationCount": null,
+   "fetchedCount": 15,
    "adopted": 15,
    "byStatus": {
     "unknown": 15
@@ -429,12 +587,17 @@
    "unconfirmed": 15,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-03",
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "kawajima",
    "name": "川島町",
    "sessionKey": "2026-03",
+   "populationCount": null,
+   "fetchedCount": 10,
    "adopted": 10,
    "byStatus": {
     "confirmed": 10
@@ -442,12 +605,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "kawajima",
    "name": "川島町",
    "sessionKey": "2026-06",
+   "populationCount": null,
+   "fetchedCount": 6,
    "adopted": 6,
    "byStatus": {
     "confirmed": 6
@@ -455,12 +623,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "kawajima",
    "name": "川島町",
    "sessionKey": "2026-09",
+   "populationCount": null,
+   "fetchedCount": 7,
    "adopted": 7,
    "byStatus": {
     "confirmed": 7
@@ -468,12 +641,17 @@
    "unconfirmed": 0,
    "closedWithdrawn": 0,
    "state": "complete",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": null,
+   "attempts": 1,
+   "fetchError": null
   },
   {
    "cityId": "kawajima",
    "name": "川島町",
    "sessionKey": "2026-12",
+   "populationCount": null,
+   "fetchedCount": 9,
    "adopted": 9,
    "byStatus": {
     "unknown": 9
@@ -481,7 +659,10 @@
    "unconfirmed": 9,
    "closedWithdrawn": 0,
    "state": "pending_publication",
-   "lastCheckedAt": "2026-12-27"
+   "lastCheckedAt": "2026-12-27",
+   "nextCheckAt": "2027-01-03",
+   "attempts": 1,
+   "fetchError": null
   }
  ],
  "knownGaps": [

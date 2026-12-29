@@ -1881,6 +1881,74 @@ textarea {
   line-height: 1.45;
 }
 
+.badge-conf-high {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  border-color: var(--ok-bd);
+}
+
+.badge-conf-mid {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border-color: var(--warn-bd);
+}
+
+.badge-conf-low {
+  background: var(--unk-bg);
+  color: var(--unk-fg);
+  border-color: var(--unk-bd);
+}
+
+.proposal-summary30 {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+
+.proposal-summary30-modal {
+  margin-bottom: 12px;
+  background: #f0f6ff;
+  border-color: #bfdbfe;
+  border-left-color: var(--accent);
+}
+
+.proposal-summary30-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.proposal-summary30-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+}
+
+.proposal-summary30-date {
+  font-size: 0.76rem;
+  color: var(--text-sub);
+  margin-left: auto;
+}
+
+.proposal-summary30-text {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.proposal-summary30-reason {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-sub);
+}
+
 .evidence-accordion-stack {
   display: flex;
   flex-direction: column;

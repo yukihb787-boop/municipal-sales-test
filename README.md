@@ -20,14 +20,23 @@
 │       ├── index.json     # 議会一覧（初期読込対象）
 │       └── <cityId>.json  # 自治体別の議会詳細（モーダル表示時に遅延取得）
 ├── config/sources.json    # 公式情報源と巡回周期の台帳
-├── state/collection-ledger.json  # 自治体×会期の収集状態台帳
-├── docs/update-pipeline.md       # 定期更新・取得漏れ防止の設計
+├── state/
+│   ├── collection-ledger.json    # 自治体×会期の収集・試行記録台帳（schemaVersion 2）
+│   └── validation-baseline.json  # 検証ベースライン（件数・confirmed減少検知）
+├── docs/
+│   ├── update-pipeline.md        # 定期更新・取得漏れ防止の設計
+│   ├── council-data-schema.md    # 議会内部データ形式・ID規則（undated 20件含む）・再現手順
+│   ├── runbook-council.md        # ランブック: 議会更新
+│   ├── runbook-bids.md           # ランブック: 入札更新
+│   ├── runbook-budgets-plans.md  # ランブック: 予算・計画・施政方針更新
+│   └── runbook-proposals.md      # ランブック: 営業仮説見直し
 ├── manifest.webmanifest / sw.js  # PWA（オフラインでも最後のデータを表示）
 └── scripts/
     ├── build_council_data.py  # 内部議会データ→公開用データ変換（許可リスト方式）
-    ├── build_ledger.py        # 収集台帳の生成
+    ├── build_ledger.py        # 収集台帳の生成・試行記録更新（--record-attempt）
     ├── check_freshness.py     # レイヤー鮮度（巡回周期超過）チェック
-    └── validate_data.py       # manifestと実データの整合検証
+    ├── diff_report.py         # 更新前後の件数・状態遷移・新規/削除Markdownレポート
+    └── validate_data.py       # manifest・新スキーマ・ベースライン減少検知の検証
 ```
 
 ## ローカル起動方法
@@ -47,8 +56,16 @@ python3 -m http.server 8000
 3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式（計画の公式URL/PDF URL含む）・営業仮説 `evidenceRefs` および `planSources`（計画PDFページ参照）の整合性・仮説と参照入札の更新日ズレ警告をチェックします。
 
 ```bash
+node --check assets/app.js && node --check sw.js && node --check tests/test_ui_critical_fixes.mjs
 python3 scripts/validate_data.py
+python3 scripts/build_ledger.py
+python3 -m unittest discover -s tests -v
+node tests/test_ui_critical_fixes.mjs
+python3 scripts/check_freshness.py
+python3 scripts/diff_report.py --base HEAD --target WORKTREE
 ```
+
+> 意図的な件数減少がある場合は、人の承認後に `python3 scripts/validate_data.py --update-baseline --reason "<理由>"` で `state/validation-baseline.json` を更新します。各層の更新手順は `docs/runbook-*.md` を参照してください。
 
 4. ブラウザでアプリの「メンテナンス」タブ（`#maintenance`）を開き、原典URL具体性集計および「自己診断を実行」／「全自治体の議会詳細を取得して診断」で画面側の照合結果を確認します。
 

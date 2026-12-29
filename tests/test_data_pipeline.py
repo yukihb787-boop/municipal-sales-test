@@ -9,6 +9,8 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_council_data import INDEX_FIELDS, PUBLIC_FIELDS, convert  # noqa: E402
+from build_ledger import build_ledger  # noqa: E402
+from diff_report import compute_diff, load_snapshot_from_dir, render_markdown  # noqa: E402
 from validate_data import validate  # noqa: E402
 
 
@@ -298,6 +300,187 @@ class NowRoadmapRegressionTest(unittest.TestCase):
                     visible,
                     f"{prop['id']} visible text still contains internal note token {token!r}",
                 )
+
+
+class After2SchemaLedgerBaselineDiffTest(unittest.TestCase):
+    def _copy_repo_data_and_state(self):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="after2_test_"))
+        shutil.copytree(ROOT / "data", tmp / "data")
+        shutil.copytree(ROOT / "state", tmp / "state")
+        shutil.copytree(ROOT / "config", tmp / "config")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return tmp
+
+    def test_proposals_have_valid_summary30_confidence_and_last_verified(self):
+        proposals = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))
+        forbidden = ("旧記載", "削除推奨", "既発注除外", "【2026-12-28判断】", "12/20新規")
+        counts = {"高": 0, "中": 0, "低": 0}
+        for prop in proposals["items"]:
+            pid = prop["id"]
+            self.assertIsInstance(prop.get("summary30"), str)
+            self.assertGreaterEqual(len(prop["summary30"].strip()), 20, pid)
+            conf = prop.get("confidence")
+            self.assertIsInstance(conf, dict, pid)
+            self.assertIn(conf.get("level"), ("高", "中", "低"), pid)
+            self.assertIsInstance(conf.get("reason"), str, pid)
+            self.assertTrue(conf["reason"].strip(), pid)
+            counts[conf["level"]] += 1
+            self.assertRegex(str(prop.get("lastVerifiedAt") or ""), r"^\d{4}-\d{2}-\d{2}$", pid)
+            for tok in forbidden:
+                self.assertNotIn(tok, prop["summary30"], pid)
+                self.assertNotIn(tok, conf["reason"], pid)
+        self.assertEqual(sum(counts.values()), 18)
+
+    def test_validate_rejects_invalid_summary30_confidence_and_last_verified(self):
+        tmp = self._copy_repo_data_and_state()
+        prop_path = tmp / "data/proposals.json"
+        data = json.loads(prop_path.read_text(encoding="utf-8"))
+        data["items"][0]["summary30"] = "短すぎ"
+        data["items"][0]["confidence"] = {"level": "最高", "reason": ""}
+        data["items"][0]["lastVerifiedAt"] = "2026-13-40"
+        prop_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        errors, _, _ = validate(tmp)
+        joined = "\n".join(errors)
+        self.assertIn("summary30 must be a string with at least 20 chars", joined)
+        self.assertIn("confidence.level must be one of", joined)
+        self.assertIn("confidence.reason must be a non-empty string", joined)
+        self.assertIn("lastVerifiedAt must be a valid ISO date", joined)
+
+    def test_ledger_attempt_tracking_and_idempotency(self):
+        ledger = json.loads((ROOT / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        self.assertEqual(ledger.get("schemaVersion"), 2)
+        self.assertEqual(len(ledger["cells"]), 36)
+        required_keys = {"populationCount", "fetchedCount", "nextCheckAt", "attempts", "fetchError"}
+        for cell in ledger["cells"]:
+            self.assertTrue(required_keys.issubset(cell.keys()))
+            if cell["state"] == "pending_publication":
+                self.assertRegex(str(cell["nextCheckAt"] or ""), r"^\d{4}-\d{2}-\d{2}$")
+        ageo12 = next(c for c in ledger["cells"] if c["cityId"] == "ageo" and c["sessionKey"] == "2026-12")
+        self.assertEqual(ageo12["nextCheckAt"], "2027-01-05")
+
+        # Verify --record-attempt sets fetch_error and --clear-error recovers
+        tmp = self._copy_repo_data_and_state()
+        r1 = subprocess.run(
+            [
+                sys.executable, str(ROOT / "scripts/build_ledger.py"),
+                "--root", str(tmp),
+                "--record-attempt",
+                "--city", "sayama", "--session", "2026-09",
+                "--population", "21", "--fetched", "19",
+                "--checked-at", "2027-01-05",
+                "--fetch-error", "503 temporary",
+                "--error-code", "HTTP_503",
+                "--error-url", "https://sayama.gijiroku.com/",
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r1.returncode, 0, r1.stderr)
+        after_err = json.loads((tmp / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        cell = next(c for c in after_err["cells"] if c["cityId"] == "sayama" and c["sessionKey"] == "2026-09")
+        self.assertEqual(cell["state"], "fetch_error")
+        self.assertEqual(cell["populationCount"], 21)
+        self.assertEqual(cell["fetchedCount"], 19)
+        self.assertEqual(cell["attempts"], 2)
+        self.assertEqual(cell["fetchError"]["code"], "HTTP_503")
+        self.assertEqual(cell["nextCheckAt"], "2027-01-12")
+
+        # Rebuild without flags keeps attempt fields and fetch_error intact
+        rebuilt = build_ledger(root=tmp)
+        cell_rebuilt = next(c for c in rebuilt["cells"] if c["cityId"] == "sayama" and c["sessionKey"] == "2026-09")
+        self.assertEqual(cell_rebuilt["state"], "fetch_error")
+        self.assertEqual(cell_rebuilt["attempts"], 2)
+
+        # Clear error restores known-gap state (pending_publication)
+        r2 = subprocess.run(
+            [
+                sys.executable, str(ROOT / "scripts/build_ledger.py"),
+                "--root", str(tmp),
+                "--record-attempt",
+                "--city", "sayama", "--session", "2026-09",
+                "--checked-at", "2027-01-12",
+                "--clear-error",
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        after_clear = json.loads((tmp / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        cell_clear = next(c for c in after_clear["cells"] if c["cityId"] == "sayama" and c["sessionKey"] == "2026-09")
+        self.assertEqual(cell_clear["state"], "pending_publication")
+        self.assertIsNone(cell_clear["fetchError"])
+        self.assertEqual(cell_clear["attempts"], 3)
+
+    def test_validate_baseline_comparison_detects_regressions_and_accepts_manifest(self):
+        tmp = self._copy_repo_data_and_state()
+        # Same baseline passes
+        errors, _, _ = validate(tmp)
+        self.assertEqual(errors, [])
+
+        # Manifest format baseline also passes
+        errors_m, _, _ = validate(tmp, baseline_path=tmp / "data/manifest.json")
+        self.assertEqual(errors_m, [])
+
+        # Raise baseline above current to simulate regression on council, confirmed, city, bids
+        bl_path = tmp / "state/validation-baseline.json"
+        bl = json.loads(bl_path.read_text(encoding="utf-8"))
+        bl["layers"]["bids"] += 1
+        bl["layers"]["council"] += 2
+        bl["council"]["confirmed"] += 3
+        bl["council"]["byCity"]["ageo"] += 1
+        bl_path.write_text(json.dumps(bl, ensure_ascii=False), encoding="utf-8")
+
+        errors_reg, _, _ = validate(tmp)
+        joined = "\n".join(errors_reg)
+        self.assertIn("layers.bids decreased", joined)
+        self.assertIn("layers.council decreased", joined)
+        self.assertIn("council.confirmed decreased", joined)
+        self.assertIn("council.byCity.ageo decreased", joined)
+
+        # Lower baseline passes
+        bl["layers"]["bids"] = 50
+        bl["layers"]["council"] = 900
+        bl["council"]["confirmed"] = 600
+        bl["council"]["byCity"]["ageo"] = 100
+        bl_path.write_text(json.dumps(bl, ensure_ascii=False), encoding="utf-8")
+        errors_inc, _, _ = validate(tmp)
+        self.assertEqual(errors_inc, [])
+
+    def test_diff_report_markdown_counts_transitions_add_remove_and_alerts(self):
+        before_dir = self._copy_repo_data_and_state()
+        after_dir = self._copy_repo_data_and_state()
+
+        # Mutate proposals: change confidence level & aiState, remove one item, add one item
+        prop_path = after_dir / "data/proposals.json"
+        props = json.loads(prop_path.read_text(encoding="utf-8"))
+        props["items"][0]["confidence"]["level"] = "高"
+        props["items"][0]["aiState"] = "ordered_follow"
+        removed_id = props["items"].pop()["id"]
+        props["items"].append({
+            "id": "kasukabe_new_test",
+            "cityId": "kasukabe",
+            "aiState": "nurture",
+            "title": "テスト新規仮説",
+            "confidence": {"level": "低", "reason": "テスト"},
+        })
+        prop_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+
+        # Mutate council index: downgrade 1 confirmed -> provisional (triggers confirmed decrease alert)
+        idx_path = after_dir / "data/council/index.json"
+        idx = json.loads(idx_path.read_text(encoding="utf-8"))
+        conf_item = next(it for it in idx["items"] if it["status"] == "confirmed")
+        conf_item["status"] = "provisional"
+        idx_path.write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
+
+        diff = compute_diff(load_snapshot_from_dir(before_dir), load_snapshot_from_dir(after_dir))
+        md = render_markdown(diff, "before", "after", generated_at="2026-12-29 12:00:00")
+        self.assertIn("減少・削除アラート", md)
+        self.assertIn("`council.confirmed` 件数が減少しています", md)
+        self.assertIn("`proposals` に削除項目があります", md)
+        self.assertIn("kasukabe_new_test", md)
+        self.assertIn(removed_id, md)
+        self.assertIn("confidence.level", md)
+        self.assertIn("aiState", md)
+        self.assertIn("confirmed -> provisional", md)
 
 
 if __name__ == "__main__":
