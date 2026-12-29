@@ -2321,12 +2321,6 @@
     if (metaEl) {
       metaEl.textContent = "全" + all.length + "件中 " + filtered.length + "件表示（新規候補 " + newList.length + "件 / 既発注・フォロー " + orderedList.length + "件）";
     }
-    const propCopilotTarget = document.getElementById("prop-copilot-target");
-    if (propCopilotTarget) {
-      propCopilotTarget.textContent = f.city
-        ? "対象: " + getCityName(f.city)
-        : "対象: 全自治体";
-    }
     if (listEl) {
       listEl.innerHTML = renderSeparatedProposalGroupsHtml(newList, orderedList);
     }
@@ -3887,7 +3881,7 @@
 
   function setCopilotExportBusy(busy, statusText) {
     copilotExportInProgress = Boolean(busy);
-    ["btn-copilot-dl-md", "btn-copilot-copy-md", "btn-prop-copilot-dl", "btn-prop-copilot-copy"].forEach(function (id) {
+    ["btn-copilot-dl-md", "btn-copilot-copy-md"].forEach(function (id) {
       const btn = document.getElementById(id);
       if (btn) btn.disabled = Boolean(busy);
     });
@@ -5481,16 +5475,11 @@
         handleCopilotMdExport("copy", sel ? sel.value : "");
       });
     }
-    const propCopilotDlBtn = document.getElementById("btn-prop-copilot-dl");
-    if (propCopilotDlBtn) {
-      propCopilotDlBtn.addEventListener("click", function () {
-        handleCopilotMdExport("download", state.proposalFilter.city || "");
-      });
-    }
-    const propCopilotCopyBtn = document.getElementById("btn-prop-copilot-copy");
-    if (propCopilotCopyBtn) {
-      propCopilotCopyBtn.addEventListener("click", function () {
-        handleCopilotMdExport("copy", state.proposalFilter.city || "");
+    const propToMaintLink = document.getElementById("link-proposals-to-maintenance");
+    if (propToMaintLink) {
+      propToMaintLink.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        navigateToHash("#maintenance", false);
       });
     }
     const importInput = document.getElementById("input-notes-import");
