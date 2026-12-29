@@ -105,7 +105,86 @@
     "level": "中",
     "reason": "計画PDF2件・予算確認済・既発注入札172335含む入札3件・会議録本文5件はあるが、172335はポータルトップ止まりかつ公共施設統合基盤の発注・当初個別明細・次期総合計画委託時期が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "kasukabe:comprehensivePlan": {
+      "hash": "9ae6e579",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/sogoshinkokeikaku/38380.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/5/12bunnyabetukeikkaukihonnmokuhyou6.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kasukabe:dxPlan": {
+      "hash": "4d6397f6",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/kakushukeikaku/20563.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/7/dx_keikaku.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kasukabe:mayorPolicy": {
+      "hash": "eb872c49",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shinogaiyo/shichoshitsuheyokoso/14511.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/3/shiseihoushin.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "kasukabe": {
+      "hash": "121b71b5",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_kasukabe_2026_chuo_dori_road",
+       "bud_kasukabe_2026_ew_link_road",
+       "bud_kasukabe_2026_higashi_center",
+       "bud_kasukabe_2026_west_station_road"
+      ]
+     }
+    },
+    "bids": {
+     "172335": {
+      "hash": "24718534",
+      "openDate": "2026-07-17",
+      "amount": 21650000,
+      "verificationStatus": "VERIFIED"
+     },
+     "契第16176-0号": {
+      "hash": "fa7fe38f",
+      "openDate": "2026-10-30",
+      "amount": 1900000,
+      "verificationStatus": "VERIFIED"
+     },
+     "契第16443-0号": {
+      "hash": "2c7831a1",
+      "openDate": "2026-11-02",
+      "amount": 893620,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "kasukabe_20260317_8234ca3786": {
+      "hash": "6c692fab",
+      "status": "confirmed"
+     },
+     "kasukabe_20260615_29531f47b8": {
+      "hash": "76228dc1",
+      "status": "confirmed"
+     },
+     "kasukabe_20260909_ba48bd78ff": {
+      "hash": "c602e328",
+      "status": "confirmed"
+     },
+     "kasukabe_20260911_617c865c6f": {
+      "hash": "e080b372",
+      "status": "confirmed"
+     },
+     "kasukabe_20260916_3748b60bec": {
+      "hash": "ccc79b89",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "ageo_gis_ordered",
@@ -176,7 +255,53 @@
     "level": "中",
     "reason": "既発注入札2件・12月補正予算紐付け・会議録本文2件で既発注フォローの事実は確認済だが、DX計画案に直接記載なし・入札ポータルトップ止まり・173946保守範囲未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "ageo:mayorPolicy": {
+      "hash": "4150f0d9",
+      "url": "https://www.city.ageo.lg.jp/page/414562.html",
+      "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116136.pdf",
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "ageo": {
+      "hash": "c2bb59ec",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_ageo_2026_bridge_management"
+      ]
+     }
+    },
+    "bids": {
+     "115847": {
+      "hash": "3ef4e731",
+      "openDate": "2025-04-25",
+      "amount": 116000000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     },
+     "173946": {
+      "hash": "1b676160",
+      "openDate": "2026-10-30",
+      "amount": 6103000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "ageo_20260616_5e1c88eff1": {
+      "hash": "bc6aafe2",
+      "status": "confirmed"
+     },
+     "ageo_20260928_8bb9c92c8a": {
+      "hash": "116cb9be",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "ageo_sewer_tablet_link",
@@ -246,7 +371,44 @@
     "level": "低",
     "reason": "タブレット落札1件（ポータル止まり）・会議録本文1件・施政方針・補正予算紐付けはあるが、計画PDF頁特定が0件かつ台帳連携業務の発注および令和9年度下水道台帳予算が未確認のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "ageo:mayorPolicy": {
+      "hash": "4150f0d9",
+      "url": "https://www.city.ageo.lg.jp/page/414562.html",
+      "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116136.pdf",
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "ageo": {
+      "hash": "c2bb59ec",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_ageo_2026_inland_flood_azumacho",
+       "bud_ageo_2026_sewer_debt_obligation"
+      ]
+     }
+    },
+    "bids": {
+     "173945": {
+      "hash": "04df593c",
+      "openDate": "2026-10-30",
+      "amount": 4067560,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "ageo_20260618_f89b2cd10d": {
+      "hash": "09eebb49",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "iruma_master_plan",
@@ -335,7 +497,69 @@
     "level": "中",
     "reason": "総合計画・都市マスのPDF頁特定、一般会計第5号補正（12/17原案可決）、12/24開札の関連入札2件（388858・388857、ポータルトップ止まり）、会議録本文直リンク3件はあるが、駅北口特別会計第2号補正の原典URL・詳細および令和9年度当初予算の都市マス改定計上額が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "iruma:comprehensivePlan": {
+      "hash": "1565247c",
+      "url": "https://www.city.iruma.saitama.jp/soshiki/kikakukamiraikyososeisakusuisinsitsu/sougoukeikaku/sogokeikaku/3199.html",
+      "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/4/0110midori.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "iruma:masterPlanPeriods": {
+      "hash": "11f39516",
+      "url": "https://www.city.iruma.saitama.jp/soshiki/toshikekakuka/56/57/9177.html",
+      "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/24/masterplanzenpen.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "iruma:mayorPolicy": {
+      "hash": "af8f9000",
+      "url": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
+      "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/r8_shiseihoushin.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "iruma": {
+      "hash": "39456650",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_iruma_2026_station_north_land"
+      ]
+     }
+    },
+    "bids": {
+     "388857": {
+      "hash": "63d1c857",
+      "openDate": "2026-12-24",
+      "amount": 8551000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388858": {
+      "hash": "2a98b8e4",
+      "openDate": "2026-12-24",
+      "amount": 1660000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "iruma_20260305_075996fc4d": {
+      "hash": "295a8492",
+      "status": "confirmed"
+     },
+     "iruma_20260305_dd30f7c6b4": {
+      "hash": "67549745",
+      "status": "confirmed"
+     },
+     "iruma_20260306_d751d32f1a": {
+      "hash": "b612cf27",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "iruma_road_ordered",
@@ -399,7 +623,39 @@
     "level": "中",
     "reason": "直リンク入札PDF（386663落札）・12月補正予算紐付け・施政方針で既発注事実は確認済だが、計画PDF頁特定なし・議会根拠0件・次年度更新予算未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "iruma:mayorPolicy": {
+      "hash": "af8f9000",
+      "url": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
+      "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/r8_shiseihoushin.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "iruma": {
+      "hash": "39456650",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_iruma_2026_ohashi_seismic",
+       "bud_iruma_2026_road_kan49_paving"
+      ]
+     }
+    },
+    "bids": {
+     "386663": {
+      "hash": "f7a5c237",
+      "openDate": "2026-11-05",
+      "amount": 1460000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     }
+    },
+    "councils": {}
+   }
   },
   {
    "id": "tokorozawa_core_city_gis",
@@ -495,7 +751,86 @@
     "level": "中",
     "reason": "計画PDF2件・予算確認済・12月開札含む入札4件・確定議会4件はあるが、物品区分が取得例外（未確認）かつ中核市移行のシステム改修時期が未確認の仕込み段階のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "tokorozawa:comprehensivePlan": {
+      "hash": "7e70def3",
+      "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/5sogokeikaku/6sogokeikaku/kihonkousou-kouki/6jikouki.html",
+      "pdfUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/5sogokeikaku/6sogokeikaku/kihonkousou-kouki/6jikouki.files/6th_honpen2.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "tokorozawa:dxPlan": {
+      "hash": "d162e58f",
+      "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.html",
+      "pdfUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.files/tokorozawaDXhoushin_2026kaitei.pdf",
+      "retrievedAt": "2026-12-29"
+     },
+     "tokorozawa:mayorPolicy": {
+      "hash": "bcee8e8e",
+      "url": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.html",
+      "pdfUrl": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.files/R8_shiseihoshin.pdf",
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "tokorozawa": {
+      "hash": "e1e12bfd",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_tokorozawa_2026_convenience_cert",
+       "bud_tokorozawa_2026_parco_site_study"
+      ]
+     }
+    },
+    "bids": {
+     "387224": {
+      "hash": "af0e856b",
+      "openDate": "2026-11-16",
+      "amount": 5500000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     },
+     "388349": {
+      "hash": "aa994c68",
+      "openDate": "2026-12-14",
+      "amount": 2380000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388352": {
+      "hash": "0a881f19",
+      "openDate": "2026-12-14",
+      "amount": 2300000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388356": {
+      "hash": "250adff0",
+      "openDate": "2026-12-14",
+      "amount": 2450000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "tokorozawa_20260319_421d1643b1": {
+      "hash": "ef6d37a7",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260915_2d75523c51": {
+      "hash": "e1bfe103",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260917_330019abe5": {
+      "hash": "2f1958df",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260918_b2d7606369": {
+      "hash": "674900a4",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "hanno_gis_3d_forest",
@@ -592,7 +927,68 @@
     "level": "中",
     "reason": "総合計画・DX計画PDF・既発注入札2件（371819・346996）含む入札4件・確定議会2件はあるが、施政方針代替資料・予算未確認（UNKNOWN）・物品区分未確認・ポータルトップ止まりのため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "hanno:comprehensivePlan": {
+      "hash": "8d3af201",
+      "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/kikakuka/sougouseisakugyoukaku/13370.html",
+      "pdfUrl": "https://www.city.hanno.lg.jp/material/files/group/4/dai6ji_hanno_sougoushinkoukeikaku.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "hanno:dxPlan": {
+      "hash": "68c34cc8",
+      "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/johosystem/145.html",
+      "pdfUrl": "https://www.city.hanno.lg.jp/material/files/group/5/3jitiikikeikau.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "hanno:mayorPolicy": {
+      "hash": "8d84a3d7",
+      "url": "https://www.city.hanno.lg.jp/shiseijoho/shichoshitsu/shichoshitsuheyokoso/5105.html",
+      "pdfUrl": null,
+      "retrievedAt": "2026-12-29",
+      "status": "ACCEPTED_ALTERNATIVE"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "346996": {
+      "hash": "a63d0f88",
+      "openDate": "2024-08-20",
+      "amount": 5396000,
+      "verificationStatus": "VERIFIED"
+     },
+     "371819": {
+      "hash": "3ff6c12c",
+      "openDate": "2026-01-13",
+      "amount": 880000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388124": {
+      "hash": "5672cf41",
+      "openDate": "2026-12-01",
+      "amount": 2920000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388278": {
+      "hash": "585481fd",
+      "openDate": "2026-12-08",
+      "amount": 1390000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "hanno_20260617_889a0e0bfd": {
+      "hash": "6fa56d16",
+      "status": "confirmed"
+     },
+     "hanno_20260925_602e9c323e": {
+      "hash": "a6228fe9",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "sayama_sewer_handover",
@@ -690,7 +1086,84 @@
     "level": "高",
     "reason": "総合計画・DX計画のPDF頁特定、12/16開札388941を含む関連入札6件、会議録本文直リンク議会3件が揃い、既発注フォローとしての事実根拠が厚いため高とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "sayama:comprehensivePlan": {
+      "hash": "b397eaab",
+      "url": "https://www.city.sayama.saitama.jp/shisei/shisaku/sougoukeikaku/5shinko/index.html",
+      "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/shisaku/sougoukeikaku/5shinko/index.files/5soukei_all.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "sayama:dxPlan": {
+      "hash": "b035e765",
+      "url": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.html",
+      "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.files/SayamaDXPlan.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "sayama:mayorPolicy": {
+      "hash": "0b149067",
+      "url": "https://www.city.sayama.saitama.jp/shisei/shicho/shiseihoushin/R8_shiseihoushin.html",
+      "pdfUrl": null,
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "386566": {
+      "hash": "1b1ad218",
+      "openDate": "2026-10-20",
+      "amount": 7700000,
+      "verificationStatus": "VERIFIED"
+     },
+     "386636": {
+      "hash": "9c221464",
+      "openDate": "2026-10-16",
+      "amount": 7500000,
+      "verificationStatus": "VERIFIED"
+     },
+     "387389": {
+      "hash": "aaf5b829",
+      "openDate": "2026-10-30",
+      "amount": 11000000,
+      "verificationStatus": "VERIFIED"
+     },
+     "387432": {
+      "hash": "f9d247d4",
+      "openDate": "2026-11-18",
+      "amount": 4200000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388370": {
+      "hash": "f2c877d7",
+      "openDate": "2026-12-09",
+      "amount": 1400000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388941": {
+      "hash": "640a1a88",
+      "openDate": "2026-12-16",
+      "amount": 9300000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "sayama_20260615_e37a5467d2": {
+      "hash": "9607e9d4",
+      "status": "confirmed"
+     },
+     "sayama_20260617_819f5d816b": {
+      "hash": "2449d5c1",
+      "status": "confirmed"
+     },
+     "sayama_20260617_b0f1c65491": {
+      "hash": "524dfe26",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "sayama_road_ordered",
@@ -760,7 +1233,41 @@
     "level": "中",
     "reason": "DX計画PDF頁特定と継続受注入札2件（381920はポータルトップ・346751は市HP一覧ページ）で既発注事実は確認済だが、議会根拠0件・次年度発注方式未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "sayama:dxPlan": {
+      "hash": "b035e765",
+      "url": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.html",
+      "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.files/SayamaDXPlan.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "sayama:mayorPolicy": {
+      "hash": "0b149067",
+      "url": "https://www.city.sayama.saitama.jp/shisei/shicho/shiseihoushin/R8_shiseihoushin.html",
+      "pdfUrl": null,
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "346751": {
+      "hash": "a2ea801b",
+      "openDate": "2024-08-02",
+      "amount": 18800000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     },
+     "381920": {
+      "hash": "04c2257e",
+      "openDate": "2026-07-21",
+      "amount": 23700000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {}
+   }
   },
   {
    "id": "tsurugashima_next_dx",
@@ -838,7 +1345,45 @@
     "level": "低",
     "reason": "計画PDF2件・直リンク入札2件・確定議会1件はあるが、現職市長の施政方針が未取得（UNACQUIRED）かつ次期DX計画策定費・12月補正が未特定のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "tsurugashima:comprehensivePlan": {
+      "hash": "fc12d972",
+      "url": "https://www.city.tsurugashima.lg.jp/gyousei/seisaku-keikaku/keikaku/sougoukeikaku6/page009975.html",
+      "pdfUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1743482817_doc_464_0.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "tsurugashima:dxPlan": {
+      "hash": "a94cae98",
+      "url": "https://www.city.tsurugashima.lg.jp/gyousei/ict/page008957.html",
+      "pdfUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1649926416_doc_216_0.pdf",
+      "retrievedAt": "2026-12-28"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "378609": {
+      "hash": "e968edae",
+      "openDate": "2026-06-10",
+      "amount": 5580000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     },
+     "380944": {
+      "hash": "b26ade89",
+      "openDate": "2026-07-13",
+      "amount": 3190000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     }
+    },
+    "councils": {
+     "tsurugashima_20260917_22b7d607f2": {
+      "hash": "91241887",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "hidaka_komasho_gis",
@@ -925,7 +1470,64 @@
     "level": "中",
     "reason": "計画PDF2件・予算確認済・入札2件・確定議会1件はあるが、議会根拠が2026-03の1件のみかつ後続測量発注時期・GIS連携範囲が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "hidaka:comprehensivePlan": {
+      "hash": "8a014cd6",
+      "url": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/seisakuhisho/kikakuchosei/seisakuzaisei/sogokeikaku/dai6jisougoukeikaku/34626.html",
+      "pdfUrl": "https://www.city.hidaka.lg.jp/material/files/group/4/06R8-12.pdf",
+      "retrievedAt": "2026-12-29"
+     },
+     "hidaka:dxPlan": {
+      "hash": "c3646d27",
+      "url": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/shiseijoho/jyouhoukasuisinn/seisakuzaisei/johoseisaku/28062.html",
+      "pdfUrl": "https://www.city.hidaka.lg.jp/material/files/group/5/DX_keikaku.pdf",
+      "retrievedAt": "2026-12-29"
+     },
+     "hidaka:mayorPolicy": {
+      "hash": "1a33a6a4",
+      "url": "https://www.city.hidaka.lg.jp/information/43/67/34720.html",
+      "pdfUrl": null,
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "hidaka": {
+      "hash": "9b316195",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_hidaka_2026_komasho_design",
+       "bud_hidaka_2026_komasho_district_plan",
+       "bud_hidaka_2026_komasho_survey",
+       "bud_hidaka_2026_school_site_ppp"
+      ]
+     }
+    },
+    "bids": {
+     "173811": {
+      "hash": "9b8ce67a",
+      "openDate": "2026-10-29",
+      "amount": 20650,
+      "verificationStatus": "VERIFIED"
+     },
+     "386639": {
+      "hash": "18219029",
+      "openDate": "2026-10-29",
+      "amount": 5450000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "hidaka_20260311_50b122b0d2": {
+      "hash": "7776cc4a",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "kawajima_flood_base_ppp",
@@ -1011,7 +1613,55 @@
     "level": "中",
     "reason": "実施計画PDF2件・予算確認済・直リンク入札PDF1件（386747）はあるが、議会根拠が2026-03の1件のみかつ詳細設計発注時期・12月一般会計補正増減が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "kawajima:comprehensivePlan": {
+      "hash": "58299477",
+      "url": "https://www.town.kawajima.saitama.jp/6618.htm",
+      "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/10035/daihyou.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kawajima:dxPlan": {
+      "hash": "0788c9fe",
+      "url": "https://www.town.kawajima.saitama.jp/6618.htm",
+      "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/10035/daihyou.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kawajima:mayorPolicy": {
+      "hash": "63271901",
+      "url": "https://www.town.kawajima.saitama.jp/1798.htm",
+      "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/1772/reiwa8siseihousinn.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "kawajima": {
+      "hash": "8550dd85",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_kawajima_2026_flood_base_mihoya"
+      ]
+     }
+    },
+    "bids": {
+     "386747": {
+      "hash": "b2d13496",
+      "openDate": "2026-11-06",
+      "amount": 1450000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "kawajima_20260316_e4ad3162b3": {
+      "hash": "6ade1a94",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "iruma_hazard_ordered",
@@ -1084,7 +1734,40 @@
     "level": "低",
     "reason": "DX別冊PDF頁特定・既発注入札1件（ポータル止まり）はあるが、参照議会（2026-12）が答弁未確認（質問まで確認）かつ公開型GIS反映・次期更新時期が未確認のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "iruma:dxPlan": {
+      "hash": "c6ca5ec9",
+      "url": "https://www.city.iruma.saitama.jp/soshiki/digitalgyosesuishinshitsu/10/3201.html",
+      "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/5/DXvision4.pdf",
+      "retrievedAt": "2026-12-29"
+     },
+     "iruma:mayorPolicy": {
+      "hash": "af8f9000",
+      "url": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
+      "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/r8_shiseihoushin.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "379169": {
+      "hash": "25dc1a92",
+      "openDate": "2026-06-18",
+      "amount": 12000000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     }
+    },
+    "councils": {
+     "iruma_20261209_8f554c7637": {
+      "hash": "253c28d9",
+      "status": "provisional"
+     }
+    }
+   }
   },
   {
    "id": "ageo_hazard_ordered",
@@ -1159,7 +1842,53 @@
     "level": "中",
     "reason": "総合計画PDF頁特定・9月補正予算紐付け・既発注入札1件・会議録本文直リンク2件はあるが、入札リンクがポータルトップ止まりかつ公開型GIS反映の委託範囲が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "ageo:comprehensivePlan": {
+      "hash": "9abf0791",
+      "url": "https://www.city.ageo.lg.jp/page/416387.html",
+      "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116683.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "ageo:mayorPolicy": {
+      "hash": "4150f0d9",
+      "url": "https://www.city.ageo.lg.jp/page/414562.html",
+      "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116136.pdf",
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "ageo": {
+      "hash": "c2bb59ec",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_ageo_2026_inland_flood_azumacho"
+      ]
+     }
+    },
+    "bids": {
+     "174153": {
+      "hash": "5ce16636",
+      "openDate": "2026-11-13",
+      "amount": 1300000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     }
+    },
+    "councils": {
+     "ageo_20260618_f89b2cd10d": {
+      "hash": "09eebb49",
+      "status": "confirmed"
+     },
+     "ageo_20260928_630e00472e": {
+      "hash": "15620087",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "kawajima_ordered_follow",
@@ -1235,7 +1964,56 @@
     "level": "高",
     "reason": "実施計画PDF頁特定・予算確認済・直リンク入札2件（382173・387217）・確定議会1件が揃い、既発注フォローの裏付けが直接的なため高とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "kawajima:comprehensivePlan": {
+      "hash": "58299477",
+      "url": "https://www.town.kawajima.saitama.jp/6618.htm",
+      "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/10035/daihyou.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kawajima:mayorPolicy": {
+      "hash": "63271901",
+      "url": "https://www.town.kawajima.saitama.jp/1798.htm",
+      "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/1772/reiwa8siseihousinn.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "kawajima": {
+      "hash": "8550dd85",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_kawajima_2026_flood_base_mihoya",
+       "bud_kawajima_2026_water_pipe_improve"
+      ]
+     }
+    },
+    "bids": {
+     "382173": {
+      "hash": "c70bb5ad",
+      "openDate": "2026-07-29",
+      "amount": 29500000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     },
+     "387217": {
+      "hash": "8bcf42d0",
+      "openDate": "2026-11-06",
+      "amount": 8600000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     }
+    },
+    "councils": {
+     "kawajima_20260316_e4ad3162b3": {
+      "hash": "6ade1a94",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "kasukabe_sewer_water_gis",
@@ -1333,7 +2111,66 @@
     "level": "中",
     "reason": "計画PDF2件・既発注入札172333含む大型入札3件・会議録本文3件はあるが、172333はポータルトップ止まり・予算未紐付け・令和9年度以降の次工程予算未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "kasukabe:comprehensivePlan": {
+      "hash": "9ae6e579",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/sogoshinkokeikaku/38380.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/5/12bunnyabetukeikkaukihonnmokuhyou6.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kasukabe:dxPlan": {
+      "hash": "4d6397f6",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/kakushukeikaku/20563.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/7/dx_keikaku.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kasukabe:mayorPolicy": {
+      "hash": "eb872c49",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shinogaiyo/shichoshitsuheyokoso/14511.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/3/shiseihoushin.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "172333": {
+      "hash": "fc609fae",
+      "openDate": "2026-07-17",
+      "amount": 25422600,
+      "verificationStatus": "VERIFIED"
+     },
+     "387959": {
+      "hash": "e13e0b11",
+      "openDate": "2026-11-26",
+      "amount": 35000000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388071": {
+      "hash": "ce92c198",
+      "openDate": "2026-11-27",
+      "amount": 27022800,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "kasukabe_20260608_12b965ce0b": {
+      "hash": "948ef59d",
+      "status": "confirmed"
+     },
+     "kasukabe_20260908_7ea1c61d91": {
+      "hash": "a070fbc9",
+      "status": "confirmed"
+     },
+     "kasukabe_20260916_2706860df3": {
+      "hash": "55a8fff0",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "iruma_sewer_tv_gis",
@@ -1403,7 +2240,40 @@
     "level": "低",
     "reason": "関連入札2件（388598・388621、いずれもポータルトップ止まり）はあるが、計画PDF頁特定なし・管渠台帳/GIS取り込み自体は計画および入札に直接記載がなく未確認のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "iruma:mayorPolicy": {
+      "hash": "af8f9000",
+      "url": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
+      "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/r8_shiseihoushin.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "388598": {
+      "hash": "cb708ead",
+      "openDate": "2026-12-18",
+      "amount": 5250000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388621": {
+      "hash": "e54db533",
+      "openDate": "2026-12-18",
+      "amount": 1105600,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "iruma_20260616_d016922c26": {
+      "hash": "744f173e",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "ageo_it_rpa_gis_link",
@@ -1476,7 +2346,53 @@
     "level": "低",
     "reason": "DX計画案（意見募集中・p.30）・12/18開札含む入札3件・会議録本文3件はあるが、施政方針記載なし・GIS/台帳業務への適用有無が未確認のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "ageo:dxPlan": {
+      "hash": "b2f8d4e1",
+      "url": "https://www.city.ageo.lg.jp/page/434513.html",
+      "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/123869.pdf",
+      "retrievedAt": "2026-12-29"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "174318": {
+      "hash": "598e9717",
+      "openDate": "2026-11-24",
+      "amount": 4384000,
+      "verificationStatus": "VERIFIED"
+     },
+     "174857": {
+      "hash": "612c485f",
+      "openDate": "2026-12-18",
+      "amount": 2480000,
+      "verificationStatus": "VERIFIED"
+     },
+     "174858": {
+      "hash": "86bab80f",
+      "openDate": "2026-12-18",
+      "amount": 2980000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "ageo_20260616_5e1c88eff1": {
+      "hash": "bc6aafe2",
+      "status": "confirmed"
+     },
+     "ageo_20260924_caf2783186": {
+      "hash": "a1839335",
+      "status": "confirmed"
+     },
+     "ageo_20260928_8bb9c92c8a": {
+      "hash": "116cb9be",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "kasukabe_public_transport_plan",
@@ -1549,7 +2465,42 @@
     "level": "中",
     "reason": "確定議会5件で令和10年度策定・調査予定が明示されているが、計画PDF該当頁の特定および令和9年度個別予算額・随意契約等での発注状況が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "kasukabe:comprehensivePlan": {
+      "hash": "9ae6e579",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/sogoshinkokeikaku/38380.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/5/12bunnyabetukeikkaukihonnmokuhyou6.pdf",
+      "retrievedAt": "2026-12-28"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "kasukabe_20260312_6fc0f73f8f": {
+      "hash": "5d44444a",
+      "status": "confirmed"
+     },
+     "kasukabe_20260615_10544b25c5": {
+      "hash": "54c010a0",
+      "status": "confirmed"
+     },
+     "kasukabe_20260615_20c51559e0": {
+      "hash": "b20b362d",
+      "status": "confirmed"
+     },
+     "kasukabe_20260911_24413eb8b5": {
+      "hash": "635607a1",
+      "status": "confirmed"
+     },
+     "kasukabe_20260911_9c9327d930": {
+      "hash": "e2a81b98",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "ageo_public_transport_plan",
@@ -1620,7 +2571,35 @@
     "level": "中",
     "reason": "確定議会3件で予算計上・令和9年度次期計画策定が明言されているが、予算書PDFの個別費目・金額およびR8前半の発注状況（設計・調査・測量2026年12月UNKNOWN含む）が未照合のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "ageo:mayorPolicy": {
+      "hash": "4150f0d9",
+      "url": "https://www.city.ageo.lg.jp/page/414562.html",
+      "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116136.pdf",
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "ageo_20260312_2cef24ff3f": {
+      "hash": "eeca523e",
+      "status": "confirmed"
+     },
+     "ageo_20260316_123f01f415": {
+      "hash": "192546ae",
+      "status": "confirmed"
+     },
+     "ageo_20260619_9959f010d0": {
+      "hash": "4393b4cf",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "ageo_tree_park_ledger_gis",
@@ -1697,7 +2676,47 @@
     "level": "中",
     "reason": "確定議会5件でのGIS共有言及＋既存統合型GIS既受注基盤があるが、計画PDF頁特定なし・台帳整備の個別予算額未確認・一部記録（教育委別冊）がprovisionalのため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "ageo:mayorPolicy": {
+      "hash": "4150f0d9",
+      "url": "https://www.city.ageo.lg.jp/page/414562.html",
+      "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116136.pdf",
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "ageo_20260311_de840178fd": {
+      "hash": "57028af5",
+      "status": "provisional"
+     },
+     "ageo_20260616_59ba39b0bc": {
+      "hash": "05227e00",
+      "status": "confirmed"
+     },
+     "ageo_20260618_27c33941ec": {
+      "hash": "145c06a0",
+      "status": "confirmed"
+     },
+     "ageo_20260916_1901057c33": {
+      "hash": "d9e21293",
+      "status": "confirmed"
+     },
+     "ageo_20260918_0a6bbf167c": {
+      "hash": "7b0927cd",
+      "status": "confirmed"
+     },
+     "ageo_20260918_5106a20327": {
+      "hash": "cb7f6c90",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "hanno_public_facility_plan",
@@ -1789,7 +2808,57 @@
     "level": "中",
     "reason": "確定議会5件で改訂・策定年度が明示されDX計画PDF（p.48）整合もあるが、施政方針が代替資料・個別予算UNKNOWN・物品区分未確認・12月通告2件がprovisional（答弁未確認）のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "hanno:dxPlan": {
+      "hash": "68c34cc8",
+      "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/johosystem/145.html",
+      "pdfUrl": "https://www.city.hanno.lg.jp/material/files/group/5/3jitiikikeikau.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "hanno:mayorPolicy": {
+      "hash": "8d84a3d7",
+      "url": "https://www.city.hanno.lg.jp/shiseijoho/shichoshitsu/shichoshitsuheyokoso/5105.html",
+      "pdfUrl": null,
+      "retrievedAt": "2026-12-29",
+      "status": "ACCEPTED_ALTERNATIVE"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "hanno_20260316_0eb65617c7": {
+      "hash": "6baa8d10",
+      "status": "confirmed"
+     },
+     "hanno_20260616_a9b98b6c17": {
+      "hash": "5222fbb9",
+      "status": "confirmed"
+     },
+     "hanno_20260617_818bb03065": {
+      "hash": "81991de6",
+      "status": "confirmed"
+     },
+     "hanno_20260924_cc61720ec3": {
+      "hash": "f7a603c9",
+      "status": "confirmed"
+     },
+     "hanno_20260925_03ad428bd2": {
+      "hash": "5bc01876",
+      "status": "confirmed"
+     },
+     "hanno_20261209_bfc2cd0e92": {
+      "hash": "e1239a82",
+      "status": "provisional"
+     },
+     "hanno_20261210_e30bbccdf2": {
+      "hash": "3333a97f",
+      "status": "provisional"
+     }
+    }
+   }
   },
   {
    "id": "hanno_forest_boundary_ledger",
@@ -1874,7 +2943,45 @@
     "level": "中",
     "reason": "確定議会4件とパスコ既受注森林GIS基盤・総合振興計画整合はあるが、個別予算UNKNOWN・施政方針代替資料・委託方式（随意契約等）および計画PDF該当頁が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "hanno:comprehensivePlan": {
+      "hash": "8d3af201",
+      "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/kikakuka/sougouseisakugyoukaku/13370.html",
+      "pdfUrl": "https://www.city.hanno.lg.jp/material/files/group/4/dai6ji_hanno_sougoushinkoukeikaku.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "hanno:mayorPolicy": {
+      "hash": "8d84a3d7",
+      "url": "https://www.city.hanno.lg.jp/shiseijoho/shichoshitsu/shichoshitsuheyokoso/5105.html",
+      "pdfUrl": null,
+      "retrievedAt": "2026-12-29",
+      "status": "ACCEPTED_ALTERNATIVE"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "hanno_20260617_889a0e0bfd": {
+      "hash": "6fa56d16",
+      "status": "confirmed"
+     },
+     "hanno_20260618_dbfdaa4223": {
+      "hash": "df5dbd24",
+      "status": "confirmed"
+     },
+     "hanno_20260924_8c44ed0282": {
+      "hash": "adcd9c0f",
+      "status": "confirmed"
+     },
+     "hanno_20260924_f2c0fe212b": {
+      "hash": "7a294b9c",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "hanno_water_tax_gis",
@@ -1958,7 +3065,37 @@
     "level": "中",
     "reason": "計画PDF p.48の直接記載と確定議会2件があるが、個別GIS予算UNKNOWN・物品区分未確認・更新年度未特定・施政方針代替資料のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "hanno:dxPlan": {
+      "hash": "68c34cc8",
+      "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/johosystem/145.html",
+      "pdfUrl": "https://www.city.hanno.lg.jp/material/files/group/5/3jitiikikeikau.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "hanno:mayorPolicy": {
+      "hash": "8d84a3d7",
+      "url": "https://www.city.hanno.lg.jp/shiseijoho/shichoshitsu/shichoshitsuheyokoso/5105.html",
+      "pdfUrl": null,
+      "retrievedAt": "2026-12-29",
+      "status": "ACCEPTED_ALTERNATIVE"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "hanno_20260924_8c44ed0282": {
+      "hash": "adcd9c0f",
+      "status": "confirmed"
+     },
+     "hanno_20260925_ab43f4d0fe": {
+      "hash": "3474879c",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "kawajima_water_ledger_gis",
@@ -2034,7 +3171,44 @@
     "level": "中",
     "reason": "12月補正予算PDF p.7＋施政方針＋12/7開札の関連既発注入札2件（388087・388086）＋パスコ下水道受注接点が揃うが、上水道台帳システム化自体の直接記載・議会答弁および物品区分が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "kawajima:mayorPolicy": {
+      "hash": "63271901",
+      "url": "https://www.town.kawajima.saitama.jp/1798.htm",
+      "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/1772/reiwa8siseihousinn.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "kawajima": {
+      "hash": "8550dd85",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_kawajima_2026_water_pipe_improve"
+      ]
+     }
+    },
+    "bids": {
+     "388086": {
+      "hash": "da3d8d95",
+      "openDate": "2026-12-07",
+      "amount": 2390000,
+      "verificationStatus": "VERIFIED"
+     },
+     "388087": {
+      "hash": "c07dc265",
+      "openDate": "2026-12-07",
+      "amount": 5500000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {}
+   }
   },
   {
    "id": "kawajima_ic_land_readjustment",
@@ -2123,7 +3297,39 @@
     "level": "中",
     "reason": "施政方針・総合振興計画の主要柱に加え2026年9月確定議会で「今後調査」と明言されているが、予算額・調査発注時期・IC周辺該当頁および12月画像PDF補正明細が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "kawajima:comprehensivePlan": {
+      "hash": "58299477",
+      "url": "https://www.town.kawajima.saitama.jp/6618.htm",
+      "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/10035/daihyou.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kawajima:dxPlan": {
+      "hash": "0788c9fe",
+      "url": "https://www.town.kawajima.saitama.jp/6618.htm",
+      "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/10035/daihyou.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kawajima:mayorPolicy": {
+      "hash": "63271901",
+      "url": "https://www.town.kawajima.saitama.jp/1798.htm",
+      "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/1772/reiwa8siseihousinn.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "kawajima_20260914_d4cd927712": {
+      "hash": "d9fe544e",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "ageo_ppp_public_facilities",
@@ -2208,7 +3414,44 @@
     "level": "中",
     "reason": "確定議会での数値試算・民間活力導入可能性調査方針に加え総合計画・施政方針・関連既発注定期点検（387499）があるが、計画PDF該当頁・個別予算額・公募時期が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "ageo:comprehensivePlan": {
+      "hash": "9abf0791",
+      "url": "https://www.city.ageo.lg.jp/page/416387.html",
+      "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116683.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "ageo:mayorPolicy": {
+      "hash": "4150f0d9",
+      "url": "https://www.city.ageo.lg.jp/page/414562.html",
+      "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116136.pdf",
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "387499": {
+      "hash": "4c3169e5",
+      "openDate": "2026-11-24",
+      "amount": 969000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "ageo_20260616_e7e1211c4e": {
+      "hash": "d17a9b0c",
+      "status": "confirmed"
+     },
+     "ageo_20260928_75f93521f8": {
+      "hash": "93fac0f0",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "kasukabe_hazard_disaster_plan",
@@ -2291,7 +3534,41 @@
     "level": "中",
     "reason": "施政方針＋確定議会3件＋他2市の発注実績があるが、個別予算額・計画PDF該当頁・内水ハザードマップのR8前半/過去年度発注有無が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "kasukabe:comprehensivePlan": {
+      "hash": "9ae6e579",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/sogoshinkokeikaku/38380.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/5/12bunnyabetukeikkaukihonnmokuhyou6.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "kasukabe:mayorPolicy": {
+      "hash": "eb872c49",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shinogaiyo/shichoshitsuheyokoso/14511.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/3/shiseihoushin.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "kasukabe_20260309_51315e3742": {
+      "hash": "271c4a40",
+      "status": "confirmed"
+     },
+     "kasukabe_20260611_6260a955ca": {
+      "hash": "d79f869a",
+      "status": "confirmed"
+     },
+     "kasukabe_20260915_f314b7e850": {
+      "hash": "4834679f",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "tokorozawa_public_transport_plan",
@@ -2356,7 +3633,43 @@
     "level": "中",
     "reason": "確定議会7件で計画改定・新交通計画の方針が反復確認されているが、改定年度・予算額・計画PDF頁特定および物品区分UNKNOWN・R8前半発注有無が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {},
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "tokorozawa_20260318_a7ea5e771d": {
+      "hash": "f97fee04",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260319_5710da716b": {
+      "hash": "395a59cc",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260616_c32c9acc9f": {
+      "hash": "082434c3",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260616_fcf2f871c3": {
+      "hash": "fd419cc8",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260617_18a0956271": {
+      "hash": "11af09d8",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260915_c81c945cd2": {
+      "hash": "b2c5decc",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260915_d642cac70b": {
+      "hash": "405a7867",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "tokorozawa_ic_land_readjustment",
@@ -2444,7 +3757,58 @@
     "level": "中",
     "reason": "確定議会5件＋施政方針＋9月補正PDF p.30（計4,437千円）があるが、関越IC周辺の測量・調査・設計の発注主体（市か準備会/協力者か）と予算時期・計画PDF該当頁が未確認のため中とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "tokorozawa:comprehensivePlan": {
+      "hash": "7e70def3",
+      "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/5sogokeikaku/6sogokeikaku/kihonkousou-kouki/6jikouki.html",
+      "pdfUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/5sogokeikaku/6sogokeikaku/kihonkousou-kouki/6jikouki.files/6th_honpen2.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "tokorozawa:mayorPolicy": {
+      "hash": "bcee8e8e",
+      "url": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.html",
+      "pdfUrl": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.files/R8_shiseihoshin.pdf",
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {
+     "tokorozawa": {
+      "hash": "e1e12bfd",
+      "fiscalYear": "2026",
+      "status": "VERIFIED",
+      "itemIds": [
+       "bud_tokorozawa_2026_parco_site_study"
+      ]
+     }
+    },
+    "bids": {},
+    "councils": {
+     "tokorozawa_20260617_9d9319a73d": {
+      "hash": "6ddc6fe7",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260618_b6f746c92e": {
+      "hash": "62127abf",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260619_e5dc0641ce": {
+      "hash": "a50ba504",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260917_05b7d29029": {
+      "hash": "fa757cbd",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260917_a336ec6148": {
+      "hash": "0f210b09",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "iruma_street_tree_ledger",
@@ -2502,7 +3866,31 @@
     "level": "低",
     "reason": "答弁が研究段階であり、12月通告1件がprovisional（答弁未確認）、計画PDF頁特定・予算計上・実施決定がいずれも未確認のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {},
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "iruma_20260615_d4c53adc38": {
+      "hash": "2b9420c8",
+      "status": "confirmed"
+     },
+     "iruma_20260616_3b01a06f3c": {
+      "hash": "7c00c483",
+      "status": "confirmed"
+     },
+     "iruma_20260915_a4d476d3c2": {
+      "hash": "d042af26",
+      "status": "confirmed"
+     },
+     "iruma_20261211_bbc3f0179c": {
+      "hash": "6a82fc1b",
+      "status": "provisional"
+     }
+    }
+   }
   },
   {
    "id": "tokorozawa_waste_fleet_dispatch",
@@ -2571,7 +3959,26 @@
     "level": "低",
     "reason": "議会だより概要1件のみ、計画PDF直接記載なし、個別予算および物品区分（2026年通年UNKNOWN）での既発注・既導入有無が未確認のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "tokorozawa:dxPlan": {
+      "hash": "d162e58f",
+      "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.html",
+      "pdfUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.files/tokorozawaDXhoushin_2026kaitei.pdf",
+      "retrievedAt": "2026-12-29"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "tokorozawa_20260318_d155444f1d": {
+      "hash": "8b671ca9",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "tokorozawa_vacant_house_ledger",
@@ -2633,7 +4040,35 @@
     "level": "低",
     "reason": "確定議会3件＋12月通告2件（provisional・答弁未確認）はあるが、空き家実態調査の外部委託・台帳GIS化の直接記載や予算・計画PDF頁特定がないため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {},
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "tokorozawa_20260317_8536c06dd6": {
+      "hash": "ff9b6e7b",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260619_05877b85a2": {
+      "hash": "16366ea7",
+      "status": "confirmed"
+     },
+     "tokorozawa_20260916_df9132ce87": {
+      "hash": "462e2410",
+      "status": "confirmed"
+     },
+     "tokorozawa_20261215_232b5af15a": {
+      "hash": "f7c7a906",
+      "status": "provisional"
+     },
+     "tokorozawa_20261216_93b6a57d1d": {
+      "hash": "f11226d3",
+      "status": "provisional"
+     }
+    }
+   }
   },
   {
    "id": "tsurugashima_public_transport_plan",
@@ -2691,7 +4126,27 @@
     "level": "低",
     "reason": "確定議会3件はあるが、現職市長の令和8年度施政方針が未取得（UNACQUIRED）かつ予算書明細・計画PDF頁特定も未確認のため保守基準に従い低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {},
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "tsurugashima_20260612_8d3cada045": {
+      "hash": "5a858d3e",
+      "status": "confirmed"
+     },
+     "tsurugashima_20260916_490b4aabd5": {
+      "hash": "b9ab0bc9",
+      "status": "confirmed"
+     },
+     "tsurugashima_20260917_433e20efb0": {
+      "hash": "6987306e",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "tsurugashima_park_ledger",
@@ -2763,7 +4218,34 @@
     "level": "低",
     "reason": "先行計画策定入札（375487・既発注）はあるが、後続の公園台帳整備に関する議会・予算・計画の直接記載がなく、現職市長施政方針がUNACQUIREDのため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "tsurugashima:comprehensivePlan": {
+      "hash": "fc12d972",
+      "url": "https://www.city.tsurugashima.lg.jp/gyousei/seisaku-keikaku/keikaku/sougoukeikaku6/page009975.html",
+      "pdfUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1743482817_doc_464_0.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "tsurugashima:dxPlan": {
+      "hash": "a94cae98",
+      "url": "https://www.city.tsurugashima.lg.jp/gyousei/ict/page008957.html",
+      "pdfUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1649926416_doc_216_0.pdf",
+      "retrievedAt": "2026-12-28"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "375487": {
+      "hash": "ee1286ab",
+      "openDate": "2026-04-27",
+      "amount": 16150000,
+      "verificationStatus": "VERIFIED_CORRECTED"
+     }
+    },
+    "councils": {}
+   }
   },
   {
    "id": "sayama_public_facility_ledger",
@@ -2853,7 +4335,54 @@
     "level": "低",
     "reason": "計画PDF・施政方針・関連既発注入札（172203）・3月確定議会1件はあるが、台帳システム/施設カルテに直接言及する12月議会2件がprovisional（答弁未確認）かつ第3・4号補正予算未照合のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "sayama:comprehensivePlan": {
+      "hash": "b397eaab",
+      "url": "https://www.city.sayama.saitama.jp/shisei/shisaku/sougoukeikaku/5shinko/index.html",
+      "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/shisaku/sougoukeikaku/5shinko/index.files/5soukei_all.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "sayama:dxPlan": {
+      "hash": "b035e765",
+      "url": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.html",
+      "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.files/SayamaDXPlan.pdf",
+      "retrievedAt": "2026-12-28"
+     },
+     "sayama:mayorPolicy": {
+      "hash": "0b149067",
+      "url": "https://www.city.sayama.saitama.jp/shisei/shicho/shiseihoushin/R8_shiseihoushin.html",
+      "pdfUrl": null,
+      "retrievedAt": "2026-12-29",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "172203": {
+      "hash": "49ede627",
+      "openDate": "2026-07-09",
+      "amount": 14800000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {
+     "sayama_20260306_06d5965c9e": {
+      "hash": "6be2989e",
+      "status": "confirmed"
+     },
+     "sayama_20261207_67468015f3": {
+      "hash": "5a681fd1",
+      "status": "provisional"
+     },
+     "sayama_20261207_aa7b336dcf": {
+      "hash": "9b1248c6",
+      "status": "provisional"
+     }
+    }
+   }
   },
   {
    "id": "sayama_urban_plan_gis",
@@ -2923,7 +4452,28 @@
     "level": "低",
     "reason": "先行基礎調査入札（382170・既発注）とDX計画p.19はあるが、後続の都計GIS・都市計画図更新に関する議会答弁・予算の直接記載がなく推測を含むため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "sayama:dxPlan": {
+      "hash": "b035e765",
+      "url": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.html",
+      "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.files/SayamaDXPlan.pdf",
+      "retrievedAt": "2026-12-28"
+     }
+    },
+    "budgets": {},
+    "bids": {
+     "382170": {
+      "hash": "17c3be5b",
+      "openDate": "2026-07-22",
+      "amount": 10949000,
+      "verificationStatus": "VERIFIED"
+     }
+    },
+    "councils": {}
+   }
   },
   {
    "id": "hidaka_road_pavement_ledger",
@@ -2982,7 +4532,19 @@
     "level": "低",
     "reason": "確定議会1件と他市の発注実績比較はあるが、日高市自身の計画PDF頁特定・個別予算額・次回外部委託年度および12月入札区分が未確認のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {},
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "hidaka_undated_5e6ff22347": {
+      "hash": "c0927e06",
+      "status": "confirmed"
+     }
+    }
+   }
   },
   {
    "id": "kasukabe_uchimaki_park_pfi",
@@ -3049,7 +4611,31 @@
     "level": "低",
     "reason": "答弁が導入可能性の検討段階であり実施決定ではなく、個別予算額・計画PDF該当頁・プロポーザル有無が未確認のため低とした。"
    },
-   "lastVerifiedAt": "2026-12-29"
+   "lastVerifiedAt": "2026-12-29",
+   "sourceSnapshot": {
+    "capturedAt": "2026-12-29",
+    "plans": {
+     "kasukabe:mayorPolicy": {
+      "hash": "eb872c49",
+      "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shinogaiyo/shichoshitsuheyokoso/14511.html",
+      "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/3/shiseihoushin.pdf",
+      "retrievedAt": "2026-12-28",
+      "status": "CONFIRMED"
+     }
+    },
+    "budgets": {},
+    "bids": {},
+    "councils": {
+     "kasukabe_20260611_21412eec58": {
+      "hash": "5c68d7cd",
+      "status": "confirmed"
+     },
+     "kasukabe_20260615_29531f47b8": {
+      "hash": "76228dc1",
+      "status": "confirmed"
+     }
+    }
+   }
   }
  ],
  "exceptions": []

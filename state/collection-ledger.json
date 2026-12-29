@@ -1,7 +1,7 @@
 {
- "schemaVersion": 2,
+ "schemaVersion": 3,
  "updatedAt": "2026-12-29",
- "layer": "council",
+ "layer": "all",
  "states": [
   "complete",
   "complete_unverified_population",
@@ -11,6 +11,442 @@
   "not_attempted",
   "confirmed_zero"
  ],
+ "layers": {
+  "council": {
+   "updatedAt": "2026-12-29",
+   "cadenceDays": 7,
+   "totalCells": 36,
+   "byState": {
+    "complete_unverified_population": 24,
+    "partial": 2,
+    "pending_publication": 10
+   },
+   "fetchErrorCount": 0,
+   "nextCheckEarliest": "2027-01-03"
+  },
+  "bids": {
+   "updatedAt": "2026-12-29",
+   "reconciledAt": "2026-12-29",
+   "cadenceDays": 14,
+   "nextCheckAt": "2027-01-12",
+   "totalItems": 70,
+   "exceptionsCount": 10,
+   "byCity": [
+    {
+     "cityId": "kasukabe",
+     "name": "春日部市",
+     "itemCount": 8,
+     "latestOpenDate": "2026-12-22",
+     "unknownExceptionCount": 0,
+     "state": "complete"
+    },
+    {
+     "cityId": "ageo",
+     "name": "上尾市",
+     "itemCount": 17,
+     "latestOpenDate": "2026-12-25",
+     "unknownExceptionCount": 1,
+     "state": "partial"
+    },
+    {
+     "cityId": "iruma",
+     "name": "入間市",
+     "itemCount": 9,
+     "latestOpenDate": "2026-12-24",
+     "unknownExceptionCount": 1,
+     "state": "partial"
+    },
+    {
+     "cityId": "tokorozawa",
+     "name": "所沢市",
+     "itemCount": 5,
+     "latestOpenDate": "2026-12-24",
+     "unknownExceptionCount": 1,
+     "state": "partial"
+    },
+    {
+     "cityId": "hanno",
+     "name": "飯能市",
+     "itemCount": 4,
+     "latestOpenDate": "2026-12-08",
+     "unknownExceptionCount": 1,
+     "state": "partial"
+    },
+    {
+     "cityId": "sayama",
+     "name": "狭山市",
+     "itemCount": 12,
+     "latestOpenDate": "2026-12-16",
+     "unknownExceptionCount": 0,
+     "state": "complete"
+    },
+    {
+     "cityId": "tsurugashima",
+     "name": "鶴ヶ島市",
+     "itemCount": 6,
+     "latestOpenDate": "2026-12-07",
+     "unknownExceptionCount": 2,
+     "state": "partial"
+    },
+    {
+     "cityId": "hidaka",
+     "name": "日高市",
+     "itemCount": 3,
+     "latestOpenDate": "2026-10-29",
+     "unknownExceptionCount": 2,
+     "state": "partial"
+    },
+    {
+     "cityId": "kawajima",
+     "name": "川島町",
+     "itemCount": 6,
+     "latestOpenDate": "2026-12-07",
+     "unknownExceptionCount": 1,
+     "state": "partial"
+    }
+   ]
+  },
+  "budgets": {
+   "updatedAt": "2026-12-29",
+   "cadenceDays": 92,
+   "nextCheckAt": "2027-03-31",
+   "totalCities": 9,
+   "byCity": [
+    {
+     "cityId": "kasukabe",
+     "name": "春日部市",
+     "fiscalYear": "2026",
+     "status": "VERIFIED",
+     "itemCount": 4,
+     "lastCheckedAt": "2026-12-29",
+     "nextCheckAt": "2027-03-31",
+     "state": "complete"
+    },
+    {
+     "cityId": "ageo",
+     "name": "上尾市",
+     "fiscalYear": "2026",
+     "status": "VERIFIED",
+     "itemCount": 3,
+     "lastCheckedAt": "2026-12-29",
+     "nextCheckAt": "2027-03-31",
+     "state": "complete"
+    },
+    {
+     "cityId": "iruma",
+     "name": "入間市",
+     "fiscalYear": "2026",
+     "status": "VERIFIED",
+     "itemCount": 4,
+     "lastCheckedAt": "2026-12-29",
+     "nextCheckAt": "2027-03-31",
+     "state": "complete"
+    },
+    {
+     "cityId": "tokorozawa",
+     "name": "所沢市",
+     "fiscalYear": "2026",
+     "status": "VERIFIED",
+     "itemCount": 2,
+     "lastCheckedAt": "2026-12-29",
+     "nextCheckAt": "2027-03-31",
+     "state": "complete"
+    },
+    {
+     "cityId": "hanno",
+     "name": "飯能市",
+     "fiscalYear": "2026",
+     "status": "UNKNOWN",
+     "itemCount": 0,
+     "lastCheckedAt": "2026-12-29",
+     "nextCheckAt": "2027-03-31",
+     "state": "pending_publication"
+    },
+    {
+     "cityId": "sayama",
+     "name": "狭山市",
+     "fiscalYear": "2026",
+     "status": "VERIFIED",
+     "itemCount": 1,
+     "lastCheckedAt": "2026-12-29",
+     "nextCheckAt": "2027-03-31",
+     "state": "complete"
+    },
+    {
+     "cityId": "tsurugashima",
+     "name": "鶴ヶ島市",
+     "fiscalYear": "2026",
+     "status": "UNVERIFIED_CANDIDATE",
+     "itemCount": 0,
+     "lastCheckedAt": "2026-12-29",
+     "nextCheckAt": "2027-03-31",
+     "state": "partial"
+    },
+    {
+     "cityId": "hidaka",
+     "name": "日高市",
+     "fiscalYear": "2026",
+     "status": "VERIFIED",
+     "itemCount": 4,
+     "lastCheckedAt": "2026-12-29",
+     "nextCheckAt": "2027-03-31",
+     "state": "complete"
+    },
+    {
+     "cityId": "kawajima",
+     "name": "川島町",
+     "fiscalYear": "2026",
+     "status": "VERIFIED",
+     "itemCount": 2,
+     "lastCheckedAt": "2026-12-29",
+     "nextCheckAt": "2027-03-31",
+     "state": "complete"
+    }
+   ]
+  },
+  "plans": {
+   "updatedAt": "2026-12-29",
+   "cadenceDays": 183,
+   "nextCheckAt": "2027-06-30",
+   "totalCities": 9,
+   "byCity": [
+    {
+     "cityId": "kasukabe",
+     "name": "春日部市",
+     "oldestRetrievedAt": "2026-12-28",
+     "newestRetrievedAt": "2026-12-28",
+     "mayorPolicyStatus": "CONFIRMED",
+     "sections": {
+      "comprehensivePlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "dxPlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "mayorPolicy": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true,
+       "status": "CONFIRMED"
+      }
+     },
+     "nextCheckAt": "2027-06-29",
+     "state": "complete"
+    },
+    {
+     "cityId": "ageo",
+     "name": "上尾市",
+     "oldestRetrievedAt": "2026-12-28",
+     "newestRetrievedAt": "2026-12-29",
+     "mayorPolicyStatus": "CONFIRMED",
+     "sections": {
+      "comprehensivePlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "dxPlan": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": true
+      },
+      "mayorPolicy": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": true,
+       "status": "CONFIRMED"
+      }
+     },
+     "nextCheckAt": "2027-06-29",
+     "state": "complete"
+    },
+    {
+     "cityId": "iruma",
+     "name": "入間市",
+     "oldestRetrievedAt": "2026-12-28",
+     "newestRetrievedAt": "2026-12-29",
+     "mayorPolicyStatus": "CONFIRMED",
+     "sections": {
+      "comprehensivePlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "dxPlan": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": true
+      },
+      "mayorPolicy": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true,
+       "status": "CONFIRMED"
+      },
+      "masterPlanPeriods": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      }
+     },
+     "nextCheckAt": "2027-06-29",
+     "state": "complete"
+    },
+    {
+     "cityId": "tokorozawa",
+     "name": "所沢市",
+     "oldestRetrievedAt": "2026-12-28",
+     "newestRetrievedAt": "2026-12-29",
+     "mayorPolicyStatus": "CONFIRMED",
+     "sections": {
+      "comprehensivePlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "dxPlan": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": true
+      },
+      "mayorPolicy": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": true,
+       "status": "CONFIRMED"
+      }
+     },
+     "nextCheckAt": "2027-06-29",
+     "state": "complete"
+    },
+    {
+     "cityId": "hanno",
+     "name": "飯能市",
+     "oldestRetrievedAt": "2026-12-28",
+     "newestRetrievedAt": "2026-12-29",
+     "mayorPolicyStatus": "ACCEPTED_ALTERNATIVE",
+     "sections": {
+      "comprehensivePlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "dxPlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "mayorPolicy": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": false,
+       "status": "ACCEPTED_ALTERNATIVE"
+      }
+     },
+     "nextCheckAt": "2027-06-29",
+     "state": "complete"
+    },
+    {
+     "cityId": "sayama",
+     "name": "狭山市",
+     "oldestRetrievedAt": "2026-12-28",
+     "newestRetrievedAt": "2026-12-29",
+     "mayorPolicyStatus": "CONFIRMED",
+     "sections": {
+      "comprehensivePlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "dxPlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "mayorPolicy": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": false,
+       "status": "CONFIRMED"
+      }
+     },
+     "nextCheckAt": "2027-06-29",
+     "state": "complete"
+    },
+    {
+     "cityId": "tsurugashima",
+     "name": "鶴ヶ島市",
+     "oldestRetrievedAt": "2026-12-28",
+     "newestRetrievedAt": "2026-12-29",
+     "mayorPolicyStatus": "UNACQUIRED",
+     "sections": {
+      "comprehensivePlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "dxPlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "mayorPolicy": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": false,
+       "status": "UNACQUIRED"
+      }
+     },
+     "nextCheckAt": "2027-06-29",
+     "state": "partial"
+    },
+    {
+     "cityId": "hidaka",
+     "name": "日高市",
+     "oldestRetrievedAt": "2026-12-29",
+     "newestRetrievedAt": "2026-12-29",
+     "mayorPolicyStatus": "CONFIRMED",
+     "sections": {
+      "comprehensivePlan": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": true
+      },
+      "dxPlan": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": true
+      },
+      "mayorPolicy": {
+       "retrievedAt": "2026-12-29",
+       "hasPdf": false,
+       "status": "CONFIRMED"
+      }
+     },
+     "nextCheckAt": "2027-06-30",
+     "state": "complete"
+    },
+    {
+     "cityId": "kawajima",
+     "name": "川島町",
+     "oldestRetrievedAt": "2026-12-28",
+     "newestRetrievedAt": "2026-12-28",
+     "mayorPolicyStatus": "CONFIRMED",
+     "sections": {
+      "comprehensivePlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "dxPlan": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true
+      },
+      "mayorPolicy": {
+       "retrievedAt": "2026-12-28",
+       "hasPdf": true,
+       "status": "CONFIRMED"
+      }
+     },
+     "nextCheckAt": "2027-06-29",
+     "state": "complete"
+    }
+   ]
+  },
+  "proposals": {
+   "updatedAt": "2026-12-29",
+   "cadenceDays": 31,
+   "nextCheckAt": "2027-01-29",
+   "totalItems": 39,
+   "oldestLastVerifiedAt": "2026-12-29",
+   "newestLastVerifiedAt": "2026-12-29",
+   "staleCount": 0,
+   "reviewQueue": {
+    "open": 0,
+    "in_review": 0,
+    "orderedRiskOpen": 0
+   }
+  }
+ },
  "cells": [
   {
    "cityId": "kasukabe",

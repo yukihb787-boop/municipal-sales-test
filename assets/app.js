@@ -92,6 +92,8 @@
 
   const COUNCIL_PAGE_SIZE = 50;
   const PRODUCT_KEYWORDS_PATH = "config/product-keywords.json";
+  const COLLECTION_LEDGER_PATH = "state/collection-ledger.json";
+  const REVIEW_QUEUE_PATH = "state/proposal-review-queue.json";
   const PRODUCT_PRIORITY_META = {
     "重点": { label: "重点", cls: "badge-urgent" },
     "通常": { label: "通常", cls: "badge-info" },
@@ -176,7 +178,9 @@
       budgets: null,
       bids: null,
       proposals: null,
-      councilIndex: null
+      councilIndex: null,
+      ledger: null,
+      reviewQueue: null
     },
     backlinks: {
       bidToProposals: new Map(),
@@ -531,24 +535,118 @@
     return items.find(function (b) { return b.cityId === cityId; }) || null;
   }
 
-  function getProposalBidDateSkew(p) {
+  function getCouncilRetrievedDate(councilId) {
+    if (!councilId) return "";
+    const keys = Object.keys(state.councilDetails || {});
+    for (let i = 0; i < keys.length; i += 1) {
+      const entry = state.councilDetails[keys[i]];
+      if (entry && entry.status === "loaded" && entry.map && entry.map.has(councilId)) {
+        const item = entry.map.get(councilId);
+        if (item && typeof item.retrievedAt === "string" && item.retrievedAt.length >= 10) {
+          return item.retrievedAt.slice(0, 10);
+        }
+      }
+    }
+    return "";
+  }
+
+  function getProposalFreshness(p) {
     const propUpdated = (state.data.proposals && state.data.proposals.updatedAt) || "";
     const bidsUpdated = (state.data.bids && state.data.bids.updatedAt) || "";
+    const budgetsUpdated = (state.data.budgets && state.data.budgets.updatedAt) || "";
+    const plansUpdated = (state.data.plans && state.data.plans.updatedAt) || "";
+    const lastVerified = p && typeof p.lastVerifiedAt === "string" ? p.lastVerifiedAt.trim() : "";
+    const baseDate = lastVerified || propUpdated;
+    const refs = (p && p.evidenceRefs && typeof p.evidenceRefs === "object") ? p.evidenceRefs : {};
+    const staleLayers = [];
+    const staleDetails = [];
     const newerBids = [];
-    const refs = (p && p.evidenceRefs && Array.isArray(p.evidenceRefs.bids)) ? p.evidenceRefs.bids : [];
-    refs.forEach(function (cno) {
+
+    // 1. plans (per section retrievedAt)
+    const planRefs = Array.isArray(refs.plans) ? refs.plans : [];
+    let planStale = false;
+    if (baseDate) {
+      planRefs.forEach(function (pref) {
+        const found = findPlanByRef(pref);
+        const secDate = (found && found.section && found.section.retrievedAt) || plansUpdated;
+        if (secDate && secDate > baseDate) {
+          planStale = true;
+          staleDetails.push("計画 " + pref + " (" + secDate + ")");
+        }
+      });
+    }
+    if (planStale) staleLayers.push("計画");
+
+    // 2. budgets (only when proposal references budgets)
+    const budgetRefs = Array.isArray(refs.budgets) ? refs.budgets : [];
+    if (baseDate && budgetRefs.length > 0 && budgetsUpdated && budgetsUpdated > baseDate) {
+      staleLayers.push("予算");
+      staleDetails.push("予算 (" + budgetsUpdated + ")");
+    }
+
+    // 3. bids (per referenced bid openDate)
+    const bidRefs = Array.isArray(refs.bids) ? refs.bids : [];
+    bidRefs.forEach(function (cno) {
       const b = findBidByControlNo(cno);
-      if (b && b.openDate && propUpdated && b.openDate > propUpdated) {
+      if (b && b.openDate && baseDate && b.openDate > baseDate) {
         newerBids.push({ controlNo: cno, openDate: b.openDate });
+        staleDetails.push("入札 " + cno + " (" + b.openDate + ")");
       }
     });
-    const layerLag = Boolean(propUpdated && bidsUpdated && propUpdated < bidsUpdated);
+    if (newerBids.length > 0) staleLayers.push("入札");
+
+    // 4. councils (detail retrievedAt if loaded)
+    const councilRefs = Array.isArray(refs.councils) ? refs.councils : [];
+    let councilStale = false;
+    if (baseDate) {
+      councilRefs.forEach(function (cid) {
+        const cDate = getCouncilRetrievedDate(cid);
+        if (cDate && cDate > baseDate) {
+          councilStale = true;
+          staleDetails.push("議会 " + cid + " (" + cDate + ")");
+        }
+      });
+    }
+    if (councilStale) staleLayers.push("議会");
+
+    // 5. review queue items linked to this proposal
+    const qItems = (state.data.reviewQueue && Array.isArray(state.data.reviewQueue.items))
+      ? state.data.reviewQueue.items
+      : [];
+    const pid = p && p.id ? p.id : "";
+    const openReviewItems = pid
+      ? qItems.filter(function (q) {
+          return q && q.proposalId === pid && (q.status === "open" || q.status === "in_review");
+        })
+      : [];
+    const hasOrderedRisk = openReviewItems.some(function (q) { return Boolean(q.orderedRisk); });
+    const layerBidLag = Boolean(propUpdated && bidsUpdated && propUpdated < bidsUpdated);
+    const isStale = staleLayers.length > 0 || openReviewItems.length > 0;
+
     return {
-      hasSkew: layerLag || newerBids.length > 0,
-      layerLag: layerLag,
+      baseDate: baseDate,
+      lastVerified: lastVerified,
       propUpdated: propUpdated,
       bidsUpdated: bidsUpdated,
-      newerBids: newerBids
+      layerBidLag: layerBidLag,
+      staleLayers: staleLayers,
+      staleDetails: staleDetails,
+      newerBids: newerBids,
+      openReviewItems: openReviewItems,
+      hasOrderedRisk: hasOrderedRisk,
+      isStale: isStale
+    };
+  }
+
+  function getProposalBidDateSkew(p) {
+    const f = getProposalFreshness(p);
+    return {
+      hasSkew: f.lastVerified ? f.isStale : (f.layerBidLag || f.isStale),
+      layerLag: f.layerBidLag,
+      propUpdated: f.propUpdated,
+      bidsUpdated: f.bidsUpdated,
+      newerBids: f.newerBids,
+      freshness: f
     };
   }
 
@@ -853,7 +951,18 @@
     const confLevel = conf && conf.level ? String(conf.level) : "";
     const confReason = conf && conf.reason ? String(conf.reason).trim() : "";
     const lastVerified = typeof p.lastVerifiedAt === "string" ? p.lastVerifiedAt.trim() : "";
+    const freshness = getProposalFreshness(p);
     if (!summaryText && !confLevel && !lastVerified) return "";
+
+    let freshnessBadges = "";
+    if (freshness.hasOrderedRisk) {
+      freshnessBadges += '<span class="badge badge-urgent">既発注化要注意</span>';
+    }
+    if (freshness.staleLayers.length > 0) {
+      freshnessBadges += '<span class="badge badge-warn">要再確認: ' + escapeHtml(freshness.staleLayers.join("・")) + '</span>';
+    } else if (freshness.openReviewItems.length > 0 && !freshness.hasOrderedRisk) {
+      freshnessBadges += '<span class="badge badge-warn">見直し待ち ' + escapeHtml(String(freshness.openReviewItems.length)) + '件</span>';
+    }
 
     const mode = variant === "modal" ? "modal" : "card";
     return '<div class="proposal-summary30 proposal-summary30-' + mode + '"' +
@@ -864,6 +973,7 @@
         '<span class="proposal-summary30-label">30秒サマリ</span>' +
         renderConfidenceBadge(conf) +
         (lastVerified ? '<span class="proposal-summary30-date">最終確認: ' + escapeHtml(lastVerified) + '</span>' : "") +
+        freshnessBadges +
       '</div>' +
       (summaryText ? '<p class="proposal-summary30-text">' + escapeHtml(summaryText) + '</p>' : "") +
       (confReason ? '<p class="proposal-summary30-reason"><strong>確度の理由:</strong> ' + escapeHtml(confReason) + '</p>' : "") +
@@ -1105,6 +1215,18 @@
     state.initialLoaded = true;
     if (loadingEl) loadingEl.classList.add("hidden");
 
+    // Optional patrol state JSONs (graceful degradation: never surface as load errors)
+    if (!onlyFailed) {
+      await Promise.allSettled([
+        fetchJsonStrict(COLLECTION_LEDGER_PATH).then(function (json) {
+          if (json && typeof json === "object") state.data.ledger = json;
+        }),
+        fetchJsonStrict(REVIEW_QUEUE_PATH).then(function (json) {
+          if (json && typeof json === "object") state.data.reviewQueue = json;
+        })
+      ]);
+    }
+
     migrateAllNotesCheckedToStableIds();
     buildEvidenceBacklinks();
     populateStaticFilterOptions();
@@ -1247,7 +1369,15 @@
         }).concat([
           loadProductKeywords(true).then(function () {
             return { cityId: null, ok: false };
-          })
+          }),
+          fetchJsonStrict(COLLECTION_LEDGER_PATH).then(function (json) {
+            if (json && typeof json === "object") state.data.ledger = json;
+            return { cityId: null, ok: false };
+          }).catch(function () { return { cityId: null, ok: false }; }),
+          fetchJsonStrict(REVIEW_QUEUE_PATH).then(function (json) {
+            if (json && typeof json === "object") state.data.reviewQueue = json;
+            return { cityId: null, ok: false };
+          }).catch(function () { return { cityId: null, ok: false }; })
         ])
       );
 
@@ -2909,6 +3039,60 @@
         '</table>';
     }
 
+    const patrolSummary = document.getElementById("maint-patrol-summary");
+    if (patrolSummary) {
+      const ledger = state.data.ledger;
+      const rq = state.data.reviewQueue;
+      const parts = [];
+      if (ledger && ledger.layers && typeof ledger.layers === "object") {
+        const lLabels = [
+          ["council", "議会"],
+          ["bids", "入札"],
+          ["budgets", "予算"],
+          ["plans", "計画"],
+          ["proposals", "営業仮説"]
+        ];
+        const lBadges = lLabels.map(function (pair) {
+          const obj = ledger.layers[pair[0]];
+          if (!obj) return "";
+          const nextTxt = obj.nextCheckAt || obj.nextCheckEarliest || "-";
+          let cls = "badge-ok";
+          let extra = "";
+          if (pair[0] === "council" && obj.fetchErrorCount > 0) {
+            cls = "badge-fail";
+            extra = " (エラー" + obj.fetchErrorCount + ")";
+          } else if (pair[0] === "proposals" && obj.staleCount > 0) {
+            cls = "badge-warn";
+            extra = " (要再確認" + obj.staleCount + ")";
+          }
+          return '<span class="badge ' + cls + '">' + escapeHtml(pair[1] + ": 次回 " + nextTxt + extra) + '</span>';
+        }).join("");
+        parts.push(
+          '<div class="badge-row">' +
+            '<span class="badge badge-info">収集台帳 (v' + escapeHtml(String(ledger.schemaVersion || "-")) + ')</span>' +
+            lBadges +
+          '</div>'
+        );
+      }
+      if (rq && rq.summary && typeof rq.summary === "object") {
+        const s = rq.summary;
+        const openCnt = Number(s.open || 0);
+        const revCnt = Number(s.in_review || 0);
+        const riskCnt = Number(s.orderedRiskOpen || 0);
+        parts.push(
+          '<div class="badge-row mt-8">' +
+            '<span class="badge badge-info">仮説見直しキュー</span>' +
+            '<span class="badge ' + (openCnt > 0 ? "badge-warn" : "badge-ok") + '">未処理(open): ' + escapeHtml(String(openCnt)) + '件</span>' +
+            '<span class="badge ' + (revCnt > 0 ? "badge-warn" : "badge-neutral") + '">確認中(in_review): ' + escapeHtml(String(revCnt)) + '件</span>' +
+            '<span class="badge ' + (riskCnt > 0 ? "badge-urgent" : "badge-confirmed") + '">既発注化要注意: ' + escapeHtml(String(riskCnt)) + '件</span>' +
+          '</div>'
+        );
+      }
+      patrolSummary.innerHTML = parts.length
+        ? parts.join("")
+        : '<p class="muted-text">収集台帳・見直しキュー情報は未読込です。</p>';
+    }
+
     // Council coverage matrix
     const councilItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
     const cStat = countCouncilStatuses(councilItems);
@@ -3060,15 +3244,20 @@
       let sumBudgets = 0;
       let sumBids = 0;
       let sumCouncils = 0;
-      let skewCount = 0;
+      let staleCount = 0;
+      let orderedRiskCount = 0;
       proposals.forEach(function (p) {
         const c = getProposalEvidenceCounts(p);
         sumPlans += c.plans;
         sumBudgets += c.budgets;
         sumBids += c.bids;
         sumCouncils += c.councils;
-        if (getProposalBidDateSkew(p).hasSkew) skewCount += 1;
+        const f = getProposalFreshness(p);
+        if (f.isStale) staleCount += 1;
+        if (f.hasOrderedRisk) orderedRiskCount += 1;
       });
+      const rqSummary = (state.data.reviewQueue && state.data.reviewQueue.summary) || {};
+      const rqOpenTotal = Number(rqSummary.open || 0) + Number(rqSummary.in_review || 0);
       evSummary.innerHTML =
         '<div class="badge-row">' +
           '<span class="badge badge-info">営業仮説: ' + escapeHtml(String(proposals.length)) + '件</span>' +
@@ -3076,9 +3265,12 @@
           '<span class="badge badge-ok">予算: ' + escapeHtml(String(sumBudgets)) + '</span>' +
           '<span class="badge badge-ok">入札: ' + escapeHtml(String(sumBids)) + '</span>' +
           '<span class="badge badge-ok">議会: ' + escapeHtml(String(sumCouncils)) + '</span>' +
-          (skewCount > 0
-            ? '<span class="badge badge-warn">更新日ズレ注意: ' + escapeHtml(String(skewCount)) + '件</span>'
-            : '<span class="badge badge-confirmed">仮説↔入札 更新日ズレなし</span>') +
+          (orderedRiskCount > 0
+            ? '<span class="badge badge-urgent">既発注化要注意: ' + escapeHtml(String(orderedRiskCount)) + '件</span>'
+            : "") +
+          (staleCount > 0
+            ? '<span class="badge badge-warn">原典鮮度 要再確認: ' + escapeHtml(String(staleCount)) + '件</span>'
+            : '<span class="badge badge-confirmed">仮説鮮度: 最新（要再確認 0件 / キュー未処理 ' + escapeHtml(String(rqOpenTotal)) + '件）</span>') +
         '</div>';
     }
 
@@ -3455,8 +3647,17 @@
       (refs.budgets || []).forEach(function (bref) {
         if (!budgetIdSet.has(bref)) missingEvidence.push(p.id + ":budget=" + bref);
       });
-      if (getProposalBidDateSkew(p).hasSkew) skewWarnings += 1;
+      const f = getProposalFreshness(p);
+      if (f.isStale || (!f.lastVerified && f.layerBidLag)) skewWarnings += 1;
     });
+
+    const rqDiagSummary = (state.data.reviewQueue && state.data.reviewQueue.summary) || {};
+    const rqDiagOpen = Number(rqDiagSummary.open || 0) + Number(rqDiagSummary.in_review || 0);
+    const propLayerLag = Boolean(
+      state.data.proposals && state.data.bids &&
+      state.data.proposals.updatedAt && state.data.bids.updatedAt &&
+      state.data.proposals.updatedAt < state.data.bids.updatedAt
+    );
 
     if (missingEvidence.length > 0 || flaggedEvidence.length > 0) {
       addCheck(
@@ -3464,18 +3665,22 @@
         "fail",
         "参照先欠落=" + missingEvidence.length + "件 / 未確認フラグ入札紐付け=" + flaggedEvidence.length + "件 (" + missingEvidence.concat(flaggedEvidence).slice(0, 5).join(", ") + ")"
       );
-    } else if (skewWarnings > 0) {
+    } else if (skewWarnings > 0 || rqDiagOpen > 0 || propLayerLag) {
+      const warnParts = [];
+      if (skewWarnings > 0) warnParts.push("個別原典の鮮度ズレ=" + skewWarnings + "件");
+      if (rqDiagOpen > 0) warnParts.push("見直しキュー未処理=" + rqDiagOpen + "件");
+      if (propLayerLag && skewWarnings === 0) warnParts.push("proposals.updatedAt < bids.updatedAt");
       addCheck(
         "5. 営業仮説 evidenceRefs 整合性",
         "warn",
-        "全" + proposalItems.length + "件の参照先は実在・検証済。ただし仮説と参照入札の更新日ズレが" + skewWarnings + "件あります。",
+        "全" + proposalItems.length + "件の参照先は実在・検証済。ただし再確認対象があります（" + warnParts.join(" / ") + "）。",
         "要確認 (WARN)"
       );
     } else {
       addCheck(
         "5. 営業仮説 evidenceRefs 整合性",
         "pass",
-        "全" + proposalItems.length + "件の evidenceRefs 参照先実在・未確認フラグ除外・更新日整合OK"
+        "全" + proposalItems.length + "件の evidenceRefs 参照先実在・未確認フラグ除外・4原典鮮度整合OK"
       );
     }
 
@@ -5021,14 +5226,21 @@
   function renderProposalEvidenceSectionHtml(p) {
     const refs = (p && p.evidenceRefs) || { plans: [], budgets: [], bids: [], councils: [] };
     const counts = getProposalEvidenceCounts(p);
-    const skew = getProposalBidDateSkew(p);
+    const freshness = getProposalFreshness(p);
 
     let html = '<div class="modal-section" id="modal-evidence-section" data-proposal-section="evidence">' +
       '<h3 class="modal-section-title">根拠と原典（計' + escapeHtml(String(counts.total)) + '件・カテゴリ別に展開）</h3>';
 
-    if (skew.hasSkew) {
+    if (freshness.isStale) {
+      const fParts = [];
+      if (freshness.staleDetails.length > 0) {
+        fParts.push("更新原典: " + freshness.staleDetails.join("・"));
+      }
+      if (freshness.openReviewItems.length > 0) {
+        fParts.push("見直しキュー未処理 " + freshness.openReviewItems.length + "件" + (freshness.hasOrderedRisk ? "（既発注化要注意）" : ""));
+      }
       html += '<div class="notice-card mb-8">' +
-        '<p class="notice-note"><strong>更新日ズレ注意:</strong> 営業仮説の更新日（' + escapeHtml(skew.propUpdated || "未記載") + '）より新しい入札データ（' + escapeHtml(skew.bidsUpdated || "") + '）があります。最新入札を確認してください。</p>' +
+        '<p class="notice-note"><strong>要再確認:</strong> 最終確認日（' + escapeHtml(freshness.baseDate || "未記載") + '）以降に参照原典の更新があります。' + escapeHtml(fParts.join(" ／ ")) + '</p>' +
       '</div>';
     }
 

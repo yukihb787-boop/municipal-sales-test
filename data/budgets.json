@@ -3,6 +3,7 @@
  "items": [
   {
    "cityId": "kasukabe",
+   "fiscalYear": "2026",
    "status": "VERIFIED",
    "budgetType": "当初予算・12月補正（第5号・第6号）",
    "title": "令和8年度一般会計当初予算931億円（12月補正第5号△76,969千円・第6号+1,699,388千円反映済／当初の個別事業候補12件は原典未照合）",
@@ -49,6 +50,7 @@
    ],
    "items": [
     {
+     "id": "bud_kasukabe_2026_west_station_road",
      "name": "春日部駅西口環境整備事業（市道1-22号線道路整備工事）",
      "amount": "+198,740千円（12月補正第6号）",
      "sourceUrl": "https://www.city.kasukabe.lg.jp/material/files/group/2/hosei6gou.pdf",
@@ -58,6 +60,7 @@
      ]
     },
     {
+     "id": "bud_kasukabe_2026_chuo_dori_road",
      "name": "中央通り線整備事業（中央通り線整備工事）",
      "amount": "+104,237千円（12月補正第6号）",
      "sourceUrl": "https://www.city.kasukabe.lg.jp/material/files/group/2/hosei6gou.pdf",
@@ -67,6 +70,7 @@
      ]
     },
     {
+     "id": "bud_kasukabe_2026_ew_link_road",
      "name": "春日部駅東西連絡道路整備事業（土地購入費・補償金減）",
      "amount": "△300,621千円（12月補正第6号）",
      "sourceUrl": "https://www.city.kasukabe.lg.jp/material/files/group/2/hosei6gou.pdf",
@@ -76,6 +80,7 @@
      ]
     },
     {
+     "id": "bud_kasukabe_2026_higashi_center",
      "name": "（仮称）かすかべひがし交流センター整備工事（スケジュール見直し）",
      "amount": "△76,969千円（12月補正第5号全体額）",
      "sourceUrl": "https://www.city.kasukabe.lg.jp/material/files/group/2/hosei5gou.pdf",
@@ -89,6 +94,7 @@
   },
   {
    "cityId": "ageo",
+   "fiscalYear": "2026",
    "status": "VERIFIED",
    "budgetType": "9月補正（議案第54・55号）・12月補正（議案第72〜76号・追加提案）",
    "title": "令和8年度予算（9月補正+120,711千円：東町公園雨水貯留施設等／12月補正で上下水道債務負担行為等・橋りょう管理事業55,046千円を確認）",
@@ -141,6 +147,7 @@
    ],
    "items": [
     {
+     "id": "bud_ageo_2026_inland_flood_azumacho",
      "name": "内水対策事業（東町公園における雨水貯留施設の工事費増額）",
      "amount": "内訳額は9月補正概要PDFに未記載（土木費計50,444千円）",
      "sourceUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/121838.pdf",
@@ -151,6 +158,7 @@
      ]
     },
     {
+     "id": "bud_ageo_2026_bridge_management",
      "name": "橋りょう管理事業（原市沼調節池に伴う沼橋等整備負担金）",
      "amount": "55,046千円（12月補正）",
      "sourceUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/123581.pdf",
@@ -160,6 +168,7 @@
      ]
     },
     {
+     "id": "bud_ageo_2026_sewer_debt_obligation",
      "name": "公共下水道事業会計第1号（債務負担行為10件）",
      "amount": "債務負担行為10件（12月補正概要PDF）",
      "sourceUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/123581.pdf",
@@ -173,6 +182,7 @@
   },
   {
    "cityId": "iruma",
+   "fiscalYear": "2026",
    "status": "VERIFIED",
    "budgetType": "12月補正（一般会計第5号・議案第123号／令和8年12月17日原案可決）",
    "title": "一般会計第5号補正（+210,800千円・原案可決済：庁舎AB棟解体アスベスト債務負担1,169,000千円・市道幹49号線35,000千円・大橋耐震45,000千円・駅北口区画整理繰出△30,850千円）",
@@ -207,6 +217,7 @@
    ],
    "items": [
     {
+     "id": "bud_iruma_2026_station_north_land",
      "name": "入間市駅北口土地区画整理事業／特別会計繰出金",
      "amount": "△30,850千円（12月補正第5号）",
      "sourceUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/hoseigaiyouR8_5.pdf",
@@ -216,6 +227,7 @@
      ]
     },
     {
+     "id": "bud_iruma_2026_road_kan49_paving",
      "name": "市道幹49号線舗装補修工事（債務負担行為追加）",
      "amount": "35,000千円（令和8〜9年度）",
      "sourceUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/hoseigaiyouR8_5.pdf",
@@ -225,6 +237,7 @@
      ]
     },
     {
+     "id": "bud_iruma_2026_ohashi_seismic",
      "name": "大橋耐震補強・補修工事（継続費変更）",
      "amount": "45,000千円（55,000千円から減額変更）",
      "sourceUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/hoseigaiyouR8_5.pdf",
@@ -234,6 +247,7 @@
      ]
     },
     {
+     "id": "bud_iruma_2026_cityhall_ab_demo",
      "name": "庁舎AB棟解体（アスベスト除去対策工事含む・債務負担行為変更）",
      "amount": "1,169,000千円（562,200千円から変更・令和8〜22年度）",
      "sourceUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/hoseigaiyouR8_5.pdf",
@@ -245,6 +259,7 @@
   },
   {
    "cityId": "tokorozawa",
+   "fiscalYear": "2026",
    "status": "VERIFIED",
    "budgetType": "当初予算・9月補正（第2号・債務負担行為）",
    "title": "一般会計第2号補正（コンビニ交付サービスシステム再構築債務負担91,720千円・旧新所沢パルコ跡地利活用検討支援等4,437千円）",
@@ -267,6 +282,7 @@
    ],
    "items": [
     {
+     "id": "bud_tokorozawa_2026_convenience_cert",
      "name": "コンビニ交付サービスシステム再構築委託料（債務負担行為追加）",
      "amount": "91,720千円（令和9年度まで）",
      "sourceUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/shichougian/reiwa8nendai5kaiteireikai.files/R8-gian-085.pdf",
@@ -276,6 +292,7 @@
      ]
     },
     {
+     "id": "bud_tokorozawa_2026_parco_site_study",
      "name": "新所沢パルコ跡地利活用検討支援業務委託料（4,169千円）・地盤調査業務委託料（268千円）",
      "amount": "計4,437千円（第2号補正）",
      "sourceUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/shichougian/reiwa8nendai5kaiteireikai.files/R8-gian-085.pdf",
@@ -290,6 +307,7 @@
   },
   {
    "cityId": "hanno",
+   "fiscalYear": "2026",
    "status": "UNKNOWN",
    "budgetType": "当初予算・編成方針・12月補正議案（個別GIS要求UNKNOWN）",
    "title": "令和8年度当初予算書・予算編成方針・12月補正議案を確認済（個別GIS予算要求はUNKNOWN）",
@@ -327,6 +345,7 @@
   },
   {
    "cityId": "sayama",
+   "fiscalYear": "2026",
    "status": "VERIFIED",
    "budgetType": "当初予算・第2〜4号補正予算書",
    "title": "一般会計第2号補正2,295,209千円（個人番号カード交付窓口移設業務委託料3,929千円確認・GIS事業費ではない／第3・4号補正掲載済）",
@@ -361,6 +380,7 @@
    ],
    "items": [
     {
+     "id": "bud_sayama_2026_mynumber_window",
      "name": "個人番号カード交付事業費／交付窓口移設業務委託料（GIS事業費ではない）",
      "amount": "3,929千円（第2号補正）",
      "sourceUrl": "https://www.city.sayama.saitama.jp/shisei/zaisei/yosan/r8yosansyo.files/R8ippan2.pdf",
@@ -372,6 +392,7 @@
   },
   {
    "cityId": "tsurugashima",
+   "fiscalYear": "2026",
    "status": "UNVERIFIED_CANDIDATE",
    "budgetType": "当初予算概要・6・9月補正予算書（DX策定費・12月補正未特定）",
    "title": "令和8年度予算概要・一般会計予算書・補正予算書（第1〜3号）を確認済／次期DX計画策定費・12月補正は未特定（支出なしと断定しない）",
@@ -397,6 +418,7 @@
   },
   {
    "cityId": "hidaka",
+   "fiscalYear": "2026",
    "status": "VERIFIED",
    "budgetType": "当初予算・補正予算（第1〜4号）",
    "title": "公共施設マネジメント推進事務（旧高麗小学校改修基本設計22,000千円・跡地現地測量6,962千円・地区計画策定支援9,735千円等／計44,510千円）",
@@ -425,6 +447,7 @@
    ],
    "items": [
     {
+     "id": "bud_hidaka_2026_komasho_design",
      "name": "旧高麗小学校改修工事基本設計委託料",
      "amount": "22,000千円（当初）",
      "sourceUrl": "https://www.city.hidaka.lg.jp/material/files/group/6/R8_ippan.pdf",
@@ -435,6 +458,7 @@
      ]
     },
     {
+     "id": "bud_hidaka_2026_komasho_survey",
      "name": "旧高麗小学校跡地現地測量委託料",
      "amount": "6,962千円（当初）",
      "sourceUrl": "https://www.city.hidaka.lg.jp/material/files/group/6/R8_ippan.pdf",
@@ -445,6 +469,7 @@
      ]
     },
     {
+     "id": "bud_hidaka_2026_komasho_district_plan",
      "name": "旧高麗小学校地区地区計画策定支援委託料",
      "amount": "9,735千円（当初）",
      "sourceUrl": "https://www.city.hidaka.lg.jp/material/files/group/6/R8_ippan.pdf",
@@ -455,6 +480,7 @@
      ]
     },
     {
+     "id": "bud_hidaka_2026_school_site_ppp",
      "name": "学校跡地活用公募支援委託料",
      "amount": "3,707千円（当初）",
      "sourceUrl": "https://www.city.hidaka.lg.jp/material/files/group/6/R8_ippan.pdf",
@@ -469,6 +495,7 @@
   },
   {
    "cityId": "kawajima",
+   "fiscalYear": "2026",
    "status": "VERIFIED",
    "budgetType": "当初予算・6/7/9/12月補正予算書",
    "title": "水防拠点整備（三保谷宿地区）13,750千円・八幡雨水排水機場機器更新8,228千円・配水管改良（12月補正は公表済・一般会計PDFは画像スキャンで事業別未照合）",
@@ -509,6 +536,7 @@
    ],
    "items": [
     {
+     "id": "bud_kawajima_2026_water_pipe_improve",
      "name": "配水管改良費（水道事業会計補正第2号・12月）",
      "amount": "補正後70,088千円（PDF p.7）",
      "sourceUrl": "https://www.town.kawajima.saitama.jp/secure/15765/R8_suidou-gesuihosei2gou.pdf",
@@ -519,6 +547,7 @@
      ]
     },
     {
+     "id": "bud_kawajima_2026_flood_base_mihoya",
      "name": "水防拠点整備事業（三保谷宿地区）",
      "amount": "13,750千円（水防拠点関連計・12月一般会計補正第4・5号PDFは画像スキャンのため増減未照合）",
      "sourceUrl": "https://www.town.kawajima.saitama.jp/9166.htm",

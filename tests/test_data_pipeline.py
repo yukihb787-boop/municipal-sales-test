@@ -25,8 +25,11 @@ from build_council_data import (  # noqa: E402
     main as build_council_main,
 )
 from build_ledger import build_ledger, default_next_check_at  # noqa: E402
+from check_freshness import check_freshness  # noqa: E402
 from check_pwa_cache import check_pwa_consistency, check_pwa_diff  # noqa: E402
 from diff_report import compute_diff, load_snapshot_from_dir, render_markdown  # noqa: E402
+from sync_source_snapshots import sync_source_snapshots  # noqa: E402
+from verify_plan_pages import verify_plan_pages  # noqa: E402
 from export_brief_md import (  # noqa: E402
     CITY_IDS,
     CITY_NAME_MAP,
@@ -201,6 +204,7 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
         "items": [
             {
                 "cityId": "kasukabe",
+                "fiscalYear": "2026",
                 "name": "春日部市",
                 "title": "令和8年度 当初予算",
                 "amount": "100,000千円",
@@ -209,12 +213,14 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
                 "sources": [{"label": "予算概要PDF", "url": "https://www.city.kasukabe.lg.jp/budget/r8.pdf"}],
                 "items": [
                     {
+                        "id": "bud_kasukabe_2026_road_life",
                         "name": "道路橋梁長寿命化事業",
                         "amount": "22,000千円",
                         "sourceUrl": "https://www.city.kasukabe.lg.jp/budget/r8.pdf",
                         "proposalIds": ["kasukabe_road_ordered"],
                     },
                     {
+                        "id": "bud_kasukabe_2026_inland_hazard",
                         "name": "内水ハザードマップ更新事業",
                         "amount": "15,000千円",
                         "sourceUrl": "https://www.city.kasukabe.lg.jp/budget/r8.pdf",
@@ -224,6 +230,7 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
             },
             {
                 "cityId": "ageo",
+                "fiscalYear": "2026",
                 "name": "上尾市",
                 "title": "令和8年度 当初予算",
                 "amount": "80,000千円",
@@ -232,6 +239,7 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
                 "sources": [{"label": "予算概要PDF", "url": "https://www.city.ageo.lg.jp/budget/r8.pdf"}],
                 "items": [
                     {
+                        "id": "bud_ageo_2026_urban_survey",
                         "name": "都市計画基礎調査事業",
                         "amount": "12,000千円",
                         "sourceUrl": "https://www.city.ageo.lg.jp/budget/r8.pdf",
@@ -660,6 +668,7 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
         "items": idx_items,
     }
     (tmp / "data/council/index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    sync_source_snapshots(root=tmp, write=True)
     sync_synthetic_manifest(tmp)
 
     (tmp / "config/product-keywords.json").write_text(json.dumps(product_keywords, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -768,7 +777,9 @@ class CommittedDataTest(unittest.TestCase):
         actual_keys = {(cell["cityId"], cell["sessionKey"]) for cell in ledger["cells"]}
         self.assertEqual(actual_keys, expected_keys)
         self.assertEqual(len(ledger["cells"]), len(expected_keys))
-        self.assertEqual(ledger.get("schemaVersion"), 2)
+        self.assertEqual(ledger.get("schemaVersion"), 3)
+        self.assertEqual(ledger.get("layer"), "all")
+        self.assertTrue({"council", "bids", "budgets", "plans", "proposals"}.issubset(ledger.get("layers", {}).keys()))
         required_keys = {"populationCount", "fetchedCount", "nextCheckAt", "attempts", "fetchError"}
         for cell in ledger["cells"]:
             self.assertIn(cell["state"], ledger["states"])
@@ -2393,6 +2404,340 @@ class CopilotBriefMdExportTest(unittest.TestCase):
                 cwd=ROOT, capture_output=True, text=True,
             )
             self.assertNotEqual(r_bad.returncode, 0)
+
+
+class Phase3MonitoringAndDiffTest(unittest.TestCase):
+    def _make_repo(self, base_date="2026-12-29"):
+        td = tempfile.TemporaryDirectory(prefix="p3_repo_")
+        self.addCleanup(td.cleanup)
+        return build_synthetic_repo(td.name, base_date=base_date)
+
+    @staticmethod
+    def _write_minimal_text_pdf(path, page_texts):
+        """Write a valid minimal multi-page ASCII PDF readable by pdftotext/pdfinfo."""
+        objs = []
+        # 1: Catalog, 2: Pages, 3: Font (Helvetica)
+        page_obj_ids = []
+        content_obj_ids = []
+        next_id = 4
+        for _ in page_texts:
+            page_obj_ids.append(next_id)
+            content_obj_ids.append(next_id + 1)
+            next_id += 2
+
+        kids = " ".join(f"{pid} 0 R" for pid in page_obj_ids)
+        objs.append(f"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n")
+        objs.append(f"2 0 obj\n<< /Type /Pages /Kids [ {kids} ] /Count {len(page_texts)} >>\nendobj\n")
+        objs.append("3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n")
+
+        for pid, cid, txt in zip(page_obj_ids, content_obj_ids, page_texts):
+            if txt:
+                safe = txt.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+                stream = f"BT /F1 12 Tf 72 720 Td ({safe}) Tj ET\n"
+            else:
+                stream = ""
+            stream_bytes = stream.encode("latin-1")
+            objs.append(
+                f"{pid} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+                f"/Resources << /Font << /F1 3 0 R >> >> /Contents {cid} 0 R >>\nendobj\n"
+            )
+            objs.append(
+                f"{cid} 0 obj\n<< /Length {len(stream_bytes)} >>\nstream\n{stream}endstream\nendobj\n"
+            )
+
+        out = bytearray(b"%PDF-1.4\n")
+        offsets = [0]
+        for obj in objs:
+            offsets.append(len(out))
+            out.extend(obj.encode("latin-1"))
+        xref_pos = len(out)
+        out.extend(f"xref\n0 {len(offsets)}\n".encode("latin-1"))
+        out.extend(b"0000000000 65535 f \n")
+        for off in offsets[1:]:
+            out.extend(f"{off:010d} 00000 n \n".encode("latin-1"))
+        out.extend(
+            f"trailer\n<< /Size {len(offsets)} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("latin-1")
+        )
+        pathlib.Path(path).write_bytes(bytes(out))
+
+    def test_m03_ledger_5_layers_idempotent_and_check_freshness(self):
+        repo = self._make_repo()
+        # 5-layer ledger & idempotency
+        l1 = build_ledger(root=repo)
+        (repo / "state/collection-ledger.json").write_text(
+            json.dumps(l1, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        )
+        l2 = build_ledger(root=repo)
+        self.assertEqual(l1, l2)
+        self.assertEqual(l1["schemaVersion"], 3)
+        self.assertEqual(l1["layer"], "all")
+        self.assertEqual(set(l1["layers"].keys()), {"council", "bids", "budgets", "plans", "proposals"})
+
+        # Clean freshness report on same day
+        ok_rep = check_freshness(root=repo, today="2026-12-29")
+        self.assertTrue(ok_rep["ok"], ok_rep["strictIssues"])
+
+        # Introduce: stale plan section, fetch_error cell, overdue event, orderedRisk queue item
+        pl_p = repo / "data/plans.json"
+        pl = json.loads(pl_p.read_text(encoding="utf-8"))
+        pl["items"][0]["dxPlan"]["retrievedAt"] = "2026-01-01"
+        pl_p.write_text(json.dumps(pl, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        led_p = repo / "state/collection-ledger.json"
+        led = json.loads(led_p.read_text(encoding="utf-8"))
+        led["cells"][0]["state"] = "fetch_error"
+        led["cells"][0]["nextCheckAt"] = "2026-12-01"
+        led_p.write_text(json.dumps(led, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        src_p = repo / "config/sources.json"
+        src = json.loads(src_p.read_text(encoding="utf-8"))
+        src["scheduledEvents"] = [{
+            "id": "ev_overdue",
+            "cityId": "kasukabe",
+            "layer": "plans",
+            "dueDate": "2026-12-10",
+            "status": "upcoming",
+            "title": "テスト期限超過イベント",
+            "sourceUrl": None,
+        }]
+        src_p.write_text(json.dumps(src, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        q_p = repo / "state/proposal-review-queue.json"
+        q = json.loads(q_p.read_text(encoding="utf-8"))
+        q["items"].append({
+            "queueId": "cand:kasukabe_hazard_urgent:bids:999:bid_new:deadbeef",
+            "sourceHash": "deadbeef",
+            "status": "open",
+            "priority": "high",
+            "proposalId": "kasukabe_hazard_urgent",
+            "orderedRisk": True,
+        })
+        q["summary"]["total"] = 1
+        q["summary"]["open"] = 1
+        q["summary"]["orderedRiskOpen"] = 1
+        q_p.write_text(json.dumps(q, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        bad_rep = check_freshness(root=repo, today="2026-12-29")
+        self.assertFalse(bad_rep["ok"])
+        self.assertTrue(bad_rep["plans"]["staleSections"])
+        self.assertTrue(bad_rep["ledger"]["fetchErrorCells"])
+        self.assertTrue(bad_rep["ledger"]["overdueCells"])
+        self.assertEqual(bad_rep["proposals"]["reviewQueue"]["orderedRiskOpen"], 1)
+        self.assertTrue(bad_rep["events"]["overdue"])
+
+        r_cli = subprocess.run(
+            [sys.executable, "scripts/check_freshness.py", "--root", str(repo), "--today", "2026-12-29", "--strict", "--format", "json"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(r_cli.returncode, 1)
+        parsed = json.loads(r_cli.stdout)
+        self.assertFalse(parsed["ok"])
+
+    def test_m06_budget_id_fiscal_year_snapshot_and_embedded_scan(self):
+        repo = self._make_repo()
+        # 1. Missing fiscalYear / duplicate budget item id fail validation
+        bp = repo / "data/budgets.json"
+        bud = json.loads(bp.read_text(encoding="utf-8"))
+        del bud["items"][0]["fiscalYear"]
+        bud["items"][0]["items"][1]["id"] = bud["items"][0]["items"][0]["id"]
+        bp.write_text(json.dumps(bud, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        errs, _, _ = validate(root=repo)
+        joined = "\n".join(errs)
+        self.assertIn("fiscalYear", joined)
+        self.assertIn("duplicate budget item id", joined)
+
+        # 2. Stable budget item ID tracks rename as modified_items (not remove+add)
+        before_dir = self._make_repo()
+        after_dir = self._make_repo()
+        abp = after_dir / "data/budgets.json"
+        abud = json.loads(abp.read_text(encoding="utf-8"))
+        abud["items"][0]["items"][0]["name"] = "道路橋梁長寿命化事業（改称後）"
+        abp.write_text(json.dumps(abud, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        imp = analyze_impact(load_impact_snapshot(before_dir), load_impact_snapshot(after_dir))
+        self.assertEqual(imp["sourceChanges"]["budgets"]["modified_items"], 1)
+        self.assertEqual(imp["sourceChanges"]["budgets"]["added_items"], 0)
+        self.assertEqual(imp["sourceChanges"]["budgets"]["removed_items"], 0)
+        self.assertGreater(imp["summary"]["snapshotDriftCount"], 0)
+        self.assertTrue(
+            any(d["sourceId"] == "kasukabe:bud_kasukabe_2026_road_life" for d in imp["directImpacts"])
+        )
+
+        # 3. scan_embedded_references catches unlinked budget amounts & empty known_amounts
+        scan_dir = self._make_repo()
+        pp = scan_dir / "data/proposals.json"
+        props = json.loads(pp.read_text(encoding="utf-8"))
+        # Pick proposal with empty bids/budgets -> inject stray amount
+        target = props["items"][0]
+        target["evidenceRefs"]["bids"] = []
+        target["evidenceRefs"]["budgets"] = []
+        target["planSources"] = target["planSources"]
+        target["summary30"] = "令和8年度に新規委託1,234万円が検討されているとの公表資料あり。"
+        # Remove reverse budget link too
+        sbp = scan_dir / "data/budgets.json"
+        sbud = json.loads(sbp.read_text(encoding="utf-8"))
+        for city in sbud["items"]:
+            for it in city["items"]:
+                it["proposalIds"] = [x for x in it.get("proposalIds", []) if x != target["id"]]
+        sbp.write_text(json.dumps(sbud, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        pp.write_text(json.dumps(props, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        from analyze_impact import scan_embedded_references
+        emb = scan_embedded_references(load_impact_snapshot(scan_dir))
+        self.assertTrue(any(d["proposalId"] == target["id"] and d["rawAmount"] == "1,234万円" for d in emb["amountDrifts"]))
+
+        # Also: same-city unlinked budget amount (22,000千円) must NOT mask drift
+        target["summary30"] = "別案件の記載として22,000千円が残っている可能性がある。"
+        pp.write_text(json.dumps(props, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        emb2 = scan_embedded_references(load_impact_snapshot(scan_dir))
+        self.assertTrue(any(d["proposalId"] == target["id"] and d["rawAmount"] == "22,000千円" for d in emb2["amountDrifts"]))
+
+        # 4. sync_source_snapshots --check detects drift and --write restores idempotently
+        snap_res1 = sync_source_snapshots(root=after_dir, check=True)
+        self.assertGreater(snap_res1["driftCount"], 0)
+        snap_w1 = sync_source_snapshots(root=after_dir, write=True)
+        self.assertTrue(snap_w1["written"])
+        snap_w2 = sync_source_snapshots(root=after_dir, write=True)
+        self.assertFalse(snap_w2["written"])
+        snap_c2 = sync_source_snapshots(root=after_dir, check=True)
+        self.assertEqual(snap_c2["driftCount"], 0)
+
+    def test_m06_verify_plan_pages_with_real_pdfs(self):
+        repo = self._make_repo()
+        pdf_dir = repo / "tmp_pdfs"
+        pdf_dir.mkdir()
+        comp_pdf = pdf_dir / "comp.pdf"
+        self._write_minimal_text_pdf(comp_pdf, ["Cover page text", "Road maintenance target 2027", ""])
+
+        pp = repo / "data/proposals.json"
+        props = json.loads(pp.read_text(encoding="utf-8"))
+        base_prop = props["items"][0]
+        props["items"] = [
+            {
+                **base_prop,
+                "id": "p_ok",
+                "planSources": [{
+                    "ref": "kasukabe:comprehensivePlan",
+                    "pdfUrl": "https://www.city.kasukabe.lg.jp/plan/comp.pdf",
+                    "pdfPage": 2,
+                    "printedPage": "2",
+                    "quote": "ROAD  MAINTENANCE   target",
+                    "note": "ok",
+                }],
+            },
+            {
+                **base_prop,
+                "id": "p_shift",
+                "planSources": [{
+                    "ref": "kasukabe:comprehensivePlan",
+                    "pdfUrl": "https://www.city.kasukabe.lg.jp/plan/comp.pdf",
+                    "pdfPage": 1,
+                    "printedPage": "1",
+                    "quote": "Road maintenance target 2027",
+                    "note": "shifted",
+                }],
+            },
+            {
+                **base_prop,
+                "id": "p_missing",
+                "planSources": [{
+                    "ref": "kasukabe:comprehensivePlan",
+                    "pdfUrl": "https://www.city.kasukabe.lg.jp/plan/comp.pdf",
+                    "pdfPage": 2,
+                    "printedPage": "2",
+                    "quote": "NONEXISTENT PHRASE XYZ",
+                    "note": "missing",
+                }],
+            },
+            {
+                **base_prop,
+                "id": "p_oob",
+                "planSources": [{
+                    "ref": "kasukabe:comprehensivePlan",
+                    "pdfUrl": "https://www.city.kasukabe.lg.jp/plan/comp.pdf",
+                    "pdfPage": 9,
+                    "printedPage": "9",
+                    "quote": "anything",
+                    "note": "oob",
+                }],
+            },
+            {
+                **base_prop,
+                "id": "p_img",
+                "planSources": [{
+                    "ref": "kasukabe:comprehensivePlan",
+                    "pdfUrl": "https://www.city.kasukabe.lg.jp/plan/comp.pdf",
+                    "pdfPage": 3,
+                    "printedPage": "3",
+                    "quote": "scanned text",
+                    "note": "blank/image",
+                }],
+            },
+        ]
+        pp.write_text(json.dumps(props, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        rep = verify_plan_pages(root=repo, pdf_dir=str(pdf_dir), search_window=2)
+        by_id = {r["ownerId"]: r for r in rep["results"]}
+        self.assertEqual(by_id["p_ok"]["status"], "ok")
+        self.assertEqual(by_id["p_shift"]["status"], "page_shifted")
+        self.assertEqual(by_id["p_shift"]["foundOnPages"], [2])
+        self.assertEqual(by_id["p_missing"]["status"], "quote_not_found")
+        self.assertEqual(by_id["p_oob"]["status"], "page_out_of_range")
+        self.assertEqual(by_id["p_img"]["status"], "unverifiable_image_pdf")
+        self.assertEqual(rep["failCount"], 3)
+
+    def test_m07_diff_report_content_changes_all_layers_and_duplicate_keys(self):
+        before_dir = self._make_repo()
+        after_dir = self._make_repo()
+
+        # plans: mayorPolicy status + pdfUrl
+        pl_p = after_dir / "data/plans.json"
+        pl = json.loads(pl_p.read_text(encoding="utf-8"))
+        pl["items"][0]["mayorPolicy"]["status"] = "ACCEPTED_ALTERNATIVE"
+        pl["items"][0]["dxPlan"]["pdfUrl"] = "https://www.city.kasukabe.lg.jp/dx/dx_v2.pdf"
+        pl_p.write_text(json.dumps(pl, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        # bids: amount, winner, verificationStatus
+        bi_p = after_dir / "data/bids.json"
+        bi = json.loads(bi_p.read_text(encoding="utf-8"))
+        bi["items"][0]["amount"] = 9999000
+        bi["items"][0]["winner"] = "株式会社新落札者"
+        bi["items"][0]["verificationStatus"] = "VERIFIED_CORRECTED"
+        # Add duplicate recordKey to verify duplicate alert
+        bi["items"].append(dict(bi["items"][0]))
+        bi_p.write_text(json.dumps(bi, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        # council detail: answerSummary + officialUrl
+        cd_p = after_dir / "data/council/kasukabe.json"
+        cd = json.loads(cd_p.read_text(encoding="utf-8"))
+        cd["items"][0]["answerSummary"] = "修正後の公式答弁本文"
+        cd["items"][0]["officialUrl"] = "https://example.lg.jp/minutes/updated"
+        cd_p.write_text(json.dumps(cd, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        # product keywords: priority + keywords add/remove
+        pk_p = after_dir / "config/product-keywords.json"
+        pk = json.loads(pk_p.read_text(encoding="utf-8"))
+        pk["items"][0]["priority"] = "通常"
+        pk["items"][0]["keywords"].append("新商材キーワード")
+        pk_p.write_text(json.dumps(pk, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        # budgets item amount change
+        bu_p = after_dir / "data/budgets.json"
+        bu = json.loads(bu_p.read_text(encoding="utf-8"))
+        bu["items"][0]["items"][0]["amount"] = "25,000千円"
+        bu_p.write_text(json.dumps(bu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        diff = compute_diff(load_snapshot_from_dir(before_dir), load_snapshot_from_dir(after_dir))
+        md = render_markdown(diff, "before", "after", generated_at="2026-12-29 12:00:00")
+        self.assertIn("ACCEPTED_ALTERNATIVE", md)
+        self.assertIn("dx_v2.pdf", md)
+        self.assertIn("9999000", md)
+        self.assertIn("株式会社新落札者", md)
+        self.assertIn("VERIFIED_CORRECTED", md)
+        self.assertIn("修正後の公式答弁本文", md)
+        self.assertIn("minutes/updated", md)
+        self.assertIn("+新商材キーワード", md)
+        self.assertIn("25,000千円", md)
+        self.assertIn("重複キー", md)
+        self.assertIn("product_keywords", md)
 
 
 if __name__ == "__main__":
