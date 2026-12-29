@@ -687,7 +687,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-18", "sw.js VERSION must be bumped to v3-18");
+  assert.equal(versionMatch[1], "v3-19", "sw.js VERSION must be bumped to v3-19");
   assert.ok(swCode.includes('"./config/product-keywords.json"'), "sw.js DATA must cache ./config/product-keywords.json");
   assert.ok(swCode.includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
   for (const legacyPng of [
@@ -1588,8 +1588,21 @@ async function runUiTests() {
     assert.equal(doc.getElementById("maint-pk-count").textContent.trim(), "214件", "#maint-pk-count must show 214件");
 
     const pkDisclosures = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
-    assert.equal(pkDisclosures.length, pkJson.categories.length, "All 11 categories must render as disclosures");
-    assert.equal(pkDisclosures.length, 11);
+    assert.equal(pkDisclosures.length, pkJson.categories.length, "All 10 categories must render as disclosures");
+    assert.equal(pkDisclosures.length, 10);
+    assert.equal(
+      doc.querySelector('#maint-pk-body details.pk-category-disclosure[data-pk-category="参考"]'),
+      null,
+      "Reference category disclosure must be removed"
+    );
+    assert.ok(
+      doc.getElementById("maint-pk-meta").textContent.includes("全214件（10分類"),
+      "#maint-pk-meta must show 全214件（10分類"
+    );
+    assert.ok(
+      doc.getElementById("maint-pk-result-meta").textContent.includes("全214件（10分類"),
+      "#maint-pk-result-meta must show 全214件（10分類"
+    );
     let pkEntrySum = 0;
     for (const cat of pkJson.categories) {
       const expectedItems = pkJson.items.filter((it) => it.categories.includes(cat));
@@ -1604,7 +1617,16 @@ async function runUiTests() {
       );
       pkEntrySum += renderedItems.length;
     }
-    assert.equal(pkEntrySum, 246, "Total category entries across 11 categories must equal 246");
+    assert.equal(pkEntrySum, 246, "Total category entries across 10 categories must equal 246");
+
+    // Verify pk_214 merged into その他 with no 参考 label
+    const otherDisc = pkDisclosures.find((d) => d.getAttribute("data-pk-category") === "その他");
+    assert.ok(otherDisc, "Missing その他 category disclosure");
+    assert.equal(otherDisc.querySelector(".pk-category-count").textContent.trim(), "55件");
+    const pk214 = otherDisc.querySelector('li.pk-item[data-pk-id="pk_214"]');
+    assert.ok(pk214, "pk_214 must render under その他");
+    assert.ok(pk214.textContent.includes("文化財の実測・資料整理"));
+    assert.equal(pk214.textContent.includes("参考"), false, "pk_214 must not show 参考 label");
 
     // Verify item fields: name, officialListed badge, keywords, priority
     const pk001 = doc.querySelector('#maint-pk-body li.pk-item[data-pk-id="pk_001"]');
@@ -1648,7 +1670,7 @@ async function runUiTests() {
     pkSearchInput.value = "GeogrAPI";
     pkSearchForm.dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
     const geogrDiscs = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
-    assert.ok(geogrDiscs.length >= 1 && geogrDiscs.length < 11);
+    assert.ok(geogrDiscs.length >= 1 && geogrDiscs.length < 10);
     for (const d of geogrDiscs) {
       assert.equal(d.open, true, "Matching category disclosure must open during search");
     }
@@ -1682,12 +1704,12 @@ async function runUiTests() {
     pkSearchForm.dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
     assert.ok(doc.getElementById("maint-pk-empty"), "0-hit search must render #maint-pk-empty");
 
-    // 5. Clear resets to all 11 closed disclosures
+    // 5. Clear resets to all 10 closed disclosures
     pkClearBtn.click();
     assert.equal(pkSearchInput.value, "");
     assert.equal(pkClearBtn.classList.contains("hidden"), true);
     const resetDiscs = doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
-    assert.equal(resetDiscs.length, 11);
+    assert.equal(resetDiscs.length, 10);
     for (const d of resetDiscs) {
       assert.equal(d.open, false, "All category disclosures must close after clearing search");
     }
@@ -1713,7 +1735,7 @@ async function runUiTests() {
       assert.equal(pkRetryHarness.doc.getElementById("maint-pk-error"), null, "Retry success must clear error box");
       assert.equal(pkRetryHarness.doc.getElementById("maint-pk-count").textContent.trim(), "214件");
       const retriedDiscs = pkRetryHarness.doc.querySelectorAll("#maint-pk-body details.pk-category-disclosure");
-      assert.equal(retriedDiscs.length, 11);
+      assert.equal(retriedDiscs.length, 10);
       for (const d of retriedDiscs) {
         assert.equal(d.open, false);
       }
@@ -1726,7 +1748,7 @@ async function runUiTests() {
     for (const k of sharedStorage.keys()) {
       assert.ok(allowedKeys.has(k), `Unexpected localStorage key: ${k}`);
     }
-    console.log("PASS [Product Keywords Ledger]: 214 items / 11 categories (246 entries, initially closed), search/AND/FW/clear, error->retry, SW & offline save");
+    console.log("PASS [Product Keywords Ledger]: 214 items / 10 categories (246 entries, initially closed), search/AND/FW/clear, error->retry, SW & offline save");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved
