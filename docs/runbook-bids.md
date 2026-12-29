@@ -61,6 +61,8 @@ node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
 python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
+python3 scripts/export_brief_md.py --check
+# 必要に応じて再生成: python3 scripts/export_brief_md.py -o /path/to/copilot_brief_all.md
 ```
 > 注意: `bids.updatedAt` が `proposals.updatedAt` より新しくなると `validate_data.py` が非致命 `WARN` を出す。これは仮説の見直し要否を知らせる正常な警告である。
 - **意図的な件数減少がある場合**（例: 実在未確認案件を人の承認で削除）:

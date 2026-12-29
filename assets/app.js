@@ -914,6 +914,13 @@
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
     ta.select();
+    if (typeof ta.setSelectionRange === "function") {
+      try {
+        ta.setSelectionRange(0, ta.value.length);
+      } catch (e) {
+        // ignore selection range errors
+      }
+    }
     try {
       document.execCommand("copy");
       showToast(successMsg);
@@ -1242,6 +1249,15 @@
         sel.value = prev;
       }
     });
+
+    const copilotCitySel = document.getElementById("copilot-export-city");
+    if (copilotCitySel) {
+      const prevCopilot = copilotCitySel.value;
+      const totalProposals = ((state.data.proposals && state.data.proposals.items) || []).length;
+      const allLabel = "全自治体（" + CITY_ORDER.length + "自治体・全" + totalProposals + "仮説）";
+      copilotCitySel.innerHTML = buildCityOptionsHtml(allLabel);
+      copilotCitySel.value = prevCopilot;
+    }
 
     // Council sessions, fields, progressBuckets dynamically from index data
     const councilItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
@@ -2305,6 +2321,12 @@
     if (metaEl) {
       metaEl.textContent = "全" + all.length + "件中 " + filtered.length + "件表示（新規候補 " + newList.length + "件 / 既発注・フォロー " + orderedList.length + "件）";
     }
+    const propCopilotTarget = document.getElementById("prop-copilot-target");
+    if (propCopilotTarget) {
+      propCopilotTarget.textContent = f.city
+        ? "対象: " + getCityName(f.city)
+        : "対象: 全自治体";
+    }
     if (listEl) {
       listEl.innerHTML = renderSeparatedProposalGroupsHtml(newList, orderedList);
     }
@@ -3173,6 +3195,742 @@
       "application/json;charset=utf-8"
     );
     showToast("訪問メモをJSONバックアップDLしました（公開場所へ上げないでください）");
+  }
+
+  /* ==========================================================================
+     13b. Copilot Brief Markdown Export (Public Data Only)
+     ========================================================================== */
+  let copilotExportInProgress = false;
+
+  const MD_PLAN_KEY_LABELS = {
+    comprehensivePlan: "総合計画",
+    dxPlan: "DX推進計画",
+    mayorPolicy: "施政方針",
+    masterPlanPeriods: "都市計画マスタープラン期間"
+  };
+
+  const MD_COUNCIL_STATUS_LABELS = {
+    confirmed: "答弁確認済",
+    provisional: "質問まで確認（答弁未確認）",
+    unknown: "題名のみ確認（答弁未確認）",
+    withdrawn: "答弁なし（取り下げ等）"
+  };
+
+  function mdSingleLine(val, fallback) {
+    const fb = fallback !== undefined ? fallback : "未記載";
+    if (val === null || val === undefined) return fb;
+    const text = String(val).replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+    return text || fb;
+  }
+
+  function mdEncodeUrl(url) {
+    const safe = safeHttpUrl(url);
+    if (!safe) return "";
+    return safe
+      .replace(/ /g, "%20")
+      .replace(/\t/g, "%09")
+      .replace(/[\r\n]/g, "")
+      .replace(/\(/g, "%28")
+      .replace(/\)/g, "%29");
+  }
+
+  function mdLink(url, label) {
+    const encoded = mdEncodeUrl(url);
+    if (!encoded) return "出典URL未確認";
+    const text = mdSingleLine(label || url, url).replace(/\[/g, "［").replace(/\]/g, "］");
+    return "[" + text + "](" + encoded + ")";
+  }
+
+  function mdSpecLabel(url, layer) {
+    const code = classifyUrlSpecificity(url, layer);
+    return (SPECIFICITY_META[code] && SPECIFICITY_META[code].label) || "URLなし";
+  }
+
+  function mdIsFlaggedBid(b) {
+    if (!b || typeof b !== "object") return true;
+    if (b.deletionRecommended === true) return true;
+    if (b.verificationStatus === "NOT_FOUND_DELETE_RECOMMENDED" || b.verificationStatus === "SIMILAR_ONLY_HOLD") return true;
+    if (b.dataQualityFlag) return true;
+    return false;
+  }
+
+  function mdFormatLocalTimestamp(dateObj) {
+    const d = dateObj instanceof Date ? dateObj : new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mi = String(d.getMinutes()).padStart(2, "0");
+    const ss = String(d.getSeconds()).padStart(2, "0");
+    const offsetMin = -d.getTimezoneOffset();
+    const sign = offsetMin >= 0 ? "+" : "-";
+    const absOff = Math.abs(offsetMin);
+    const offH = String(Math.floor(absOff / 60)).padStart(2, "0");
+    const offM = String(absOff % 60).padStart(2, "0");
+    return yyyy + "-" + mm + "-" + dd + " " + hh + ":" + mi + ":" + ss + " " + sign + offH + ":" + offM;
+  }
+
+  function mdFormatFileDate(dateObj) {
+    const d = dateObj instanceof Date ? dateObj : new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function mdCouncilCounts(items) {
+    const out = { total: items.length, confirmed: 0, provisional: 0, unknown: 0, withdrawn: 0 };
+    items.forEach(function (it) {
+      const eff = getEffectiveCouncilStatus(it);
+      if (Object.prototype.hasOwnProperty.call(out, eff)) out[eff] += 1;
+      else out.unknown += 1;
+    });
+    return out;
+  }
+
+  function getLoadedCouncilDetailById(councilId, cityId) {
+    if (cityId && state.councilDetails[cityId] && state.councilDetails[cityId].status === "loaded") {
+      return state.councilDetails[cityId].map.get(councilId) || null;
+    }
+    const keys = Object.keys(state.councilDetails);
+    for (let i = 0; i < keys.length; i += 1) {
+      const entry = state.councilDetails[keys[i]];
+      if (entry && entry.status === "loaded" && entry.map.has(councilId)) {
+        return entry.map.get(councilId);
+      }
+    }
+    return null;
+  }
+
+  async function ensureCouncilDetailsForExport(targetCityId) {
+    const targets = targetCityId && CITY_ID_SET.has(targetCityId)
+      ? [targetCityId]
+      : CITY_ORDER.map(function (c) { return c.cityId; });
+    const missing = targets.filter(function (cid) {
+      return !state.councilDetails[cid] || state.councilDetails[cid].status !== "loaded";
+    });
+    if (missing.length === 0) return { loaded: targets.length, total: targets.length };
+    await Promise.allSettled(missing.map(function (cid) { return loadCityCouncilDetail(cid, false); }));
+    const loadedCount = targets.filter(function (cid) {
+      return state.councilDetails[cid] && state.councilDetails[cid].status === "loaded";
+    }).length;
+    return { loaded: loadedCount, total: targets.length };
+  }
+
+  function renderMdPlanBudgetBlock(cityId, cityName, planObj, budgetObj) {
+    const lines = ["### 自治体基礎情報・計画・予算【事実】", ""];
+    if (planObj) {
+      if (safeHttpUrl(planObj.officialUrl)) {
+        lines.push("- 自治体公式: " + mdLink(planObj.officialUrl, cityName + "公式サイト"));
+      }
+      const cp = planObj.comprehensivePlan;
+      if (cp && typeof cp === "object") {
+        const links = [];
+        if (safeHttpUrl(cp.url)) links.push(mdLink(cp.url, "公式ページ") + "（" + mdSpecLabel(cp.url, "plans") + "）");
+        if (safeHttpUrl(cp.pdfUrl) && cp.pdfUrl !== cp.url) links.push(mdLink(cp.pdfUrl, "公式PDF") + "（" + mdSpecLabel(cp.pdfUrl, "plans") + "）");
+        lines.push("- 総合計画: " + mdSingleLine(cp.title) + (links.length ? " — " + links.join(" / ") : ""));
+      }
+      const dx = planObj.dxPlan;
+      if (dx && typeof dx === "object") {
+        const links = [];
+        if (safeHttpUrl(dx.url)) links.push(mdLink(dx.url, "公式ページ") + "（" + mdSpecLabel(dx.url, "plans") + "）");
+        if (safeHttpUrl(dx.pdfUrl) && dx.pdfUrl !== dx.url) links.push(mdLink(dx.pdfUrl, "公式PDF") + "（" + mdSpecLabel(dx.pdfUrl, "plans") + "）");
+        lines.push("- DX推進計画: " + mdSingleLine(dx.title) + (links.length ? " — " + links.join(" / ") : ""));
+      }
+      const mpp = planObj.masterPlanPeriods;
+      if (mpp && typeof mpp === "object") {
+        const links = [];
+        if (safeHttpUrl(mpp.url)) links.push(mdLink(mpp.url, "公式ページ"));
+        if (safeHttpUrl(mpp.pdfUrl) && mpp.pdfUrl !== mpp.url) links.push(mdLink(mpp.pdfUrl, "公式PDF"));
+        lines.push(
+          "- 都市計画マスタープラン期間: 目標年次 " + mdSingleLine(mpp.targetYear, "未確認") +
+          " / 改定作業 " + mdSingleLine(mpp.revisionWorkPeriod, "未確認") +
+          (links.length ? " — " + links.join(" / ") : "")
+        );
+      }
+      const mp = planObj.mayorPolicy;
+      if (mp && typeof mp === "object") {
+        const stLabel = (POLICY_STATUS_META[mp.status] && POLICY_STATUS_META[mp.status].label) || ("施政方針: " + (mp.status || "未確認"));
+        const links = [];
+        if (safeHttpUrl(mp.url)) links.push(mdLink(mp.url, "公式ページ（リンクのみ）") + "（" + mdSpecLabel(mp.url, "plans") + "）");
+        if (safeHttpUrl(mp.pdfUrl) && mp.pdfUrl !== mp.url) links.push(mdLink(mp.pdfUrl, "公式PDF（リンクのみ）") + "（" + mdSpecLabel(mp.pdfUrl, "plans") + "）");
+        lines.push(
+          "- " + stLabel + "（" + mdSingleLine(mp.mayorName, "未記載") + " / " +
+          mdSingleLine(mp.officialTitle, "施政方針") + " / " + mdSingleLine(mp.publishedDate, "公表日未確認") + "）" +
+          (links.length ? " — " + links.join(" / ") : "")
+        );
+      }
+    } else {
+      lines.push("- 計画情報: 未収録");
+    }
+
+    if (budgetObj) {
+      const bst = (BUDGET_STATUS_META[budgetObj.status] && BUDGET_STATUS_META[budgetObj.status].label) || ("予算: " + (budgetObj.status || "未確認"));
+      const bLink = safeHttpUrl(budgetObj.officialUrl)
+        ? " — " + mdLink(budgetObj.officialUrl, "公式予算ページ") + "（" + mdSpecLabel(budgetObj.officialUrl, "budgets") + "）"
+        : "";
+      lines.push(
+        "- " + bst + "（" + mdSingleLine(budgetObj.budgetType, "区分未確認") + "）: " +
+        mdSingleLine(budgetObj.title, "予算概要未記載") + " / 金額記載: " +
+        mdSingleLine(budgetObj.amount, "未確認") + bLink
+      );
+      const directPdfs = (Array.isArray(budgetObj.sources) ? budgetObj.sources : []).filter(function (s) {
+        return s && safeHttpUrl(s.url) && s.url !== budgetObj.officialUrl && s.specificity === "direct";
+      });
+      if (directPdfs.length > 0) {
+        lines.push("  - 関連公式PDF（直リンク）: " + directPdfs.map(function (s) {
+          return mdLink(s.url, s.title || s.label || s.url);
+        }).join(" / "));
+      }
+    } else {
+      lines.push("- 予算情報: 未収録");
+    }
+
+    lines.push("");
+    return lines;
+  }
+
+  function renderMdProposalBlock(prop, planObj, budgetObj, bidByCno, councilIdxById) {
+    const ordered = isOrderedProposal(prop);
+    const stateBadge = ordered
+      ? "既発注・フォロー（新規提案候補から除外）"
+      : (prop.aiState === "urgent" ? "急ぎ" : (prop.aiState === "nurture" ? "仕込み" : (prop.aiState || "区分未確認")));
+    const pid = prop.id || "";
+    const lines = [
+      "##### [" + stateBadge + "] " + mdSingleLine(prop.title, "無題") + " (`" + pid + "`)",
+      ""
+    ];
+    if (ordered) {
+      lines.push("- **区分**: **既発注・フォロー（新規提案候補から除外 / isAlreadyOrdered: true）**");
+    } else {
+      lines.push("- **区分**: 新規提案候補（" + stateBadge + " / isAlreadyOrdered: false）");
+    }
+    lines.push("- **最終確認日**: " + mdSingleLine(prop.lastVerifiedAt, "未確認"));
+    lines.push("- **対象部署**: " + mdSingleLine(prop.targetDept, "未記載"));
+    const services = Array.isArray(prop.services) ? prop.services.filter(Boolean) : [];
+    lines.push("- **関連領域**: " + (services.length ? services.join(" / ") : "未記載"));
+    lines.push("");
+
+    const pb = prop.policyBasis || {};
+    const wn = prop.whyNow || {};
+    const conf = prop.confidence || {};
+    lines.push("###### 【推測・仮説（公開情報からの整理）】");
+    lines.push("");
+    lines.push("- **30秒サマリ**: " + mdSingleLine(prop.summary30));
+    lines.push("- **確度**: " + mdSingleLine(conf.level, "未確認") + "（理由: " + mdSingleLine(conf.reason, "未記載") + "）");
+    lines.push("- **なぜ今か（計画・DX）**: " + mdSingleLine(wn.planDx));
+    lines.push("- **なぜ今か（予算・入札）**: " + mdSingleLine(wn.budgetBid));
+    lines.push("- **政策方針との接続**: " + mdSingleLine(pb.connectionNote));
+
+    const questions = (Array.isArray(prop.checkQuestions) ? prop.checkQuestions : []).filter(function (q) {
+      return typeof q === "string" && q.trim();
+    });
+    lines.push("- **確認質問（ヒアリング項目）**:");
+    if (questions.length) {
+      questions.forEach(function (q, idx) {
+        lines.push("  " + (idx + 1) + ". " + mdSingleLine(q));
+      });
+    } else {
+      lines.push("  - 記載なし");
+    }
+
+    const unknowns = (Array.isArray(prop.unknowns) ? prop.unknowns : []).filter(function (u) {
+      return typeof u === "string" && u.trim();
+    });
+    lines.push("- **未確認事項**:");
+    if (unknowns.length) {
+      unknowns.forEach(function (u) {
+        lines.push("  - " + mdSingleLine(u));
+      });
+    } else {
+      lines.push("  - 記載なし");
+    }
+    lines.push("");
+
+    const refs = prop.evidenceRefs || {};
+    const planRefs = Array.isArray(refs.plans) ? refs.plans : [];
+    const budgetRefs = Array.isArray(refs.budgets) ? refs.budgets : [];
+    const bidRefs = Array.isArray(refs.bids) ? refs.bids : [];
+    const councilRefs = Array.isArray(refs.councils) ? refs.councils : [];
+
+    lines.push("###### 【事実（根拠原典リンク・公開記録）】");
+    lines.push("");
+    if (safeHttpUrl(prop.officialUrl)) {
+      lines.push("- **代表公式出典**: " + mdLink(prop.officialUrl, "公式出典") + "（" + mdSpecLabel(prop.officialUrl, "proposals") + "）");
+    }
+
+    // Plans
+    lines.push("- **計画・施政方針原典（" + planRefs.length + "件）**:");
+    if (!planRefs.length) {
+      lines.push("  - 紐付けなし");
+    } else {
+      planRefs.forEach(function (pref) {
+        const refStr = String(pref || "");
+        const colonIdx = refStr.indexOf(":");
+        if (colonIdx === -1) {
+          lines.push("  - 参照先未確認: " + refStr);
+          return;
+        }
+        const pkey = refStr.slice(colonIdx + 1);
+        const sec = planObj && typeof planObj[pkey] === "object" ? planObj[pkey] : null;
+        if (!sec) {
+          lines.push("  - 参照先未確認: " + refStr);
+          return;
+        }
+        const src = findPlanSourceForRef(prop, refStr);
+        const isMayor = pkey === "mayorPolicy";
+        const kLabel = MD_PLAN_KEY_LABELS[pkey] || pkey;
+        const pageUrl = safeHttpUrl(sec.url);
+        const rawPdfUrl = safeHttpUrl((src && src.pdfUrl) || sec.pdfUrl);
+        const hasPinned = !isMayor && Boolean(src && typeof src.pdfPage === "number" && Number.isInteger(src.pdfPage) && src.pdfPage >= 1);
+
+        const linkParts = [];
+        if (hasPinned && rawPdfUrl) {
+          const pinnedUrl = buildPdfPageUrl(rawPdfUrl, src.pdfPage);
+          const pgText = formatPdfPageBadgeText(src);
+          linkParts.push(mdLink(pinnedUrl, pgText) + "（" + mdSpecLabel(pinnedUrl, "plans") + "）");
+        } else if (rawPdfUrl && rawPdfUrl !== pageUrl) {
+          const pdfLbl = isMayor ? "公式PDF（リンクのみ）" : "公式PDF（ページ未特定）";
+          linkParts.push(mdLink(rawPdfUrl, pdfLbl) + "（" + mdSpecLabel(rawPdfUrl, "plans") + "）");
+        }
+        if (pageUrl) {
+          const pageLbl = isMayor ? (sec.officialTitle || "施政方針ページ") : (kLabel + "公式ページ");
+          linkParts.push(mdLink(pageUrl, pageLbl) + "（" + mdSpecLabel(pageUrl, "plans") + "）");
+        }
+
+        const titleTxt = isMayor
+          ? sec.officialTitle
+          : (pkey === "masterPlanPeriods"
+            ? ("目標年次 " + mdSingleLine(sec.targetYear, "未確認") + " / 改定作業 " + mdSingleLine(sec.revisionWorkPeriod, "未確認"))
+            : sec.title);
+        lines.push(
+          "  - **" + kLabel + "**: " + mdSingleLine(titleTxt, kLabel) +
+          (linkParts.length ? " — " + linkParts.join(" / ") : " — 公式URL未登録")
+        );
+        if (src && (src.quote || src.note)) {
+          const extras = [];
+          if (src.quote) extras.push("引用「" + mdSingleLine(src.quote) + "」");
+          if (src.note) extras.push(mdSingleLine(src.note));
+          lines.push("    - " + extras.join(" / "));
+        }
+      });
+    }
+
+    // Budgets
+    lines.push("- **予算原典（" + budgetRefs.length + "件）**:");
+    if (!budgetRefs.length) {
+      lines.push("  - 紐付けなし（該当予算未確認または別事業）");
+    } else {
+      budgetRefs.forEach(function (bref) {
+        if (!budgetObj || budgetObj.cityId !== bref) {
+          lines.push("  - 参照先未確認: " + bref);
+          return;
+        }
+        const bst = (BUDGET_STATUS_META[budgetObj.status] && BUDGET_STATUS_META[budgetObj.status].label) || String(budgetObj.status || "未確認");
+        const bLink = safeHttpUrl(budgetObj.officialUrl)
+          ? " — " + mdLink(budgetObj.officialUrl, "公式予算資料") + "（" + mdSpecLabel(budgetObj.officialUrl, "budgets") + "）"
+          : "";
+        lines.push(
+          "  - " + bst + "｜" + mdSingleLine(budgetObj.title) +
+          "（金額記載: " + mdSingleLine(budgetObj.amount, "未確認") + "）" + bLink
+        );
+        const linkedItems = (Array.isArray(budgetObj.items) ? budgetObj.items : []).filter(function (it) {
+          return it && Array.isArray(it.proposalIds) && it.proposalIds.indexOf(pid) !== -1;
+        });
+        linkedItems.forEach(function (it) {
+          const srcUrl = safeHttpUrl(it.sourceUrl);
+          const pg = it.pdfPage;
+          let itemLink = "出典URL未確認";
+          if (srcUrl && typeof pg === "number" && Number.isInteger(pg) && pg >= 1) {
+            itemLink = mdLink(buildPdfPageUrl(srcUrl, pg), "原典PDF p." + pg);
+          } else if (srcUrl) {
+            itemLink = mdLink(srcUrl, "原典資料");
+          }
+          lines.push(
+            "    - 事業明細: " + mdSingleLine(it.name) + "｜" + mdSingleLine(it.amount, "金額未確認") + " — " + itemLink
+          );
+        });
+      });
+    }
+
+    // Bids
+    lines.push("- **入札原典（" + bidRefs.length + "件）**:");
+    if (!bidRefs.length) {
+      lines.push("  - 紐付けなし");
+    } else {
+      bidRefs.forEach(function (cno) {
+        const bid = bidByCno.get(cno);
+        if (!bid) {
+          lines.push("  - 参照先未確認: 管理番号 `" + cno + "`");
+          return;
+        }
+        const spec = classifyUrlSpecificity(bid.officialUrl, "bids");
+        const specLbl = (SPECIFICITY_META[spec] && SPECIFICITY_META[spec].label) || "URLなし";
+        const portalNote = spec === "portal" ? (" ※ポータルトップのため管理番号 `" + bid.controlNo + "` で検索") : "";
+        lines.push(
+          "  - 管理番号 `" + bid.controlNo + "`｜開札日: " + mdSingleLine(bid.openDate, "未確認") +
+          "｜区分: " + mdSingleLine(bid.category, "未確認") +
+          "｜案件名: " + mdSingleLine(bid.title) +
+          "｜落札者: " + mdSingleLine(bid.winner, "未確認") +
+          "｜金額: " + formatBidAmount(bid.amount) + "（" + formatAmountBasis(bid.amountBasis) + "／" + mdSingleLine(bid.priceBasis, "税・価格区分未確認") + "）" +
+          "｜契約: " + formatContractStatus(bid.contractStatus) +
+          " — " + mdLink(bid.officialUrl, "入札出典") + "（" + specLbl + "）" + portalNote
+        );
+      });
+    }
+
+    // Councils
+    lines.push("- **議会答弁原典（" + councilRefs.length + "件）**:");
+    if (!councilRefs.length) {
+      lines.push("  - 紐付けなし");
+    } else {
+      councilRefs.forEach(function (cid) {
+        const base = councilIdxById.get(cid) || null;
+        const detail = getLoadedCouncilDetailById(cid, (base && base.cityId) || prop.cityId);
+        const rec = detail || base;
+        if (!rec) {
+          lines.push("  - 参照先未確認: 議会ID `" + cid + "`");
+          return;
+        }
+        const eff = getEffectiveCouncilStatus(rec);
+        const stLbl = MD_COUNCIL_STATUS_LABELS[eff] || eff;
+        const answerer = mdSingleLine(detail && detail.answererRole, "未確認");
+        const prog = formatProgressDisplay(rec.progressBucket, rec.progress);
+        const srcUrl = detail && detail.officialUrl;
+        let srcTitle = detail && detail.sourceTitle;
+        if (!srcTitle && detail && Array.isArray(detail.sources) && detail.sources.length > 0) {
+          srcTitle = detail.sources[0].label;
+        }
+        const srcPart = srcUrl
+          ? (mdLink(srcUrl, srcTitle || "議会出典") + "（" + mdSpecLabel(srcUrl, "council") + "）")
+          : "出典URL未確認（詳細JSON未読込）";
+        lines.push(
+          "  - [" + stLbl + "] " + mdSingleLine(rec.meetingDate, "会議日未確認") + " / " +
+          formatSessionKey(rec.sessionKey) + "｜テーマ: " + mdSingleLine(rec.theme) +
+          "｜答弁者: " + answerer + "｜進捗: " + prog + " — " + srcPart
+        );
+        lines.push("    - 質問要約: " + mdSingleLine(rec.questionSummary));
+        lines.push("    - 答弁要約: " + mdSingleLine(rec.answerSummary));
+      });
+    }
+
+    lines.push("");
+    return lines;
+  }
+
+  function renderMdCityCouncilSummary(cityId, cityCouncilItems) {
+    const counts = mdCouncilCounts(cityCouncilItems);
+    const lines = [
+      "### 直近の議会動向サマリ【事実】",
+      "",
+      "- **収録件数**: 計" + counts.total + "件（答弁確認済 " + counts.confirmed + "件 / 質問まで確認 " + counts.provisional + "件 / 題名のみ確認 " + counts.unknown + "件 / 答弁なし・取り下げ等 " + counts.withdrawn + "件）"
+    ];
+
+    const bySession = {};
+    cityCouncilItems.forEach(function (it) {
+      const sk = it.sessionKey || "不明";
+      if (!bySession[sk]) {
+        bySession[sk] = { total: 0, confirmed: 0, provisional: 0, unknown: 0, withdrawn: 0 };
+      }
+      bySession[sk].total += 1;
+      const eff = getEffectiveCouncilStatus(it);
+      bySession[sk][Object.prototype.hasOwnProperty.call(bySession[sk], eff) ? eff : "unknown"] += 1;
+    });
+    const skKeys = Object.keys(bySession).sort().reverse();
+    if (skKeys.length > 0) {
+      lines.push("- **会期別内訳**: " + skKeys.map(function (sk) {
+        const b = bySession[sk];
+        return formatSessionKey(sk) + " " + b.total + "件（確認済" + b.confirmed + "・未確認" + (b.provisional + b.unknown) + "・取下等" + b.withdrawn + "）";
+      }).join(" / "));
+    }
+    lines.push("- ※ 12月会期は会議録未公表等により答弁未確認を含みます。「検討」は実施決定を意味しません。");
+    lines.push("");
+
+    const confirmed = sortCouncilByDateDesc(cityCouncilItems.filter(function (it) {
+      return getEffectiveCouncilStatus(it) === "confirmed";
+    }));
+    const top5 = confirmed.slice(0, 5);
+    if (!top5.length) {
+      lines.push("答弁確認済みの議会記録はまだありません。");
+    } else {
+      lines.push("**直近の答弁確認済み記録（最新" + top5.length + "件）**:");
+      lines.push("");
+      top5.forEach(function (it) {
+        const detail = getLoadedCouncilDetailById(it.id, cityId);
+        const srcUrl = detail && detail.officialUrl;
+        let srcTitle = detail && detail.sourceTitle;
+        if (!srcTitle && detail && Array.isArray(detail.sources) && detail.sources.length > 0) {
+          srcTitle = detail.sources[0].label;
+        }
+        const srcPart = srcUrl
+          ? (mdLink(srcUrl, srcTitle || "議会出典") + "（" + mdSpecLabel(srcUrl, "council") + "）")
+          : "出典URL未確認（詳細JSON未読込）";
+        const prog = formatProgressDisplay(it.progressBucket, it.progress);
+        lines.push(
+          "- " + mdSingleLine(it.meetingDate, "会議日未確認") + " / " + formatSessionKey(it.sessionKey) +
+          "｜" + mdSingleLine(it.theme) + "｜進捗: " + prog + " — " + srcPart
+        );
+        lines.push("  - 答弁要約: " + mdSingleLine(it.answerSummary));
+      });
+    }
+    lines.push("");
+    return lines;
+  }
+
+  function renderMdCityBidSummary(cityBids, cityExceptions) {
+    const validBids = sortBidsByOpenDateDesc(cityBids.filter(function (b) { return !mdIsFlaggedBid(b); }));
+    const lines = [
+      "### 直近の入札動向サマリ【事実】",
+      "",
+      "- **収録件数**: " + validBids.length + "件（金額は原典記載値のまま・税区分/単位の合算換算なし・0件でも発注なしの証明ではありません）",
+      ""
+    ];
+    const top5 = validBids.slice(0, 5);
+    if (!top5.length) {
+      lines.push("公開入札記録はありません（未公表・取得対象外の可能性があります）。");
+    } else {
+      lines.push("**直近の公開入札結果（開札日降順・最新" + top5.length + "件）**:");
+      lines.push("");
+      top5.forEach(function (b) {
+        const spec = classifyUrlSpecificity(b.officialUrl, "bids");
+        const specLbl = (SPECIFICITY_META[spec] && SPECIFICITY_META[spec].label) || "URLなし";
+        const portalNote = spec === "portal" ? (" ※管理番号 `" + b.controlNo + "` で検索") : "";
+        lines.push(
+          "- " + mdSingleLine(b.openDate, "開札日未確認") + "｜管理番号 `" + b.controlNo + "`" +
+          "｜" + mdSingleLine(b.category, "区分未確認") + "｜" + mdSingleLine(b.title) +
+          "｜落札者: " + mdSingleLine(b.winner, "未確認") +
+          "｜金額: " + formatBidAmount(b.amount) + "（" + formatAmountBasis(b.amountBasis) + "／" + mdSingleLine(b.priceBasis, "区分未確認") + "）" +
+          "｜" + formatContractStatus(b.contractStatus) +
+          " — " + mdLink(b.officialUrl, "入札出典") + "（" + specLbl + "）" + portalNote
+        );
+      });
+    }
+    if (cityExceptions.length > 0) {
+      lines.push("");
+      lines.push("**取得例外・未確認区分（" + cityExceptions.length + "件）**:");
+      lines.push("");
+      cityExceptions.forEach(function (ex) {
+        lines.push(
+          "- [" + mdSingleLine(ex.category, "区分不明") + "] " + mdSingleLine(ex.reason) +
+          "（状態: " + formatExceptionStatus(ex.status) + "）"
+        );
+      });
+    }
+    lines.push("");
+    return lines;
+  }
+
+  function buildCopilotBriefMarkdown(targetCityId, generatedAtStr) {
+    const selectedCity = targetCityId && CITY_ID_SET.has(targetCityId) ? targetCityId : "";
+    const targetCities = selectedCity
+      ? [{ cityId: selectedCity, name: getCityName(selectedCity) }]
+      : CITY_ORDER.slice();
+    const targetIdSet = new Set(targetCities.map(function (c) { return c.cityId; }));
+
+    const manifest = state.data.manifest || {};
+    const mLayers = manifest.layers || {};
+    const plansItems = (state.data.plans && state.data.plans.items) || [];
+    const budgetsItems = (state.data.budgets && state.data.budgets.items) || [];
+    const bidsAll = (state.data.bids && state.data.bids.items) || [];
+    const bidsExceptions = (state.data.bids && state.data.bids.exceptions) || [];
+    const proposalsAll = (state.data.proposals && state.data.proposals.items) || [];
+    const councilAll = (state.data.councilIndex && state.data.councilIndex.items) || [];
+
+    const planByCity = new Map(plansItems.map(function (p) { return [p.cityId, p]; }));
+    const budgetByCity = new Map(budgetsItems.map(function (b) { return [b.cityId, b]; }));
+    const bidByCno = new Map();
+    bidsAll.forEach(function (b) {
+      if (b && b.controlNo) bidByCno.set(b.controlNo, b);
+    });
+    const councilIdxById = new Map(councilAll.map(function (c) { return [c.id, c]; }));
+
+    const targetProposals = proposalsAll.filter(function (p) { return targetIdSet.has(p.cityId); });
+    const targetBids = bidsAll.filter(function (b) { return targetIdSet.has(b.cityId) && !mdIsFlaggedBid(b); });
+    const targetCouncils = councilAll.filter(function (c) { return targetIdSet.has(c.cityId); });
+    const cStats = mdCouncilCounts(targetCouncils);
+
+    const newProps = targetProposals.filter(function (p) { return !isOrderedProposal(p); });
+    const urgentCount = newProps.filter(function (p) { return p.aiState === "urgent"; }).length;
+    const nurtureCount = newProps.length - urgentCount;
+    const orderedCount = targetProposals.length - newProps.length;
+
+    const genTs = generatedAtStr || mdFormatLocalTimestamp(new Date());
+    const baseDate = manifest.generatedAt || "未確認";
+    const layerDates = [
+      ["plans", "計画"],
+      ["budgets", "予算"],
+      ["bids", "入札"],
+      ["proposals", "営業仮説"],
+      ["council", "議会"]
+    ].map(function (pair) {
+      const info = mLayers[pair[0]] || {};
+      return pair[1] + ": " + (info.updatedAt || "未確認");
+    }).join(" / ");
+
+    const scopeText = selectedCity
+      ? (getCityName(selectedCity) + "（" + selectedCity + "・" + targetProposals.length + "仮説）")
+      : ("全自治体（" + targetCities.length + "自治体・全" + targetProposals.length + "仮説）");
+
+    let lines = [
+      "# 自治体営業参謀 公開情報ブリーフ（社内Copilot掛け合わせ用）",
+      "",
+      "- **生成日時**: " + genTs,
+      "- **データ基準日**: " + baseDate + "（" + layerDates + "）",
+      "- **出力範囲**: " + scopeText,
+      "- **情報区分**: **公開情報のみ**（自治体公式サイト・公開議会会議録・公開入札結果・公開予算書/計画書のみを収録。社内機密・個人情報・端末内訪問メモは含みません）",
+      "",
+      "## 使い方（社内Copilotとの掛け合わせ手順）",
+      "",
+      "1. このMarkdownファイルを社内の商材情報（サービス一覧・強み・導入事例・対象規模など）と一緒に社内Copilotへ読み込ませてください。",
+      "2. 公開情報側の「推測・仮説」と「事実（根拠原典リンク・公開記録）」はセクション単位で分離表記しています。社内商材との適合性評価や提案書ドラフト作成時は、必ず原典リンクを照合してください。",
+      "3. **既発注・フォロー**区分の仮説は既に落札・発注済みの案件を含みます。新規提案候補へ混入させず、保守・次工程連携フォローとして扱ってください。",
+      "4. 議会記録の「検討」は実施決定を意味しません。入札検索0件は発注なしの証明ではなく、入札金額は原典記載値のまま（税区分・単位の合算・換算不可）です。",
+      "5. 本資料は**公開情報のみ**で構成されています。社内機密・個人情報を追記したコピーを公開場所（GitHub等）へアップロードしないでください。",
+      "",
+      "### 社内Copilot投入プロンプト例",
+      "",
+      "```text",
+      "添付した「公開情報ブリーフ（公開情報のみ）」と「自社商材情報」を掛け合わせて、",
+      "新規提案候補（急ぎ・仕込み）ごとに以下を整理してください。",
+      "※「既発注・フォロー」は新規提案から除外し、保守・次工程フォローとして別表にしてください。",
+      "※「事実」と「推測・仮説」を混同せず、必ず原典リンクと未確認事項を残してください。",
+      "1. 最も適合する自社商材と提案切り口（根拠となる計画・予算・議会・入札を引用）",
+      "2. 初回ヒアリングで確認すべき質問（公開情報の確認質問を自社商材向けに具体化）",
+      "3. 競合・既存受注状況および提案リスク（未確認事項・ポータル未直リンク等）",
+      "```",
+      "",
+      "## 全体サマリ（対象範囲）",
+      "",
+      "- 対象自治体数: " + targetCities.length + "自治体",
+      "- 営業仮説: 計" + targetProposals.length + "件（新規提案候補 " + newProps.length + "件［急ぎ " + urgentCount + " / 仕込み " + nurtureCount + "］ / 既発注・フォロー " + orderedCount + "件）",
+      "- 公開入札記録: " + targetBids.length + "件（実在未確認フラグ除外）",
+      "- 公開議会記録: 計" + cStats.total + "件（答弁確認済 " + cStats.confirmed + " / 質問まで確認 " + cStats.provisional + " / 題名のみ確認 " + cStats.unknown + " / 答弁なし・取り下げ等 " + cStats.withdrawn + "）",
+      "",
+      "### 自治体別一覧",
+      "",
+      "| 自治体 | 新規候補（急ぎ/仕込み） | 既発注・フォロー | 入札件数 | 議会（確認済/計） | 施政方針 | 予算 |",
+      "|---|---|---|---:|---:|---|---|"
+    ];
+
+    targetCities.forEach(function (c) {
+      const cpList = targetProposals.filter(function (p) { return p.cityId === c.cityId; });
+      const cNew = cpList.filter(function (p) { return !isOrderedProposal(p); });
+      const cUrg = cNew.filter(function (p) { return p.aiState === "urgent"; }).length;
+      const cNur = cNew.length - cUrg;
+      const cOrd = cpList.length - cNew.length;
+      const cBidCnt = targetBids.filter(function (b) { return b.cityId === c.cityId; }).length;
+      const cc = mdCouncilCounts(targetCouncils.filter(function (x) { return x.cityId === c.cityId; }));
+      const pl = planByCity.get(c.cityId) || {};
+      const mpRaw = (pl.mayorPolicy && pl.mayorPolicy.status) || "";
+      const mpSt = ((POLICY_STATUS_META[mpRaw] && POLICY_STATUS_META[mpRaw].label) || "施政方針: 未確認").replace("施政方針: ", "");
+      const bu = budgetByCity.get(c.cityId) || {};
+      const buSt = ((BUDGET_STATUS_META[bu.status] && BUDGET_STATUS_META[bu.status].label) || "予算: 未確認").replace("予算: ", "");
+      lines.push(
+        "| " + c.name + "（`" + c.cityId + "`） | " + cNew.length + "件（" + cUrg + "/" + cNur + "） | " +
+        cOrd + "件 | " + cBidCnt + "件 | " + cc.confirmed + "/" + cc.total + " | " + mpSt + " | " + buSt + " |"
+      );
+    });
+
+    lines.push("");
+
+    targetCities.forEach(function (c, idx) {
+      lines.push("---");
+      lines.push("");
+      lines.push("## " + (idx + 1) + ". " + c.name + "（" + c.cityId + "）");
+      lines.push("");
+      const planObj = planByCity.get(c.cityId) || null;
+      const budgetObj = budgetByCity.get(c.cityId) || null;
+      lines = lines.concat(renderMdPlanBudgetBlock(c.cityId, c.name, planObj, budgetObj));
+
+      const cityProps = targetProposals.filter(function (p) { return p.cityId === c.cityId; });
+      const cityNew = cityProps.filter(function (p) { return !isOrderedProposal(p); }).sort(function (a, b) {
+        const ra = a.aiState === "urgent" ? 0 : 1;
+        const rb = b.aiState === "urgent" ? 0 : 1;
+        if (ra !== rb) return ra - rb;
+        return String(a.id || "").localeCompare(String(b.id || ""));
+      });
+      const cityOrd = cityProps.filter(function (p) { return isOrderedProposal(p); });
+
+      lines.push("### 営業仮説一覧（計" + cityProps.length + "件：新規候補 " + cityNew.length + "件 / 既発注・フォロー " + cityOrd.length + "件）");
+      lines.push("");
+      lines.push("#### 新規提案候補（急ぎ・仕込み）");
+      lines.push("");
+      if (!cityNew.length) {
+        lines.push("該当なし（本自治体の登録仮説は既発注・フォロー枠のみです）。");
+        lines.push("");
+      } else {
+        cityNew.forEach(function (p) {
+          lines = lines.concat(renderMdProposalBlock(p, planObj, budgetObj, bidByCno, councilIdxById));
+        });
+      }
+
+      lines.push("#### 既発注・フォロー（新規提案候補から除外）");
+      lines.push("");
+      lines.push("> **【既発注分離明示】** 以下の仮説は既に落札・発注済みの案件を含むため、新規提案候補から分離しています。保守・次年度更新・未発注次工程の確認フォローとして扱ってください。");
+      lines.push("");
+      if (!cityOrd.length) {
+        lines.push("該当なし。");
+        lines.push("");
+      } else {
+        cityOrd.forEach(function (p) {
+          lines = lines.concat(renderMdProposalBlock(p, planObj, budgetObj, bidByCno, councilIdxById));
+        });
+      }
+
+      const cityCouncils = targetCouncils.filter(function (x) { return x.cityId === c.cityId; });
+      lines = lines.concat(renderMdCityCouncilSummary(c.cityId, cityCouncils));
+
+      const cityBids = bidsAll.filter(function (b) { return b.cityId === c.cityId; });
+      const cityEx = bidsExceptions.filter(function (ex) { return ex.cityId === c.cityId; });
+      lines = lines.concat(renderMdCityBidSummary(cityBids, cityEx));
+    });
+
+    return lines.join("\n").replace(/\n+$/, "") + "\n";
+  }
+
+  function setCopilotExportBusy(busy, statusText) {
+    copilotExportInProgress = Boolean(busy);
+    ["btn-copilot-dl-md", "btn-copilot-copy-md", "btn-prop-copilot-dl", "btn-prop-copilot-copy"].forEach(function (id) {
+      const btn = document.getElementById(id);
+      if (btn) btn.disabled = Boolean(busy);
+    });
+    const statusEl = document.getElementById("copilot-export-status");
+    if (statusEl && statusText !== undefined) {
+      statusEl.textContent = statusText;
+    }
+  }
+
+  async function handleCopilotMdExport(action, targetCityId) {
+    if (copilotExportInProgress) return;
+    if (!state.data.proposals || !state.data.plans || !state.data.budgets || !state.data.bids || !state.data.councilIndex) {
+      showToast("公開データの読み込み完了後に出力してください");
+      return;
+    }
+    const resolvedCity = targetCityId && CITY_ID_SET.has(targetCityId) ? targetCityId : "";
+    const scopeLabel = resolvedCity ? getCityName(resolvedCity) : "全自治体";
+
+    setCopilotExportBusy(true, scopeLabel + "の議会詳細原典リンクを取得しています...");
+    try {
+      const fetchInfo = await ensureCouncilDetailsForExport(resolvedCity);
+      const now = new Date();
+      const md = buildCopilotBriefMarkdown(resolvedCity, mdFormatLocalTimestamp(now));
+      const fallbackNote = fetchInfo.loaded < fetchInfo.total
+        ? "（議会詳細 " + fetchInfo.loaded + "/" + fetchInfo.total + "自治体のみ取得・未取得分は一覧データで出力）"
+        : "";
+
+      if (action === "download") {
+        const fname = "copilot_brief_" + (resolvedCity || "all") + "_" + mdFormatFileDate(now) + ".md";
+        triggerDownload(fname, md, "text/markdown;charset=utf-8");
+        const msg = scopeLabel + "のCopilot用MDをダウンロードしました" + fallbackNote;
+        setCopilotExportBusy(false, msg + "（" + fname + "）");
+        showToast(msg);
+      } else {
+        const msg = scopeLabel + "のCopilot用MDをクリップボードへコピーしました" + fallbackNote;
+        copyToClipboard(md, msg);
+        setCopilotExportBusy(false, msg);
+      }
+    } catch (e) {
+      const errMsg = "Copilot用MDの出力に失敗しました: " + (e && e.message ? e.message : String(e));
+      setCopilotExportBusy(false, errMsg);
+      showToast("Copilot用MDの出力に失敗しました");
+    }
   }
 
   function parseAndValidateNotesJsonText(rawText) {
@@ -4708,6 +5466,33 @@
     if (copyMdBtn) copyMdBtn.addEventListener("click", exportNotesMarkdown);
     const dlJsonBtn = document.getElementById("btn-notes-dl-json");
     if (dlJsonBtn) dlJsonBtn.addEventListener("click", downloadNotesJson);
+
+    const copilotDlBtn = document.getElementById("btn-copilot-dl-md");
+    if (copilotDlBtn) {
+      copilotDlBtn.addEventListener("click", function () {
+        const sel = document.getElementById("copilot-export-city");
+        handleCopilotMdExport("download", sel ? sel.value : "");
+      });
+    }
+    const copilotCopyBtn = document.getElementById("btn-copilot-copy-md");
+    if (copilotCopyBtn) {
+      copilotCopyBtn.addEventListener("click", function () {
+        const sel = document.getElementById("copilot-export-city");
+        handleCopilotMdExport("copy", sel ? sel.value : "");
+      });
+    }
+    const propCopilotDlBtn = document.getElementById("btn-prop-copilot-dl");
+    if (propCopilotDlBtn) {
+      propCopilotDlBtn.addEventListener("click", function () {
+        handleCopilotMdExport("download", state.proposalFilter.city || "");
+      });
+    }
+    const propCopilotCopyBtn = document.getElementById("btn-prop-copilot-copy");
+    if (propCopilotCopyBtn) {
+      propCopilotCopyBtn.addEventListener("click", function () {
+        handleCopilotMdExport("copy", state.proposalFilter.city || "");
+      });
+    }
     const importInput = document.getElementById("input-notes-import");
     if (importInput) {
       importInput.addEventListener("change", function (ev) {

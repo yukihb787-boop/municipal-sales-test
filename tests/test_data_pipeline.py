@@ -16,6 +16,14 @@ from analyze_impact import (  # noqa: E402
 from build_council_data import INDEX_FIELDS, PUBLIC_FIELDS, convert  # noqa: E402
 from build_ledger import build_ledger  # noqa: E402
 from diff_report import compute_diff, load_snapshot_from_dir, render_markdown  # noqa: E402
+from export_brief_md import (  # noqa: E402
+    CITY_IDS,
+    CITY_NAME_MAP,
+    MD_LINK_RE,
+    check_brief_markdown,
+    load_repo_data,
+    render_brief_markdown,
+)
 from validate_data import validate  # noqa: E402
 
 
@@ -756,6 +764,89 @@ class MajorMinorFixesRegressionTest(unittest.TestCase):
                         self.assertEqual(cid, "sayama", it["id"])
                         qn_only_sayama += 1
         self.assertEqual(qn_only_sayama, 11)
+
+
+class CopilotBriefMdExportTest(unittest.TestCase):
+    def test_full_export_covers_18_proposals_links_separation_and_no_leaks(self):
+        data = load_repo_data(ROOT)
+        md = render_brief_markdown(data, generated_at="2026-12-29 14:00:00 +09:00")
+        errors = check_brief_markdown(md, data)
+        self.assertEqual(errors, [], f"check_brief_markdown failed: {errors}")
+
+        # Header metadata & Copilot usage guidance
+        for marker in ("生成日時", "2026-12-29 14:00:00 +09:00", "データ基準日", "使い方", "社内Copilot", "商材情報", "公開情報のみ"):
+            self.assertIn(marker, md)
+
+        # All 18 proposals & required fields present
+        proposals = data["proposals"]["items"]
+        self.assertEqual(len(proposals), 18)
+        ordered_count = 0
+        new_count = 0
+        for p in proposals:
+            self.assertIn(f"`{p['id']}`", md)
+            self.assertIn(p["summary30"], md)
+            self.assertIn(p["confidence"]["level"], md)
+            self.assertIn(p["whyNow"]["planDx"], md)
+            self.assertIn(p["whyNow"]["budgetBid"], md)
+            for q in p.get("checkQuestions") or []:
+                self.assertIn(q, md)
+            for u in p.get("unknowns") or []:
+                self.assertIn(u, md)
+            if p.get("isAlreadyOrdered") or p.get("aiState") == "ordered_follow":
+                ordered_count += 1
+            else:
+                new_count += 1
+        self.assertEqual(ordered_count, 10)
+        self.assertEqual(new_count, 8)
+        self.assertEqual(md.count("###### 【推測・仮説（公開情報からの整理）】"), 18)
+        self.assertEqual(md.count("###### 【事実（根拠原典リンク・公開記録）】"), 18)
+        self.assertEqual(md.count("【既発注分離明示】"), 9)
+        self.assertIn("検討（実施決定ではない）", md)
+
+        # All 9 municipalities & trend summaries
+        for cid in CITY_IDS:
+            self.assertIn(f"{CITY_NAME_MAP[cid]}（{cid}）", md)
+        self.assertEqual(md.count("### 直近の議会動向サマリ【事実】"), 9)
+        self.assertEqual(md.count("### 直近の入札動向サマリ【事実】"), 9)
+
+        # Links include plan PDF #page=, council minutes, bids, budgets, and mayorPolicy has no #page=
+        links = MD_LINK_RE.findall(md)
+        self.assertGreater(len(links), 300)
+        self.assertTrue(any("#page=" in url for _, url in links))
+        for line in md.splitlines():
+            if "**施政方針**:" in line:
+                self.assertNotIn("#page=", line, line)
+
+        # No forbidden tokens or internalNote leakage
+        for tok in ("旧記載", "削除推奨", "既発注除外", "【2026-12-28判断】", "12/20新規"):
+            self.assertNotIn(tok, md)
+        for p in proposals:
+            inote = str(p.get("internalNote") or "").strip()
+            if len(inote) >= 8:
+                self.assertNotIn(inote, md, p["id"])
+
+    def test_cli_city_output_and_invalid_city(self):
+        with tempfile.TemporaryDirectory(prefix="brief_md_") as tmp:
+            out_path = pathlib.Path(tmp) / "sub" / "ageo.md"
+            r_ok = subprocess.run(
+                [sys.executable, "scripts/export_brief_md.py", "--city", "ageo", "--output", str(out_path), "--check"],
+                cwd=ROOT, capture_output=True, text=True,
+            )
+            self.assertEqual(r_ok.returncode, 0, r_ok.stderr + r_ok.stdout)
+            text = out_path.read_text(encoding="utf-8")
+            self.assertIn("上尾市（ageo・4仮説）", text)
+            self.assertIn("`ageo_gis_ordered`", text)
+            self.assertIn("`ageo_sewer_tablet_link`", text)
+            self.assertIn("`ageo_hazard_ordered`", text)
+            self.assertIn("`ageo_it_rpa_gis_link`", text)
+            self.assertNotIn("`kasukabe_2027_infra`", text)
+            self.assertNotIn("`iruma_master_plan`", text)
+
+            r_bad = subprocess.run(
+                [sys.executable, "scripts/export_brief_md.py", "--city", "unknown_city"],
+                cwd=ROOT, capture_output=True, text=True,
+            )
+            self.assertNotEqual(r_bad.returncode, 0)
 
 
 if __name__ == "__main__":

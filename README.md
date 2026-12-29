@@ -36,6 +36,7 @@
     ├── build_ledger.py        # 収集台帳の生成・試行記録更新（--record-attempt）
     ├── check_freshness.py     # レイヤー鮮度（巡回周期超過）チェック
     ├── diff_report.py         # 更新前後の件数・状態遷移・新規/削除Markdownレポート
+    ├── export_brief_md.py     # 社内Copilot掛け合わせ用ブリーフMD出力・検査（公開情報のみ）
     └── validate_data.py       # manifest・新スキーマ・ベースライン減少検知の検証
 ```
 
@@ -63,6 +64,18 @@ python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
+python3 scripts/export_brief_md.py --check
+```
+
+### 社内Copilot掛け合わせ用MD出力
+
+- **アプリ内**: 「点検」（`#maintenance`）上部の **Copilot用MD出力**、または「営業仮説」（`#proposals`）上部の導線から、全自治体／自治体別を選んで `.md` ダウンロード（Blob）またはクリップボードコピーができます（端末内の訪問メモは除外）。
+- **CLI**: 定期更新時などに同じ構成のMDを再生成・検査できます。
+
+```bash
+python3 scripts/export_brief_md.py --check
+python3 scripts/export_brief_md.py -o copilot_brief_all.md
+python3 scripts/export_brief_md.py --city ageo -o copilot_brief_ageo.md
 ```
 
 > 意図的な件数減少がある場合は、人の承認後に `python3 scripts/validate_data.py --update-baseline --reason "<理由>"` で `state/validation-baseline.json` を更新します。各層の更新手順は `docs/runbook-*.md` を参照してください。

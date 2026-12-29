@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -504,11 +505,52 @@ function createAppHarness(opts = {}) {
   }
 
   let onlineFlag = opts.online !== undefined ? Boolean(opts.online) : true;
+  const copiedTexts = [];
   const navigatorObj = {
     get onLine() { return onlineFlag; },
     set onLine(v) { onlineFlag = Boolean(v); },
-    clipboard: { writeText: async () => {} }
+    clipboard: {
+      writeText: async (text) => {
+        copiedTexts.push(String(text));
+      }
+    }
   };
+
+  const downloads = [];
+  const blobUrlMap = new Map();
+  let blobUrlSeq = 1;
+  const OrigCreateElement = doc.createElement.bind(doc);
+  doc.createElement = function (tag) {
+    const el = OrigCreateElement(tag);
+    if (String(tag).toLowerCase() === "a") {
+      const origClick = el.click.bind(el);
+      el.click = function () {
+        const href = el.href || el.getAttribute("href") || "";
+        const downloadName = el.download || el.getAttribute("download") || "";
+        if (downloadName && blobUrlMap.has(href)) {
+          const blob = blobUrlMap.get(href);
+          downloads.push({
+            filename: downloadName,
+            type: (blob.opts && blob.opts.type) || "",
+            content: Array.isArray(blob.parts) ? blob.parts.join("") : ""
+          });
+        }
+        return origClick();
+      };
+    }
+    return el;
+  };
+
+  class SimURL extends URL {
+    static createObjectURL(blob) {
+      const id = "blob:sim/" + blobUrlSeq++;
+      blobUrlMap.set(id, blob);
+      return id;
+    }
+    static revokeObjectURL(id) {
+      blobUrlMap.delete(id);
+    }
+  }
 
   const fetchCalls = [];
   async function simFetch(reqPath) {
@@ -555,7 +597,7 @@ function createAppHarness(opts = {}) {
     navigator: navigatorObj,
     fetch: simFetch,
     FileReader: SimFileReader,
-    URL,
+    URL: SimURL,
     URLSearchParams,
     scrollY: 0,
     pageYOffset: 0,
@@ -596,7 +638,7 @@ function createAppHarness(opts = {}) {
     navigator: navigatorObj,
     fetch: simFetch,
     FileReader: SimFileReader,
-    URL,
+    URL: SimURL,
     URLSearchParams,
     Blob: class SimBlob { constructor(parts, opts) { this.parts = parts; this.opts = opts; } },
     setTimeout: win.setTimeout.bind(win),
@@ -621,6 +663,8 @@ function createAppHarness(opts = {}) {
     getHistoryIndex: () => historyIdx,
     fetchCalls,
     recordedTimeouts,
+    copiedTexts,
+    downloads,
     flushMicrotasks,
     setOnline(val) {
       navigatorObj.onLine = val;
@@ -640,7 +684,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-11", "sw.js VERSION must be bumped to v3-11");
+  assert.equal(versionMatch[1], "v3-12", "sw.js VERSION must be bumped to v3-12");
 
   const listeners = new Map();
   const cacheStore = new Map();
@@ -1308,6 +1352,97 @@ async function runUiTests() {
     doc.getElementById("bid-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
     await app.flushMicrotasks();
     console.log("PASS [Major/Minor UI]: Budget sources/items, amountBasis tags, CONTRACT_AMOUNT_RECORDED, Japanese exception status");
+
+    // -----------------------------------------------------------------------
+    // Copilot Markdown Export (Maintenance + Proposals, Blob DL + Clipboard, Public-only)
+    // -----------------------------------------------------------------------
+    doc.querySelector('[data-tab="maintenance"]').click();
+    await app.flushMicrotasks();
+    const copilotCitySel = doc.getElementById("copilot-export-city");
+    assert.ok(copilotCitySel, "Maintenance view must include #copilot-export-city");
+    const copilotOpts = copilotCitySel.querySelectorAll("option");
+    assert.equal(copilotOpts.length, 10, "Copilot city selector must list all + 9 municipalities");
+
+    // All cities download (Blob)
+    copilotCitySel.value = "";
+    const beforeDlCount = app.downloads.length;
+    doc.getElementById("btn-copilot-dl-md").click();
+    await app.flushMicrotasks(15);
+    assert.equal(app.downloads.length, beforeDlCount + 1, "All-cities MD download should trigger Blob download");
+    const allDl = app.downloads[app.downloads.length - 1];
+    assert.match(allDl.filename, /^copilot_brief_all_\d{4}-\d{2}-\d{2}\.md$/);
+    assert.ok(allDl.type.includes("text/markdown"), `Expected text/markdown MIME, got ${allDl.type}`);
+
+    const proposalsJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/proposals.json"), "utf8"));
+    assert.equal(proposalsJson.items.length, 18);
+    for (const p of proposalsJson.items) {
+      assert.ok(allDl.content.includes("`" + p.id + "`"), `Exported MD missing proposal ${p.id}`);
+      if (p.internalNote && p.internalNote.length >= 8) {
+        assert.ok(!allDl.content.includes(p.internalNote), `Exported MD leaked internalNote for ${p.id}`);
+      }
+    }
+    assert.ok(allDl.content.includes("【既発注分離明示】"), "Exported MD must mark ordered separation");
+    assert.equal((allDl.content.match(/###### 【推測・仮説（公開情報からの整理）】/g) || []).length, 18);
+    assert.equal((allDl.content.match(/###### 【事実（根拠原典リンク・公開記録）】/g) || []).length, 18);
+    assert.ok(!allDl.content.includes("スワイプ戻り直前メモ"), "Exported MD must NEVER include localStorage visit notes");
+    assert.ok(!allDl.content.includes("旧記載"), "Exported MD must not contain forbidden internal tokens");
+    assert.ok(allDl.content.includes("検討（実施決定ではない）"), "Exported MD must preserve '検討（実施決定ではない）'");
+
+    // Validate all Markdown links in JS output
+    const mdLinkRe = /\[([^\]]*)\]\(([^)]+)\)/g;
+    let mLink;
+    let jsLinkCount = 0;
+    while ((mLink = mdLinkRe.exec(allDl.content)) !== null) {
+      jsLinkCount += 1;
+      assert.match(mLink[2], /^https?:\/\/\S+$/, `Invalid Markdown URL in JS export: ${mLink[2]}`);
+    }
+    assert.ok(jsLinkCount > 300, `Expected >300 links in full export, got ${jsLinkCount}`);
+    for (const line of allDl.content.split("\n")) {
+      if (line.includes("**施政方針**:")) {
+        assert.ok(!line.includes("#page="), `mayorPolicy must not contain #page=: ${line}`);
+      }
+    }
+
+    // Per-city copy (ageo)
+    copilotCitySel.value = "ageo";
+    const beforeCopyCount = app.copiedTexts.length;
+    doc.getElementById("btn-copilot-copy-md").click();
+    await app.flushMicrotasks(12);
+    assert.equal(app.copiedTexts.length, beforeCopyCount + 1, "Ageo MD copy should write to clipboard");
+    const ageoCopy = app.copiedTexts[app.copiedTexts.length - 1];
+    assert.ok(ageoCopy.includes("上尾市（ageo・4仮説）"));
+    assert.ok(ageoCopy.includes("`ageo_gis_ordered`"));
+    assert.ok(ageoCopy.includes("`ageo_sewer_tablet_link`"));
+    assert.ok(!ageoCopy.includes("`kasukabe_2027_infra`"));
+    assert.ok(!ageoCopy.includes("スワイプ戻り直前メモ"));
+
+    // Proposals tab shortcut follows #prop-city filter (iruma)
+    doc.querySelector('[data-tab="proposals"]').click();
+    await app.flushMicrotasks();
+    const propCitySel = doc.getElementById("prop-city");
+    propCitySel.value = "iruma";
+    propCitySel.dispatchEvent({ type: "change", bubbles: true });
+    await app.flushMicrotasks();
+    assert.ok(doc.getElementById("prop-copilot-target").textContent.includes("入間市"));
+    doc.getElementById("btn-prop-copilot-dl").click();
+    await app.flushMicrotasks(12);
+    const irumaDl = app.downloads[app.downloads.length - 1];
+    assert.match(irumaDl.filename, /^copilot_brief_iruma_\d{4}-\d{2}-\d{2}\.md$/);
+    assert.ok(irumaDl.content.includes("入間市（iruma・4仮説）"));
+    assert.ok(irumaDl.content.includes("`iruma_master_plan`"));
+    assert.ok(!irumaDl.content.includes("`ageo_sewer_tablet_link`"));
+
+    // Parity check between Python CLI output and JS output
+    const pyAllMd = execFileSync("python3", ["scripts/export_brief_md.py", "--generated-at", "FIXED"], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+      maxBuffer: 4 * 1024 * 1024
+    });
+    const extractIds = (s) => Array.from(s.matchAll(/^##### \[.*?\] .*?\(`([^`]+)`\)$/gm)).map((m) => m[1]).sort();
+    const extractCities = (s) => Array.from(s.matchAll(/^## \d+\. ([^（]+)（([^）]+)）$/gm)).map((m) => `${m[1]}:${m[2]}`);
+    assert.deepEqual(extractIds(allDl.content), extractIds(pyAllMd), "JS and Python exports must contain identical proposal IDs");
+    assert.deepEqual(extractCities(allDl.content), extractCities(pyAllMd), "JS and Python exports must contain identical city headings");
+    console.log(`PASS [Copilot MD Export]: 18 proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, JS/Python parity`);
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved

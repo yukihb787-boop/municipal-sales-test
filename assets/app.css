@@ -2073,3 +2073,49 @@ textarea {
   margin-top: 2px;
   accent-color: var(--accent);
 }
+
+/* ==========================================================================
+   Copilot Markdown Export Controls (Mobile-first iPhone 340px+ & Desktop)
+   ========================================================================== */
+.copilot-export-bar {
+  background: #f8fafc;
+  border-left: 4px solid var(--accent);
+}
+
+.copilot-export-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.copilot-export-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.copilot-export-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.copilot-export-actions .btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+@media (min-width: 640px) {
+  .copilot-export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .copilot-export-actions .btn {
+    width: auto;
+  }
+}

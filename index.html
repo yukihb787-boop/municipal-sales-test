@@ -186,6 +186,18 @@
         </div>
       </div>
 
+      <div class="info-card copilot-export-bar" id="proposals-copilot-bar" aria-label="Copilot用MD出力">
+        <div class="copilot-export-bar-head">
+          <strong>Copilot用MD出力</strong>
+          <span class="meta-pill" id="prop-copilot-target">対象: 全自治体</span>
+        </div>
+        <p class="muted-text mb-8">絞り込み中の自治体（全自治体／自治体別）の公開情報ブリーフを、社内Copilot掛け合わせ用Markdownで出力します（訪問メモ除外・公開情報のみ）。</p>
+        <div class="copilot-export-actions">
+          <button type="button" class="btn btn-primary" id="btn-prop-copilot-dl">Copilot用MDダウンロード</button>
+          <button type="button" class="btn btn-secondary" id="btn-prop-copilot-copy">MDコピー</button>
+        </div>
+      </div>
+
       <div class="results-bar">
         <p id="proposals-result-meta" class="results-meta" aria-live="polite"></p>
       </div>
@@ -239,6 +251,25 @@
         <h1 id="heading-maintenance" class="page-title">メンテナンス・データ診断</h1>
         <p class="page-lead">レイヤー別更新状況、議会カバレッジ、自己診断、訪問メモのバックアップ・復元を行えます。</p>
       </div>
+
+      <section class="panel-block" id="maint-copilot-export" aria-labelledby="maint-copilot-title">
+        <div class="panel-head-row">
+          <h2 id="maint-copilot-title" class="section-title">Copilot用MD出力（社内Copilot掛け合わせ用）</h2>
+          <span class="meta-pill" id="copilot-export-meta">公開情報のみ</span>
+        </div>
+        <p class="muted-text mb-8">仮説（30秒サマリ・確度・なぜ今か・確認質問・未確認事項・既発注分離）・根拠原典リンク・直近の議会／入札動向を、社内Copilotで社内商材情報と掛け合わせるMarkdownとして出力します。端末内の訪問メモは含めません（公開情報のみ）。</p>
+        <div class="copilot-export-controls">
+          <div class="filter-field">
+            <label for="copilot-export-city" class="field-label">出力対象</label>
+            <select id="copilot-export-city" class="select-input"></select>
+          </div>
+          <div class="copilot-export-actions">
+            <button type="button" class="btn btn-primary" id="btn-copilot-dl-md" data-copilot-export="download">MDダウンロード (.md)</button>
+            <button type="button" class="btn btn-secondary" id="btn-copilot-copy-md" data-copilot-export="copy">クリップボードコピー</button>
+          </div>
+        </div>
+        <p class="muted-text mt-8" id="copilot-export-status" aria-live="polite"></p>
+      </section>
 
       <section class="panel-block" aria-labelledby="maint-offline-title">
         <div class="panel-head-row">
