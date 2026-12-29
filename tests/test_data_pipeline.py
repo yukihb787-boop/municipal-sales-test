@@ -677,5 +677,86 @@ class Fix5AndPropagationP0Test(unittest.TestCase):
         self.assertEqual(next(it for it in q2["items"] if it["queueId"] == resolved_qid)["status"], "resolved")
 
 
+class MajorMinorFixesRegressionTest(unittest.TestCase):
+    def test_m02_and_m04_proposal_bid_links(self):
+        props = {p["id"]: p for p in json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))["items"]}
+        # M-02: 387217 only on kawajima_ordered_follow
+        self.assertNotIn("387217", props["kawajima_flood_base_ppp"]["evidenceRefs"]["bids"])
+        self.assertIn("387217", props["kawajima_ordered_follow"]["evidenceRefs"]["bids"])
+        # M-04: unrelated bids excluded
+        self.assertNotIn("387413", props["iruma_master_plan"]["evidenceRefs"]["bids"])
+        self.assertNotIn("387705", props["iruma_sewer_tv_gis"]["evidenceRefs"]["bids"])
+        self.assertNotIn("直リンク入札2件", props["sayama_road_ordered"]["summary30"])
+        self.assertNotIn("直リンク継続受注入札2件", props["sayama_road_ordered"]["confidence"]["reason"])
+
+    def test_m06_and_m04_bids_normalization(self):
+        bids = json.loads((ROOT / "data/bids.json").read_text(encoding="utf-8"))
+        self.assertEqual(bids["updatedAt"], "2026-12-29")
+        self.assertEqual(bids["reconciledAt"], "2026-12-29")
+        by_cno = {b["controlNo"]: b for b in bids["items"]}
+        self.assertEqual(by_cno["172203"]["category"], "物品")
+        self.assertIn("386090", by_cno)
+        self.assertEqual(by_cno["386090"]["projectNo"], "20260100049")
+        self.assertNotIn("20260100049", by_cno)
+        self.assertEqual(by_cno["契第16176-0号"]["contractStatus"], "CONTRACT_AMOUNT_RECORDED")
+        self.assertEqual(by_cno["契第16443-0号"]["contractStatus"], "CONTRACT_AMOUNT_RECORDED")
+        self.assertEqual(by_cno["市HP-20261207-PC"]["amountBasis"], "monthly")
+        self.assertEqual(by_cno["173947"]["amountBasis"], "unit")
+        self.assertEqual(by_cno["174318"]["amountBasis"], "unit")
+        for b in bids["items"]:
+            self.assertNotIn("KK402ShowAction", b["officialUrl"])
+            self.assertNotIn("KF000ShowAction", b["officialUrl"])
+            self.assertTrue(b.get("directLinkStatus"))
+            self.assertTrue(b.get("sources"))
+            self.assertTrue(b.get("participants"))
+            self.assertIn(b.get("amountBasis"), {"total", "monthly", "unit", "unknown"})
+            self.assertNotEqual(b.get("office"), "川島町 （政策推進課） 政策推進課")
+
+    def test_m07_m08_m01_m03_council_plans_budgets_sources(self):
+        # m-01: config/sources.json has no entryUrl note error and no null minutes/questionList
+        sources = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))
+        self.assertNotIn("entryUrl", sources.get("note", ""))
+        for row in sources["councilSources"]:
+            self.assertTrue(row.get("minutes"), row["cityId"])
+            self.assertTrue(row.get("questionList"), row["cityId"])
+
+        # M-08: plans.json real mayor names & budgets.json no raw UNKNOWN amount
+        plans = {p["cityId"]: p for p in json.loads((ROOT / "data/plans.json").read_text(encoding="utf-8"))["items"]}
+        for cid, p in plans.items():
+            self.assertNotIn("現職市長", p["mayorPolicy"]["mayorName"], cid)
+        budgets = {b["cityId"]: b for b in json.loads((ROOT / "data/budgets.json").read_text(encoding="utf-8"))["items"]}
+        for cid, b in budgets.items():
+            self.assertNotEqual(b.get("amount"), "UNKNOWN", cid)
+        self.assertIn("2,106千円", budgets["hidaka"]["note"])
+
+        # M-07, M-08, m-03: council checks
+        canonical_fields = {"インフラ管理", "国土管理", "防災・減災", "環境保全", "DX・分析"}
+        forbidden_debug = ("実ブラウザ", "スニペット", "VOICES", "縦書き抽出", "抽出の乱れ", "statusはprovisional維持")
+        qn_only_sayama = 0
+        for cid in ("kasukabe", "ageo", "iruma", "tokorozawa", "hanno", "sayama", "tsurugashima", "hidaka", "kawajima"):
+            items = json.loads((ROOT / f"data/council/{cid}.json").read_text(encoding="utf-8"))["items"]
+            for it in items:
+                if it.get("closed") == "withdrawn":
+                    self.assertEqual(it["progress"], "未確認", it["id"])
+                    self.assertEqual(it["progressBucket"], "未確認", it["id"])
+                self.assertNotEqual(it.get("stance"), "未確認。", it["id"])
+                for pf in it.get("pascoFields") or []:
+                    self.assertIn(pf, canonical_fields, it["id"])
+                blob = json.dumps(
+                    {k: it.get(k) for k in ("facts", "unknowns", "answerSummary", "questionSummary", "answererRole", "stance")},
+                    ensure_ascii=False,
+                )
+                for tok in forbidden_debug:
+                    self.assertNotIn(tok, blob, f"{it['id']} contains {tok}")
+                if cid == "kawajima" and it.get("sessionKey") == "2026-12":
+                    self.assertNotIn("オンライン検索リンクなし", blob, it["id"])
+                if it.get("status") == "confirmed":
+                    kinds = {s.get("kind") for s in (it.get("sources") or [])}
+                    if kinds == {"question_notice"}:
+                        self.assertEqual(cid, "sayama", it["id"])
+                        qn_only_sayama += 1
+        self.assertEqual(qn_only_sayama, 11)
+
+
 if __name__ == "__main__":
     unittest.main()

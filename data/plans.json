@@ -1,333 +1,333 @@
 {
-  "updatedAt": "2026-12-29",
-  "items": [
-    {
-      "cityId": "kasukabe",
-      "comprehensivePlan": {
-        "title": "第2次春日部市総合振興計画（後期基本計画：2023〜2027年度）",
-        "summary": "将来像「つながる にぎわう すまいるシティ 春日部」。道路・橋梁、公共施設延床面積5%縮減（基準487,272.43㎡）、浸水対策、上下水道を推進",
-        "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/sogoshinkokeikaku/38380.html",
-        "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/5/12bunnyabetukeikkaukihonnmokuhyou6.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "本編は章別分割PDF公開（全編一括PDFなし）。代表PDFとして道路・上下水道・浸水対策を掲載する基本目標6（12bunnyabetukeikkaukihonnmokuhyou6.pdf・20頁）を登録。公共施設延床面積5%縮減KPI（487,272.43㎡）は同ページの基本目標7（13bunnyabetukeikkaukihonnmokuhyou7.pdf）に掲載。"
-      },
-      "dxPlan": {
-        "title": "春日部市DX推進計画（2023〜2027年度）",
-        "summary": "オンライン申請、LINEスマートシティ窓口、庁内・部門間情報共有、オープンデータ、道路損傷情報のSNS共有、AI業務効率化",
-        "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/kakushukeikaku/20563.html",
-        "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/7/dx_keikaku.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "公式ページおよび本編PDF（全34頁）を確認済。"
-      },
-      "mayorPolicy": {
-        "status": "CONFIRMED",
-        "mayorName": "岩谷一弘市長",
-        "officialTitle": "市長の令和8年度施政方針",
-        "publishedDate": "2026-02-16公表",
-        "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shinogaiyo/shichoshitsuheyokoso/14511.html",
-        "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/3/shiseihoushin.pdf",
-        "verificationNote": "一次出典確認済（PDF 16頁）。一般会計当初予算総額931億円は会計総額であり個別事業費ではない。",
-        "keyPillars": [
-          "「地域」「安全・安心」「活気ある春日部」の3つの柱",
-          "春日部駅付近連続立体交差・東西連絡道路・中央通り線・北春日部駅周辺区画整理",
-          "中央町第1公園Park-PFI・内水ハザードマップ・避難所空調・公共施設再エネ",
-          "LINEスマートシティ窓口・AI業務効率化"
-        ],
-        "retrievedAt": "2026-12-28"
-      },
-      "officialUrl": "https://www.city.kasukabe.lg.jp/"
-    },
-    {
-      "cityId": "ageo",
-      "comprehensivePlan": {
-        "title": "第6次上尾市総合計画",
-        "summary": "人口・高齢化・子育て対応、老朽化する公共施設（学校・図書館・環境施設）の更新・再編、防災強化",
-        "url": "https://www.city.ageo.lg.jp/page/416387.html",
-        "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116683.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "第6次上尾市総合計画（後期基本計画：2026〜2030年度）公式ページおよび全文PDF（150頁）を確認済。"
-      },
-      "dxPlan": {
-        "title": "上尾市DX推進計画",
-        "summary": "行政手続のオンライン化、フロントヤード改革（書かない窓口等）、AI利用推進（生成AI・AI-OCR・RPA等）、官民データ活用（オープンデータ）、行政事務デジタル化、システム標準化・デジタル人材育成（R8.12〜R9.1意見募集中の案・GIS等の直接記載なし）",
-        "url": "https://www.city.ageo.lg.jp/page/434513.html",
-        "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/123869.pdf",
-        "retrievedAt": "2026-12-29",
-        "verificationNote": "2026-12-28時点で「上尾市DX推進計画（案）」意見募集中（R8.12.7〜R9.1.7・PDF 50頁）。現行計画は「上尾市ICT化推進計画」（R4〜R8・page/304671.html）。"
-      },
-      "mayorPolicy": {
-        "status": "CONFIRMED",
-        "mayorName": "畠山稔市長",
-        "officialTitle": "令和8年3月定例会 市政運営の基本方針及び提案説明",
-        "publishedDate": "2026-02-16実施",
-        "url": "https://www.city.ageo.lg.jp/page/414562.html",
-        "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116136.pdf",
-        "verificationNote": "公式ページおよびPDF（4頁）確認済。個別事業予算明細は予算書再確認が必要。",
-        "keyPillars": [
-          "こどもまんなか社会の実現（子育て支援・教育環境充実・学校施設更新）",
-          "誰もが健康で暮らせるまちづくり（健康ポイントアプリAI機能追加・高齢者外出支援検討）",
-          "命と暮らしを守る防災・減災対策（雨水貯留施設・内水ハザードマップ全戸配布）",
-          "将来を見据えた持続可能なまちづくりの推進（公共施設・図書館改修、環境センター、上下水道整備）"
-        ],
-        "retrievedAt": "2026-12-29"
-      },
-      "officialUrl": "https://www.city.ageo.lg.jp/"
-    },
-    {
-      "cityId": "iruma",
-      "comprehensivePlan": {
-        "title": "第6次入間市総合計画（次期基本構想検討中）",
-        "summary": "新庁舎等整備、学校・地域センター再整備、都市計画マスタープラン改定、入間市駅北口土地区画整理、防災DX",
-        "url": "https://www.city.iruma.saitama.jp/soshiki/kikakukamiraikyososeisakusuisinsitsu/sougoukeikaku/sogokeikaku/3199.html",
-        "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/4/0110midori.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "第6次入間市総合計画・後期基本計画は章別分割PDF公開（全編一括PDFなし）。代表PDFとして都市計画・駅北口区画整理を掲載する第4章（0110midori.pdf・22頁）を登録。"
-      },
-      "dxPlan": {
-        "title": "入間市DX推進計画",
-        "summary": "「デジタル技術とデータの活用で誰一人取り残さない入間市に」を掲げる指針（DXの心得5項目・BPR・データ活用・システム標準化・デジタルデバイド対策・別冊リーディングプロジェクトで防災DX等。指定道路台帳・上下水道台帳の直接記載なし）",
-        "url": "https://www.city.iruma.saitama.jp/soshiki/digitalgyosesuishinshitsu/10/3201.html",
-        "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/5/DXvision4.pdf",
-        "retrievedAt": "2026-12-29",
-        "verificationNote": "公式名称は「入間市DXビジョン」（本編PDF 36頁）。同ページ掲載の別冊リーディングプロジェクト（Leadingproject.pdf・10頁）に防災・危機管理DXを掲載。"
-      },
-      "masterPlanPeriods": {
-        "targetYear": "2028年度（目標年次）",
-        "longTermOutlook": "2038年（長期展望）",
-        "revisionWorkPeriod": "2027〜2028年度（改定作業）",
-        "url": "https://www.city.iruma.saitama.jp/soshiki/toshikekakuka/56/57/9177.html",
-        "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/24/masterplanzenpen.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "入間市都市計画マスタープラン公式ページおよび全編PDF（123頁）を確認済。"
-      },
-      "mayorPolicy": {
-        "status": "CONFIRMED",
-        "mayorName": "杉島理一郎市長",
-        "officialTitle": "令和8年度施政方針",
-        "publishedDate": "2026-03-17更新（PDF記載日2026-02-13）",
-        "url": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
-        "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/r8_shiseihoushin.pdf",
-        "verificationNote": "公式ページおよびPDF（16頁）確認済。都市計画マスタープランは目標年次・長期展望・改定作業期間を分離管理。",
-        "keyPillars": [
-          "新庁舎等整備、学校・地域センター・公共施設の一元管理・更新",
-          "道路・上下水道の整備・更新",
-          "入間市駅北口整備・次期基本構想・都市基盤整備"
-        ],
-        "retrievedAt": "2026-12-28"
-      },
-      "officialUrl": "https://www.city.iruma.saitama.jp/"
-    },
-    {
-      "cityId": "tokorozawa",
-      "comprehensivePlan": {
-        "title": "第6次所沢市総合計画",
-        "summary": "中核市移行準備、中心市街地・産業用地・道路整備、水道管更新・下水道耐震化・ストックマネジメント",
-        "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/5sogokeikaku/6sogokeikaku/kihonkousou-kouki/6jikouki.html",
-        "pdfUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/5sogokeikaku/6sogokeikaku/kihonkousou-kouki/6jikouki.files/6th_honpen2.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "第6次所沢市総合計画後期基本計画公式ページおよび本編PDF（168頁）を確認済。"
-      },
-      "dxPlan": {
-        "title": "所沢市DX推進計画",
-        "summary": "2040年ビジョン「人にやさしいデジタルが暮らしに浸透したまち」に向け、暮らしやすさUP（オンライン化・書かない窓口等）・まちの活力UP（オープンデータ拡充等）・行政サービス力UP（内部事務効率化）の3テーマを推進（庁内GIS・市税・インフラ点検の直接記載なし）",
-        "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.html",
-        "pdfUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.files/tokorozawaDXhoushin_2026kaitei.pdf",
-        "retrievedAt": "2026-12-29",
-        "verificationNote": "公式名称は「所沢市DX推進基本方針」（2026年改定版PDF 33頁・別冊キープロジェクトあり）を確認済。"
-      },
-      "mayorPolicy": {
-        "status": "CONFIRMED",
-        "mayorName": "現職市長",
-        "officialTitle": "施政方針・提案理由説明要旨",
-        "publishedDate": "2026-02-18（更新2026-03-31）",
-        "url": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.html",
-        "pdfUrl": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.files/R8_shiseihoshin.pdf",
-        "verificationNote": "公式HTML（10,545文字）および公式PDF（19頁）を取得・確認済。",
-        "keyPillars": [
-          "中核市移行に向けた体制・基盤整備",
-          "市税・土地・中心市街地・産業用地・道路整備",
-          "水道管更新・下水道耐震化・防災・DX推進"
-        ],
-        "retrievedAt": "2026-12-28"
-      },
-      "officialUrl": "https://www.city.tokorozawa.saitama.jp/"
-    },
-    {
-      "cityId": "hanno",
-      "comprehensivePlan": {
-        "title": "第6次飯能市総合振興計画（2026〜2035年度・10年間）",
-        "summary": "将来都市像「人・自然・未来がつながる 森林文化都市 はんのう」。道路整備率目標83.0%、オンライン申請85,000件（R12目標）",
-        "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/kikakuka/sougouseisakugyoukaku/13370.html",
-        "pdfUrl": "https://www.city.hanno.lg.jp/material/files/group/4/dai6ji_hanno_sougoushinkoukeikaku.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "第6次飯能市総合振興計画（基本構想・前期基本計画）公式ページおよび全文PDF（138頁）を確認済。"
-      },
-      "dxPlan": {
-        "title": "第3次飯能市地域情報化推進計画（2026〜2030年度）",
-        "summary": "統合型GIS・公開型GIS（飯能市GIS）拡充、固定資産管理GIS、上下水道・道路インフラ情報、オープンデータ、3D都市モデル活用",
-        "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/johosystem/145.html",
-        "pdfUrl": "https://www.city.hanno.lg.jp/material/files/group/5/3jitiikikeikau.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "第3次飯能市地域情報化推進計画（令和8〜12年度）公式ページおよび本編PDF（68頁）を確認済。"
-      },
-      "mayorPolicy": {
-        "status": "ACCEPTED_ALTERNATIVE",
-        "mayorName": "現職市長",
-        "officialTitle": "市長あいさつ「『未来へつなぐ、緑と笑顔の飯能』の実現に向けて」（代替資料）",
-        "publishedDate": "代替資料採用（独立施政方針は未確認）",
-        "url": "https://www.city.hanno.lg.jp/shiseijoho/shichoshitsu/shichoshitsuheyokoso/5105.html",
-        "pdfUrl": null,
-        "refCandidateUrl": "https://www.city.hanno.lg.jp/shiseijoho/shigikai/kaigijoho/13091.html",
-        "verificationNote": "市議会候補PDFは表紙「提案理由説明書」のため施政方針と確定できず未格納。代替資料（市長あいさつ）は公式HTML公表のみ（PDFなし）のためpdfUrlはnull。記載範囲に限定して参照。",
-        "keyPillars": [
-          "対話重視のまちづくり",
-          "久下六道線（東銀座通り）・道の駅（防災・安全・回遊）",
-          "企業誘致・林業振興・農地集約・土地利用計画見直し",
-          "老朽公共施設・上下水道施設の修繕・更新"
-        ],
-        "retrievedAt": "2026-12-28"
-      },
-      "officialUrl": "https://www.city.hanno.lg.jp/"
-    },
-    {
-      "cityId": "sayama",
-      "comprehensivePlan": {
-        "title": "第5次狭山市総合計画（基本構想2026〜2035・前期2026〜2030・実施計画2026〜2028）",
-        "summary": "環境共生、都市基盤、安全・安心。道路・橋梁点検、漏水管路更新、公共施設再編・長寿命化",
-        "url": "https://www.city.sayama.saitama.jp/shisei/shisaku/sougoukeikaku/5shinko/index.html",
-        "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/shisaku/sougoukeikaku/5shinko/index.files/5soukei_all.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "第5次狭山市総合計画（基本構想・前期基本計画）公式ページおよび全編見開きPDF（134頁）を確認済。"
-      },
-      "dxPlan": {
-        "title": "狭山市DX推進計画（令和8〜12年度）",
-        "summary": "市民中心・データに基づく地域課題解決・組織と人の変革の3本柱。AI利用推進、台帳業務効率化",
-        "url": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.html",
-        "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.files/SayamaDXPlan.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "狭山市DX推進計画（令和8〜12年度）公式ページおよび本編PDF（26頁）を確認済。"
-      },
-      "mayorPolicy": {
-        "status": "CONFIRMED",
-        "mayorName": "現職市長",
-        "officialTitle": "令和8年度市長施政方針",
-        "publishedDate": "2026-02-20更新",
-        "url": "https://www.city.sayama.saitama.jp/shisei/shicho/shiseihoushin/R8_shiseihoushin.html",
-        "pdfUrl": null,
-        "verificationNote": "公式HTML（12,772文字）確認済。PDF版は公式サイト未掲載のためpdfUrlはnull。道路台帳の継続受注のみで急ぎへ昇格させないこと。",
-        "keyPillars": [
-          "道路・橋梁・漏水管路等の上下水道対策",
-          "公共施設再編",
-          "固定資産税・台帳業務、生成AI活用を含む業務効率化"
-        ],
-        "retrievedAt": "2026-12-28"
-      },
-      "officialUrl": "https://www.city.sayama.saitama.jp/"
-    },
-    {
-      "cityId": "tsurugashima",
-      "comprehensivePlan": {
-        "title": "第6次鶴ヶ島市総合計画",
-        "summary": "持続可能な自治体経営・公共施設マネジメント",
-        "url": "https://www.city.tsurugashima.lg.jp/gyousei/seisaku-keikaku/keikaku/sougoukeikaku6/page009975.html",
-        "pdfUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1743482817_doc_464_0.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "第6次鶴ヶ島市総合計画（後期基本計画）公式ページおよび本編PDF（112頁）を確認済。"
-      },
-      "dxPlan": {
-        "title": "鶴ヶ島市DX推進計画（2026年度終期）",
-        "summary": "現行DX計画の終期を迎え、後継計画・庁内データ活用方針の検討期",
-        "url": "https://www.city.tsurugashima.lg.jp/gyousei/ict/page008957.html",
-        "pdfUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1649926416_doc_216_0.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "鶴ヶ島市デジタル・トランスフォーメーション（DX）推進計画（令和4〜8年度）公式ページおよび本編PDF（29頁）を確認済。"
-      },
-      "mayorPolicy": {
-        "status": "UNACQUIRED",
-        "mayorName": "現職市長（交代後・R8施政方針未確認）",
-        "officialTitle": "現職首長による令和8年度施政方針（未取得・UNKNOWN）",
-        "publishedDate": "UNKNOWN",
-        "url": "https://www.city.tsurugashima.lg.jp/gyousei/mayors-room/hatsugen/page012048.html",
-        "pdfUrl": null,
-        "electionRefUrl": "https://www.pref.saitama.lg.jp/e1701/libra10.html",
-        "verificationNote": "市長の部屋に独立した令和8年度施政方針全文ページ・PDFは未掲載のためpdfUrlはnull・UNACQUIRED維持（urlは令和8年第1回定例会市長あいさつ）。なお広報つるがしま令和8年4月号（refCandidateUrl・2-5面PDF）に小川尋海市長の施政方針特集掲載を確認。",
-        "keyPillars": [
-          "現職市長の令和8年度施政方針は未取得（UNACQUIRED / UNKNOWN）"
-        ],
-        "refCandidateUrl": "https://www.city.tsurugashima.lg.jp/gyousei/kouhou/kouhou-tsurugashima/kouhoureiwahachi/page012084.html",
-        "retrievedAt": "2026-12-28"
-      },
-      "officialUrl": "https://www.city.tsurugashima.lg.jp/"
-    },
-    {
-      "cityId": "hidaka",
-      "comprehensivePlan": {
-        "title": "第6次日高市総合計画",
-        "summary": "教育施設統廃合に伴う公共施設・公有財産の質と量の最適化、公民館等の適正管理・老朽化対策、防災体制強化を推進（旧高麗小学校の個別名称は施政方針に記載）",
-        "url": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/seisakuhisho/kikakuchosei/seisakuzaisei/sogokeikaku/dai6jisougoukeikaku/34626.html",
-        "pdfUrl": "https://www.city.hidaka.lg.jp/material/files/group/4/06R8-12.pdf",
-        "retrievedAt": "2026-12-29",
-        "verificationNote": "第6次日高市総合計画後期基本計画（令和8〜12年度）は章別分割PDF公開（全編一括PDFなし）。代表PDFとして公共施設・公有財産管理を掲載する基本方針5〜7（06R8-12.pdf・21頁）を登録（防災は同ページ04R8-12.pdf）。"
-      },
-      "dxPlan": {
-        "title": "日高市DX推進計画",
-        "summary": "ビジョン「MY HIDAKA」のもと、Ⅰ行政手続オンライン化・サービスデザイン、Ⅱ市民参加型のデータ収集とオープン化・地域社会デジタル化、ⅢBPR・業務集約化・ITソリューション導入・情報システム標準化等を推進（GIS・地籍調査の直接記載なし）",
-        "url": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/shiseijoho/jyouhoukasuisinn/seisakuzaisei/johoseisaku/28062.html",
-        "pdfUrl": "https://www.city.hidaka.lg.jp/material/files/group/5/DX_keikaku.pdf",
-        "retrievedAt": "2026-12-29",
-        "verificationNote": "日高市DX推進計画（令和6〜12年度）公式ページおよび本編PDF（55頁）を確認済。"
-      },
-      "mayorPolicy": {
-        "status": "CONFIRMED",
-        "mayorName": "現職市長",
-        "officialTitle": "令和8年度市長施政方針",
-        "publishedDate": "2026-02-26（更新2026-03-18）",
-        "url": "https://www.city.hidaka.lg.jp/information/43/67/34720.html",
-        "pdfUrl": null,
-        "verificationNote": "公式HTML（18,920文字）確認済。PDF版は公式サイト未掲載のためpdfUrlはnull。旧高麗小学校活用は基本設計・地区計画・現地測量の工程分離に留意。",
-        "keyPillars": [
-          "旧高麗小学校活用（基本設計・地区計画・現地測量の工程分離に留意）",
-          "学校・公民館・公共施設再編",
-          "GX・DX推進、防災・都市づくり"
-        ],
-        "retrievedAt": "2026-12-28"
-      },
-      "officialUrl": "https://www.city.hidaka.lg.jp/"
-    },
-    {
-      "cityId": "kawajima",
-      "comprehensivePlan": {
-        "title": "第6次川島町総合振興計画（後期基本計画：2026〜2030年度／実施計画：2026〜2028年度）",
-        "summary": "公民連携（PPP）推進、川島IC南側・産業用地、閉校施設再利用、水防拠点（三保谷宿地区）整備",
-        "url": "https://www.town.kawajima.saitama.jp/6618.htm",
-        "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/10035/daihyou.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "第6次川島町総合振興計画 進行管理・実施計画ページおよび実施計画PDF（令和8〜10年度代表事業・59頁）を確認済（計画概要版は5855.htm）。"
-      },
-      "dxPlan": {
-        "title": "独立DX推進計画なし（総合振興計画・実施計画に内包）",
-        "summary": "実施計画p.40行政サービスデジタル化、p.45都市計画情報オープンデータ・GISデータ、p.49ICT施策を掲載",
-        "url": "https://www.town.kawajima.saitama.jp/6618.htm",
-        "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/10035/daihyou.pdf",
-        "retrievedAt": "2026-12-28",
-        "verificationNote": "独立したDX推進計画は公式公開未確認のため、DX・GIS施策を内包する第6次総合振興計画実施計画（令和8〜10年度・59頁）の公式URL・PDFを登録。"
-      },
-      "mayorPolicy": {
-        "status": "CONFIRMED",
-        "mayorName": "藤間隆町長",
-        "officialTitle": "令和8年度施政方針",
-        "publishedDate": "2026-03-04",
-        "url": "https://www.town.kawajima.saitama.jp/1798.htm",
-        "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/1772/reiwa8siseihousinn.pdf",
-        "verificationNote": "町長からのメッセージ公式ページ（1798.htm）および令和8年度施政方針PDF（6頁）を確認済。",
-        "keyPillars": [
-          "公民連携（PPP）推進・川島IC南側・産業用地",
-          "閉校施設・学校・公園の再利用",
-          "公共施設・道路・水防拠点整備・文化資産管理"
-        ],
-        "retrievedAt": "2026-12-28"
-      },
-      "officialUrl": "https://www.town.kawajima.saitama.jp/"
-    }
-  ]
+ "updatedAt": "2026-12-29",
+ "items": [
+  {
+   "cityId": "kasukabe",
+   "comprehensivePlan": {
+    "title": "第2次春日部市総合振興計画（後期基本計画：2023〜2027年度）",
+    "summary": "将来像「つながる にぎわう すまいるシティ 春日部」。道路・橋梁、公共施設延床面積5%縮減（基準487,272.43㎡）、浸水対策、上下水道を推進",
+    "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/sogoshinkokeikaku/38380.html",
+    "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/5/12bunnyabetukeikkaukihonnmokuhyou6.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "本編は章別分割PDF公開（全編一括PDFなし）。代表PDFとして道路・上下水道・浸水対策を掲載する基本目標6（12bunnyabetukeikkaukihonnmokuhyou6.pdf・20頁）を登録。公共施設延床面積5%縮減KPI（487,272.43㎡）は同ページの基本目標7（13bunnyabetukeikkaukihonnmokuhyou7.pdf）に掲載。"
+   },
+   "dxPlan": {
+    "title": "春日部市DX推進計画（2023〜2027年度）",
+    "summary": "オンライン申請、LINEスマートシティ窓口、庁内・部門間情報共有、オープンデータ、道路損傷情報のSNS共有、AI業務効率化",
+    "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/kakushukeikaku/20563.html",
+    "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/7/dx_keikaku.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "公式ページおよび本編PDF（全34頁）を確認済。"
+   },
+   "mayorPolicy": {
+    "status": "CONFIRMED",
+    "mayorName": "岩谷一弘市長",
+    "officialTitle": "市長の令和8年度施政方針",
+    "publishedDate": "2026-02-16公表",
+    "url": "https://www.city.kasukabe.lg.jp/shiseijoho/shinogaiyo/shichoshitsuheyokoso/14511.html",
+    "pdfUrl": "https://www.city.kasukabe.lg.jp/material/files/group/3/shiseihoushin.pdf",
+    "verificationNote": "一次出典確認済（PDF 16頁）。一般会計当初予算総額931億円は会計総額であり個別事業費ではない。",
+    "keyPillars": [
+     "「地域」「安全・安心」「活気ある春日部」の3つの柱",
+     "春日部駅付近連続立体交差・東西連絡道路・中央通り線・北春日部駅周辺区画整理",
+     "中央町第1公園Park-PFI・内水ハザードマップ・避難所空調・公共施設再エネ",
+     "LINEスマートシティ窓口・AI業務効率化"
+    ],
+    "retrievedAt": "2026-12-28"
+   },
+   "officialUrl": "https://www.city.kasukabe.lg.jp/"
+  },
+  {
+   "cityId": "ageo",
+   "comprehensivePlan": {
+    "title": "第6次上尾市総合計画",
+    "summary": "人口・高齢化・子育て対応、老朽化する公共施設（学校・図書館・環境施設）の更新・再編、防災強化",
+    "url": "https://www.city.ageo.lg.jp/page/416387.html",
+    "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116683.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "第6次上尾市総合計画（後期基本計画：2026〜2030年度）公式ページおよび全文PDF（150頁）を確認済。"
+   },
+   "dxPlan": {
+    "title": "上尾市DX推進計画",
+    "summary": "行政手続のオンライン化、フロントヤード改革（書かない窓口等）、AI利用推進（生成AI・AI-OCR・RPA等）、官民データ活用（オープンデータ）、行政事務デジタル化、システム標準化・デジタル人材育成（R8.12〜R9.1意見募集中の案・GIS等の直接記載なし）",
+    "url": "https://www.city.ageo.lg.jp/page/434513.html",
+    "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/123869.pdf",
+    "retrievedAt": "2026-12-29",
+    "verificationNote": "2026-12-28時点で「上尾市DX推進計画（案）」意見募集中（R8.12.7〜R9.1.7・PDF 50頁）。現行計画は「上尾市ICT化推進計画」（R4〜R8・page/304671.html）。"
+   },
+   "mayorPolicy": {
+    "status": "CONFIRMED",
+    "mayorName": "畠山稔市長",
+    "officialTitle": "令和8年3月定例会 市政運営の基本方針及び提案説明",
+    "publishedDate": "2026-02-16実施",
+    "url": "https://www.city.ageo.lg.jp/page/414562.html",
+    "pdfUrl": "https://www.city.ageo.lg.jp/uploaded/attachment/116136.pdf",
+    "verificationNote": "公式ページおよびPDF（4頁）確認済。個別事業予算明細は予算書再確認が必要。",
+    "keyPillars": [
+     "こどもまんなか社会の実現（子育て支援・教育環境充実・学校施設更新）",
+     "誰もが健康で暮らせるまちづくり（健康ポイントアプリAI機能追加・高齢者外出支援検討）",
+     "命と暮らしを守る防災・減災対策（雨水貯留施設・内水ハザードマップ全戸配布）",
+     "将来を見据えた持続可能なまちづくりの推進（公共施設・図書館改修、環境センター、上下水道整備）"
+    ],
+    "retrievedAt": "2026-12-29"
+   },
+   "officialUrl": "https://www.city.ageo.lg.jp/"
+  },
+  {
+   "cityId": "iruma",
+   "comprehensivePlan": {
+    "title": "第6次入間市総合計画（次期基本構想検討中）",
+    "summary": "新庁舎等整備、学校・地域センター再整備、都市計画マスタープラン改定、入間市駅北口土地区画整理、防災DX",
+    "url": "https://www.city.iruma.saitama.jp/soshiki/kikakukamiraikyososeisakusuisinsitsu/sougoukeikaku/sogokeikaku/3199.html",
+    "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/4/0110midori.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "第6次入間市総合計画・後期基本計画は章別分割PDF公開（全編一括PDFなし）。代表PDFとして都市計画・駅北口区画整理を掲載する第4章（0110midori.pdf・22頁）を登録。"
+   },
+   "dxPlan": {
+    "title": "入間市DX推進計画",
+    "summary": "「デジタル技術とデータの活用で誰一人取り残さない入間市に」を掲げる指針（DXの心得5項目・BPR・データ活用・システム標準化・デジタルデバイド対策・別冊リーディングプロジェクトで防災DX等。指定道路台帳・上下水道台帳の直接記載なし）",
+    "url": "https://www.city.iruma.saitama.jp/soshiki/digitalgyosesuishinshitsu/10/3201.html",
+    "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/5/DXvision4.pdf",
+    "retrievedAt": "2026-12-29",
+    "verificationNote": "公式名称は「入間市DXビジョン」（本編PDF 36頁）。同ページ掲載の別冊リーディングプロジェクト（Leadingproject.pdf・10頁）に防災・危機管理DXを掲載。"
+   },
+   "masterPlanPeriods": {
+    "targetYear": "2028年度（目標年次）",
+    "longTermOutlook": "2038年（長期展望）",
+    "revisionWorkPeriod": "2027〜2028年度（改定作業）",
+    "url": "https://www.city.iruma.saitama.jp/soshiki/toshikekakuka/56/57/9177.html",
+    "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/24/masterplanzenpen.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "入間市都市計画マスタープラン公式ページおよび全編PDF（123頁）を確認済。"
+   },
+   "mayorPolicy": {
+    "status": "CONFIRMED",
+    "mayorName": "杉島理一郎市長",
+    "officialTitle": "令和8年度施政方針",
+    "publishedDate": "2026-03-17更新（PDF記載日2026-02-13）",
+    "url": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
+    "pdfUrl": "https://www.city.iruma.saitama.jp/material/files/group/7/r8_shiseihoushin.pdf",
+    "verificationNote": "公式ページおよびPDF（16頁）確認済。都市計画マスタープランは目標年次・長期展望・改定作業期間を分離管理。",
+    "keyPillars": [
+     "新庁舎等整備、学校・地域センター・公共施設の一元管理・更新",
+     "道路・上下水道の整備・更新",
+     "入間市駅北口整備・次期基本構想・都市基盤整備"
+    ],
+    "retrievedAt": "2026-12-28"
+   },
+   "officialUrl": "https://www.city.iruma.saitama.jp/"
+  },
+  {
+   "cityId": "tokorozawa",
+   "comprehensivePlan": {
+    "title": "第6次所沢市総合計画",
+    "summary": "中核市移行準備、中心市街地・産業用地・道路整備、水道管更新・下水道耐震化・ストックマネジメント",
+    "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/5sogokeikaku/6sogokeikaku/kihonkousou-kouki/6jikouki.html",
+    "pdfUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/5sogokeikaku/6sogokeikaku/kihonkousou-kouki/6jikouki.files/6th_honpen2.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "第6次所沢市総合計画後期基本計画公式ページおよび本編PDF（168頁）を確認済。"
+   },
+   "dxPlan": {
+    "title": "所沢市DX推進計画",
+    "summary": "2040年ビジョン「人にやさしいデジタルが暮らしに浸透したまち」に向け、暮らしやすさUP（オンライン化・書かない窓口等）・まちの活力UP（オープンデータ拡充等）・行政サービス力UP（内部事務効率化）の3テーマを推進（庁内GIS・市税・インフラ点検の直接記載なし）",
+    "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.html",
+    "pdfUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.files/tokorozawaDXhoushin_2026kaitei.pdf",
+    "retrievedAt": "2026-12-29",
+    "verificationNote": "公式名称は「所沢市DX推進基本方針」（2026年改定版PDF 33頁・別冊キープロジェクトあり）を確認済。"
+   },
+   "mayorPolicy": {
+    "status": "CONFIRMED",
+    "mayorName": "小野塚勝俊市長",
+    "officialTitle": "施政方針・提案理由説明要旨",
+    "publishedDate": "2026-02-18（更新2026-03-31）",
+    "url": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.html",
+    "pdfUrl": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.files/R8_shiseihoshin.pdf",
+    "verificationNote": "公式HTML（10,545文字）および公式PDF（19頁）を取得・確認済。",
+    "keyPillars": [
+     "中核市移行に向けた体制・基盤整備",
+     "市税・土地・中心市街地・産業用地・道路整備",
+     "水道管更新・下水道耐震化・防災・DX推進"
+    ],
+    "retrievedAt": "2026-12-29"
+   },
+   "officialUrl": "https://www.city.tokorozawa.saitama.jp/"
+  },
+  {
+   "cityId": "hanno",
+   "comprehensivePlan": {
+    "title": "第6次飯能市総合振興計画（2026〜2035年度・10年間）",
+    "summary": "将来都市像「人・自然・未来がつながる 森林文化都市 はんのう」。道路整備率目標83.0%、オンライン申請85,000件（R12目標）",
+    "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/kikakuka/sougouseisakugyoukaku/13370.html",
+    "pdfUrl": "https://www.city.hanno.lg.jp/material/files/group/4/dai6ji_hanno_sougoushinkoukeikaku.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "第6次飯能市総合振興計画（基本構想・前期基本計画）公式ページおよび全文PDF（138頁）を確認済。"
+   },
+   "dxPlan": {
+    "title": "第3次飯能市地域情報化推進計画（2026〜2030年度）",
+    "summary": "統合型GIS・公開型GIS（飯能市GIS）拡充、固定資産管理GIS、上下水道・道路インフラ情報、オープンデータ、3D都市モデル活用",
+    "url": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/johosystem/145.html",
+    "pdfUrl": "https://www.city.hanno.lg.jp/material/files/group/5/3jitiikikeikau.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "第3次飯能市地域情報化推進計画（令和8〜12年度）公式ページおよび本編PDF（68頁）を確認済。"
+   },
+   "mayorPolicy": {
+    "status": "ACCEPTED_ALTERNATIVE",
+    "mayorName": "新井重治市長",
+    "officialTitle": "市長あいさつ「『未来へつなぐ、緑と笑顔の飯能』の実現に向けて」（代替資料）",
+    "publishedDate": "代替資料採用（独立施政方針は未確認）",
+    "url": "https://www.city.hanno.lg.jp/shiseijoho/shichoshitsu/shichoshitsuheyokoso/5105.html",
+    "pdfUrl": null,
+    "refCandidateUrl": "https://www.city.hanno.lg.jp/shiseijoho/shigikai/kaigijoho/13091.html",
+    "verificationNote": "市議会候補PDFは表紙「提案理由説明書」のため施政方針と確定できず未格納。代替資料（市長あいさつ）は公式HTML公表のみ（PDFなし）のためpdfUrlはnull。記載範囲に限定して参照。",
+    "keyPillars": [
+     "対話重視のまちづくり",
+     "久下六道線（東銀座通り）・道の駅（防災・安全・回遊）",
+     "企業誘致・林業振興・農地集約・土地利用計画見直し",
+     "老朽公共施設・上下水道施設の修繕・更新"
+    ],
+    "retrievedAt": "2026-12-29"
+   },
+   "officialUrl": "https://www.city.hanno.lg.jp/"
+  },
+  {
+   "cityId": "sayama",
+   "comprehensivePlan": {
+    "title": "第5次狭山市総合計画（基本構想2026〜2035・前期2026〜2030・実施計画2026〜2028）",
+    "summary": "環境共生、都市基盤、安全・安心。道路・橋梁点検、漏水管路更新、公共施設再編・長寿命化",
+    "url": "https://www.city.sayama.saitama.jp/shisei/shisaku/sougoukeikaku/5shinko/index.html",
+    "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/shisaku/sougoukeikaku/5shinko/index.files/5soukei_all.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "第5次狭山市総合計画（基本構想・前期基本計画）公式ページおよび全編見開きPDF（134頁）を確認済。"
+   },
+   "dxPlan": {
+    "title": "狭山市DX推進計画（令和8〜12年度）",
+    "summary": "市民中心・データに基づく地域課題解決・組織と人の変革の3本柱。AI利用推進、台帳業務効率化",
+    "url": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.html",
+    "pdfUrl": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.files/SayamaDXPlan.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "狭山市DX推進計画（令和8〜12年度）公式ページおよび本編PDF（26頁）を確認済。"
+   },
+   "mayorPolicy": {
+    "status": "CONFIRMED",
+    "mayorName": "小谷野剛市長",
+    "officialTitle": "令和8年度市長施政方針",
+    "publishedDate": "2026-02-20更新",
+    "url": "https://www.city.sayama.saitama.jp/shisei/shicho/shiseihoushin/R8_shiseihoushin.html",
+    "pdfUrl": null,
+    "verificationNote": "公式HTML（12,772文字）確認済。PDF版は公式サイト未掲載のためpdfUrlはnull。道路台帳の継続受注のみで急ぎへ昇格させないこと。",
+    "keyPillars": [
+     "道路・橋梁・漏水管路等の上下水道対策",
+     "公共施設再編",
+     "固定資産税・台帳業務、生成AI活用を含む業務効率化"
+    ],
+    "retrievedAt": "2026-12-29"
+   },
+   "officialUrl": "https://www.city.sayama.saitama.jp/"
+  },
+  {
+   "cityId": "tsurugashima",
+   "comprehensivePlan": {
+    "title": "第6次鶴ヶ島市総合計画",
+    "summary": "持続可能な自治体経営・公共施設マネジメント",
+    "url": "https://www.city.tsurugashima.lg.jp/gyousei/seisaku-keikaku/keikaku/sougoukeikaku6/page009975.html",
+    "pdfUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1743482817_doc_464_0.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "第6次鶴ヶ島市総合計画（後期基本計画）公式ページおよび本編PDF（112頁）を確認済。"
+   },
+   "dxPlan": {
+    "title": "鶴ヶ島市DX推進計画（2026年度終期）",
+    "summary": "現行DX計画の終期を迎え、後継計画・庁内データ活用方針の検討期",
+    "url": "https://www.city.tsurugashima.lg.jp/gyousei/ict/page008957.html",
+    "pdfUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1649926416_doc_216_0.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "鶴ヶ島市デジタル・トランスフォーメーション（DX）推進計画（令和4〜8年度）公式ページおよび本編PDF（29頁）を確認済。"
+   },
+   "mayorPolicy": {
+    "status": "UNACQUIRED",
+    "mayorName": "小川尋海市長",
+    "officialTitle": "令和8年度施政方針（独立全文ページ・PDF未取得）",
+    "publishedDate": "未確認",
+    "url": "https://www.city.tsurugashima.lg.jp/gyousei/mayors-room/hatsugen/page012048.html",
+    "pdfUrl": null,
+    "electionRefUrl": "https://www.pref.saitama.lg.jp/e1701/libra10.html",
+    "verificationNote": "市長の部屋に独立した令和8年度施政方針全文ページ・PDFは未掲載のためpdfUrlはnull・未取得維持（urlは令和8年第1回定例会市長あいさつ）。なお広報つるがしま令和8年4月号（refCandidateUrl・2-5面PDF）に小川尋海市長の施政方針特集掲載を確認。",
+    "keyPillars": [
+     "令和8年度施政方針の独立全文ページ・PDFは未取得（広報つるがしま令和8年4月号に特設掲載あり）"
+    ],
+    "refCandidateUrl": "https://www.city.tsurugashima.lg.jp/gyousei/kouhou/kouhou-tsurugashima/kouhoureiwahachi/page012084.html",
+    "retrievedAt": "2026-12-29"
+   },
+   "officialUrl": "https://www.city.tsurugashima.lg.jp/"
+  },
+  {
+   "cityId": "hidaka",
+   "comprehensivePlan": {
+    "title": "第6次日高市総合計画",
+    "summary": "教育施設統廃合に伴う公共施設・公有財産の質と量の最適化、公民館等の適正管理・老朽化対策、防災体制強化を推進（旧高麗小学校の個別名称は施政方針に記載）",
+    "url": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/seisakuhisho/kikakuchosei/seisakuzaisei/sogokeikaku/dai6jisougoukeikaku/34626.html",
+    "pdfUrl": "https://www.city.hidaka.lg.jp/material/files/group/4/06R8-12.pdf",
+    "retrievedAt": "2026-12-29",
+    "verificationNote": "第6次日高市総合計画後期基本計画（令和8〜12年度）は章別分割PDF公開（全編一括PDFなし）。代表PDFとして公共施設・公有財産管理を掲載する基本方針5〜7（06R8-12.pdf・21頁）を登録（防災は同ページ04R8-12.pdf）。"
+   },
+   "dxPlan": {
+    "title": "日高市DX推進計画",
+    "summary": "ビジョン「MY HIDAKA」のもと、Ⅰ行政手続オンライン化・サービスデザイン、Ⅱ市民参加型のデータ収集とオープン化・地域社会デジタル化、ⅢBPR・業務集約化・ITソリューション導入・情報システム標準化等を推進（GIS・地籍調査の直接記載なし）",
+    "url": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/shiseijoho/jyouhoukasuisinn/seisakuzaisei/johoseisaku/28062.html",
+    "pdfUrl": "https://www.city.hidaka.lg.jp/material/files/group/5/DX_keikaku.pdf",
+    "retrievedAt": "2026-12-29",
+    "verificationNote": "日高市DX推進計画（令和6〜12年度）公式ページおよび本編PDF（55頁）を確認済。"
+   },
+   "mayorPolicy": {
+    "status": "CONFIRMED",
+    "mayorName": "谷ケ崎照雄市長",
+    "officialTitle": "令和8年度市長施政方針",
+    "publishedDate": "2026-02-26（更新2026-03-18）",
+    "url": "https://www.city.hidaka.lg.jp/information/43/67/34720.html",
+    "pdfUrl": null,
+    "verificationNote": "公式HTML（18,920文字）確認済。PDF版は公式サイト未掲載のためpdfUrlはnull。旧高麗小学校活用は基本設計・地区計画・現地測量の工程分離に留意。",
+    "keyPillars": [
+     "旧高麗小学校活用（基本設計・地区計画・現地測量の工程分離に留意）",
+     "学校・公民館・公共施設再編",
+     "GX・DX推進、防災・都市づくり"
+    ],
+    "retrievedAt": "2026-12-29"
+   },
+   "officialUrl": "https://www.city.hidaka.lg.jp/"
+  },
+  {
+   "cityId": "kawajima",
+   "comprehensivePlan": {
+    "title": "第6次川島町総合振興計画（後期基本計画：2026〜2030年度／実施計画：2026〜2028年度）",
+    "summary": "公民連携（PPP）推進、川島IC南側・産業用地、閉校施設再利用、水防拠点（三保谷宿地区）整備",
+    "url": "https://www.town.kawajima.saitama.jp/6618.htm",
+    "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/10035/daihyou.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "第6次川島町総合振興計画 進行管理・実施計画ページおよび実施計画PDF（令和8〜10年度代表事業・59頁）を確認済（計画概要版は5855.htm）。"
+   },
+   "dxPlan": {
+    "title": "独立DX推進計画なし（総合振興計画・実施計画に内包）",
+    "summary": "実施計画p.40行政サービスデジタル化、p.45都市計画情報オープンデータ・GISデータ、p.49ICT施策を掲載",
+    "url": "https://www.town.kawajima.saitama.jp/6618.htm",
+    "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/10035/daihyou.pdf",
+    "retrievedAt": "2026-12-28",
+    "verificationNote": "独立したDX推進計画は公式公開未確認のため、DX・GIS施策を内包する第6次総合振興計画実施計画（令和8〜10年度・59頁）の公式URL・PDFを登録。"
+   },
+   "mayorPolicy": {
+    "status": "CONFIRMED",
+    "mayorName": "藤間隆町長",
+    "officialTitle": "令和8年度施政方針",
+    "publishedDate": "2026-03-04",
+    "url": "https://www.town.kawajima.saitama.jp/1798.htm",
+    "pdfUrl": "https://www.town.kawajima.saitama.jp/secure/1772/reiwa8siseihousinn.pdf",
+    "verificationNote": "町長からのメッセージ公式ページ（1798.htm）および令和8年度施政方針PDF（6頁）を確認済。",
+    "keyPillars": [
+     "公民連携（PPP）推進・川島IC南側・産業用地",
+     "閉校施設・学校・公園の再利用",
+     "公共施設・道路・水防拠点整備・文化資産管理"
+    ],
+    "retrievedAt": "2026-12-28"
+   },
+   "officialUrl": "https://www.town.kawajima.saitama.jp/"
+  }
+ ]
 }

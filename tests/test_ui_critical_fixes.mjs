@@ -640,7 +640,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-10", "sw.js VERSION must be bumped to v3-10");
+  assert.equal(versionMatch[1], "v3-11", "sw.js VERSION must be bumped to v3-11");
 
   const listeners = new Map();
   const cacheStore = new Map();
@@ -1137,10 +1137,16 @@ async function runUiTests() {
     assert.ok(!propModalText.includes("whyNow"), "Proposal modal must not show English label whyNow");
     assert.ok(!propModalText.includes("policyBasis"), "Proposal modal must not show English label policyBasis");
     assert.ok(!propModalText.includes("unknowns"), "Proposal modal must not show English label unknowns");
+    assert.ok(!propModalText.includes("データ検証注記（内部メモ）"), "Proposal modal must use '補足注記（データ確認メモ）' instead of '内部メモ'");
     const propInternalNotes = doc.querySelectorAll("#modal-why-now-section details.verification-note-disclosure");
     assert.equal(propInternalNotes.length, 1, "kasukabe_2027_infra modal must render internalNote inside folded disclosure");
     assert.equal(propInternalNotes[0].open, false, "internalNote disclosure must be initially closed");
     assert.ok(propInternalNotes[0].textContent.includes("172335"), "internalNote disclosure should hold the moved note text");
+    // Budget disclosure renders city budget list badge + linked budget items with PDF link
+    const budgetEvDisc = doc.querySelector('#modal-evidence-section [data-evidence-category="budgets"]');
+    assert.ok(budgetEvDisc, "Proposal modal should have budgets evidence disclosure");
+    assert.ok(budgetEvDisc.textContent.includes("一覧"), "Budget officialUrl in proposal modal must be badged as '一覧'");
+    assert.ok(budgetEvDisc.textContent.includes("関連する予算事業明細"), "Proposal modal should render matching budget items");
     // Close modal cleanly via popstate
     app.win.history.back();
     await app.flushMicrotasks();
@@ -1261,6 +1267,47 @@ async function runUiTests() {
       skewHarness.cleanup();
     }
     console.log("PASS [P0 UI]: Budget row dynamic URL/PDF/items counts + list=9, diag warn label '要確認 (WARN)'");
+
+    // -----------------------------------------------------------------------
+    // Major/Minor UI fixes: budget sources/items, amountBasis, contractStatus, exception Japanese labels
+    // -----------------------------------------------------------------------
+    doc.querySelector('[data-tab="home"]').click();
+    await app.flushMicrotasks();
+    doc.querySelector('[data-open-city="kasukabe"]').click();
+    await app.flushMicrotasks();
+    const cityBudgetBlock = doc.querySelector("#city-plan-budget-accordion .city-budget-subblock");
+    assert.ok(cityBudgetBlock, "City detail should render budget block");
+    assert.ok(cityBudgetBlock.textContent.includes("公式予算ページ"), "City detail should render budget officialUrl link");
+    assert.ok(cityBudgetBlock.textContent.includes("主要事業明細"), "City detail should render budget items");
+    assert.ok(cityBudgetBlock.textContent.includes("公式予算資料PDF・関連ページ"), "City detail should render budget sources");
+    assert.ok(cityBudgetBlock.textContent.includes("一覧"), "City detail budget officialUrl should be badged as '一覧'");
+
+    doc.querySelector('[data-tab="bids"]').click();
+    await app.flushMicrotasks();
+    const bidExText = doc.getElementById("bids-exceptions-box").textContent;
+    assert.ok(!bidExText.includes("(UNKNOWN)"), "Bids exceptions must not expose raw '(UNKNOWN)'");
+    assert.ok(!bidExText.includes("(DELETED)"), "Bids exceptions must not expose raw '(DELETED)'");
+
+    const bidsListText = doc.getElementById("bids-list").textContent;
+    assert.ok(
+      bidsListText.includes("月額（総額ではない）") || bidsListText.includes("単価契約（総額ではない）") || bidsListText.includes("総額未確認（賃貸借等）"),
+      "Bids list should display non-total amountBasis warning tags"
+    );
+
+    // Search for Kasukabe individual contract bid page (契第16443-0号)
+    const bidQ = doc.getElementById("bid-q");
+    bidQ.value = "16443";
+    doc.getElementById("bid-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    await app.flushMicrotasks();
+    const kasukabeBidBtn = doc.querySelector('#bids-list [data-open-bid]');
+    assert.ok(kasukabeBidBtn, "Should find Kasukabe 16443 bid");
+    const kasukabeCardText = doc.getElementById("bids-list").textContent;
+    assert.ok(kasukabeCardText.includes("直リンク"), "Kasukabe individual bid result page should classify as '直リンク'");
+    assert.ok(kasukabeCardText.includes("調書に契約番号・契約金額記載あり"), "Kasukabe contract bid should render CONTRACT_AMOUNT_RECORDED Japanese text");
+    bidQ.value = "";
+    doc.getElementById("bid-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    await app.flushMicrotasks();
+    console.log("PASS [Major/Minor UI]: Budget sources/items, amountBasis tags, CONTRACT_AMOUNT_RECORDED, Japanese exception status");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved

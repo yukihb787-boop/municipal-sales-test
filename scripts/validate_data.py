@@ -32,6 +32,13 @@ BLOCKED_BID_VERIFICATION_STATUSES = {
 }
 VALID_CONFIDENCE_LEVELS = {"高", "中", "低"}
 FORBIDDEN_VISIBLE_TOKENS = ("旧記載", "削除推奨", "既発注除外", "【2026-12-28判断】", "12/20新規")
+FORBIDDEN_LEGACY_NOTE_TOKENS = (
+    "PublicBrief", "旧記載", "削除推奨", "旧開札日", "旧レコード",
+    "384210", "381055", "380112", "375201", "310421",
+    "要判断枠", "2026-12-20新規追加",
+)
+VALID_BID_AMOUNT_BASES = {"total", "monthly", "unit", "unknown"}
+FORBIDDEN_BID_URL_TOKENS = ("KK402ShowAction", "KF000ShowAction")
 LEDGER_STATES_NEEDING_NEXT_CHECK = {"pending_publication", "partial", "fetch_error"}
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 BID_CONTROL_NO_RE = re.compile(
@@ -330,6 +337,11 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                     f"council/{city['cityId']} {item['id']}: invalid officialUrl {url!r}")
                 break
             _check_sources_urls(item.get("sources"), f"council/{city['cityId']} {item['id']}", errors)
+            if item.get("closed") == "withdrawn" and item.get("progressBucket") == "記載あり":
+                errors.append(
+                    f"council/{city['cityId']} {item['id']}: withdrawn item must not have progressBucket='記載あり'"
+                )
+                break
     if detail_total != len(items):
         errors.append(f"council detail total {detail_total} != index {len(items)}")
 
@@ -378,14 +390,32 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         if b.get("officialUrl") and not is_valid_http_url(b.get("officialUrl")):
             errors.append(f"budgets/{cid}: invalid officialUrl {b.get('officialUrl')!r}")
         _check_sources_urls(b.get("sources"), f"budgets/{cid}", errors)
+        b_note = str(b.get("note") or "")
+        for tok in FORBIDDEN_LEGACY_NOTE_TOKENS:
+            if tok in b_note:
+                errors.append(f"budgets/{cid}: note contains legacy internal token {tok!r}")
 
     bids_by_control = {}
     for b in layers["bids"].get("items", []):
         cno = b.get("controlNo")
         if cno:
             bids_by_control[cno] = b
-        if not is_valid_http_url(b.get("officialUrl")):
-            errors.append(f"bids/{cno}: invalid or missing officialUrl {b.get('officialUrl')!r}")
+        b_url = b.get("officialUrl")
+        if not is_valid_http_url(b_url):
+            errors.append(f"bids/{cno}: invalid or missing officialUrl {b_url!r}")
+        else:
+            for utok in FORBIDDEN_BID_URL_TOKENS:
+                if utok in b_url:
+                    errors.append(f"bids/{cno}: officialUrl must not use unreachable action URL token {utok!r}")
+        a_basis = b.get("amountBasis")
+        if a_basis not in VALID_BID_AMOUNT_BASES:
+            errors.append(
+                f"bids/{cno}: amountBasis must be one of {sorted(VALID_BID_AMOUNT_BASES)}, got {a_basis!r}"
+            )
+        b_vn = str(b.get("verificationNote") or "")
+        for tok in FORBIDDEN_LEGACY_NOTE_TOKENS:
+            if tok in b_vn:
+                errors.append(f"bids/{cno}: verificationNote contains legacy internal token {tok!r}")
         _check_sources_urls(b.get("sources"), f"bids/{cno}", errors)
     for idx, ex in enumerate(layers["bids"].get("exceptions", [])):
         if isinstance(ex, dict) and ex.get("sourceUrl") and not is_valid_http_url(ex.get("sourceUrl")):
@@ -393,6 +423,19 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
 
     council_by_id = {it["id"]: it for it in items}
     proposals_by_id = {p.get("id"): p for p in layers["proposals"].get("items", []) if p.get("id")}
+
+    # Ensure no bid is linked to both an already-ordered proposal and a non-ordered proposal
+    bid_to_order_flags = {}
+    for prop in layers["proposals"].get("items", []):
+        ordered_flag = bool(prop.get("isAlreadyOrdered") or prop.get("aiState") == "ordered_follow")
+        for cno in ((prop.get("evidenceRefs") or {}).get("bids") or []):
+            if isinstance(cno, str) and cno:
+                bid_to_order_flags.setdefault(cno, []).append((prop.get("id"), ordered_flag))
+    for cno, entries in sorted(bid_to_order_flags.items()):
+        flags = {flag for _, flag in entries}
+        if True in flags and False in flags:
+            pids_str = ", ".join(f"{pid}(ordered={flag})" for pid, flag in entries)
+            errors.append(f"bids/{cno}: linked to both ordered and non-ordered proposals: {pids_str}")
 
     # Budget items validation + collect reverse references (proposalId -> set of budget cityIds)
     budget_item_cities_by_proposal = {}
@@ -477,6 +520,11 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 for tok in FORBIDDEN_VISIBLE_TOKENS:
                     if tok in c_reason:
                         errors.append(f"proposals/{pid}: confidence.reason contains forbidden internal token {tok!r}")
+
+        p_inote = str(prop.get("internalNote") or "")
+        for tok in FORBIDDEN_LEGACY_NOTE_TOKENS:
+            if tok in p_inote:
+                errors.append(f"proposals/{pid}: internalNote contains legacy internal token {tok!r}")
 
         last_verified = prop.get("lastVerifiedAt")
         lv_date = parse_iso_date(last_verified)

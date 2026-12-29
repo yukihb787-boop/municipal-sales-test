@@ -1,7 +1,7 @@
 {
  "cityId": "hanno",
  "name": "飯能市",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-29",
  "counts": {
   "total": 123,
   "byStatus": {
@@ -779,7 +779,7 @@
    "progressBucket": "未確認",
    "pascoFields": [
     "防災・減災",
-    "GIS／空間情報システム"
+    "DX・分析"
    ],
    "facts": [
     "2026-12-27補完: 12月定例会号（第182号）は同日時点で確認できず、公式会議録本文でも答弁を確認できなかったため答弁未確認のまま。",
@@ -1305,7 +1305,7 @@
    "category": "general-question",
    "theme": "市民対話について",
    "questionSummary": "小野まり議員：水道料金値上げ説明会の実施、飯能第一小学校建替え及び複合施設、ソーラーパネル老朽化対策等について質問。",
-   "answerSummary": "市長と語るふれあいミーティングを7月から開始し、小学生・PR大使・若手職員等と実施し意見をホームページ公表したこと、今後も地域福祉推進組織・消防団・商工会議所等と予定していることを説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "市長と語るふれあいミーティングを7月から開始し、小学生・PR大使・若手職員等と実施し意見をホームページ公表したこと、今後も地域福祉推進組織・消防団・商工会議所等と予定していることを説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部参事兼報道監・利根川忠宏",
    "stance": "様々な団体との建設的対話を継続し公表する。",
    "progress": "継続",
@@ -1315,7 +1315,7 @@
     "環境保全"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-25の一般質問として小野まり議員の大項目「市民対話について」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -1363,16 +1363,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -1403,16 +1415,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -1425,7 +1449,7 @@
    "category": "general-question",
    "theme": "インフラ設備",
    "questionSummary": "中元太議員：下水道管路特別重点調査及び対策状況、上水道管路調査及び対策状況について質問。",
-   "answerSummary": "道路・上下水道等インフラの老朽化対策、点検・更新計画を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "道路・上下水道等インフラの老朽化対策、点検・更新計画を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "建設・上下水道担当部長等",
    "stance": "計画的更新で安全確保と財政平準化を図る。",
    "progress": "記載あり（市の姿勢参照）",
@@ -1434,7 +1458,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-25の一般質問として中元太議員の大項目「インフラ設備」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -1483,16 +1507,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -1505,7 +1541,7 @@
    "category": "general-question",
    "theme": "森林整備計画について",
    "questionSummary": "小野まり議員：小規模林業の推進（森林環境譲与税活用、人材育成）について質問。",
-   "answerSummary": "小規模林業者の機械等初期投資負担を認識し、市が林業機械を保有する考えはないが、休止中の森林林業基盤整備補助金について現状・課題を整理し再開可否を検討するとした。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "小規模林業者の機械等初期投資負担を認識し、市が林業機械を保有する考えはないが、休止中の森林林業基盤整備補助金について現状・課題を整理し再開可否を検討するとした。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "環境経済部参事・川村信幸",
    "stance": "参入支援の在り方を見直す。",
    "progress": "記載あり（市の姿勢参照）",
@@ -1514,7 +1550,7 @@
     "環境保全"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-25の一般質問として小野まり議員の大項目「森林整備計画について」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -1562,16 +1598,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -1603,16 +1651,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -1643,16 +1703,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -1684,16 +1756,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -1724,16 +1808,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -1746,7 +1842,7 @@
    "category": "general-question",
    "theme": "包括施設管理業務に係る民間提案制度について",
    "questionSummary": "小野まり議員：本制度が目指す「市民サービス」の最適化、現状の進捗と今後の計画について質問。",
-   "answerSummary": "委託するのは清掃・保守点検・警備・修繕等の維持管理であり施設運営や行政サービス内容は市が責任を持って判断すると説明した。9月14日締切で複数事業者から提案を受け、審査・ヒアリングを経て10月上旬に選定結果公表、協議後に令和9年度当初予算計上へ準備する姿勢。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "委託するのは清掃・保守点検・警備・修繕等の維持管理であり施設運営や行政サービス内容は市が責任を持って判断すると説明した。9月14日締切で複数事業者から提案を受け、審査・ヒアリングを経て10月上旬に選定結果公表、協議後に令和9年度当初予算計上へ準備する姿勢。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部長・須田隆行",
    "stance": "9月14日締切で複数事業者から提案を受け、審査・ヒアリングを経て10月上旬に選定結果を公表し、協議後に令和9年度当初予算計上へ準備する。",
    "progress": "予算計上",
@@ -1755,7 +1851,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-25の一般質問として小野まり議員の大項目「包括施設管理業務に係る民間提案制度について」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -1785,7 +1881,7 @@
    "category": "general-question",
    "theme": "森林保全",
    "questionSummary": "関田直子議員：日本コカ・コーラ株式会社及びコカ・コーラボトラーズジャパン株式会社との森林保全に関する協定の締結について質問。",
-   "answerSummary": "森林保全・整備、病虫害対策、森林環境譲与税活用を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "森林保全・整備、病虫害対策、森林環境譲与税活用を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "環境経済部参事・川村信幸",
    "stance": "計画的保全を継続する。",
    "progress": "継続",
@@ -1794,7 +1890,7 @@
     "環境保全"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-24の一般質問として関田直子議員の大項目「森林保全」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -1824,7 +1920,7 @@
    "category": "general-question",
    "theme": "公的資源について",
    "questionSummary": "平沼弘議員：公的資源の有効利用の状況、旧吾野小学校について質問。",
-   "answerSummary": "公共施設・市有財産等の有効活用、民間活用の考え方を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "公共施設・市有財産等の有効活用、民間活用の考え方を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部長・須田隆行等",
    "stance": "資産を効率的に活用し財源確保につなげる。",
    "progress": "記載あり（市の姿勢参照）",
@@ -1834,7 +1930,7 @@
     "国土管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-24の一般質問として平沼弘議員の大項目「公的資源について」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -1864,7 +1960,7 @@
    "category": "general-question",
    "theme": "ごみ問題について",
    "questionSummary": "平沼弘議員：ごみの処理状況、ごみの分別について質問。",
-   "answerSummary": "ごみ減量・資源化、収集・処理体制、啓発策を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "ごみ減量・資源化、収集・処理体制、啓発策を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "環境経済部長等",
    "stance": "循環型社会に向け減量を推進する。",
    "progress": "推進",
@@ -1873,7 +1969,7 @@
     "環境保全"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-24の一般質問として平沼弘議員の大項目「ごみ問題について」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -1922,16 +2018,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -1944,7 +2052,7 @@
    "category": "general-question",
    "theme": "業務効率化",
    "questionSummary": "関田直子議員：生成AIを活かす職員の教育及び採用について質問。",
-   "answerSummary": "デジタル化、業務見直し、働き方改革による効率化を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "デジタル化、業務見直し、働き方改革による効率化を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部長・須田隆行",
    "stance": "職員負担軽減とサービス向上を図る。",
    "progress": "記載あり（市の姿勢参照）",
@@ -1953,7 +2061,7 @@
     "DX・分析"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-24の一般質問として関田直子議員の大項目「業務効率化」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -1983,7 +2091,7 @@
    "category": "general-question",
    "theme": "まちづくり",
    "questionSummary": "関田直子議員：土地区画整理地内における安心・安全な道路交通に関するルールの策定、誰もが使いやすい安心・安全な駅ロータリーの整備について質問。",
-   "answerSummary": "都市計画・地域活性化、市民参加のまちづくりを説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "都市計画・地域活性化、市民参加のまちづくりを説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部長・須田隆行等",
    "stance": "計画に基づき協働で進める。",
    "progress": "進行中",
@@ -1993,7 +2101,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-24の一般質問として関田直子議員の大項目「まちづくり」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2023,7 +2131,7 @@
    "category": "general-question",
    "theme": "総合政策",
    "questionSummary": "新井巧議員：「行政改革」と公共施設の在り方（公共施設の統廃合、包括的民間委託等）、改正個人情報保護法下でのデータ主権とプライバシー保護への対応について質問。",
-   "answerSummary": "総合振興計画・総合戦略の推進、財政運営との整合を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "総合振興計画・総合戦略の推進、財政運営との整合を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "市長・新井重治、総合政策部長・須田隆行",
    "stance": "計画に基づき重点施策を進める。",
    "progress": "進行中",
@@ -2033,7 +2141,7 @@
     "DX・分析"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-24の一般質問として新井巧議員の大項目「総合政策」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2082,16 +2190,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2122,16 +2242,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2163,16 +2295,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2204,16 +2348,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2226,7 +2382,7 @@
    "category": "general-question",
    "theme": "安心・安全の公共空間の設備等の確保",
    "questionSummary": "長谷川順子議員：唐竹バス停の現状と課題に対する市の見解、原市場福祉センターの再開と今後について質問。",
-   "answerSummary": "公園・公共空間における防犯・安全設備、維持管理を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "公園・公共空間における防犯・安全設備、維持管理を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "建設・市民生活担当部長等",
    "stance": "誰もが安心して利用できる環境整備に努める。",
    "progress": "記載あり（市の姿勢参照）",
@@ -2236,7 +2392,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-24の一般質問として長谷川順子議員の大項目「安心・安全の公共空間の設備等の確保」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2284,16 +2440,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2306,7 +2474,7 @@
    "category": "general-question",
    "theme": "教育",
    "questionSummary": "関田直子議員：小・中学校の規模と配置の適正化等について質問。",
-   "answerSummary": "学校教育、施設整備、児童生徒支援の取組を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "学校教育、施設整備、児童生徒支援の取組を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "教育長・教育部長等",
    "stance": "教育環境充実に努める。",
    "progress": "記載あり（市の姿勢参照）",
@@ -2315,7 +2483,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-24の一般質問として関田直子議員の大項目「教育」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2363,16 +2531,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2403,16 +2583,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2425,7 +2617,7 @@
    "category": "general-question",
    "theme": "環境",
    "questionSummary": "武田一宏議員：特定外来種クビアカツヤカミキリについて質問。",
-   "answerSummary": "クビアカツヤカミキリ等の害虫対策、環境保全施策の現状を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "クビアカツヤカミキリ等の害虫対策、環境保全施策の現状を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "環境経済部長等",
    "stance": "関係機関と連携し被害拡大防止に努める。",
    "progress": "記載あり（市の姿勢参照）",
@@ -2434,7 +2626,7 @@
     "環境保全"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-18の一般質問として武田一宏議員の大項目「環境」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2482,16 +2674,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2523,16 +2727,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2564,16 +2780,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2586,7 +2814,7 @@
    "category": "general-question",
    "theme": "災害対策",
    "questionSummary": "滝沢修議員：自然災害から市民を守る取組（災害時の市の体制、地域における避難体制や市の支援、小中学校体育館へのエアコン設置）について質問。",
-   "answerSummary": "風水害・地震対策、避難情報、備蓄・訓練の取組を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "風水害・地震対策、避難情報、備蓄・訓練の取組を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "危機管理担当部長等",
    "stance": "実効性ある防災体制の強化を図る。",
    "progress": "記載あり（市の姿勢参照）",
@@ -2596,7 +2824,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-18の一般質問として滝沢修議員の大項目「災害対策」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2626,7 +2854,7 @@
    "category": "general-question",
    "theme": "データセンター問題",
    "questionSummary": "滝沢修議員：各地で広がるデータセンター建設問題と市の見解、日高市の大規模データセンター建設計画に伴う本市を通過する工事車両への安全対策について質問。",
-   "answerSummary": "データセンター立地に関する規制、環境・電力・住民説明の考え方を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "データセンター立地に関する規制、環境・電力・住民説明の考え方を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "担当部長等",
    "stance": "法令に基づき適正に審査・対応する。",
    "progress": "記載あり（市の姿勢参照）",
@@ -2636,7 +2864,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-18の一般質問として滝沢修議員の大項目「データセンター問題」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2686,16 +2914,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/sigikaidayori181.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2708,7 +2948,7 @@
    "category": "general-question",
    "theme": "民間提案制度について",
    "questionSummary": "椙田博之議員：包括施設管理業務に係る民間提案制度の応募状況について質問。",
-   "answerSummary": "民間提案制度の募集・審査・事業化の仕組みと包括施設管理への適用を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "民間提案制度の募集・審査・事業化の仕組みと包括施設管理への適用を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部長・須田隆行",
    "stance": "民間ノウハウ活用で効率化・サービス向上を図る。",
    "progress": "記載あり（市の姿勢参照）",
@@ -2717,7 +2957,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-09-18の一般質問として椙田博之議員の大項目「民間提案制度について」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2747,7 +2987,7 @@
    "category": "general-question",
    "theme": "林業",
    "questionSummary": "美齊津大貴議員：西川材の今後の可能性について質問。",
-   "answerSummary": "林業担い手、森林整備、補助制度の現状と課題を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "林業担い手、森林整備、補助制度の現状と課題を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "環境経済部参事・川村信幸",
    "stance": "持続可能な林業振興に向け支援を検討する。",
    "progress": "検討",
@@ -2756,7 +2996,7 @@
     "環境保全"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-06-18の一般質問として美齊津大貴議員の大項目「林業」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2804,16 +3044,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2844,16 +3096,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2884,16 +3148,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -2906,7 +3182,7 @@
    "category": "general-question",
    "theme": "地域要望",
    "questionSummary": "熊田尚子議員：笠縫地区内の排水路の整備について質問。",
-   "answerSummary": "自治会等からの地域要望の受付・対応状況と優先順位付けを説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "自治会等からの地域要望の受付・対応状況と優先順位付けを説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "担当部長等",
    "stance": "地域と協議しながら可能なものから実施する。",
    "progress": "協議",
@@ -2916,7 +3192,7 @@
     "防災・減災"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-06-18の一般質問として熊田尚子議員の大項目「地域要望」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -2946,7 +3222,7 @@
    "category": "general-question",
    "theme": "まちづくり",
    "questionSummary": "小野まり議員：「飯能まちなか未来ビジョン」の進捗、地域資源を活かした「歴史まちづくり」について質問。",
-   "answerSummary": "総合振興計画に基づくまちづくり、市民参加、地域活性化策を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "総合振興計画に基づくまちづくり、市民参加、地域活性化策を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部長・須田隆行等",
    "stance": "市民との協働で推進する。",
    "progress": "推進",
@@ -2955,7 +3231,7 @@
     "国土管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-06-18の一般質問として小野まり議員の大項目「まちづくり」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -3003,16 +3279,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3043,16 +3331,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3065,7 +3365,7 @@
    "category": "general-question",
    "theme": "防災",
    "questionSummary": "パタソンひとみ議員：国土強靭化に向けた取り組み、地域防災及び地域コミュニティ拠点の維持について質問。",
-   "answerSummary": "避難所運営、備蓄、自主防災組織支援、情報伝達を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "避難所運営、備蓄、自主防災組織支援、情報伝達を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "危機管理担当部長等",
    "stance": "自助・共助・公助の連携強化を図る。",
    "progress": "記載あり（市の姿勢参照）",
@@ -3074,7 +3374,7 @@
     "防災・減災"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-06-18の一般質問としてパタソンひとみ議員の大項目「防災」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -3123,16 +3423,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3145,7 +3457,7 @@
    "category": "general-question",
    "theme": "行政改革",
    "questionSummary": "新井巧議員：第8次飯能市行政改革大綱と公共施設のあり方について質問。",
-   "answerSummary": "行政改革大綱・実施計画、業務効率化、組織・定員管理の取組を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "行政改革大綱・実施計画、業務効率化、組織・定員管理の取組を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部長・須田隆行等",
    "stance": "財政健全化とサービス向上を両立させる。",
    "progress": "記載あり（市の姿勢参照）",
@@ -3154,7 +3466,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-06-17の一般質問として新井巧議員の大項目「行政改革」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -3203,16 +3515,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3231,9 +3555,8 @@
    "progress": "進行中",
    "progressBucket": "推進・進行",
    "pascoFields": [
-    "測量・計測",
-    "環境保全",
-    "国土管理"
+    "国土管理",
+    "環境保全"
    ],
    "facts": [
     "2026-12-27補完: もっとはんのう市議会第180号（令和8年8月1日発行、6月定例会号）（https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf）の一般質問ページで答弁要旨の一部を確認した。",
@@ -3245,16 +3568,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3285,16 +3620,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3327,16 +3674,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3368,16 +3727,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3390,7 +3761,7 @@
    "category": "general-question",
    "theme": "交通安全対策",
    "questionSummary": "金子敏江議員：阿岩橋右岸側市道の交通安全対策について質問。",
-   "answerSummary": "通学路・交差点等の安全対策、啓発、関係機関との連携を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "通学路・交差点等の安全対策、啓発、関係機関との連携を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "市民生活担当部長等",
    "stance": "事故防止に向け継続的に対策する。",
    "progress": "継続",
@@ -3399,7 +3770,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-06-17の一般質問として金子敏江議員の大項目「交通安全対策」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -3448,16 +3819,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3488,16 +3871,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3528,16 +3923,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3569,16 +3976,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3609,16 +4028,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3631,7 +4062,7 @@
    "category": "general-question",
    "theme": "区画整理",
    "questionSummary": "関田直子議員：岩沢地区土地区画整理事業地内の公園及び緑地予定地について質問。",
-   "answerSummary": "土地区画整理事業の進捗、換地・工事、財源課題を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "土地区画整理事業の進捗、換地・工事、財源課題を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "建設・まちづくり担当部長等",
    "stance": "事業完了に向け計画的に推進する。",
    "progress": "推進",
@@ -3641,7 +4072,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-06-16の一般質問として関田直子議員の大項目「区画整理」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -3671,7 +4102,7 @@
    "category": "general-question",
    "theme": "公共施設",
    "questionSummary": "関田直子議員：飯能市公共施設等総合管理計画の改訂、飯能第一小学校等複合施設整備事業の進捗について質問。",
-   "answerSummary": "公共施設等総合管理計画の改定・個別施設計画、包括施設管理の検討状況を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "公共施設等総合管理計画の改定・個別施設計画、包括施設管理の検討状況を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部長・須田隆行",
    "stance": "財政負担平準化とサービス維持の両立を図る。",
    "progress": "記載あり（市の姿勢参照）",
@@ -3680,7 +4111,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-06-16の一般質問として関田直子議員の大項目「公共施設」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -3729,16 +4160,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3751,7 +4194,7 @@
    "category": "general-question",
    "theme": "阿須山中問題",
    "questionSummary": "滝沢修議員：太陽光発電の状況、BSPのサッカー事業及びJFSA高等学園の状況、地域貢献事業となっているかについて質問。",
-   "answerSummary": "阿須山中地区に関する経緯、住民説明、環境・安全面の対応を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "阿須山中地区に関する経緯、住民説明、環境・安全面の対応を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "担当部長等",
    "stance": "関係機関と連携し慎重に対応する。",
    "progress": "記載あり（市の姿勢参照）",
@@ -3761,7 +4204,7 @@
     "国土管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026）。",
     "公式一般質問通告書に、2026-06-16の一般質問として滝沢修議員の大項目「阿須山中問題」と小項目が掲載されている。"
    ],
    "unknowns": [
@@ -3809,16 +4252,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/mottohannno18040.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3831,7 +4286,7 @@
    "category": "general-question",
    "theme": "サイバー攻撃",
    "questionSummary": "中元太議員：サイバー攻撃について質問（大項目題名のみ公式通告書で確認、小項目の詳細は未確認）。",
-   "answerSummary": "情報セキュリティ対策、職員研修、インシデント対応体制を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "情報セキュリティ対策、職員研修、インシデント対応体制を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部参事兼報道監・利根川忠宏等",
    "stance": "国の基準等に沿い防御・対応力向上を図る。",
    "progress": "記載あり（市の姿勢参照）",
@@ -3840,7 +4295,7 @@
     "DX・分析"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書（全15ページ、大項目42件の読み取り結果）に、2026-03-17の一般質問として中元太議員の大項目「サイバー攻撃」が掲載されている。"
    ],
    "unknowns": [
@@ -3889,16 +4344,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3929,16 +4396,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -3970,16 +4449,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4010,16 +4501,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4032,7 +4535,7 @@
    "category": "general-question",
    "theme": "道路環境",
    "questionSummary": "金子敏江議員：道路環境について質問（大項目題名のみ公式通告書で確認、小項目の詳細は未確認）。",
-   "answerSummary": "道路維持・補修、安全対策について、危険箇所の把握と優先順位に基づく対応を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "道路維持・補修、安全対策について、危険箇所の把握と優先順位に基づく対応を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "建設担当部長等",
    "stance": "限られた予算で計画的維持に努める。",
    "progress": "予算計上",
@@ -4041,7 +4544,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026）。",
     "公式一般質問通告書（全15ページ、大項目42件の読み取り結果）に、2026-03-17の一般質問として金子敏江議員の大項目「道路環境」が掲載されている。"
    ],
    "unknowns": [
@@ -4072,7 +4575,7 @@
    "category": "general-question",
    "theme": "林業・森林復興について",
    "questionSummary": "小野まり議員：水と緑の森林づくり推進事業、鳥獣被害対策事業について質問。",
-   "answerSummary": "森林整備、担い手・事業者支援、木材利用促進の取組を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "森林整備、担い手・事業者支援、木材利用促進の取組を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "環境経済部参事・川村信幸等",
    "stance": "森林環境譲与税等を活用し復興・整備を進める。",
    "progress": "進行中",
@@ -4081,7 +4584,7 @@
     "環境保全"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026）。",
     "令和8年3月定例会（第1回）の一般質問として、小野まり議員の「林業・森林復興について」を確認した（公式通告書PDF全15ページの大項目42件読み取り結果と突き合わせ、会議日・大項目題名を確定）。"
    ],
    "unknowns": [
@@ -4130,16 +4633,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4170,16 +4685,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4192,7 +4719,7 @@
    "category": "general-question",
    "theme": "交通",
    "questionSummary": "武田一宏議員：交通について質問。改正道路交通法等がテーマとして確認できたが、小項目の詳細は未確認（従来「広報」側に含めていたテーマを通告書の大項目と突き合わせて分離した）。",
-   "answerSummary": "地域公共交通の維持・見直し、利用促進策について現状と課題を説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "地域公共交通の維持・見直し、利用促進策について現状と課題を説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "担当部長等",
    "stance": "持続可能な交通体系を目指し検討を続ける。",
    "progress": "検討",
@@ -4201,7 +4728,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書（全15ページ、大項目42件の読み取り結果）に、2026-03-16の一般質問として武田一宏議員の大項目「交通」が掲載されている。"
    ],
    "unknowns": [
@@ -4232,7 +4759,7 @@
    "category": "general-question",
    "theme": "緊急財政対策",
    "questionSummary": "武田一宏議員：緊急財政対策の下で、企業誘致（精明東部地区への立地等）、ふるさと納税等による歳入確保の取組みについて質問（議会だより第179号の一般質問概要で確認）。",
-   "answerSummary": "企業誘致、ふるさと納税、広告・アプリ活用、姉妹都市等を通じた歳入確保と歳出見直しを説明した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "企業誘致、ふるさと納税、広告・アプリ活用、姉妹都市等を通じた歳入確保と歳出見直しを説明した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "市長・新井重治、担当部長等",
    "stance": "緊急財政対策を継続し財源確保に努める。",
    "progress": "継続",
@@ -4241,7 +4768,7 @@
     "国土管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026）。",
     "公式一般質問通告書（全15ページ、大項目42件の読み取り結果）に、2026-03-16の一般質問として武田一宏議員の大項目「緊急財政対策」が掲載されている。"
    ],
    "unknowns": [
@@ -4290,16 +4817,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4312,7 +4851,7 @@
    "category": "general-question",
    "theme": "水道問題",
    "questionSummary": "新井巧議員：水道問題について質問（小項目は未確認）。",
-   "answerSummary": "水道事業の経営、施設更新、料金・財源の課題を説明し、計画的な更新と経営健全化を進めるとした。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "水道事業の経営、施設更新、料金・財源の課題を説明し、計画的な更新と経営健全化を進めるとした。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "上下水道担当部長等",
    "stance": "安定供給を前提に財政基盤強化を図る。",
    "progress": "記載あり（市の姿勢参照）",
@@ -4321,7 +4860,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026）。",
     "令和8年3月定例会（第1回）の一般質問として、新井巧議員の「水道問題」を確認した（公式通告書PDF全15ページの大項目42件読み取り結果と突き合わせ、会議日・大項目題名を確定）。"
    ],
    "unknowns": [
@@ -4370,16 +4909,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4411,16 +4962,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4451,16 +5014,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4492,16 +5067,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4532,16 +5119,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4573,16 +5172,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4595,7 +5206,7 @@
    "category": "general-question",
    "theme": "公共施設",
    "questionSummary": "岩田隆弘議員：公共施設について質問。学校施設維持費等がテーマとして確認できたが、小項目の詳細は未確認（従来「緊急財政対策」側に含めていたテーマを通告書の大項目と突き合わせて分離した）。",
-   "answerSummary": "公共施設等総合管理計画・個別施設計画に基づき、維持管理費と更新需要を踏まえ統廃合・長寿命化・民間活用を進める考えを示した。（2026-12-27実ブラウザで公式会議録本文を確認）",
+   "answerSummary": "公共施設等総合管理計画・個別施設計画に基づき、維持管理費と更新需要を踏まえ統廃合・長寿命化・民間活用を進める考えを示した。（2026-12-27公式会議録システムで公式会議録本文を確認）",
    "answererRole": "総合政策部長・須田隆行ほか",
    "stance": "財政制約下で施設総量の適正化を図る。",
    "progress": "記載あり（市の姿勢参照）",
@@ -4604,7 +5215,7 @@
     "インフラ管理"
    ],
    "facts": [
-    "2026-12-27実ブラウザ確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026）。",
+    "2026-12-27公式会議録システム確認: 公式会議録検索（ssp.kaigiroku.net飯能市テナント）で日別会議録本文を開き、答弁者・答弁要旨・市の姿勢/進捗を確認した（https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026）。",
     "公式一般質問通告書（全15ページ、大項目42件の読み取り結果）に、2026-03-12の一般質問として岩田隆弘議員の大項目「公共施設」が掲載されている。"
    ],
    "unknowns": [
@@ -4653,16 +5264,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   },
@@ -4694,16 +5317,28 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+   "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
    "status": "confirmed",
    "sources": [
     {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    },
+    {
      "kind": "question_notice",
      "specificity": "list",
      "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
      "label": "通告・質問一覧PDF"
+    },
+    {
+     "kind": "bulletin",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/851-1.pdf",
+     "label": "市議会だよりPDF"
     }
    ]
   }

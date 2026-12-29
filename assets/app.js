@@ -285,6 +285,9 @@
     if (full.indexOf("g07_shitsumon.asp") !== -1) {
       return "list";
     }
+    if (/\/nyusatsukekkaichiran\/\d+\/\d+\.html$/i.test(path)) {
+      return "direct";
+    }
     if (
       path.indexOf("nyusatsukekkaichiran") !== -1 ||
       path.indexOf("nyusatsu_keiyaku") !== -1 ||
@@ -292,6 +295,26 @@
       path.indexOf("itaku_nyuusatsu") !== -1
     ) {
       return "list";
+    }
+    if (layer === "budgets") {
+      const budgetItems = (state.data && state.data.budgets && Array.isArray(state.data.budgets.items))
+        ? state.data.budgets.items
+        : [];
+      for (let bi = 0; bi < budgetItems.length; bi += 1) {
+        const bObj = budgetItems[bi];
+        if (!bObj) continue;
+        const srcs = Array.isArray(bObj.sources) ? bObj.sources : [];
+        for (let si = 0; si < srcs.length; si += 1) {
+          const s = srcs[si];
+          if (s && s.url === safe && (s.specificity === "direct" || s.specificity === "list" || s.specificity === "portal")) {
+            return s.specificity;
+          }
+        }
+        if (bObj.officialUrl === safe) {
+          return "list";
+        }
+      }
+      return path.endsWith(".pdf") ? "direct" : "list";
     }
     if (layer === "council") {
       if (
@@ -705,7 +728,65 @@
     if (!status || status === "UNKNOWN") {
       return "契約状況未確認（落札確認のみ・契約締結/履行は未確認）";
     }
+    if (status === "CONTRACT_AMOUNT_RECORDED") {
+      return "調書に契約番号・契約金額記載あり（契約締結・履行状況は未確認）";
+    }
     return String(status);
+  }
+
+  function formatAmountBasis(basis) {
+    if (basis === "monthly") return "月額（総額ではない）";
+    if (basis === "unit") return "単価契約（総額ではない）";
+    if (basis === "unknown") return "総額未確認（賃貸借等）";
+    if (basis === "total") return "総額ベース";
+    return "金額形態未確認";
+  }
+
+  function formatExceptionStatus(status) {
+    if (!status || status === "UNKNOWN") return "未確認";
+    if (status === "DELETED") return "削除済";
+    return String(status);
+  }
+
+  function buildBudgetItemPdfUrl(it) {
+    if (!it) return "";
+    const safe = safeHttpUrl(it.sourceUrl);
+    if (!safe) return "";
+    if (typeof it.pdfPage === "number" && it.pdfPage >= 1 && safe.indexOf("#page=") === -1) {
+      return safe + "#page=" + String(it.pdfPage);
+    }
+    return safe;
+  }
+
+  function renderBudgetSourcesAndItemsHtml(budget, filterProposalId) {
+    if (!budget) return "";
+    let out = "";
+    const allSources = Array.isArray(budget.sources) ? budget.sources : [];
+    const displaySources = filterProposalId
+      ? []
+      : allSources.filter(function (s) { return s && safeHttpUrl(s.url) && s.url !== budget.officialUrl; });
+    if (displaySources.length > 0) {
+      out += '<div class="mt-8"><p class="kv-label">公式予算資料PDF・関連ページ</p><ul class="bullet-list">' +
+        displaySources.map(function (s) {
+          return '<li>' + renderExternalLink(s.url, s.label || s.url, "", "budgets") + '</li>';
+        }).join("") +
+      '</ul></div>';
+    }
+    const rawItems = Array.isArray(budget.items) ? budget.items : [];
+    const items = filterProposalId
+      ? rawItems.filter(function (it) { return Array.isArray(it && it.proposalIds) && it.proposalIds.indexOf(filterProposalId) !== -1; })
+      : rawItems;
+    if (items.length > 0) {
+      out += '<div class="mt-8"><p class="kv-label">' + (filterProposalId ? '関連する予算事業明細' : '主要事業明細') + '（' + escapeHtml(String(items.length)) + '件）</p><ul class="bullet-list">' +
+        items.map(function (it) {
+          const itemUrl = buildBudgetItemPdfUrl(it);
+          const pageLabel = it.pdfPage ? (" (p." + escapeHtml(String(it.pdfPage)) + ")") : "";
+          const linkHtml = itemUrl ? (" " + renderExternalLink(itemUrl, (it.sourceLabel || "原典PDF") + pageLabel, "", "budgets")) : "";
+          return '<li><strong>' + escapeHtml(it.name || "事業名未記載") + '</strong>：' + escapeHtml(it.amount || "金額未確認") + linkHtml + '</li>';
+        }).join("") +
+      '</ul></div>';
+    }
+    return out;
   }
 
   function renderCouncilStatusBadge(status) {
@@ -1777,7 +1858,7 @@
         '<p class="notice-title">入札取得例外（未確認区分あり）</p>' +
         '<ul class="bullet-list">' +
         bidExceptions.map(function (ex) {
-          return '<li>[' + escapeHtml(ex.category || "区分不明") + '] ' + escapeHtml(ex.reason || "未確認") + ' (' + escapeHtml(ex.status || "UNKNOWN") + ')</li>';
+          return '<li>[' + escapeHtml(ex.category || "区分不明") + '] ' + escapeHtml(ex.reason || "未確認") + '（' + escapeHtml(formatExceptionStatus(ex.status)) + '）</li>';
         }).join("") +
         '</ul></div>';
     }
@@ -1876,7 +1957,13 @@
           '<div class="kv-item"><p class="kv-label">予算概要</p><p class="kv-value">' + escapeHtml(budget.title || "未確認") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">金額記載（データ原文・換算なし）</p><p class="kv-value"><strong>' + escapeHtml(budget.amount || "未確認") + '</strong></p></div>' +
           '<div class="kv-item"><p class="kv-label">関連部署</p><p class="kv-value">' + escapeHtml(budget.dept || "未確認") + '</p></div>' +
-        '</div>';
+          '<div class="kv-item"><p class="kv-label">公式予算ページ</p><p class="kv-value">' +
+            (safeHttpUrl(budget.officialUrl)
+              ? renderExternalLink(budget.officialUrl, "公式予算ページ", "", "budgets")
+              : '<span class="muted-text">予算原典URL未登録</span>') +
+          '</p>' + renderBudgetSourcesAndItemsHtml(budget, "") + '</div>' +
+        '</div>' +
+        renderVerificationNoteDisclosure(budget.note, "予算確認注記");
     } else {
       html += '<p class="muted-text">予算データが読み込まれていません。</p>';
     }
@@ -2261,6 +2348,8 @@
     const participantsCount = Array.isArray(b.participants) ? b.participants.length : 0;
     const contractText = formatContractStatus(b.contractStatus);
     const contractCls = !b.contractStatus || b.contractStatus === "UNKNOWN" ? "badge-unknown" : "badge-ok";
+    const amountBasisLabel = formatAmountBasis(b.amountBasis);
+    const isNonTotalAmount = b.amountBasis && b.amountBasis !== "total";
     const linkedProps = (b.controlNo && state.backlinks.bidToProposals.get(b.controlNo)) || [];
     const isPortal = classifyUrlSpecificity(b.officialUrl, "bids") === "portal";
     const portalCopyBtn = isPortal ? renderBidPortalCopyButton(b, "管理番号コピー＋ポータルを開く") : "";
@@ -2274,7 +2363,8 @@
         '<span class="tag">' + escapeHtml(b.openDate || "開札日未確認") + '</span>' +
         '<span class="tag">' + escapeHtml(b.category || "区分未確認") + '</span>' +
         (b.controlNo ? '<span class="tag">管理番号: ' + escapeHtml(b.controlNo) + '</span>' : "") +
-        (participantsCount > 0 ? '<span class="badge badge-confirmed">応札者情報あり (' + escapeHtml(String(participantsCount)) + '者)</span>' : "") +
+        (isNonTotalAmount ? '<span class="badge badge-warn">' + escapeHtml(amountBasisLabel) + '</span>' : "") +
+        (participantsCount > 0 ? '<span class="badge badge-confirmed">応札者情報あり (' + escapeHtml(String(participantsCount)) + '者' + (b.participantsIncomplete ? '・落札者のみ' : '') + ')</span>' : "") +
         (linkedProps.length > 0 ? '<span class="badge badge-info">関連仮説 ' + escapeHtml(String(linkedProps.length)) + '件</span>' : "") +
         (b.dataQualityFlag || b.deletionRecommended ? '<span class="badge badge-warn">実在未確認フラグあり</span>' : "") +
       '</div>' +
@@ -2328,7 +2418,7 @@
             '<summary>取得例外・未確認区分を見る（' + escapeHtml(String(relevantEx.length)) + '件）</summary>' +
             '<ul class="bullet-list">' +
             relevantEx.map(function (ex) {
-              return '<li><strong>' + escapeHtml(getCityName(ex.cityId)) + '</strong> [' + escapeHtml(ex.category || "") + ']: ' + escapeHtml(ex.reason || "") + ' (' + escapeHtml(ex.status || "UNKNOWN") + ')</li>';
+              return '<li><strong>' + escapeHtml(getCityName(ex.cityId)) + '</strong> [' + escapeHtml(ex.category || "") + ']: ' + escapeHtml(ex.reason || "") + '（' + escapeHtml(formatExceptionStatus(ex.status)) + '）</li>';
             }).join("") +
             '</ul>' +
           '</details>';
@@ -3935,6 +4025,7 @@
                 ? renderExternalLink(b.officialUrl, "公式予算資料", "", "budgets")
                 : '<span class="muted-text">予算原典URL未整備</span>') +
             '</div>' +
+            renderBudgetSourcesAndItemsHtml(b, p.id) +
           '</div>';
         }).join("") +
       '</div>';
@@ -4108,7 +4199,7 @@
               : '<p class="muted-text">記載なし</p>') +
           '</div>' +
         '</div>' +
-        renderVerificationNoteDisclosure(p.internalNote, "データ検証注記（内部メモ）") +
+        renderVerificationNoteDisclosure(p.internalNote, "補足注記（データ確認メモ）") +
       '</div>';
 
     // ④ 根拠と原典（カテゴリ別折りたたみ・初期閉）
@@ -4370,11 +4461,11 @@
       '<div class="modal-section">' +
         '<h3 class="modal-section-title">入札結果詳細</h3>' +
         '<div class="kv-list">' +
-          '<div class="kv-item"><p class="kv-label">管理番号 / 識別キー</p><p class="kv-value">' + escapeHtml(b.controlNo || "未記載") + ' / ' + escapeHtml(b.recordKey || "") + '</p></div>' +
+          '<div class="kv-item"><p class="kv-label">管理番号 / 識別キー</p><p class="kv-value">' + escapeHtml(b.controlNo || "未記載") + (b.projectNo ? '（案件番号: ' + escapeHtml(b.projectNo) + '）' : '') + ' / ' + escapeHtml(b.recordKey || "") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">発注部署</p><p class="kv-value">' + escapeHtml(b.office || "未確認") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">落札者</p><p class="kv-value"><strong>' + escapeHtml(b.winner || "未確認") + '</strong></p></div>' +
           '<div class="kv-item"><p class="kv-label">法人番号</p><p class="kv-value">' + escapeHtml(b.winnerCorpNo || "未記載") + '</p></div>' +
-          '<div class="kv-item"><p class="kv-label">金額（記載値・換算なし）</p><p class="kv-value"><strong>' + escapeHtml(formatBidAmount(b.amount)) + '</strong></p></div>' +
+          '<div class="kv-item"><p class="kv-label">金額（記載値・換算なし）</p><p class="kv-value"><strong>' + escapeHtml(formatBidAmount(b.amount)) + '</strong> <span class="tag">' + escapeHtml(formatAmountBasis(b.amountBasis)) + '</span></p></div>' +
           '<div class="kv-item"><p class="kv-label">税・価格区分</p><p class="kv-value">' + escapeHtml(b.priceBasis || "未確認") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">契約状況</p><p class="kv-value">' + escapeHtml(formatContractStatus(b.contractStatus)) + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">出典URL</p><p class="kv-value">' + renderExternalLink(b.officialUrl, b.officialUrl, "", "bids") + '</p>' + portalGuideHtml + '</div>' +

@@ -121,6 +121,9 @@ def convert(items):
                    ("質問取り消し", "質問取り下げ", "質問取り止め",
                     "取り消したため", "取り下げのため", "取り止めたため"))
             else None)
+        if enriched["closed"] == "withdrawn" and enriched.get("progress") == "記載あり（市の姿勢参照）":
+            enriched["progress"] = "未確認"
+            enriched["progressBucket"] = "未確認"
         public.append({field: enriched.get(field) for field in PUBLIC_FIELDS})
     # Newest first; undated items last within their session.
     public.sort(key=lambda i: (i["sessionKey"], i["meetingDate"] or "", i["id"]),

@@ -17,7 +17,11 @@
 ## 3. 不変条件
 - 公開情報のみ。管理番号・件名・開札日・落札者・金額（記載値のまま、税区分/単位を混在合算しない）を公式で確認する。
 - `ebidjk2.ebid2.pref.saitama.lg.jp` が自動取得で503となる場合、推測URLを作らず `directLinkStatus: "portal_only"` と `directLinkReason` を記録して管理番号コピー導線を維持する。
-- 検索0件は「発注なし」の証明ではない。契約締結・履行が未確認の場合は `contractStatus: "UNKNOWN"` を維持する。
+- 契約締結・履行が未確認の場合は `contractStatus: "UNKNOWN"` を維持する。公式入札経過調書等で契約番号と契約金額の記載が確認できた案件は `contractStatus: "CONTRACT_AMOUNT_RECORDED"` とし、履行完了と誤認させない。
+- 金額形態を `amountBasis`（`total` / `monthly` / `unit` / `unknown`）で明示し、月額・単価契約・長期継続賃貸借（総額未確認）を総額と混在させない。
+- `controlNo` には必ず埼玉県電子入札システムの管理番号（または市独自番号）を格納し、案件番号が別にある場合は `projectNo` フィールドへ分離する。
+- 応札参加者一覧のうち他応札者が非ブラウザ取得不能で落札者のみ確認済のレコードは `participantsIncomplete: true` を付与し、非落札者を推測で補完しない。
+- `verificationNote` / `directLinkReason` / `exceptions[]` には公開確認事実のみを簡潔に記述し、旧誤記IDやアクションコード（`KK401/402`, `KB401/402`）を残さない。
 - 実在未確認案件は勝手に削除せず `verificationStatus`（`NOT_FOUND_DELETE_RECOMMENDED` / `SIMILAR_ONLY_HOLD`）等で保持し、人の判断待ちにする。
 - 仮説の `evidenceRefs.bids` にフラグ付き入札を紐付けない。
 
