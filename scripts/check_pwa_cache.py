@@ -5,7 +5,8 @@ Static checks (always run against ``--root`` or ``--after-dir``):
   1. sw.js VERSION matches ``v<major>-<minor>``.
   2. sw.js VERSION major matches data/manifest.json ``version`` major.
   3. Every SHELL (except "./") and DATA entry exists on disk.
-  4. All manifest layers + config/product-keywords.json (when present) are in DATA.
+  4. All manifest layers are in DATA. (config/product-keywords.json and
+     state/collection-ledger.json are runtime-cached on demand / offline save.)
   5. manifest.generatedAt equals max(layer.updatedAt) and matches each data JSON's
      updatedAt and item count (guards against mixed data generations).
   6. If optional sw.js ``DATA_GENERATION`` or manifest.json ``pwaCache`` exist,
@@ -50,6 +51,8 @@ REQUIRED_DATA_ASSETS = [
 DEFAULT_SHELL_FILES = (
     "index.html",
     "assets/app.css",
+    "assets/app-meta.js",
+    "assets/app-export.js",
     "assets/app.js",
     "manifest.webmanifest",
     "assets/icon.svg",
@@ -194,9 +197,6 @@ def check_pwa_consistency(root=ROOT):
         for req in REQUIRED_DATA_ASSETS:
             if req not in data_set:
                 errors.append(f"sw.js DATA: missing required cache entry {req!r}")
-        if (root / "config" / "product-keywords.json").exists():
-            if "./config/product-keywords.json" not in data_set:
-                errors.append("sw.js DATA: missing ./config/product-keywords.json")
 
     layers = manifest.get("layers")
     if not isinstance(layers, dict):

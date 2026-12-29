@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from atomic_io import atomic_write_json  # noqa: E402
 
 SNAPSHOT_LAYERS = ("plans", "budgets", "bids", "councils")
+DEFAULT_SNAPSHOTS_REL = pathlib.Path("state") / "proposal-source-snapshots.json"
 
 
 def canon_hash_8(obj):
@@ -42,6 +43,7 @@ def load_snapshot_for_root(root_dir):
         "proposals": _read_json_if_exists(root / "data" / "proposals.json"),
         "council_index": _read_json_if_exists(root / "data" / "council" / "index.json"),
         "council_details": {},
+        "proposal_source_snapshots": _read_json_if_exists(root / DEFAULT_SNAPSHOTS_REL),
     }
     ci = snap.get("council_index") or {}
     for city in ci.get("cities") or []:
@@ -158,13 +160,28 @@ def compute_proposal_source_snapshot(prop, snap, lookups=None):
     }
 
 
-def diff_proposal_source_snapshot(prop, snap, lookups=None, include_captured_at=False):
+def get_stored_source_snapshot(prop, snap=None):
+    """Return stored sourceSnapshot dict for one proposal.
+
+    Reads from ``snap["proposal_source_snapshots"]["snapshots"][pid]`` when
+    separated snapshots are loaded, falling back to legacy inline
+    ``prop["sourceSnapshot"]`` when comparing against pre-migration commits.
+    """
+    pid = prop.get("id")
+    if isinstance(snap, dict):
+        ext = snap.get("proposal_source_snapshots")
+        if isinstance(ext, dict) and isinstance(ext.get("snapshots"), dict):
+            return ext["snapshots"].get(pid)
+    return prop.get("sourceSnapshot")
+
+
+def diff_proposal_source_snapshot(prop, snap, lookups=None, include_captured_at=False, stored_override=None):
     """Compare stored sourceSnapshot against live source snapshot.
 
     Returns a list of drift dicts for this proposal (empty if synchronized).
     """
     pid = prop.get("id")
-    stored = prop.get("sourceSnapshot")
+    stored = stored_override if stored_override is not None else get_stored_source_snapshot(prop, snap)
     expected = compute_proposal_source_snapshot(prop, snap, lookups=lookups)
     if not isinstance(stored, dict):
         return [{
@@ -241,31 +258,75 @@ def sync_source_snapshots(root=ROOT, write=False, check=False):
         raise ValueError("data/proposals.json missing or invalid")
     lookups = build_source_lookups(snap)
 
+    snap_path = root / DEFAULT_SNAPSHOTS_REL
+    existing_ext = snap.get("proposal_source_snapshots")
+    existing_map = (
+        existing_ext.get("snapshots")
+        if isinstance(existing_ext, dict) and isinstance(existing_ext.get("snapshots"), dict)
+        else {}
+    )
+
     drifts = []
     updated_proposals = 0
+    inline_stripped = 0
+    new_snapshots = {}
+    valid_pids = set()
+
     for prop in proposals_payload["items"]:
         if not isinstance(prop, dict):
             continue
+        pid = prop.get("id")
+        if pid:
+            valid_pids.add(pid)
         p_drifts = diff_proposal_source_snapshot(prop, snap, lookups=lookups, include_captured_at=True)
         if p_drifts:
             drifts.extend(p_drifts)
         expected = compute_proposal_source_snapshot(prop, snap, lookups=lookups)
-        if prop.get("sourceSnapshot") != expected:
+        if pid:
+            new_snapshots[pid] = expected
+        has_inline = "sourceSnapshot" in prop
+        ext_diff = (existing_map.get(pid) != expected) if pid else False
+        if has_inline or ext_diff:
             updated_proposals += 1
-            if write:
-                prop["sourceSnapshot"] = expected
+            if write and has_inline:
+                del prop["sourceSnapshot"]
+                inline_stripped += 1
+
+    stale_ext_keys = sorted(set(existing_map) - valid_pids)
+    for sk in stale_ext_keys:
+        drifts.append({
+            "proposalId": sk,
+            "layer": "meta",
+            "sourceId": "sourceSnapshot",
+            "issue": "stale_proposal_snapshot",
+            "storedHash": None,
+            "currentHash": None,
+        })
+
+    new_ext_payload = {
+        "schemaVersion": 1,
+        "updatedAt": proposals_payload.get("updatedAt"),
+        "snapshots": new_snapshots,
+    }
+    ext_changed = existing_ext != new_ext_payload
 
     written = False
-    if write and updated_proposals > 0:
-        prop_path = root / "data" / "proposals.json"
-        atomic_write_json(prop_path, proposals_payload, indent=1)
-        written = True
+    if write:
+        if inline_stripped > 0:
+            prop_path = root / "data" / "proposals.json"
+            atomic_write_json(prop_path, proposals_payload, indent=1)
+            written = True
+        if ext_changed or not snap_path.exists():
+            atomic_write_json(snap_path, new_ext_payload, indent=1)
+            written = True
 
     return {
         "totalProposals": len(proposals_payload["items"]),
         "driftedProposals": len({d["proposalId"] for d in drifts}),
         "driftCount": len(drifts),
         "updatedProposals": updated_proposals,
+        "inlineStripped": inline_stripped,
+        "staleExternalKeys": len(stale_ext_keys),
         "written": written,
         "drifts": drifts,
     }
@@ -275,7 +336,7 @@ def parse_args(argv):
     parser = argparse.ArgumentParser(description="Synchronize or check proposal sourceSnapshot metadata.")
     parser.add_argument("--root", default=str(ROOT), help="Repository root path")
     parser.add_argument("--check", action="store_true", help="Exit 1 if any sourceSnapshot is out of sync")
-    parser.add_argument("--write", action="store_true", help="Update data/proposals.json atomically")
+    parser.add_argument("--write", action="store_true", help="Write state/proposal-source-snapshots.json atomically and strip inline copies")
     parser.add_argument("--format", choices=("text", "json"), default="text")
     return parser.parse_args(argv)
 

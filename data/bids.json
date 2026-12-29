@@ -1,7 +1,6 @@
 {
  "updatedAt": "2026-12-29",
  "reconciledAt": "2026-12-29",
- "sourceRunId": "saitama-diff-20261228-reinvestigated",
  "exceptions": [
   {
    "cityId": "hanno",
@@ -1372,7 +1371,6 @@
   {
    "recordKey": "物品|春日部市|172335",
    "controlNo": "172335",
-   "caseNo": "公告契約第085030号",
    "cityId": "kasukabe",
    "category": "物品",
    "openDate": "2026-07-17",
@@ -1410,7 +1408,6 @@
   {
    "recordKey": "物品|春日部市|172333",
    "controlNo": "172333",
-   "caseNo": "契第085031号",
    "cityId": "kasukabe",
    "category": "物品",
    "openDate": "2026-07-17",
@@ -1484,7 +1481,6 @@
   {
    "recordKey": "設計・調査・測量|飯能市|371819",
    "controlNo": "371819",
-   "caseNo": "202500151341",
    "cityId": "hanno",
    "category": "設計・調査・測量",
    "openDate": "2026-01-13",
@@ -1522,7 +1518,6 @@
   {
    "recordKey": "設計・調査・測量|飯能市|346996",
    "controlNo": "346996",
-   "caseNo": "202400143881",
    "cityId": "hanno",
    "category": "設計・調査・測量",
    "openDate": "2024-08-20",

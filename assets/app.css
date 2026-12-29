@@ -359,12 +359,6 @@ textarea {
   color: var(--urgent-fg);
 }
 
-.alert-info {
-  background: var(--info-bg);
-  border-color: var(--info-bd);
-  color: var(--info-fg);
-}
-
 .alert-ordered {
   background: var(--ordered-bg);
   border-color: var(--ordered-bd);
@@ -448,40 +442,6 @@ textarea {
   margin-bottom: 12px;
 }
 
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.stat-card-wide {
-  grid-column: 1 / -1;
-}
-
-.stat-label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-sub);
-}
-
-.stat-value {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--navy-dark);
-  line-height: 1.2;
-}
-
-.stat-sub {
-  font-size: 0.82rem;
-  color: var(--text-sub);
-  overflow-wrap: anywhere;
-}
-
 .status-bar {
   display: flex;
   height: 10px;
@@ -497,31 +457,6 @@ textarea {
 .status-seg-withdrawn {
   background: #cbd5e1;
   box-shadow: inset 0 0 0 1px #94a3b8;
-}
-
-.layer-chips {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.layer-chip {
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  font-size: 0.82rem;
-}
-
-.layer-chip-name {
-  font-weight: 700;
-  color: var(--navy-dark);
-}
-
-.layer-chip-val {
-  color: var(--text-sub);
-  margin-top: 2px;
 }
 
 /* City Cards Grid */
@@ -587,14 +522,6 @@ textarea {
   font-size: 0.72rem;
   color: var(--text-sub);
   display: block;
-}
-
-.city-budget-line {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--text-sub);
-  border-top: 1px dashed var(--border);
-  padding-top: 8px;
 }
 
 .city-card-foot {
@@ -1698,34 +1625,6 @@ textarea {
 .btn-modal-back {
   min-height: 48px;
   padding: 8px 14px;
-}
-
-.evidence-group {
-  border-top: 1px solid #edf2f7;
-  padding-top: 10px;
-  margin-top: 10px;
-}
-
-.evidence-group:first-of-type {
-  border-top: none;
-  padding-top: 0;
-  margin-top: 0;
-}
-
-.evidence-group-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-}
-
-.evidence-group-title {
-  margin: 0;
-  font-size: 0.86rem;
-  font-weight: 800;
-  color: var(--navy-dark);
 }
 
 .evidence-list {

@@ -82,8 +82,17 @@ def _load_city_entries(root):
 
 
 def _semantic_payload(item):
-    """Compare all public fields except retrievedAt to detect substantive changes."""
-    return {k: v for k, v in item.items() if k != "retrievedAt"}
+    """Compare all public fields except retrievedAt and omitted defaults."""
+    out = {}
+    for k, v in item.items():
+        if k == "retrievedAt":
+            continue
+        if k == "closed" and v is None:
+            continue
+        if k == "category" and v in (None, "", "general-question"):
+            continue
+        out[k] = v
+    return out
 
 
 def _validate_staged_council(root, city_entries, updated_city_payloads, staged_index):

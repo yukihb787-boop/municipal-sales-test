@@ -55,6 +55,7 @@ from build_council_data import (  # noqa: E402
 )
 from check_pwa_cache import check_pwa_consistency  # noqa: E402
 from sync_source_snapshots import (  # noqa: E402
+    DEFAULT_SNAPSHOTS_REL,
     SNAPSHOT_LAYERS,
     build_source_lookups,
     diff_proposal_source_snapshot,
@@ -729,6 +730,29 @@ def _validate_product_keywords(pk_path, errors):
         if not parse_iso_date(top_source.get("retrievedAt")):
             errors.append(f"product_keywords: source.retrievedAt must be a valid ISO date, got {top_source.get('retrievedAt')!r}")
 
+    top_sources = data.get("sources")
+    has_normalized_sources = False
+    if top_sources is not None:
+        if not isinstance(top_sources, dict) or not top_sources:
+            errors.append("product_keywords: sources must be a non-empty object")
+        else:
+            has_normalized_sources = True
+            for sid, sobj in top_sources.items():
+                sctx = f"product_keywords.sources[{sid!r}]"
+                if not isinstance(sid, str) or not sid.strip():
+                    errors.append(f"{sctx}: sourceId key must be a non-empty string")
+                if not isinstance(sobj, dict):
+                    errors.append(f"{sctx}: must be an object")
+                    continue
+                for req_k in ("origin", "permission"):
+                    val = sobj.get(req_k)
+                    if not isinstance(val, str) or not val.strip():
+                        errors.append(f"{sctx}.{req_k} must be a non-empty string")
+                if not parse_iso_date(sobj.get("retrievedAt")):
+                    errors.append(f"{sctx}.retrievedAt must be a valid ISO date, got {sobj.get('retrievedAt')!r}")
+    elif pk_path.resolve() == (ROOT / DEFAULT_PRODUCT_KEYWORDS_REL).resolve():
+        errors.append("product_keywords: missing required top-level sources dictionary")
+
     top_cats = data.get("categories")
     if not isinstance(top_cats, list) or not top_cats:
         errors.append("product_keywords: categories must be a non-empty list")
@@ -824,16 +848,25 @@ def _validate_product_keywords(pk_path, errors):
                 f"{ctx}: priority must be one of {sorted(VALID_PRODUCT_PRIORITIES)}, got {priority!r}"
             )
 
-        src = item.get("source")
-        if not isinstance(src, dict):
-            errors.append(f"{ctx}: source must be an object")
+        if has_normalized_sources or "sourceId" in item:
+            sid = item.get("sourceId")
+            if not isinstance(sid, str) or not sid.strip():
+                errors.append(f"{ctx}: invalid or missing sourceId {sid!r}")
+            elif not isinstance(top_sources, dict) or sid not in top_sources:
+                errors.append(f"{ctx}: sourceId {sid!r} not found in top-level sources")
+            if "source" in item:
+                errors.append(f"{ctx}: redundant inline source is forbidden when using sourceId")
         else:
-            for req_k in ("origin", "permission"):
-                val = src.get(req_k)
-                if not isinstance(val, str) or not val.strip():
-                    errors.append(f"{ctx}: source.{req_k} must be a non-empty string")
-            if not parse_iso_date(src.get("retrievedAt")):
-                errors.append(f"{ctx}: source.retrievedAt must be a valid ISO date, got {src.get('retrievedAt')!r}")
+            src = item.get("source")
+            if not isinstance(src, dict):
+                errors.append(f"{ctx}: source must be an object")
+            else:
+                for req_k in ("origin", "permission"):
+                    val = src.get(req_k)
+                    if not isinstance(val, str) or not val.strip():
+                        errors.append(f"{ctx}: source.{req_k} must be a non-empty string")
+                if not parse_iso_date(src.get("retrievedAt")):
+                    errors.append(f"{ctx}: source.retrievedAt must be a valid ISO date, got {src.get('retrievedAt')!r}")
 
     return len(items)
 
@@ -1290,6 +1323,39 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             "仮説データが最新入札より古い可能性があります"
         )
 
+    snap_path = root / DEFAULT_SNAPSHOTS_REL
+    ext_snapshots_payload = None
+    ext_snapshots_map = {}
+    if snap_path.exists():
+        try:
+            ext_snapshots_payload = load(snap_path)
+        except json.JSONDecodeError as exc:
+            errors.append(f"proposal_source_snapshots: invalid JSON ({exc})")
+        else:
+            if not isinstance(ext_snapshots_payload, dict):
+                errors.append("proposal_source_snapshots: root must be an object")
+            else:
+                if ext_snapshots_payload.get("schemaVersion") != 1:
+                    errors.append(
+                        f"proposal_source_snapshots: schemaVersion must be 1, got {ext_snapshots_payload.get('schemaVersion')!r}"
+                    )
+                if not parse_iso_date(ext_snapshots_payload.get("updatedAt")):
+                    errors.append(
+                        f"proposal_source_snapshots: updatedAt must be a valid ISO date, got {ext_snapshots_payload.get('updatedAt')!r}"
+                    )
+                raw_snaps = ext_snapshots_payload.get("snapshots")
+                if not isinstance(raw_snaps, dict):
+                    errors.append("proposal_source_snapshots: snapshots must be an object")
+                else:
+                    ext_snapshots_map = raw_snaps
+                    unknown_pids = sorted(set(ext_snapshots_map) - set(proposals_by_id))
+                    if unknown_pids:
+                        errors.append(
+                            f"proposal_source_snapshots: snapshots contains unknown proposalId(s): {unknown_pids[:10]}"
+                        )
+    elif root.resolve() == ROOT.resolve():
+        errors.append(f"proposal_source_snapshots file missing: {snap_path}")
+
     snap_for_validation = {
         "plans": layers["plans"],
         "budgets": layers["budgets"],
@@ -1297,6 +1363,7 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         "proposals": layers["proposals"],
         "council_index": index,
         "council_details": {},
+        "proposal_source_snapshots": ext_snapshots_payload,
     }
     for c in index.get("cities") or []:
         cid = c.get("cityId")
@@ -1592,11 +1659,15 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                     f"更新原典: {', '.join(stale_reasons)}"
                 )
 
-        # sourceSnapshot structure check & live hash drift warning
-        src_snap = prop.get("sourceSnapshot")
+        # sourceSnapshot separation check & live hash drift warning
+        if prop.get("sourceSnapshot") is not None:
+            errors.append(
+                f"proposals/{pid}: sourceSnapshot must be stored in state/proposal-source-snapshots.json, not data/proposals.json"
+            )
+        src_snap = ext_snapshots_map.get(pid) if snap_path.exists() else None
         if src_snap is None:
-            if root.resolve() == ROOT.resolve():
-                errors.append(f"proposals/{pid}: missing required sourceSnapshot")
+            if snap_path.exists() or root.resolve() == ROOT.resolve():
+                errors.append(f"proposals/{pid}: missing required sourceSnapshot in state/proposal-source-snapshots.json")
         elif not isinstance(src_snap, dict):
             errors.append(f"proposals/{pid}: sourceSnapshot must be an object")
         else:
