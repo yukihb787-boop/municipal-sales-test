@@ -684,7 +684,7 @@ async function runServiceWorkerTests() {
   const swCode = fs.readFileSync(path.join(REPO_ROOT, "sw.js"), "utf8");
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
-  assert.equal(versionMatch[1], "v3-13", "sw.js VERSION must be bumped to v3-13");
+  assert.equal(versionMatch[1], "v3-14", "sw.js VERSION must be bumped to v3-14");
 
   const listeners = new Map();
   const cacheStore = new Map();
@@ -1452,21 +1452,39 @@ async function runUiTests() {
     assert.ok(!ageoCopy.includes("`kasukabe_2027_infra`"));
     assert.ok(!ageoCopy.includes("スワイプ戻り直前メモ"));
 
-    // Proposals tab shortcut follows #prop-city filter (iruma)
-    doc.querySelector('[data-tab="proposals"]').click();
-    await app.flushMicrotasks();
-    const propCitySel = doc.getElementById("prop-city");
-    propCitySel.value = "iruma";
-    propCitySel.dispatchEvent({ type: "change", bubbles: true });
-    await app.flushMicrotasks();
-    assert.ok(doc.getElementById("prop-copilot-target").textContent.includes("入間市"));
-    doc.getElementById("btn-prop-copilot-dl").click();
+    // Per-city download (iruma) via Maintenance tab
+    copilotCitySel.value = "iruma";
+    doc.getElementById("btn-copilot-dl-md").click();
     await app.flushMicrotasks(12);
     const irumaDl = app.downloads[app.downloads.length - 1];
     assert.match(irumaDl.filename, /^copilot_brief_iruma_\d{4}-\d{2}-\d{2}\.md$/);
     assert.ok(irumaDl.content.includes("入間市（iruma・5仮説）"));
     assert.ok(irumaDl.content.includes("`iruma_master_plan`"));
     assert.ok(!irumaDl.content.includes("`ageo_sewer_tablet_link`"));
+
+    // Proposals tab shows compact 1-line link to Maintenance tab (old export bar removed)
+    doc.querySelector('[data-tab="proposals"]').click();
+    await app.flushMicrotasks();
+    assert.equal(doc.getElementById("proposals-copilot-bar"), null, "Old #proposals-copilot-bar must be removed");
+    assert.equal(doc.getElementById("prop-copilot-target"), null, "Old #prop-copilot-target must be removed");
+    assert.equal(doc.getElementById("btn-prop-copilot-dl"), null, "Old #btn-prop-copilot-dl must be removed");
+    assert.equal(doc.getElementById("btn-prop-copilot-copy"), null, "Old #btn-prop-copilot-copy must be removed");
+    const propToMaintLink = doc.querySelector("#view-proposals #link-proposals-to-maintenance");
+    assert.ok(propToMaintLink, "Proposals tab must show #link-proposals-to-maintenance");
+    assert.equal(propToMaintLink.getAttribute("href"), "#maintenance");
+    assert.equal(propToMaintLink.textContent.trim(), "Copilot用MD出力は点検タブから →");
+    const propLinkCssIdx = appCssText.indexOf(".proposals-copilot-link");
+    assert.ok(propLinkCssIdx >= 0, "assets/app.css must define .proposals-copilot-link");
+    assert.ok(
+      appCssText.slice(propLinkCssIdx, propLinkCssIdx + 300).includes("min-height: 44px"),
+      ".proposals-copilot-link must enforce >=44px tap target"
+    );
+    propToMaintLink.click();
+    await app.flushMicrotasks();
+    assert.equal(app.win.location.hash, "#maintenance", "Clicking link must navigate to #maintenance");
+    assert.equal(doc.getElementById("view-maintenance").classList.contains("hidden"), false, "#view-maintenance must be visible");
+    assert.equal(doc.getElementById("view-proposals").classList.contains("hidden"), true, "#view-proposals must be hidden");
+    assert.ok(doc.getElementById("maint-copilot-export"), "Maintenance tab must still contain #maint-copilot-export");
 
     // Parity check between Python CLI output and JS output
     const pyAllMd = execFileSync("python3", ["scripts/export_brief_md.py", "--generated-at", "FIXED"], {
