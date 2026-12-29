@@ -1,0 +1,94 @@
+name: Validate Public Eye
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly freshness check: every Monday at 09:00 JST (00:00 UTC)
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate data, scripts, PWA cache, and UI
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JS syntax
+        run: |
+          node --check assets/app-meta.js
+          node --check assets/app-export.js
+          node --check assets/app.js
+          node --check sw.js
+          node --check tests/test_ui_critical_fixes.mjs
+
+      - name: Check app-meta.js sync with config/app-meta.json
+        run: python3 scripts/build_app_meta.py --check
+
+      - name: Validate data layers and baseline
+        run: python3 scripts/validate_data.py
+
+      - name: Check manifest sync
+        run: python3 scripts/sync_manifest.py --check
+
+      - name: Check collection ledger idempotency
+        run: |
+          python3 scripts/build_ledger.py
+          git diff --exit-code state/collection-ledger.json
+
+      - name: Validate Copilot brief Markdown export
+        run: python3 scripts/export_brief_md.py --check
+
+      - name: Check PWA cache consistency (static)
+        run: python3 scripts/check_pwa_cache.py
+
+      - name: Check PWA cache version bump (PR diff)
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/check_pwa_cache.py --base "${{ github.event.pull_request.base.sha }}" --target HEAD
+
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run Node UI critical-fix simulations
+        run: node tests/test_ui_critical_fixes.mjs
+
+      - name: Report data freshness (non-strict)
+        run: python3 scripts/check_freshness.py
+
+  weekly-freshness:
+    name: Weekly strict freshness check
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run strict freshness check
+        run: |
+          {
+            echo "## Weekly Freshness Check"
+            echo '
