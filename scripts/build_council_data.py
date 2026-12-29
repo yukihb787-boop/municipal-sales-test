@@ -170,27 +170,43 @@ def normalize_council_item(item, session_key=None, default_session_key=None, pre
 
     # Withdrawn/cancelled questions have no answer to chase. Flag them
     # explicitly and normalize progress to 未確認 (consistent across all scripts).
+    # Omit default values (closed=None, category="general-question") to keep JSON compact.
     text = (enriched.get("answerSummary") or "") + " ".join(
         enriched.get("unknowns") or [])
-    enriched["closed"] = (
-        "withdrawn"
-        if any(k in text for k in WITHDRAWN_KEYWORDS)
-        else None)
-    if enriched["closed"] == "withdrawn":
+    if any(k in text for k in WITHDRAWN_KEYWORDS):
+        enriched["closed"] = "withdrawn"
         enriched["progress"] = "未確認"
         enriched["progressBucket"] = "未確認"
+    else:
+        enriched.pop("closed", None)
+
+    if enriched.get("category") in (None, "", "general-question"):
+        enriched.pop("category", None)
 
     if preserve_absent_optional:
-        always_present = set(INDEX_FIELDS) | {
-            "category", "answererRole", "stance", "facts", "unknowns",
+        always_present = (set(INDEX_FIELDS) - {"closed"}) | {
+            "answererRole", "stance", "facts", "unknowns",
             "officialUrl", "sourceTitle", "retrievedAt",
         }
         return {
             field: enriched.get(field)
             for field in PUBLIC_FIELDS
-            if field in always_present or field in enriched
+            if (field in always_present and field != "category") or field in enriched
         }
-    return {field: enriched.get(field) for field in PUBLIC_FIELDS}
+    return {
+        field: enriched.get(field)
+        for field in PUBLIC_FIELDS
+        if field not in ("closed", "category") or field in enriched
+    }
+
+
+def _project_index_item(item):
+    """Project a council item to INDEX_FIELDS, omitting closed when absent/null."""
+    return {
+        field: item.get(field)
+        for field in INDEX_FIELDS
+        if field != "closed" or item.get("closed") is not None
+    }
 
 
 def sort_council_items(items):
@@ -264,8 +280,7 @@ def rebuild_index_from_public(root=ROOT, updated_at=None, city_payload_overrides
         "updatedAt": resolved_updated,
         "counts": summary,
         "cities": city_entries,
-        "items": [{field: item.get(field) for field in INDEX_FIELDS}
-                  for item in sorted_items],
+        "items": [_project_index_item(item) for item in sorted_items],
     }
     return index, summary
 
@@ -303,8 +318,7 @@ def main(argv=None):
         "updatedAt": source_updated,
         "counts": summary,
         "cities": [{"cityId": c, "name": n} for c, n in CITIES],
-        "items": [{field: item[field] for field in INDEX_FIELDS}
-                  for item in public],
+        "items": [_project_index_item(item) for item in public],
     }
 
     with StagingBatch(root) as batch:

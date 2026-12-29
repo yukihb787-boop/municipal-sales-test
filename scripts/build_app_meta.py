@@ -18,7 +18,7 @@ OUT_REL = pathlib.Path("assets") / "app-meta.js"
 
 
 def render_app_meta_js(meta):
-    payload = json.dumps(meta, ensure_ascii=False, indent=2)
+    payload = json.dumps(meta, ensure_ascii=False, separators=(",", ":"))
     return (
         "/* Auto-generated from config/app-meta.json by scripts/build_app_meta.py. Do not edit directly. */\n"
         "(function (global) {\n"

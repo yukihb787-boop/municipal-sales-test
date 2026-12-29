@@ -28,6 +28,7 @@
   const BLOCKED_BID_STATUS_SET = new Set(APP_META.blockedBidVerificationStatuses || []);
 
   const COUNCIL_PAGE_SIZE = 50;
+  const APP_EXPORT_SCRIPT_PATH = "assets/app-export.js";
   const PRODUCT_KEYWORDS_PATH = "config/product-keywords.json";
   const COLLECTION_LEDGER_PATH = "state/collection-ledger.json";
   const REVIEW_QUEUE_PATH = "state/proposal-review-queue.json";
@@ -127,6 +128,7 @@
     loadErrors: {},
     cityNameMap: new Map(CITY_ORDER.map(function (c) { return [c.cityId, c.name]; })),
     councilDetails: {}, // cityId -> { status, data, map, error }
+    ledgerLoad: { status: "idle", promise: null },
     productKeywords: { status: "idle", data: null, error: "", promise: null },
     productKeywordsQuery: "",
     productKeywordsPriority: "all",
@@ -606,18 +608,6 @@
       openReviewItems: openReviewItems,
       hasOrderedRisk: hasOrderedRisk,
       isStale: isStale
-    };
-  }
-
-  function getProposalBidDateSkew(p) {
-    const f = getProposalFreshness(p);
-    return {
-      hasSkew: f.lastVerified ? f.isStale : (f.layerBidLag || f.isStale),
-      layerLag: f.layerBidLag,
-      propUpdated: f.propUpdated,
-      bidsUpdated: f.bidsUpdated,
-      newerBids: f.newerBids,
-      freshness: f
     };
   }
 
@@ -1181,12 +1171,9 @@
     state.initialLoaded = true;
     if (loadingEl) loadingEl.classList.add("hidden");
 
-    // Optional patrol state JSONs (graceful degradation: never surface as load errors)
+    // Optional review queue JSON (used by Proposals freshness/orderedRisk badges; graceful degradation)
     if (!onlyFailed) {
       await Promise.allSettled([
-        fetchJsonStrict(COLLECTION_LEDGER_PATH).then(function (json) {
-          if (json && typeof json === "object") state.data.ledger = json;
-        }),
         fetchJsonStrict(REVIEW_QUEUE_PATH).then(function (json) {
           if (json && typeof json === "object") state.data.reviewQueue = json;
         })
@@ -1336,10 +1323,9 @@
           loadProductKeywords(true).then(function () {
             return { cityId: null, ok: false };
           }),
-          fetchJsonStrict(COLLECTION_LEDGER_PATH).then(function (json) {
-            if (json && typeof json === "object") state.data.ledger = json;
+          loadCollectionLedger(true).then(function () {
             return { cityId: null, ok: false };
-          }).catch(function () { return { cityId: null, ok: false }; }),
+          }),
           fetchJsonStrict(REVIEW_QUEUE_PATH).then(function (json) {
             if (json && typeof json === "object") state.data.reviewQueue = json;
             return { cityId: null, ok: false };
@@ -1374,6 +1360,36 @@
       state.offlineSaveInProgress = false;
       renderOfflineSaveUi();
     }
+  }
+
+  async function loadCollectionLedger(forceRetry) {
+    const ld = state.ledgerLoad;
+    if (!forceRetry) {
+      if (state.data.ledger || ld.status === "loaded") return state.data.ledger;
+      if (ld.status === "loading" && ld.promise) return ld.promise;
+    }
+    ld.status = "loading";
+    const fetchPromise = (async function () {
+      try {
+        const json = await fetchJsonStrict(COLLECTION_LEDGER_PATH);
+        if (json && typeof json === "object") {
+          state.data.ledger = json;
+          ld.status = "loaded";
+        } else {
+          ld.status = "error";
+        }
+      } catch (e) {
+        ld.status = "error";
+      } finally {
+        ld.promise = null;
+        if (state.route.view === "maintenance") {
+          renderMaintenancePatrolSummary();
+        }
+      }
+      return state.data.ledger;
+    })();
+    ld.promise = fetchPromise;
+    return fetchPromise;
   }
 
   async function loadProductKeywords(forceRetry) {
@@ -1818,8 +1834,6 @@
 
   function renderHome() {
     const summaryEl = document.getElementById("home-summary");
-    const legendEl = document.getElementById("home-status-legend");
-    const layersEl = document.getElementById("home-layers-strip");
     const gridEl = document.getElementById("home-city-grid");
     const cityCountEl = document.getElementById("home-city-count");
 
@@ -1873,9 +1887,6 @@
           '　※「検討」は実施決定ではない／既発注は分離表示</p>' +
         '</div>';
     }
-
-    if (legendEl) legendEl.classList.add("hidden");
-    if (layersEl) layersEl.classList.add("hidden");
 
     if (cityCountEl) {
       cityCountEl.textContent = CITY_ORDER.length + "自治体";
@@ -3005,59 +3016,7 @@
         '</table>';
     }
 
-    const patrolSummary = document.getElementById("maint-patrol-summary");
-    if (patrolSummary) {
-      const ledger = state.data.ledger;
-      const rq = state.data.reviewQueue;
-      const parts = [];
-      if (ledger && ledger.layers && typeof ledger.layers === "object") {
-        const lLabels = [
-          ["council", "議会"],
-          ["bids", "入札"],
-          ["budgets", "予算"],
-          ["plans", "計画"],
-          ["proposals", "営業仮説"]
-        ];
-        const lBadges = lLabels.map(function (pair) {
-          const obj = ledger.layers[pair[0]];
-          if (!obj) return "";
-          const nextTxt = obj.nextCheckAt || obj.nextCheckEarliest || "-";
-          let cls = "badge-ok";
-          let extra = "";
-          if (pair[0] === "council" && obj.fetchErrorCount > 0) {
-            cls = "badge-fail";
-            extra = " (エラー" + obj.fetchErrorCount + ")";
-          } else if (pair[0] === "proposals" && obj.staleCount > 0) {
-            cls = "badge-warn";
-            extra = " (要再確認" + obj.staleCount + ")";
-          }
-          return '<span class="badge ' + cls + '">' + escapeHtml(pair[1] + ": 次回 " + nextTxt + extra) + '</span>';
-        }).join("");
-        parts.push(
-          '<div class="badge-row">' +
-            '<span class="badge badge-info">収集台帳 (v' + escapeHtml(String(ledger.schemaVersion || "-")) + ')</span>' +
-            lBadges +
-          '</div>'
-        );
-      }
-      if (rq && rq.summary && typeof rq.summary === "object") {
-        const s = rq.summary;
-        const openCnt = Number(s.open || 0);
-        const revCnt = Number(s.in_review || 0);
-        const riskCnt = Number(s.orderedRiskOpen || 0);
-        parts.push(
-          '<div class="badge-row mt-8">' +
-            '<span class="badge badge-info">仮説見直しキュー</span>' +
-            '<span class="badge ' + (openCnt > 0 ? "badge-warn" : "badge-ok") + '">未処理(open): ' + escapeHtml(String(openCnt)) + '件</span>' +
-            '<span class="badge ' + (revCnt > 0 ? "badge-warn" : "badge-neutral") + '">確認中(in_review): ' + escapeHtml(String(revCnt)) + '件</span>' +
-            '<span class="badge ' + (riskCnt > 0 ? "badge-urgent" : "badge-confirmed") + '">既発注化要注意: ' + escapeHtml(String(riskCnt)) + '件</span>' +
-          '</div>'
-        );
-      }
-      patrolSummary.innerHTML = parts.length
-        ? parts.join("")
-        : '<p class="muted-text">収集台帳・見直しキュー情報は未読込です。</p>';
-    }
+    renderMaintenancePatrolSummary();
 
     // Council coverage matrix
     const councilItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
@@ -3179,9 +3138,67 @@
     if (state.productKeywords.status === "idle") {
       loadProductKeywords(false);
     }
+    if (!state.data.ledger && state.ledgerLoad.status === "idle") {
+      loadCollectionLedger(false);
+    }
 
     // Source URL specificity summary across all layers
     renderMaintenanceSpecificity();
+  }
+
+  function renderMaintenancePatrolSummary() {
+    const patrolSummary = document.getElementById("maint-patrol-summary");
+    if (!patrolSummary) return;
+    const ledger = state.data.ledger;
+    const rq = state.data.reviewQueue;
+    const parts = [];
+    if (ledger && ledger.layers && typeof ledger.layers === "object") {
+      const lLabels = [
+        ["council", "議会"],
+        ["bids", "入札"],
+        ["budgets", "予算"],
+        ["plans", "計画"],
+        ["proposals", "営業仮説"]
+      ];
+      const lBadges = lLabels.map(function (pair) {
+        const obj = ledger.layers[pair[0]];
+        if (!obj) return "";
+        const nextTxt = obj.nextCheckAt || obj.nextCheckEarliest || "-";
+        let cls = "badge-ok";
+        let extra = "";
+        if (pair[0] === "council" && obj.fetchErrorCount > 0) {
+          cls = "badge-fail";
+          extra = " (エラー" + obj.fetchErrorCount + ")";
+        } else if (pair[0] === "proposals" && obj.staleCount > 0) {
+          cls = "badge-warn";
+          extra = " (要再確認" + obj.staleCount + ")";
+        }
+        return '<span class="badge ' + cls + '">' + escapeHtml(pair[1] + ": 次回 " + nextTxt + extra) + '</span>';
+      }).join("");
+      parts.push(
+        '<div class="badge-row">' +
+          '<span class="badge badge-info">収集台帳 (v' + escapeHtml(String(ledger.schemaVersion || "-")) + ')</span>' +
+          lBadges +
+        '</div>'
+      );
+    }
+    if (rq && rq.summary && typeof rq.summary === "object") {
+      const s = rq.summary;
+      const openCnt = Number(s.open || 0);
+      const revCnt = Number(s.in_review || 0);
+      const riskCnt = Number(s.orderedRiskOpen || 0);
+      parts.push(
+        '<div class="badge-row mt-8">' +
+          '<span class="badge badge-info">仮説見直しキュー</span>' +
+          '<span class="badge ' + (openCnt > 0 ? "badge-warn" : "badge-ok") + '">未処理(open): ' + escapeHtml(String(openCnt)) + '件</span>' +
+          '<span class="badge ' + (revCnt > 0 ? "badge-warn" : "badge-neutral") + '">確認中(in_review): ' + escapeHtml(String(revCnt)) + '件</span>' +
+          '<span class="badge ' + (riskCnt > 0 ? "badge-urgent" : "badge-confirmed") + '">既発注化要注意: ' + escapeHtml(String(riskCnt)) + '件</span>' +
+        '</div>'
+      );
+    }
+    patrolSummary.innerHTML = parts.length
+      ? parts.join("")
+      : '<p class="muted-text">収集台帳・見直しキュー情報は未読込です。</p>';
   }
 
   function tallySpecificity(items, urlGetter, layer) {
@@ -3744,9 +3761,39 @@
   }
 
   /* ==========================================================================
-     13b. Copilot Brief Markdown Export (delegates to assets/app-export.js)
+     13b. Copilot Brief Markdown Export (lazy-loads assets/app-export.js)
      ========================================================================== */
   let copilotExportInProgress = false;
+  let appExportLoadPromise = null;
+
+  function ensureAppExportLoaded() {
+    if (window.PublicEyeExport && typeof window.PublicEyeExport.buildCopilotBriefMarkdown === "function") {
+      return Promise.resolve(window.PublicEyeExport);
+    }
+    if (appExportLoadPromise) {
+      return appExportLoadPromise;
+    }
+    appExportLoadPromise = new Promise(function (resolve, reject) {
+      const script = document.createElement("script");
+      script.src = APP_EXPORT_SCRIPT_PATH;
+      script.async = true;
+      script.onload = function () {
+        if (window.PublicEyeExport && typeof window.PublicEyeExport.buildCopilotBriefMarkdown === "function") {
+          resolve(window.PublicEyeExport);
+        } else {
+          appExportLoadPromise = null;
+          reject(new Error("MD出力モジュールの初期化に失敗しました"));
+        }
+      };
+      script.onerror = function () {
+        appExportLoadPromise = null;
+        reject(new Error("MD出力モジュール（" + APP_EXPORT_SCRIPT_PATH + "）の読み込みに失敗しました"));
+      };
+      const parent = document.head || document.body || document.documentElement;
+      parent.appendChild(script);
+    });
+    return appExportLoadPromise;
+  }
 
   function mdFormatLocalTimestamp(dateObj) {
     return window.PublicEyeExport.mdFormatLocalTimestamp(dateObj);
@@ -3836,8 +3883,9 @@
     const resolvedCity = targetCityId && CITY_ID_SET.has(targetCityId) ? targetCityId : "";
     const scopeLabel = resolvedCity ? getCityName(resolvedCity) : "全自治体";
 
-    setCopilotExportBusy(true, scopeLabel + "の議会詳細原典リンクを取得しています...");
+    setCopilotExportBusy(true, scopeLabel + "のMD出力モジュールと議会詳細原典リンクを取得しています...");
     try {
+      await ensureAppExportLoaded();
       const fetchInfo = await ensureCouncilDetailsForExport(resolvedCity);
       const now = new Date();
       const md = buildCopilotBriefMarkdown(resolvedCity, mdFormatLocalTimestamp(now));
@@ -4538,7 +4586,7 @@
           '<div class="kv-list">' +
             '<div class="kv-item"><p class="kv-label">答弁者</p><p class="kv-value">' + escapeHtml(detailItem.answererRole || "未確認") + '</p></div>' +
             '<div class="kv-item"><p class="kv-label">市の姿勢</p><p class="kv-value">' + escapeHtml(detailItem.stance || "未確認") + '</p></div>' +
-            '<div class="kv-item"><p class="kv-label">種別</p><p class="kv-value">' + escapeHtml(detailItem.category || "未記載") + '</p></div>' +
+            '<div class="kv-item"><p class="kv-label">種別</p><p class="kv-value">' + escapeHtml(detailItem.category || "general-question") + '</p></div>' +
           '</div>' +
         '</div>' +
         '<div class="modal-section">' +

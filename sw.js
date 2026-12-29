@@ -4,11 +4,10 @@
    Only caches responses with res.ok && JSON content-type;
    cache miss returns a 503 JSON Response (never undefined).
    Bump VERSION whenever the shell or SW logic changes. */
-const VERSION = "v3-22";
+const VERSION = "v3-23";
 const NETWORK_TIMEOUT_MS = 2500;
 
 const SHELL = [
-  "./",
   "./index.html",
   "./assets/app.css",
   "./assets/app-meta.js",
@@ -24,8 +23,6 @@ const DATA = [
   "./data/bids.json",
   "./data/proposals.json",
   "./data/council/index.json",
-  "./config/product-keywords.json",
-  "./state/collection-ledger.json",
   "./state/proposal-review-queue.json",
 ];
 
@@ -98,6 +95,17 @@ async function handleDataRequest(request) {
 async function handleShellRequest(request) {
   const hit = await caches.match(request);
   if (hit) return hit;
+  let isDirNav = false;
+  try {
+    const reqUrl = new URL(request.url);
+    isDirNav = request.mode === "navigate" || reqUrl.pathname.endsWith("/");
+  } catch (e) {
+    isDirNav = request.mode === "navigate";
+  }
+  if (isDirNav) {
+    const indexHit = await caches.match("./index.html");
+    if (indexHit) return indexHit;
+  }
   try {
     const res = await fetch(request);
     if (res && res.ok) {
@@ -106,6 +114,10 @@ async function handleShellRequest(request) {
     }
     return res;
   } catch (err) {
+    if (isDirNav) {
+      const indexHit = await caches.match("./index.html");
+      if (indexHit) return indexHit;
+    }
     return new Response("Offline", {
       status: 503,
       statusText: "Service Unavailable",

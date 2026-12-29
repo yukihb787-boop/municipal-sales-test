@@ -763,7 +763,6 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
         "states": STATES,
         "layers": layers_summary,
         "cells": cells,
-        "knownGaps": known_gaps,
         "totals": index["counts"],
     }
     return ledger

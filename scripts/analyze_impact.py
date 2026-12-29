@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import PLAN_KEYS  # noqa: E402
 from atomic_io import atomic_write_json, atomic_write_text  # noqa: E402
 from sync_source_snapshots import (  # noqa: E402
+    DEFAULT_SNAPSHOTS_REL,
     build_source_lookups,
     diff_proposal_source_snapshot,
 )
@@ -53,6 +54,7 @@ SOURCE_FILES = {
     "proposals": "data/proposals.json",
     "council_index": "data/council/index.json",
     "product_keywords": str(DEFAULT_PRODUCT_KEYWORDS_REL.as_posix()),
+    "proposal_source_snapshots": str(DEFAULT_SNAPSHOTS_REL.as_posix()),
 }
 
 TRAILING_HASH_RE = re.compile(r":([0-9a-f]{8})$")

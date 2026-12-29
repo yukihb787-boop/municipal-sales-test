@@ -68,9 +68,9 @@ COUNCIL_TRACK_FIELDS = (
 PROPOSAL_TRACK_FIELDS = (
     "aiState", "isAlreadyOrdered", "title", "summary30", "confidence", "officialUrl",
     "planSources", "evidenceRefs", "whyNow", "policyBasis", "checkQuestions",
-    "lastVerifiedAt", "sourceSnapshot",
+    "lastVerifiedAt",
 )
-PK_TRACK_FIELDS = ("name", "priority", "officialListed", "categories", "keywords", "source")
+PK_TRACK_FIELDS = ("name", "priority", "officialListed", "categories", "keywords", "sourceId", "source")
 RQ_TRACK_FIELDS = ("status", "priority", "orderedRisk", "reason", "resolutionNote")
 
 

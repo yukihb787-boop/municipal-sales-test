@@ -451,11 +451,38 @@ function createAppHarness(opts = {}) {
   };
 
   const root = new SimElement("html", doc);
+  const headEl = new SimElement("head", doc);
+  root.appendChild(headEl);
+  doc.head = headEl;
   const bodyMatch = /<body[^>]*>([\s\S]*?)<\/body>/i.exec(html);
   const bodyEl = new SimElement("body", doc);
   bodyEl.innerHTML = bodyMatch ? bodyMatch[1] : html;
   root.appendChild(bodyEl);
   doc.body = bodyEl;
+
+  // Intercept dynamic <script> loading (e.g. lazy-loaded assets/app-export.js)
+  const loadedScripts = [];
+  const origAppendChild = SimElement.prototype.appendChild;
+  const interceptAppend = function (child) {
+    origAppendChild.call(this, child);
+    if (child && String(child.tagName || "").toUpperCase() === "SCRIPT") {
+      const src = child.src || child.getAttribute("src") || "";
+      loadedScripts.push(src);
+      Promise.resolve().then(() => {
+        if (typeof opts.shouldFailScript === "function" && opts.shouldFailScript(src)) {
+          if (typeof child.onerror === "function") child.onerror(new Error("script load failed"));
+          return;
+        }
+        if (src === "assets/app-export.js") {
+          vm.runInNewContext(appExportJs, sandbox, { filename: "assets/app-export.js" });
+        }
+        if (typeof child.onload === "function") child.onload();
+      });
+    }
+    return child;
+  };
+  headEl.appendChild = interceptAppend;
+  bodyEl.appendChild = interceptAppend;
 
   // History simulation (tracks entries, index, pushState, replaceState, back, go)
   const historyEntries = [{ state: null, hash: opts.initialHash || "#home" }];
@@ -652,7 +679,7 @@ function createAppHarness(opts = {}) {
   };
 
   vm.runInNewContext(appMetaJs, sandbox, { filename: "assets/app-meta.js" });
-  vm.runInNewContext(appExportJs, sandbox, { filename: "assets/app-export.js" });
+  // assets/app-export.js is intentionally NOT executed at boot (lazy-loaded on MD export)
   vm.runInNewContext(appJs, sandbox, { filename: "assets/app.js" });
   doc.dispatchEvent({ type: "DOMContentLoaded" });
 
@@ -669,6 +696,7 @@ function createAppHarness(opts = {}) {
     historyEntries,
     getHistoryIndex: () => historyIdx,
     fetchCalls,
+    loadedScripts,
     recordedTimeouts,
     copiedTexts,
     downloads,
@@ -692,13 +720,20 @@ async function runServiceWorkerTests() {
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
   assert.match(versionMatch[1], /^v\d+-\d+$/, `sw.js VERSION must match v<major>-<minor>, got ${versionMatch[1]}`);
-  assert.ok(swCode.includes('"./config/product-keywords.json"'), "sw.js DATA must cache ./config/product-keywords.json");
-  assert.ok(swCode.includes('"./state/collection-ledger.json"'), "sw.js DATA must cache ./state/collection-ledger.json");
-  assert.ok(swCode.includes('"./state/proposal-review-queue.json"'), "sw.js DATA must cache ./state/proposal-review-queue.json");
+  assert.equal(versionMatch[1], "v3-23", `sw.js VERSION must be bumped to v3-23, got ${versionMatch[1]}`);
+  const shellMatch = /const\s+SHELL\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
+  const dataMatch = /const\s+DATA\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
+  assert.ok(shellMatch && dataMatch, "sw.js must define SHELL and DATA");
+  assert.ok(!shellMatch[1].includes('"./"'), "sw.js SHELL must not duplicate './' alongside './index.html'");
+  assert.ok(shellMatch[1].includes('"./index.html"'), "sw.js SHELL must cache ./index.html");
+  assert.ok(!dataMatch[1].includes('"./config/product-keywords.json"'), "sw.js DATA must NOT precache ./config/product-keywords.json (runtime cached)");
+  assert.ok(!dataMatch[1].includes('"./state/collection-ledger.json"'), "sw.js DATA must NOT precache ./state/collection-ledger.json (runtime cached)");
+  assert.ok(dataMatch[1].includes('"./state/proposal-review-queue.json"'), "sw.js DATA must cache ./state/proposal-review-queue.json");
   assert.ok(swCode.includes('url.pathname.includes("/state/")'), "sw.js fetch handler must treat /state/ as data");
-  assert.ok(swCode.includes('"./assets/app-meta.js"'), "sw.js SHELL must cache ./assets/app-meta.js");
-  assert.ok(swCode.includes('"./assets/app-export.js"'), "sw.js SHELL must cache ./assets/app-export.js");
-  assert.ok(swCode.includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
+  assert.ok(swCode.includes('url.pathname.endsWith("/config/product-keywords.json")'), "sw.js fetch handler must runtime-cache product-keywords.json");
+  assert.ok(shellMatch[1].includes('"./assets/app-meta.js"'), "sw.js SHELL must cache ./assets/app-meta.js");
+  assert.ok(shellMatch[1].includes('"./assets/app-export.js"'), "sw.js SHELL must keep ./assets/app-export.js for offline MD export");
+  assert.ok(shellMatch[1].includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
   for (const legacyPng of [
     "./assets/icon-192.png",
     "./assets/icon-512.png",
@@ -834,6 +869,27 @@ async function runServiceWorkerTests() {
   assert.equal(pkAfter502.status, 200, "product-keywords.json 502 must fall back to cached JSON");
   const pkCachedJson = await pkAfter502.clone().json();
   assert.equal(pkCachedJson.count, 42, "product-keywords.json cache must not be poisoned by 502");
+
+  // 4c. state/collection-ledger.json: runtime-cached on demand
+  const ledgerUrl = "https://example.test/state/collection-ledger.json";
+  mockFetchImpl = async () => new Response(JSON.stringify({ schemaVersion: 3, cells: [] }), {
+    status: 200,
+    headers: { "Content-Type": "application/json; charset=utf-8" }
+  });
+  const ledOk = await dispatchSwFetch(ledgerUrl);
+  assert.equal(ledOk.status, 200);
+  assert.ok(await fakeCaches.match(ledgerUrl), "collection-ledger.json 200 JSON must be runtime-cached");
+
+  // 4d. Navigation fallback: './' serves cached './index.html' offline
+  const idxBucket = await fakeCaches.open("v3-23");
+  await idxBucket.put("./index.html", new Response("<!doctype html><title>cached</title>", {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8" }
+  }));
+  mockFetchImpl = async () => { throw new Error("network_down"); };
+  const dirNavRes = await dispatchSwFetch("https://example.test/");
+  assert.equal(dirNavRes.status, 200, "'/' offline navigation must fall back to cached ./index.html");
+  assert.ok((await dirNavRes.text()).includes("cached"));
 
   // 5. Lie-Fi hang (>2.5s) must timeout around 2.5s and return cached good JSON
   mockFetchImpl = (_req, init) => new Promise((_resolve, reject) => {
@@ -1167,6 +1223,16 @@ async function runUiTests() {
     assert.equal(offlineBanner.classList.contains("hidden"), true, "Offline banner must hide when back online");
 
     // Initial offline boot test
+    const htmlSrc = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+    assert.ok(!htmlSrc.includes('src="assets/app-export.js"'), "index.html must not eagerly load assets/app-export.js");
+    assert.ok(!htmlSrc.includes('id="home-status-legend"'), "index.html must remove dead #home-status-legend");
+    assert.ok(!htmlSrc.includes('id="home-layers-strip"'), "index.html must remove dead #home-layers-strip");
+    assert.equal(app.win.PublicEyeExport, undefined, "PublicEyeExport must NOT be loaded at initial boot");
+    assert.ok(
+      !app.fetchCalls.some((u) => String(u).includes("state/collection-ledger.json")),
+      "collection-ledger.json must NOT be fetched during initial boot on #home"
+    );
+
     const offlineBoot = createAppHarness({ storageMap: new Map(), online: false, failFetchWhenOffline: true });
     try {
       assert.equal(offlineBoot.doc.getElementById("offline-banner").classList.contains("hidden"), false, "Offline banner must appear immediately when launched offline");
@@ -1199,6 +1265,10 @@ async function runUiTests() {
     assert.ok(
       app.fetchCalls.some((u) => String(u).includes("config/product-keywords.json")),
       "Offline save all must fetch config/product-keywords.json for SW caching"
+    );
+    assert.ok(
+      app.fetchCalls.some((u) => String(u).includes("state/collection-ledger.json")),
+      "Maintenance tab / offline save must fetch state/collection-ledger.json"
     );
     console.log("PASS [C-4 UI]: Persistent offline banner (toggle + cold offline boot), removed from Home & Save all 9 cities on Maintenance");
 
@@ -1568,7 +1638,11 @@ async function runUiTests() {
       appMetaJson,
       "window.APP_META must match config/app-meta.json"
     );
-    assert.equal(typeof app.win.PublicEyeExport?.buildCopilotBriefMarkdown, "function", "window.PublicEyeExport must be loaded");
+    assert.ok(
+      app.loadedScripts.includes("assets/app-export.js"),
+      "MD export must lazy-load assets/app-export.js"
+    );
+    assert.equal(typeof app.win.PublicEyeExport?.buildCopilotBriefMarkdown, "function", "window.PublicEyeExport must be loaded after export");
     for (const tok of appMetaJson.forbiddenVisibleTokens) {
       assert.ok(!allDl.content.includes(tok), `Exported MD must not contain forbidden internal token: ${tok}`);
     }
@@ -1654,6 +1728,32 @@ async function runUiTests() {
     assert.equal(jsLinkCount, pyLinkCount, "JS and Python exports must emit identical Markdown link counts");
     assert.deepEqual(extractSpecTags(allDl.content), extractSpecTags(pyAllMd), "JS and Python exports must emit identical URL specificity labels");
     console.log(`PASS [Copilot MD Export]: ${propCount} proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, JS/Python parity`);
+
+    // Lazy-load failure & retry test for assets/app-export.js
+    let failExportScript = true;
+    const exportRetryHarness = createAppHarness({
+      storageMap: new Map(),
+      shouldFailScript: (src) => failExportScript && src === "assets/app-export.js"
+    });
+    try {
+      await exportRetryHarness.flushMicrotasks();
+      exportRetryHarness.doc.querySelector('[data-tab="maintenance"]').click();
+      await exportRetryHarness.flushMicrotasks();
+      exportRetryHarness.doc.getElementById("btn-copilot-dl-md").click();
+      await exportRetryHarness.flushMicrotasks(12);
+      const stErr = exportRetryHarness.doc.getElementById("copilot-export-status").textContent;
+      assert.ok(stErr.includes("失敗"), `Script load failure must report error, got: ${stErr}`);
+      assert.equal(exportRetryHarness.doc.getElementById("btn-copilot-dl-md").disabled, false, "Download button must re-enable after failure");
+      assert.equal(exportRetryHarness.doc.getElementById("btn-copilot-copy-md").disabled, false, "Copy button must re-enable after failure");
+
+      failExportScript = false;
+      const dlBefore = exportRetryHarness.downloads.length;
+      exportRetryHarness.doc.getElementById("btn-copilot-dl-md").click();
+      await exportRetryHarness.flushMicrotasks(15);
+      assert.equal(exportRetryHarness.downloads.length, dlBefore + 1, "Retry after script failure must succeed");
+    } finally {
+      exportRetryHarness.cleanup();
+    }
 
     // -----------------------------------------------------------------------
     // Product Keywords Ledger on Maintenance tab (dynamic counts & structural checks)

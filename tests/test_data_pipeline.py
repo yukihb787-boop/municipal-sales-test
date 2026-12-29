@@ -556,7 +556,7 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
             "officialListed": True,
             "keywords": ["道路台帳", "道路図"],
             "priority": "重点",
-            "source": {"origin": "テスト台帳", "permission": "取得済", "retrievedAt": base_date},
+            "sourceId": "test_src",
         },
         {
             "id": "pk_002",
@@ -565,7 +565,7 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
             "officialListed": False,
             "keywords": ["路面下空洞", "空洞調査"],
             "priority": "重点",
-            "source": {"origin": "テスト台帳", "permission": "取得済", "retrievedAt": base_date},
+            "sourceId": "test_src",
         },
         {
             "id": "pk_003",
@@ -574,7 +574,7 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
             "officialListed": True,
             "keywords": ["森林クラウド", "森林GIS"],
             "priority": "通常",
-            "source": {"origin": "テスト台帳", "permission": "取得済", "retrievedAt": base_date},
+            "sourceId": "test_src",
         },
         {
             "id": "pk_004",
@@ -583,7 +583,7 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
             "officialListed": True,
             "keywords": ["航空写真", "家屋図"],
             "priority": "重点",
-            "source": {"origin": "テスト台帳", "permission": "取得済", "retrievedAt": base_date},
+            "sourceId": "test_src",
         },
         {
             "id": "pk_005",
@@ -592,7 +592,7 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
             "officialListed": False,
             "keywords": ["AED", "自動体外式除細動器"],
             "priority": "対象外",
-            "source": {"origin": "テスト台帳", "permission": "取得済", "retrievedAt": base_date},
+            "sourceId": "test_src",
         },
     ]
     product_keywords = {
@@ -606,6 +606,13 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
             "retrievedAt": base_date,
             "rawRows": len(pk_items),
             "uniqueItems": len(pk_items),
+        },
+        "sources": {
+            "test_src": {
+                "origin": "テスト台帳",
+                "permission": "取得済",
+                "retrievedAt": base_date,
+            }
         },
         "items": pk_items,
     }
@@ -721,11 +728,17 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
 class ConvertTest(unittest.TestCase):
     def test_allowlist_drops_internal_fields(self):
         [out] = convert([sample()])
-        self.assertEqual(set(out), set(PUBLIC_FIELDS))
+        self.assertEqual(set(out), set(PUBLIC_FIELDS) - {"closed", "category"})
         self.assertNotIn("inferences", out)
+        self.assertNotIn("closed", out)
+        self.assertNotIn("category", out)
+        self.assertIsNone(out.get("closed"))
         self.assertEqual(out["sessionKey"], "2026-09")
         self.assertEqual(out["progressBucket"], "検討")
-        self.assertIsNone(out["closed"])
+
+        # Non-default category must be preserved
+        [custom_cat] = convert([sample(category="emergency-question")])
+        self.assertEqual(custom_cat["category"], "emergency-question")
 
     def test_withdrawn_is_flagged_closed(self):
         [out] = convert([sample(
@@ -937,6 +950,11 @@ class CommittedDataTest(unittest.TestCase):
         items = pk["items"]
         self.assertEqual(pk["count"], len(items))
         self.assertEqual(pk["source"]["uniqueItems"], len(items))
+        self.assertIsInstance(pk.get("sources"), dict)
+        self.assertTrue(pk["sources"])
+        for it in items:
+            self.assertNotIn("source", it, f"inline source must be normalized on {it['id']}")
+            self.assertIn(it.get("sourceId"), pk["sources"], f"invalid sourceId on {it['id']}")
         self.assertEqual(set(pk["categories"]), VALID_PRODUCT_CATEGORIES)
         self.assertEqual(len({it["id"] for it in items}), len(items))
         self.assertEqual(len({it["name"] for it in items}), len(items))
@@ -949,6 +967,36 @@ class CommittedDataTest(unittest.TestCase):
         matched = sum(1 for b in bids if match_product_keywords(b["title"], items))
         self.assertGreater(matched, 0)
         self.assertLessEqual(matched, len(bids))
+
+    def test_tier_a_storage_separations_and_omissions(self):
+        proposals = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))
+        for p in proposals["items"]:
+            self.assertNotIn("sourceSnapshot", p, f"inline sourceSnapshot must be separated for {p['id']}")
+        snap_path = ROOT / "state/proposal-source-snapshots.json"
+        self.assertTrue(snap_path.exists())
+        snaps = json.loads(snap_path.read_text(encoding="utf-8"))
+        self.assertEqual(snaps.get("schemaVersion"), 1)
+        self.assertEqual(set(snaps["snapshots"]), {p["id"] for p in proposals["items"]})
+
+        ledger = json.loads((ROOT / "state/collection-ledger.json").read_text(encoding="utf-8"))
+        self.assertNotIn("knownGaps", ledger)
+
+        bids = json.loads((ROOT / "data/bids.json").read_text(encoding="utf-8"))
+        self.assertNotIn("sourceRunId", bids)
+        for b in bids["items"]:
+            self.assertNotIn("caseNo", b)
+            self.assertIn("directLinkReason", b)
+
+        index = json.loads((ROOT / "data/council/index.json").read_text(encoding="utf-8"))
+        for it in index["items"]:
+            if "closed" in it:
+                self.assertEqual(it["closed"], "withdrawn")
+        for c in index["cities"]:
+            det = json.loads((ROOT / f"data/council/{c['cityId']}.json").read_text(encoding="utf-8"))
+            for it in det["items"]:
+                if "closed" in it:
+                    self.assertEqual(it["closed"], "withdrawn")
+                self.assertNotEqual(it.get("category"), "general-question")
 
 
 class SyntheticValidationLogicTest(unittest.TestCase):
@@ -1693,8 +1741,10 @@ class SyntheticValidationLogicTest(unittest.TestCase):
         data["items"][0]["priority"] = "最優先"
         data["items"][1]["officialListed"] = "有"
         data["items"][2]["categories"] = ["未知分類", "参考"]
-        data["items"][3]["source"]["retrievedAt"] = "2026-99-99"
-        data["items"][4]["source"]["permission"] = ""
+        data["items"][3]["sourceId"] = "unknown_src"
+        data["items"][4]["source"] = {"origin": "x", "permission": "y", "retrievedAt": "2026-12-29"}
+        data["sources"]["test_src"]["retrievedAt"] = "2026-99-99"
+        data["sources"]["test_src"]["permission"] = ""
         pk_p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
         errors, _, _ = validate(tmp)
@@ -1711,8 +1761,10 @@ class SyntheticValidationLogicTest(unittest.TestCase):
             "officialListed must be boolean",
             "invalid category '未知分類'",
             "invalid category '参考'",
-            "source.retrievedAt must be a valid ISO date",
-            "source.permission must be a non-empty string",
+            "sourceId 'unknown_src' not found",
+            "redundant inline source is forbidden",
+            "sources['test_src'].retrievedAt must be a valid ISO date",
+            "sources['test_src'].permission must be a non-empty string",
         ):
             self.assertIn(expected, joined)
 
@@ -1784,7 +1836,7 @@ class SyntheticValidationLogicTest(unittest.TestCase):
             "officialListed": False,
             "keywords": ["テスト商材KW"],
             "priority": "通常",
-            "source": {"origin": "テスト", "permission": "取得済", "retrievedAt": "2026-12-29"},
+            "sourceId": "test_src",
         })
         pk["count"] = len(pk["items"])
         pk["source"]["uniqueItems"] = len(pk["items"])
@@ -1798,7 +1850,6 @@ class SyntheticValidationLogicTest(unittest.TestCase):
             "meetingDate": "2027-03-10",
             "session": "令和9年3月定例会",
             "sessionKey": "2027-03",
-            "category": "general-question",
             "theme": "新会期テスト質問",
             "questionSummary": "新会期テスト",
             "answerSummary": "答弁テスト",
@@ -1809,7 +1860,6 @@ class SyntheticValidationLogicTest(unittest.TestCase):
             "pascoFields": ["DX・分析"],
             "facts": [],
             "unknowns": [],
-            "closed": None,
             "officialUrl": "https://www.kasukabe-shigikai.jp/voices/20270310",
             "sources": [{"kind": "minutes", "specificity": "direct", "url": "https://www.kasukabe-shigikai.jp/voices/20270310", "label": "会議録"}],
             "sourceTitle": "会議録",
@@ -1818,6 +1868,7 @@ class SyntheticValidationLogicTest(unittest.TestCase):
         })
         kp.write_text(json.dumps(kdata, ensure_ascii=False), encoding="utf-8")
 
+        sync_source_snapshots(root=tmp, write=True)
         sync_synthetic_manifest(tmp)
         led = build_ledger(root=tmp)
         (tmp / "state/collection-ledger.json").write_text(json.dumps(led, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
