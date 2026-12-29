@@ -30,11 +30,14 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from validate_data import (  # noqa: E402
+    DEFAULT_PRODUCT_KEYWORDS_REL,
     DEFAULT_REVIEW_QUEUE_REL,
     REVIEW_QUEUE_PRIORITIES,
     REVIEW_QUEUE_STATUSES,
+    SOURCE_HASH_RE,
     extract_bid_control_nos,
     extract_proposal_visible_text,
+    match_product_keywords,
 )
 
 SOURCE_FILES = {
@@ -43,7 +46,10 @@ SOURCE_FILES = {
     "bids": "data/bids.json",
     "proposals": "data/proposals.json",
     "council_index": "data/council/index.json",
+    "product_keywords": str(DEFAULT_PRODUCT_KEYWORDS_REL.as_posix()),
 }
+
+TRAILING_HASH_RE = re.compile(r":([0-9a-f]{8})$")
 
 AMOUNT_RE = re.compile(r"(?<![A-Za-z0-9])([0-9][0-9,]*(?:\.[0-9]+)?)\s*(億円|万円|千円|円)")
 
@@ -109,6 +115,37 @@ PLAN_KEYS = ("comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods")
 def _canon_hash(obj):
     raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def _source_hash(payload):
+    return _canon_hash(payload)[:8]
+
+
+def _base_queue_id(queue_id):
+    if not isinstance(queue_id, str):
+        return ""
+    return TRAILING_HASH_RE.sub("", queue_id)
+
+
+def _product_overlap(src_matches, prop_pk_map):
+    if not src_matches or not prop_pk_map:
+        return 0, [], []
+    shared = [m for m in src_matches if m.get("id") in prop_pk_map]
+    if not shared:
+        return 0, [], []
+    bonus = sum(3 if m.get("priority") == "重点" else 2 for m in shared)
+    terms = sorted({kw for m in shared for kw in (m.get("matchedKeywords") or [])})
+    return bonus, terms, shared
+
+
+def _format_pk_summary(pk_matches):
+    parts = []
+    for m in pk_matches[:3]:
+        prio = m.get("priority") or "通常"
+        name = m.get("name") or m.get("id") or ""
+        parts.append(f"{name}[{prio}]")
+    suffix = f" 他{len(pk_matches) - 3}件" if len(pk_matches) > 3 else ""
+    return " / ".join(parts) + suffix
 
 
 def _normalize_text(text):
@@ -446,13 +483,42 @@ def scan_embedded_references(after_snap):
     }
 
 
-def analyze_impact(before, after, today=None):
+def analyze_impact(before, after, today=None, product_keywords=None):
     today_str = today or datetime.date.today().isoformat()
     changes = _extract_source_changes(before, after)
     proposals = (after.get("proposals") or {}).get("items") or []
     proposals_by_city = collections.defaultdict(list)
     for p in proposals:
         proposals_by_city[p.get("cityId")].append(p)
+
+    # Load product keywords ledger (explicit argument overrides snapshot)
+    if product_keywords is None:
+        pk_raw = after.get("product_keywords")
+        pk_items = pk_raw.get("items") if isinstance(pk_raw, dict) else (pk_raw if isinstance(pk_raw, list) else [])
+    elif isinstance(product_keywords, dict):
+        pk_items = product_keywords.get("items") or []
+    elif isinstance(product_keywords, list):
+        pk_items = product_keywords
+    else:
+        pk_items = []
+
+    # Precompute product keyword matches for each proposal
+    prop_pk_by_id = {}
+    for p in proposals:
+        pid = p.get("id")
+        if not pid:
+            continue
+        wn = p.get("whyNow") if isinstance(p.get("whyNow"), dict) else {}
+        ptxt = " ".join([
+            str(p.get("title") or ""),
+            str(p.get("summary30") or ""),
+            " ".join(str(x) for x in (p.get("keywords") or []) if isinstance(x, str)),
+            " ".join(str(x) for x in (p.get("services") or []) if isinstance(x, str)),
+            str(wn.get("planDx") or ""),
+            str(wn.get("budgetBid") or ""),
+        ])
+        pm = match_product_keywords(ptxt, pk_items) if pk_items else []
+        prop_pk_by_id[pid] = {m["id"]: m for m in pm if m.get("id")}
 
     # Reverse index for budgets.items[].proposalIds
     budget_item_proposals = collections.defaultdict(set)
@@ -467,14 +533,16 @@ def analyze_impact(before, after, today=None):
     seen_direct = set()
     seen_cand = set()
 
-    def add_direct(prop, source_layer, source_id, trigger, reason, priority="high", ordered_risk=False):
+    def add_direct(prop, source_layer, source_id, trigger, reason, priority="high", ordered_risk=False,
+                   source_hash=None, product_matches=None):
         pid = prop.get("id")
-        key = (pid, source_layer, source_id, trigger)
+        sh = source_hash or _source_hash({"proposalId": pid, "sourceLayer": source_layer, "sourceId": source_id, "trigger": trigger})
+        key = (pid, source_layer, source_id, trigger, sh)
         if key in seen_direct:
             return
         seen_direct.add(key)
-        direct_impacts.append({
-            "queueId": f"direct:{pid}:{source_layer}:{source_id}:{trigger}",
+        entry = {
+            "queueId": f"direct:{pid}:{source_layer}:{source_id}:{trigger}:{sh}",
             "kind": "direct",
             "proposalId": pid,
             "cityId": prop.get("cityId"),
@@ -482,24 +550,30 @@ def analyze_impact(before, after, today=None):
             "sourceLayer": source_layer,
             "sourceId": source_id,
             "trigger": trigger,
+            "sourceHash": sh,
             "priority": priority,
             "orderedRisk": bool(ordered_risk),
             "reason": reason,
             "checkFields": CHECK_FIELDS_MATRIX.get(trigger, ["summary30", "lastVerifiedAt"]),
             "detectedAt": today_str,
-        })
+        }
+        if product_matches:
+            entry["productMatches"] = product_matches
+        direct_impacts.append(entry)
 
-    def add_candidate(prop, source_layer, source_id, trigger, score, matched, reason, ordered_risk=False):
+    def add_candidate(prop, source_layer, source_id, trigger, score, matched, reason, ordered_risk=False,
+                      source_hash=None, product_matches=None):
         pid = prop.get("id")
         if any(d["proposalId"] == pid and d["sourceLayer"] == source_layer and d["sourceId"] == source_id for d in direct_impacts):
             return
-        key = (pid, source_layer, source_id, trigger)
+        sh = source_hash or _source_hash({"proposalId": pid, "sourceLayer": source_layer, "sourceId": source_id, "trigger": trigger})
+        key = (pid, source_layer, source_id, trigger, sh)
         if key in seen_cand:
             return
         seen_cand.add(key)
         priority = "high" if ordered_risk or score >= 5 else ("medium" if score >= 3 else "low")
-        candidate_impacts.append({
-            "queueId": f"cand:{pid}:{source_layer}:{source_id}:{trigger}",
+        entry = {
+            "queueId": f"cand:{pid}:{source_layer}:{source_id}:{trigger}:{sh}",
             "kind": "candidate_ordered_risk" if ordered_risk else "candidate",
             "proposalId": pid,
             "cityId": prop.get("cityId"),
@@ -507,10 +581,43 @@ def analyze_impact(before, after, today=None):
             "sourceLayer": source_layer,
             "sourceId": source_id,
             "trigger": trigger,
+            "sourceHash": sh,
             "priority": priority,
             "orderedRisk": bool(ordered_risk),
             "score": score,
             "matchedTerms": matched,
+            "reason": reason,
+            "checkFields": CHECK_FIELDS_MATRIX.get(trigger, ["summary30", "lastVerifiedAt"]),
+            "detectedAt": today_str,
+        }
+        if product_matches:
+            entry["productMatches"] = product_matches
+        candidate_impacts.append(entry)
+
+    def add_product_keyword_match(city_id, source_layer, source_id, trigger, pk_matches, reason,
+                                  source_hash, ordered_risk=False):
+        key = (None, source_layer, source_id, trigger, source_hash)
+        if key in seen_cand:
+            return
+        seen_cand.add(key)
+        has_focus = any(m.get("priority") == "重点" for m in pk_matches)
+        score = sum(3 if m.get("priority") == "重点" else 2 for m in pk_matches)
+        terms = sorted({kw for m in pk_matches for kw in (m.get("matchedKeywords") or [])})
+        candidate_impacts.append({
+            "queueId": f"pk:{city_id}:{source_layer}:{source_id}:{trigger}:{source_hash}",
+            "kind": "product_keyword_match",
+            "proposalId": None,
+            "cityId": city_id,
+            "aiState": None,
+            "sourceLayer": source_layer,
+            "sourceId": source_id,
+            "trigger": trigger,
+            "sourceHash": source_hash,
+            "priority": "high" if has_focus else "medium",
+            "orderedRisk": bool(ordered_risk),
+            "score": score,
+            "matchedTerms": terms,
+            "productMatches": pk_matches,
             "reason": reason,
             "checkFields": CHECK_FIELDS_MATRIX.get(trigger, ["summary30", "lastVerifiedAt"]),
             "detectedAt": today_str,
@@ -520,8 +627,12 @@ def analyze_impact(before, after, today=None):
     for b in changes["bids"]["added"]:
         cno = b.get("controlNo")
         bc = b.get("cityId")
+        bid_hash = _source_hash(b)
         match_text = f"{b.get('title') or ''} {b.get('office') or ''} {b.get('category') or ''}"
+        pk_matches = match_product_keywords(b.get("title") or "", pk_items) if pk_items else []
+        matched_any_proposal = False
         for prop in proposals_by_city.get(bc, []):
+            pid = prop.get("id")
             ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
             visible = extract_proposal_visible_text(prop)
             is_ordered = bool(prop.get("isAlreadyOrdered") or prop.get("aiState") == "ordered_follow")
@@ -531,22 +642,41 @@ def analyze_impact(before, after, today=None):
                     f"新規追加された入札 {cno}（{b.get('title')} / {b.get('winner')}）を参照しています。",
                     priority="high",
                     ordered_risk=(not is_ordered),
+                    source_hash=bid_hash,
+                    product_matches=pk_matches or None,
                 )
+                matched_any_proposal = True
             else:
                 score, matched = _match_score(match_text, prop)
+                pk_bonus, pk_terms, shared_pk = _product_overlap(pk_matches, prop_pk_by_id.get(pid))
+                score += pk_bonus
+                if pk_terms:
+                    matched = sorted(set(matched) | set(pk_terms))
                 if score >= 2:
                     ordered_risk = not is_ordered
+                    pk_note = f" / 商材一致: {_format_pk_summary(shared_pk)}" if shared_pk else ""
                     add_candidate(
                         prop, "bids", cno, "bid_new", score, matched,
-                        f"同一自治体の新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')} / 一致語: {', '.join(matched)}）。"
+                        f"同一自治体の新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')} / 一致語: {', '.join(matched)}{pk_note}）。"
                         + ("既発注化要注意。" if ordered_risk else "関連既発注案件の可能性。"),
                         ordered_risk=ordered_risk,
+                        source_hash=bid_hash,
+                        product_matches=(shared_pk or pk_matches or None),
                     )
+                    matched_any_proposal = True
+        if not matched_any_proposal and pk_matches and bc:
+            add_product_keyword_match(
+                bc, "bids", cno, "bid_new", pk_matches,
+                f"既存仮説に未紐付けの新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')}）が商材台帳に一致（{_format_pk_summary(pk_matches)}）。新規仮説化または既発注化を確認。",
+                source_hash=bid_hash,
+                ordered_risk=True,
+            )
 
     for pair in changes["bids"]["modified"]:
         b = pair["after"]
         cno = b.get("controlNo")
         bc = b.get("cityId")
+        bid_hash = _source_hash(b)
         for prop in proposals_by_city.get(bc, []):
             ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
             visible = extract_proposal_visible_text(prop)
@@ -555,11 +685,13 @@ def analyze_impact(before, after, today=None):
                     prop, "bids", cno, "bid_modified",
                     f"参照入札 {cno}（{b.get('title')}）の内容が変更されました。",
                     priority="medium",
+                    source_hash=bid_hash,
                 )
 
     for b in changes["bids"]["removed"]:
         cno = b.get("controlNo")
         bc = b.get("cityId")
+        bid_hash = _source_hash({"removed": True, "before": b})
         for prop in proposals_by_city.get(bc, []):
             ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
             if cno in ev_bids:
@@ -567,11 +699,13 @@ def analyze_impact(before, after, today=None):
                     prop, "bids", cno, "bid_removed",
                     f"参照入札 {cno}（{b.get('title')}）が削除されています。",
                     priority="high",
+                    source_hash=bid_hash,
                 )
 
     # 2. Budgets changes
     for mod in changes["budgets"]["modified_cities"]:
         cid = mod["cityId"]
+        bud_hash = _source_hash(mod["after"])
         for prop in proposals_by_city.get(cid, []):
             ev_bud = set((prop.get("evidenceRefs") or {}).get("budgets") or [])
             if cid in ev_bud or prop.get("id") in budget_item_proposals.get(cid, set()):
@@ -579,12 +713,14 @@ def analyze_impact(before, after, today=None):
                     prop, "budgets", cid, "budget_changed",
                     f"参照予算（{cid}）が更新されました。金額・議決状況・items[]の整合を確認してください。",
                     priority="high",
+                    source_hash=bud_hash,
                 )
 
     for entry in changes["budgets"]["added_items"]:
         cid = entry["cityId"]
         bit = entry["item"]
         bname = bit.get("name") or ""
+        bit_hash = _source_hash(bit)
         linked_pids = set(bit.get("proposalIds") or [])
         for prop in proposals_by_city.get(cid, []):
             if prop.get("id") in linked_pids:
@@ -592,6 +728,7 @@ def analyze_impact(before, after, today=None):
                     prop, "budgets", f"{cid}:{bname}", "budget_changed",
                     f"予算明細「{bname}」({bit.get('amount')})が新規追加され、本仮説に紐付けられました。",
                     priority="high",
+                    source_hash=bit_hash,
                 )
             else:
                 score, matched = _match_score(bname, prop)
@@ -599,6 +736,7 @@ def analyze_impact(before, after, today=None):
                     add_candidate(
                         prop, "budgets", f"{cid}:{bname}", "budget_changed", score, matched,
                         f"同一自治体の新規予算明細「{bname}」({bit.get('amount')})がキーワード一致（{', '.join(matched)}）。",
+                        source_hash=bit_hash,
                     )
 
     # 3. Plans changes
@@ -606,6 +744,7 @@ def analyze_impact(before, after, today=None):
         ref = sec["ref"]
         cid = sec["cityId"]
         key = sec["planKey"]
+        sec_hash = _source_hash(sec["after"])
         trigger = "mayor_policy_changed" if key == "mayorPolicy" else "plan_changed"
         for prop in proposals_by_city.get(cid, []):
             ev_plans = set((prop.get("evidenceRefs") or {}).get("plans") or [])
@@ -615,55 +754,101 @@ def analyze_impact(before, after, today=None):
                     prop, "plans", ref, trigger,
                     f"参照計画セクション {ref} が更新されました。頁・引用・status・本文要約を再照合してください。",
                     priority="high" if key == "mayorPolicy" else "medium",
+                    source_hash=sec_hash,
                 )
 
     # 4. Council changes
     for c_item in changes["council"]["added"]:
         cid = c_item.get("id")
         cc = c_item.get("cityId")
+        c_hash = _source_hash(c_item)
         is_conf = c_item.get("status") == "confirmed"
         text = f"{c_item.get('theme') or ''} {c_item.get('questionSummary') or ''} {c_item.get('answerSummary') or ''}"
+        pk_matches = match_product_keywords(text, pk_items) if (is_conf and pk_items) else []
+        matched_any_proposal = False
         for prop in proposals_by_city.get(cc, []):
+            pid = prop.get("id")
             ev_c = set((prop.get("evidenceRefs") or {}).get("councils") or [])
             if cid in ev_c:
                 add_direct(
                     prop, "council", cid, "council_confirmed" if is_conf else "council_modified",
                     f"参照議会 {cid} が追加・更新されました（status={c_item.get('status')}）。",
                     priority="high" if is_conf else "medium",
+                    source_hash=c_hash,
+                    product_matches=pk_matches or None,
                 )
+                matched_any_proposal = True
             elif is_conf:
                 score, matched = _match_score(text, prop, c_item.get("pascoFields"))
-                if score >= 3:
+                pk_bonus, pk_terms, shared_pk = _product_overlap(pk_matches, prop_pk_by_id.get(pid))
+                score += pk_bonus
+                if pk_terms:
+                    matched = sorted(set(matched) | set(pk_terms))
+                if score >= 3 or bool(shared_pk):
+                    pk_note = f" / 商材一致: {_format_pk_summary(shared_pk)}" if shared_pk else ""
                     add_candidate(
                         prop, "council", cid, "council_confirmed", score, matched,
-                        f"同一自治体の新規confirmed議会 {cid}（{c_item.get('theme')} / 一致語: {', '.join(matched)}）。",
+                        f"同一自治体の新規confirmed議会 {cid}（{c_item.get('theme')} / 一致語: {', '.join(matched)}{pk_note}）。",
+                        source_hash=c_hash,
+                        product_matches=(shared_pk or pk_matches or None),
                     )
+                    matched_any_proposal = True
+        if is_conf and not matched_any_proposal and pk_matches and cc:
+            add_product_keyword_match(
+                cc, "council", cid, "council_confirmed", pk_matches,
+                f"既存仮説に未紐付けの新規confirmed議会 {cid}（{c_item.get('theme')}）が商材台帳に一致（{_format_pk_summary(pk_matches)}）。新規仮説候補として確認。",
+                source_hash=c_hash,
+                ordered_risk=False,
+            )
 
     for pair in changes["council"]["promoted_confirmed"]:
         c_item = pair["after"]
         cid = c_item.get("id")
         cc = c_item.get("cityId")
+        c_hash = _source_hash(c_item)
         text = f"{c_item.get('theme') or ''} {c_item.get('questionSummary') or ''} {c_item.get('answerSummary') or ''}"
+        pk_matches = match_product_keywords(text, pk_items) if pk_items else []
+        matched_any_proposal = False
         for prop in proposals_by_city.get(cc, []):
+            pid = prop.get("id")
             ev_c = set((prop.get("evidenceRefs") or {}).get("councils") or [])
             if cid in ev_c:
                 add_direct(
                     prop, "council", cid, "council_confirmed",
                     f"参照議会 {cid}（{c_item.get('theme')}）が confirmed に昇格しました。答弁内容・確度・未確認事項を見直してください。",
                     priority="high",
+                    source_hash=c_hash,
+                    product_matches=pk_matches or None,
                 )
+                matched_any_proposal = True
             else:
                 score, matched = _match_score(text, prop, c_item.get("pascoFields"))
-                if score >= 3:
+                pk_bonus, pk_terms, shared_pk = _product_overlap(pk_matches, prop_pk_by_id.get(pid))
+                score += pk_bonus
+                if pk_terms:
+                    matched = sorted(set(matched) | set(pk_terms))
+                if score >= 3 or bool(shared_pk):
+                    pk_note = f" / 商材一致: {_format_pk_summary(shared_pk)}" if shared_pk else ""
                     add_candidate(
                         prop, "council", cid, "council_confirmed", score, matched,
-                        f"同一自治体の議会 {cid}（{c_item.get('theme')}）が confirmed 昇格（一致語: {', '.join(matched)}）。",
+                        f"同一自治体の議会 {cid}（{c_item.get('theme')}）が confirmed 昇格（一致語: {', '.join(matched)}{pk_note}）。",
+                        source_hash=c_hash,
+                        product_matches=(shared_pk or pk_matches or None),
                     )
+                    matched_any_proposal = True
+        if not matched_any_proposal and pk_matches and cc:
+            add_product_keyword_match(
+                cc, "council", cid, "council_confirmed", pk_matches,
+                f"既存仮説に未紐付けのconfirmed昇格議会 {cid}（{c_item.get('theme')}）が商材台帳に一致（{_format_pk_summary(pk_matches)}）。新規仮説候補として確認。",
+                source_hash=c_hash,
+                ordered_risk=False,
+            )
 
     for pair in changes["council"]["modified"]:
         c_item = pair["after"]
         cid = c_item.get("id")
         cc = c_item.get("cityId")
+        c_hash = _source_hash(c_item)
         for prop in proposals_by_city.get(cc, []):
             ev_c = set((prop.get("evidenceRefs") or {}).get("councils") or [])
             if cid in ev_c:
@@ -671,11 +856,13 @@ def analyze_impact(before, after, today=None):
                     prop, "council", cid, "council_modified",
                     f"参照議会 {cid}（{c_item.get('theme')}）の内容が更新されました（status={c_item.get('status')}）。",
                     priority="medium",
+                    source_hash=c_hash,
                 )
 
     for c_item in changes["council"]["removed"]:
         cid = c_item.get("id")
         cc = c_item.get("cityId")
+        c_hash = _source_hash({"removed": True, "before": c_item})
         for prop in proposals_by_city.get(cc, []):
             ev_c = set((prop.get("evidenceRefs") or {}).get("councils") or [])
             if cid in ev_c:
@@ -683,6 +870,7 @@ def analyze_impact(before, after, today=None):
                     prop, "council", cid, "council_modified",
                     f"参照議会 {cid} が削除されています。",
                     priority="high",
+                    source_hash=c_hash,
                 )
 
     # 5. Embedded scan (always runs on target snapshot)
@@ -695,6 +883,7 @@ def analyze_impact(before, after, today=None):
                 prop, "bids", issue["controlNo"], "embedded_drift",
                 f"本文埋め込み管理番号 {issue['controlNo']} に不整合（{issue['issue']}）。",
                 priority="high",
+                source_hash=_source_hash({"controlNo": issue["controlNo"], "issue": issue["issue"]}),
             )
     for drift in embedded["amountDrifts"]:
         pid = drift["proposalId"]
@@ -704,12 +893,13 @@ def analyze_impact(before, after, today=None):
                 prop, "budgets", f"amount:{drift['rawAmount']}", "embedded_drift",
                 f"本文埋め込み金額 {drift['rawAmount']} が参照入札・予算金額と一致しません（旧値残存・未確認別資料の可能性）。",
                 priority="medium",
+                source_hash=_source_hash({"rawAmount": drift["rawAmount"], "amountYen": drift["amountYen"]}),
             )
 
     # Sort deterministically
     prio_rank = {"high": 0, "medium": 1, "low": 2}
-    direct_impacts.sort(key=lambda x: (prio_rank.get(x["priority"], 9), x["proposalId"], x["sourceLayer"], x["sourceId"]))
-    candidate_impacts.sort(key=lambda x: (0 if x["orderedRisk"] else 1, -x.get("score", 0), x["proposalId"], x["sourceId"]))
+    direct_impacts.sort(key=lambda x: (prio_rank.get(x["priority"], 9), x.get("proposalId") or "", x["sourceLayer"], x["sourceId"]))
+    candidate_impacts.sort(key=lambda x: (0 if x["orderedRisk"] else 1, -x.get("score", 0), x.get("proposalId") or "", x["sourceId"]))
 
     return {
         "generatedAt": today_str,
@@ -748,30 +938,105 @@ def _recompute_queue_summary(items):
     }
 
 
-def merge_review_queue(existing_queue, report, base_label, target_label, today_str):
+def migrate_review_queue(existing_queue):
+    """Idempotently migrate a review queue to schemaVersion=2 (versioned queueId + sourceHash)."""
     base_queue = existing_queue if isinstance(existing_queue, dict) else {}
     existing_items = base_queue.get("items") if isinstance(base_queue.get("items"), list) else []
-    by_qid = {}
+    migrated_items = []
     for it in existing_items:
-        if isinstance(it, dict) and it.get("queueId"):
-            by_qid[it["queueId"]] = dict(it)
+        if not isinstance(it, dict) or not it.get("queueId"):
+            continue
+        item = dict(it)
+        old_qid = item["queueId"]
+        sh = item.get("sourceHash")
+        if isinstance(sh, str) and SOURCE_HASH_RE.match(sh) and old_qid.endswith(f":{sh}"):
+            migrated_items.append(item)
+            continue
+        m = TRAILING_HASH_RE.search(old_qid)
+        if m and (not sh):
+            item["sourceHash"] = m.group(1)
+            migrated_items.append(item)
+            continue
+        legacy_hash = hashlib.sha256(
+            f"legacy|{old_qid}|{item.get('detectedAt') or ''}|{item.get('sourceDiff') or ''}".encode("utf-8")
+        ).hexdigest()[:8]
+        base_qid = _base_queue_id(old_qid)
+        item["migratedFromQueueId"] = old_qid
+        item["sourceHash"] = legacy_hash
+        item["queueId"] = f"{base_qid}:{legacy_hash}"
+        migrated_items.append(item)
+
+    return {
+        "schemaVersion": 2,
+        "updatedAt": base_queue.get("updatedAt") or datetime.date.today().isoformat(),
+        "statuses": sorted(REVIEW_QUEUE_STATUSES),
+        "priorities": sorted(REVIEW_QUEUE_PRIORITIES),
+        "description": base_queue.get("description") or (
+            "原典更新（計画・予算・入札・議会）により再確認が必要になった営業仮説の見直しキュー。"
+            "scripts/analyze_impact.py --write-queue が原典ハッシュ付きqueueIdで冪等に起票し、"
+            "人が仮説判断・更新完了後に resolved / dismissed へ変更する。原典が再更新された場合は新ハッシュで再起票する。"
+        ),
+        "summary": _recompute_queue_summary(migrated_items),
+        "items": migrated_items,
+    }
+
+
+def merge_review_queue(existing_queue, report, base_label, target_label, today_str):
+    migrated = migrate_review_queue(existing_queue)
+    by_qid = {}
+    active_by_base = {}
+    for it in migrated["items"]:
+        qid = it["queueId"]
+        by_qid[qid] = dict(it)
+        if it.get("status") in ("open", "in_review"):
+            active_by_base[_base_queue_id(qid)] = qid
 
     for entry in report["directImpacts"] + report["candidateImpacts"]:
         qid = entry["queueId"]
+        base_qid = _base_queue_id(qid)
+        sh = entry.get("sourceHash")
+        if not sh:
+            m = TRAILING_HASH_RE.search(qid)
+            sh = m.group(1) if m else _source_hash(entry)
+            if not qid.endswith(f":{sh}"):
+                qid = f"{qid}:{sh}"
+                base_qid = _base_queue_id(qid)
+
         if qid in by_qid:
-            # Preserve manual status / resolution notes if already resolved/dismissed/in_review
+            # Same sourceHash already queued: preserve resolved/dismissed (idempotent)
             prev = by_qid[qid]
             if prev.get("status") in ("resolved", "dismissed"):
                 continue
             prev["priority"] = entry["priority"]
-            prev["orderedRisk"] = entry["orderedRisk"]
+            prev["orderedRisk"] = bool(entry.get("orderedRisk"))
             prev["reason"] = entry["reason"]
             prev["checkFields"] = entry["checkFields"]
+            prev["sourceHash"] = sh
             prev["lastSeenAt"] = today_str
+            if entry.get("productMatches"):
+                prev["productMatches"] = entry["productMatches"]
             by_qid[qid] = prev
+        elif base_qid in active_by_base:
+            # An open/in_review item for the same target exists with an older hash: roll it forward
+            old_qid = active_by_base[base_qid]
+            prev = by_qid.pop(old_qid)
+            prev["queueId"] = qid
+            prev["sourceHash"] = sh
+            prev["priority"] = entry["priority"]
+            prev["orderedRisk"] = bool(entry.get("orderedRisk"))
+            prev["reason"] = entry["reason"]
+            prev["checkFields"] = entry["checkFields"]
+            prev["sourceDiff"] = f"{base_label} -> {target_label}"
+            prev["lastSeenAt"] = today_str
+            if entry.get("productMatches"):
+                prev["productMatches"] = entry["productMatches"]
+            by_qid[qid] = prev
+            active_by_base[base_qid] = qid
         else:
-            by_qid[qid] = {
+            # First sighting, or source updated after prior version was resolved/dismissed -> reopen as new item
+            new_item = {
                 "queueId": qid,
+                "sourceHash": sh,
                 "status": "open",
                 "priority": entry["priority"],
                 "kind": entry["kind"],
@@ -789,6 +1054,10 @@ def merge_review_queue(existing_queue, report, base_label, target_label, today_s
                 "resolvedAt": None,
                 "resolutionNote": "",
             }
+            if entry.get("productMatches"):
+                new_item["productMatches"] = entry["productMatches"]
+            by_qid[qid] = new_item
+            active_by_base[base_qid] = qid
 
     merged_items = sorted(
         by_qid.values(),
@@ -801,14 +1070,11 @@ def merge_review_queue(existing_queue, report, base_label, target_label, today_s
         ),
     )
     return {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "updatedAt": today_str,
         "statuses": sorted(REVIEW_QUEUE_STATUSES),
         "priorities": sorted(REVIEW_QUEUE_PRIORITIES),
-        "description": base_queue.get("description") or (
-            "原典更新（計画・予算・入札・議会）により再確認が必要になった営業仮説の見直しキュー。"
-            "scripts/analyze_impact.py --write-queue が冪等に起票し、人が仮説判断・更新完了後に resolved / dismissed へ変更する。"
-        ),
+        "description": migrated["description"],
         "summary": _recompute_queue_summary(merged_items),
         "items": merged_items,
     }
@@ -859,8 +1125,10 @@ def render_markdown(report, base_label, target_label):
     else:
         for c in report["candidateImpacts"]:
             flag = " **[既発注化要注意]**" if c.get("orderedRisk") else ""
+            target_label_str = f"`{c['proposalId']}`" if c.get("proposalId") else f"(新規候補:{c['cityId']})"
+            pk_info = f" / 商材: {_format_pk_summary(c['productMatches'])}" if c.get("productMatches") else ""
             lines.append(
-                f"- `{c['proposalId']}` ({c['cityId']}, score={c['score']}, `{c['sourceLayer']}:{c['sourceId']}`){flag}: "
+                f"- {target_label_str} ({c['cityId']}, score={c['score']}, `{c['sourceLayer']}:{c['sourceId']}`){flag}{pk_info}: "
                 f"{c['reason']}"
             )
     lines.extend(["", "## 本文埋め込み走査 (`embeddedScan`)", ""])

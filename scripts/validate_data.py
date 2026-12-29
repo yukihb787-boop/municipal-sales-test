@@ -13,6 +13,7 @@ Emits non-fatal warnings when proposals.updatedAt lags behind bids.updatedAt
 or behind a referenced bid's openDate.
 """
 import argparse
+import collections
 import datetime
 import json
 import pathlib
@@ -23,7 +24,37 @@ from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_council_data import INDEX_FIELDS, PUBLIC_FIELDS, STATUSES  # noqa: E402
+from build_council_data import (  # noqa: E402
+    CITY_NAMES,
+    INDEX_FIELDS,
+    PROGRESS_BUCKETS,
+    PUBLIC_FIELDS,
+    STATUSES,
+)
+
+VALID_CITY_IDS = set(CITY_NAMES)
+VALID_PROPOSAL_AI_STATES = {"urgent", "nurture", "ordered_follow"}
+VALID_BID_CATEGORIES = {"設計・調査・測量", "物品", "工事", "業務委託", "その他"}
+VALID_BID_CONTRACT_STATUSES = {"UNKNOWN", "CONTRACT_AMOUNT_RECORDED", "CONTRACTED", "COMPLETED"}
+VALID_BID_DIRECT_LINK_STATUSES = {
+    "direct_pdf_verified", "direct_page_verified", "list_page_verified", "portal_only",
+}
+VALID_BID_VERIFICATION_STATUSES = {
+    "VERIFIED", "VERIFIED_CORRECTED", "UNVERIFIED",
+    "NOT_FOUND_DELETE_RECOMMENDED", "SIMILAR_ONLY_HOLD",
+}
+VALID_PASCO_FIELDS = {"インフラ管理", "国土管理", "防災・減災", "環境保全", "DX・分析"}
+VALID_PROGRESS_BUCKETS = set(PROGRESS_BUCKETS.values())
+VALID_COUNCIL_SOURCE_KINDS = {"minutes", "question_notice", "list", "bulletin", "committee_doc"}
+VALID_LEDGER_STATES = {
+    "complete", "partial", "pending_publication",
+    "fetch_error", "not_attempted", "confirmed_zero",
+}
+SESSION_KEY_RE = re.compile(r"^\d{4}-\d{2}$")
+SOURCE_HASH_RE = re.compile(r"^[0-9a-f]{8}$")
+DEFAULT_SOURCES_CONFIG_REL = pathlib.Path("config") / "sources.json"
+DEFAULT_KNOWN_GAPS_REL = pathlib.Path("config") / "known-gaps.json"
+REQUIRED_SOURCE_LAYER_KEYS = ("plans", "budgets", "bids", "proposals", "council")
 
 EVIDENCE_KEYS = ("bids", "councils", "plans", "budgets")
 VALID_PLAN_KEYS = ("comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods")
@@ -242,18 +273,33 @@ def _extract_baseline_metrics(data):
     }
 
 
-def _validate_ledger(ledger_path, errors):
+def _validate_ledger(ledger_path, errors, council_index=None):
     ledger = load(ledger_path)
     cells = ledger.get("cells")
     if not isinstance(cells, list):
         errors.append("ledger: cells must be a list")
         return
-    valid_states = set(ledger.get("states") or [])
+    valid_states = set(ledger.get("states") or []) or VALID_LEDGER_STATES
+    seen_cell_keys = set()
+    ledger_by_key = {}
     for idx, cell in enumerate(cells):
-        ctx = f"ledger.cells[{idx}]({cell.get('cityId')}/{cell.get('sessionKey')})"
+        ctx = f"ledger.cells[{idx}]({cell.get('cityId')}/{cell.get('sessionKey')})" if isinstance(cell, dict) else f"ledger.cells[{idx}]"
         if not isinstance(cell, dict):
             errors.append(f"{ctx}: must be an object")
             continue
+        city_id = cell.get("cityId")
+        session_key = cell.get("sessionKey")
+        if city_id not in VALID_CITY_IDS:
+            errors.append(f"{ctx}: invalid cityId {city_id!r}")
+        if not isinstance(session_key, str) or not SESSION_KEY_RE.match(session_key):
+            errors.append(f"{ctx}: invalid sessionKey {session_key!r}")
+        cell_key = (city_id, session_key)
+        if cell_key in seen_cell_keys:
+            errors.append(f"{ctx}: duplicate ledger cell {cell_key!r}")
+        else:
+            seen_cell_keys.add(cell_key)
+            ledger_by_key[cell_key] = cell
+
         state = cell.get("state")
         if valid_states and state not in valid_states:
             errors.append(f"{ctx}: invalid state {state!r}")
@@ -265,6 +311,20 @@ def _validate_ledger(ledger_path, errors):
         fetched = cell.get("fetchedCount")
         if isinstance(fetched, bool) or not isinstance(fetched, int) or fetched < 0:
             errors.append(f"{ctx}: fetchedCount must be non-negative int, got {fetched!r}")
+
+        adopted = cell.get("adopted")
+        if isinstance(adopted, bool) or not isinstance(adopted, int) or adopted < 0:
+            errors.append(f"{ctx}: adopted must be non-negative int, got {adopted!r}")
+        elif (
+            isinstance(fetched, int) and not isinstance(fetched, bool) and adopted > fetched
+        ):
+            errors.append(f"{ctx}: adopted ({adopted}) > fetchedCount ({fetched})")
+        if (
+            pop is not None and not isinstance(pop, bool) and isinstance(pop, int)
+            and isinstance(fetched, int) and not isinstance(fetched, bool)
+            and fetched > pop
+        ):
+            errors.append(f"{ctx}: fetchedCount ({fetched}) > populationCount ({pop})")
 
         attempts = cell.get("attempts")
         if isinstance(attempts, bool) or not isinstance(attempts, int) or attempts < 0:
@@ -290,18 +350,52 @@ def _validate_ledger(ledger_path, errors):
         if state == "fetch_error" and not isinstance(fetch_error, dict):
             errors.append(f"{ctx}: state='fetch_error' requires fetchError object")
 
+    if isinstance(council_index, dict) and isinstance(council_index.get("items"), list):
+        grouped = collections.defaultdict(list)
+        for it in council_index["items"]:
+            if isinstance(it, dict) and it.get("cityId") and it.get("sessionKey"):
+                grouped[(it["cityId"], it["sessionKey"])].append(it)
+        for gkey in sorted(grouped):
+            if gkey not in ledger_by_key:
+                errors.append(f"ledger: missing cell for council group {gkey[0]}/{gkey[1]}")
+        for ckey, cell in ledger_by_key.items():
+            ctx = f"ledger.cells({ckey[0]}/{ckey[1]})"
+            sub = grouped.get(ckey, [])
+            actual_adopted = len(sub)
+            actual_by_status = dict(collections.Counter(i.get("status") for i in sub))
+            actual_closed = sum(1 for i in sub if i.get("closed"))
+            actual_unconfirmed = actual_adopted - actual_by_status.get("confirmed", 0) - actual_closed
+            if cell.get("adopted") != actual_adopted:
+                errors.append(f"{ctx}: adopted ({cell.get('adopted')!r}) != council index ({actual_adopted})")
+            if cell.get("byStatus") != actual_by_status:
+                errors.append(f"{ctx}: byStatus ({cell.get('byStatus')!r}) != council index ({actual_by_status!r})")
+            if cell.get("closedWithdrawn") != actual_closed:
+                errors.append(
+                    f"{ctx}: closedWithdrawn ({cell.get('closedWithdrawn')!r}) != council index ({actual_closed})"
+                )
+            if cell.get("unconfirmed") != actual_unconfirmed:
+                errors.append(
+                    f"{ctx}: unconfirmed ({cell.get('unconfirmed')!r}) != council index ({actual_unconfirmed})"
+                )
 
-def _validate_review_queue(queue_path, proposals_by_id, errors):
+
+def _validate_review_queue(queue_path, proposals_by_id, errors, abolished_ids=None):
     queue = load(queue_path)
-    if queue.get("schemaVersion") != 1:
-        errors.append(f"review_queue: schemaVersion must be 1, got {queue.get('schemaVersion')!r}")
+    schema_ver = queue.get("schemaVersion")
+    if schema_ver not in (1, 2):
+        errors.append(f"review_queue: schemaVersion must be 1 or 2, got {schema_ver!r}")
+    if "updatedAt" in queue and not parse_iso_date(queue.get("updatedAt")):
+        errors.append(f"review_queue: updatedAt must be a valid ISO date, got {queue.get('updatedAt')!r}")
     items = queue.get("items")
     if not isinstance(items, list):
         errors.append("review_queue: items must be a list")
         return
     valid_statuses = set(queue.get("statuses") or REVIEW_QUEUE_STATUSES)
     valid_priorities = set(queue.get("priorities") or REVIEW_QUEUE_PRIORITIES)
+    abolished = set(abolished_ids or ())
     seen_ids = set()
+    status_counts = collections.Counter()
+    ordered_risk_open = 0
     for idx, item in enumerate(items):
         ctx = f"review_queue.items[{idx}]"
         if not isinstance(item, dict):
@@ -314,17 +408,142 @@ def _validate_review_queue(queue_path, proposals_by_id, errors):
             errors.append(f"{ctx}: duplicate queueId {qid!r}")
         else:
             seen_ids.add(qid)
+        if schema_ver == 2:
+            sh = item.get("sourceHash")
+            if not isinstance(sh, str) or not SOURCE_HASH_RE.match(sh):
+                errors.append(f"{ctx}: schemaVersion=2 requires 8-hex sourceHash, got {sh!r}")
+            elif isinstance(qid, str) and not qid.endswith(f":{sh}"):
+                errors.append(f"{ctx}: queueId {qid!r} must end with ':{sh}'")
         status = item.get("status")
         if status not in valid_statuses:
             errors.append(f"{ctx}: invalid status {status!r}")
+        else:
+            status_counts[status] += 1
         priority = item.get("priority")
         if priority is not None and priority not in valid_priorities:
             errors.append(f"{ctx}: invalid priority {priority!r}")
+        if status in ("open", "in_review") and item.get("orderedRisk"):
+            ordered_risk_open += 1
+
+        kind = item.get("kind")
         pid = item.get("proposalId")
-        if not isinstance(pid, str) or not pid.strip():
-            errors.append(f"{ctx}: proposalId must be a non-empty string, got {pid!r}")
-        elif proposals_by_id and pid not in proposals_by_id:
-            errors.append(f"{ctx}: proposalId {pid!r} not found in proposals.json")
+        if kind == "product_keyword_match":
+            if pid is not None and (not isinstance(pid, str) or not pid.strip() or (proposals_by_id and pid not in proposals_by_id)):
+                errors.append(f"{ctx}: invalid proposalId {pid!r} for kind='product_keyword_match'")
+            city_id = item.get("cityId")
+            if city_id not in VALID_CITY_IDS:
+                errors.append(f"{ctx}: kind='product_keyword_match' requires valid cityId, got {city_id!r}")
+            pms = item.get("productMatches")
+            if not isinstance(pms, list) or not pms:
+                errors.append(f"{ctx}: kind='product_keyword_match' requires non-empty productMatches list")
+        else:
+            if not isinstance(pid, str) or not pid.strip():
+                errors.append(f"{ctx}: proposalId must be a non-empty string, got {pid!r}")
+            elif proposals_by_id and pid not in proposals_by_id:
+                if pid in abolished:
+                    if status in ("open", "in_review"):
+                        errors.append(
+                            f"{ctx}: proposalId {pid!r} is abolished (in exceptions) and must not remain {status!r}"
+                        )
+                else:
+                    errors.append(f"{ctx}: proposalId {pid!r} not found in proposals.json")
+
+    summary = queue.get("summary")
+    if isinstance(summary, dict):
+        expected_summary = {
+            "total": len(items),
+            "open": status_counts.get("open", 0),
+            "in_review": status_counts.get("in_review", 0),
+            "resolved": status_counts.get("resolved", 0),
+            "dismissed": status_counts.get("dismissed", 0),
+            "orderedRiskOpen": ordered_risk_open,
+        }
+        for key, expected_val in expected_summary.items():
+            if summary.get(key) != expected_val:
+                errors.append(
+                    f"review_queue.summary.{key} ({summary.get(key)!r}) != actual ({expected_val})"
+                )
+
+
+def _validate_sources_config(sources_path, errors, expected_city_ids=None):
+    data = load(sources_path)
+    if not isinstance(data, dict):
+        errors.append("sources_config: root must be an object")
+        return
+    ver = data.get("version")
+    if isinstance(ver, bool) or not isinstance(ver, int) or ver < 1:
+        errors.append(f"sources_config: version must be positive int, got {ver!r}")
+    if not parse_iso_date(data.get("updatedAt")):
+        errors.append(f"sources_config: updatedAt must be a valid ISO date, got {data.get('updatedAt')!r}")
+    cs = data.get("councilSources")
+    if not isinstance(cs, list) or not cs:
+        errors.append("sources_config: councilSources must be a non-empty list")
+    else:
+        seen_cities = set()
+        for idx, row in enumerate(cs):
+            ctx = f"sources_config.councilSources[{idx}]"
+            if not isinstance(row, dict):
+                errors.append(f"{ctx}: must be an object")
+                continue
+            cid = row.get("cityId")
+            if cid not in VALID_CITY_IDS:
+                errors.append(f"{ctx}: invalid cityId {cid!r}")
+            elif cid in seen_cities:
+                errors.append(f"{ctx}: duplicate cityId {cid!r}")
+            else:
+                seen_cities.add(cid)
+            if not isinstance(row.get("name"), str) or not row.get("name").strip():
+                errors.append(f"{ctx}: name must be a non-empty string")
+            for ufield in ("minutes", "questionList"):
+                uval = row.get(ufield)
+                if uval is not None and not is_valid_http_url(uval):
+                    errors.append(f"{ctx}.{ufield}: invalid http/https URL {uval!r}")
+        if expected_city_ids:
+            missing = sorted(set(expected_city_ids) - seen_cities)
+            if missing:
+                errors.append(f"sources_config.councilSources: missing cities {missing!r}")
+
+    layers_cfg = data.get("layers")
+    if not isinstance(layers_cfg, dict):
+        errors.append("sources_config: layers must be an object")
+    else:
+        for req_key in REQUIRED_SOURCE_LAYER_KEYS:
+            lobj = layers_cfg.get(req_key)
+            if not isinstance(lobj, dict):
+                errors.append(f"sources_config.layers.{req_key}: missing or not an object")
+                continue
+            cadence = lobj.get("cadenceDays")
+            if isinstance(cadence, bool) or not isinstance(cadence, int) or cadence < 1:
+                errors.append(
+                    f"sources_config.layers.{req_key}.cadenceDays: must be positive int, got {cadence!r}"
+                )
+
+
+def _validate_known_gaps_config(gaps_path, errors):
+    data = load(gaps_path)
+    if not isinstance(data, list):
+        errors.append("known_gaps: root must be a list")
+        return
+    for idx, entry in enumerate(data):
+        ctx = f"known_gaps[{idx}]"
+        if not isinstance(entry, dict):
+            errors.append(f"{ctx}: must be an object")
+            continue
+        cid = entry.get("cityId")
+        if cid != "*" and cid not in VALID_CITY_IDS:
+            errors.append(f"{ctx}: cityId must be '*' or valid cityId, got {cid!r}")
+        sk = entry.get("sessionKey")
+        if sk is not None and (not isinstance(sk, str) or not SESSION_KEY_RE.match(sk)):
+            errors.append(f"{ctx}: sessionKey must be null or YYYY-MM, got {sk!r}")
+        items_cnt = entry.get("items")
+        if items_cnt is not None and (isinstance(items_cnt, bool) or not isinstance(items_cnt, int) or items_cnt < 0):
+            errors.append(f"{ctx}: items must be null or non-negative int, got {items_cnt!r}")
+        state = entry.get("state")
+        if state not in VALID_LEDGER_STATES:
+            errors.append(f"{ctx}: invalid state {state!r}")
+        reason = entry.get("reason")
+        if not isinstance(reason, str) or not reason.strip():
+            errors.append(f"{ctx}: reason must be a non-empty string")
 
 
 def _validate_product_keywords(pk_path, errors):
@@ -487,6 +706,8 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     warnings = []
 
     manifest = load(root / "data" / "manifest.json")
+    if not parse_iso_date(manifest.get("generatedAt")):
+        errors.append(f"manifest: invalid or missing generatedAt {manifest.get('generatedAt')!r}")
     layers = {}
     for name in ["plans", "budgets", "bids", "proposals"]:
         data = load(root / "data" / f"{name}.json")
@@ -495,57 +716,197 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         declared = manifest["layers"][name]["count"]
         if actual != declared:
             errors.append(f"{name}: manifest {declared} != actual {actual}")
+        data_updated = data.get("updatedAt")
+        manifest_updated = manifest["layers"][name].get("updatedAt")
+        if not parse_iso_date(data_updated):
+            errors.append(f"{name}: invalid or missing updatedAt {data_updated!r}")
+        if not parse_iso_date(manifest_updated):
+            errors.append(f"manifest.layers.{name}: invalid or missing updatedAt {manifest_updated!r}")
+        elif parse_iso_date(data_updated) and data_updated != manifest_updated:
+            errors.append(
+                f"{name}: updatedAt ({data_updated!r}) != manifest.layers.{name}.updatedAt ({manifest_updated!r})"
+            )
 
     index = load(root / "data" / "council" / "index.json")
     items = index["items"]
     declared = manifest["layers"]["council"]["count"]
     if len(items) != declared:
         errors.append(f"council index: manifest {declared} != actual {len(items)}")
+    idx_updated = index.get("updatedAt")
+    manifest_council_updated = manifest["layers"]["council"].get("updatedAt")
+    if not parse_iso_date(idx_updated):
+        errors.append(f"council index: invalid or missing updatedAt {idx_updated!r}")
+    if not parse_iso_date(manifest_council_updated):
+        errors.append(f"manifest.layers.council: invalid or missing updatedAt {manifest_council_updated!r}")
+    elif parse_iso_date(idx_updated) and idx_updated != manifest_council_updated:
+        errors.append(
+            f"council index: updatedAt ({idx_updated!r}) != manifest.layers.council.updatedAt ({manifest_council_updated!r})"
+        )
     if index["counts"]["total"] != len(items):
         errors.append("council index counts.total mismatch")
-    ids = [i["id"] for i in items]
-    if len(set(ids)) != len(ids):
-        errors.append("duplicate council ids in index")
+
+    seen_index_ids = set()
+    dup_index_ids = set()
     for item in items:
+        iid = item.get("id")
+        if not isinstance(iid, str) or not iid.strip():
+            errors.append(f"index: missing or invalid id {iid!r}")
+        elif iid in seen_index_ids:
+            dup_index_ids.add(iid)
+        else:
+            seen_index_ids.add(iid)
         extra = set(item) - set(INDEX_FIELDS)
         if extra:
-            errors.append(f"index {item['id']}: non-allowlisted fields {extra}")
-            break
-        if item["status"] not in STATUSES:
-            errors.append(f"index {item['id']}: bad status {item['status']}")
-            break
+            errors.append(f"index {iid}: non-allowlisted fields {extra}")
+        if item.get("status") not in STATUSES:
+            errors.append(f"index {iid}: bad status {item.get('status')!r}")
+        if item.get("cityId") not in VALID_CITY_IDS:
+            errors.append(f"index {iid}: invalid cityId {item.get('cityId')!r}")
+        sk = item.get("sessionKey")
+        if not isinstance(sk, str) or not SESSION_KEY_RE.match(sk):
+            errors.append(f"index {iid}: invalid sessionKey {sk!r}")
+        pbucket = item.get("progressBucket")
+        if pbucket not in VALID_PROGRESS_BUCKETS:
+            errors.append(f"index {iid}: invalid progressBucket {pbucket!r}")
+        closed = item.get("closed")
+        if closed not in (None, "withdrawn"):
+            errors.append(f"index {iid}: invalid closed value {closed!r}")
+    if dup_index_ids:
+        errors.append(f"duplicate council ids in index: {sorted(dup_index_ids)}")
+
+    # Recompute counts from index items and check index.counts & manifest.layers.council
+    actual_by_status = dict(collections.Counter(i.get("status") for i in items))
+    city_keys = [c["cityId"] for c in index.get("cities") or [] if isinstance(c, dict) and c.get("cityId")]
+    actual_by_city = {cid: sum(1 for i in items if i.get("cityId") == cid) for cid in city_keys}
+    actual_by_session = dict(sorted(collections.Counter(i.get("sessionKey") for i in items).items()))
+    if index["counts"].get("byStatus") != actual_by_status:
+        errors.append(
+            f"council index counts.byStatus ({index['counts'].get('byStatus')!r}) != actual ({actual_by_status!r})"
+        )
+    if index["counts"].get("byCity") != actual_by_city:
+        errors.append(
+            f"council index counts.byCity ({index['counts'].get('byCity')!r}) != actual ({actual_by_city!r})"
+        )
+    if index["counts"].get("bySessionKey") != actual_by_session:
+        errors.append(
+            f"council index counts.bySessionKey ({index['counts'].get('bySessionKey')!r}) != actual ({actual_by_session!r})"
+        )
+    mc = manifest["layers"]["council"]
+    if mc.get("byStatus") is not None and mc.get("byStatus") != actual_by_status:
+        errors.append(f"manifest.layers.council.byStatus ({mc.get('byStatus')!r}) != actual ({actual_by_status!r})")
+    if mc.get("byCity") is not None and mc.get("byCity") != actual_by_city:
+        errors.append(f"manifest.layers.council.byCity ({mc.get('byCity')!r}) != actual ({actual_by_city!r})")
+    if mc.get("bySessionKey") is not None and mc.get("bySessionKey") != actual_by_session:
+        errors.append(
+            f"manifest.layers.council.bySessionKey ({mc.get('bySessionKey')!r}) != actual ({actual_by_session!r})"
+        )
 
     detail_total = 0
+    council_detail_by_id = {}
+    dup_detail_ids = set()
     for city in index["cities"]:
-        payload = load(root / "data" / "council" / f"{city['cityId']}.json")
-        detail_total += len(payload["items"])
-        for item in payload["items"]:
+        city_id = city["cityId"]
+        payload = load(root / "data" / "council" / f"{city_id}.json")
+        if payload.get("cityId") != city_id:
+            errors.append(f"council/{city_id}: payload cityId ({payload.get('cityId')!r}) != {city_id!r}")
+        p_items = payload.get("items") or []
+        detail_total += len(p_items)
+        p_counts = payload.get("counts")
+        if isinstance(p_counts, dict):
+            if p_counts.get("total") != len(p_items):
+                errors.append(f"council/{city_id}: counts.total ({p_counts.get('total')!r}) != actual ({len(p_items)})")
+            c_by_status = dict(collections.Counter(i.get("status") for i in p_items))
+            c_by_session = dict(sorted(collections.Counter(i.get("sessionKey") for i in p_items).items()))
+            if p_counts.get("byStatus") != c_by_status:
+                errors.append(
+                    f"council/{city_id}: counts.byStatus ({p_counts.get('byStatus')!r}) != actual ({c_by_status!r})"
+                )
+            if p_counts.get("bySessionKey") != c_by_session:
+                errors.append(
+                    f"council/{city_id}: counts.bySessionKey ({p_counts.get('bySessionKey')!r}) != actual ({c_by_session!r})"
+                )
+        for item in p_items:
+            iid = item.get("id")
+            if not isinstance(iid, str) or not iid.strip():
+                errors.append(f"council/{city_id}: missing or invalid id {iid!r}")
+            elif iid in council_detail_by_id:
+                dup_detail_ids.add(iid)
+            else:
+                council_detail_by_id[iid] = item
+            if item.get("cityId") != city_id:
+                errors.append(f"council/{city_id} {iid}: item cityId ({item.get('cityId')!r}) != {city_id!r}")
             extra = set(item) - set(PUBLIC_FIELDS)
             if extra:
-                errors.append(
-                    f"{city['cityId']} {item['id']}: leaked fields {extra}")
-                break
+                errors.append(f"{city_id} {iid}: leaked fields {extra}")
+            if item.get("status") not in STATUSES:
+                errors.append(f"council/{city_id} {iid}: bad status {item.get('status')!r}")
+            sk = item.get("sessionKey")
+            if not isinstance(sk, str) or not SESSION_KEY_RE.match(sk):
+                errors.append(f"council/{city_id} {iid}: invalid sessionKey {sk!r}")
+            pbucket = item.get("progressBucket")
+            if pbucket not in VALID_PROGRESS_BUCKETS:
+                errors.append(f"council/{city_id} {iid}: invalid progressBucket {pbucket!r}")
+            closed = item.get("closed")
+            if closed not in (None, "withdrawn"):
+                errors.append(f"council/{city_id} {iid}: invalid closed value {closed!r}")
+            pfields = item.get("pascoFields")
+            if pfields is not None:
+                if not isinstance(pfields, list):
+                    errors.append(f"council/{city_id} {iid}: pascoFields must be a list")
+                else:
+                    for pf in pfields:
+                        if pf not in VALID_PASCO_FIELDS:
+                            errors.append(f"council/{city_id} {iid}: invalid pascoField {pf!r}")
             url = item.get("officialUrl")
             if not url:
-                errors.append(f"{city['cityId']} {item['id']}: no officialUrl")
-                break
-            if not is_valid_http_url(url):
-                errors.append(
-                    f"council/{city['cityId']} {item['id']}: invalid officialUrl {url!r}")
-                break
-            _check_sources_urls(item.get("sources"), f"council/{city['cityId']} {item['id']}", errors)
-            if item.get("closed") == "withdrawn" and item.get("progressBucket") == "記載あり":
-                errors.append(
-                    f"council/{city['cityId']} {item['id']}: withdrawn item must not have progressBucket='記載あり'"
-                )
-                break
+                errors.append(f"{city_id} {iid}: no officialUrl")
+            elif not is_valid_http_url(url):
+                errors.append(f"council/{city_id} {iid}: invalid officialUrl {url!r}")
+            sources = item.get("sources")
+            _check_sources_urls(sources, f"council/{city_id} {iid}", errors)
+            if isinstance(sources, list):
+                for s_idx, src in enumerate(sources):
+                    if isinstance(src, dict) and src.get("kind") is not None:
+                        if src.get("kind") not in VALID_COUNCIL_SOURCE_KINDS:
+                            errors.append(
+                                f"council/{city_id} {iid}.sources[{s_idx}]: invalid kind {src.get('kind')!r}"
+                            )
+            if closed == "withdrawn":
+                if item.get("progress") != "未確認" or pbucket != "未確認":
+                    errors.append(
+                        f"council/{city_id} {iid}: withdrawn item must have progress='未確認' and progressBucket='未確認' "
+                        f"(got progress={item.get('progress')!r}, progressBucket={pbucket!r})"
+                    )
+    if dup_detail_ids:
+        errors.append(f"duplicate council ids in details: {sorted(dup_detail_ids)}")
     if detail_total != len(items):
         errors.append(f"council detail total {detail_total} != index {len(items)}")
 
+    council_by_id = {it["id"]: it for it in items if isinstance(it.get("id"), str)}
+    only_in_index = sorted(set(council_by_id) - set(council_detail_by_id))
+    only_in_detail = sorted(set(council_detail_by_id) - set(council_by_id))
+    if only_in_index:
+        errors.append(f"council index/detail mismatch: only in index {only_in_index[:10]}")
+    if only_in_detail:
+        errors.append(f"council index/detail mismatch: only in detail {only_in_detail[:10]}")
+    for iid in sorted(set(council_by_id) & set(council_detail_by_id)):
+        idx_it = council_by_id[iid]
+        det_it = council_detail_by_id[iid]
+        for fk in INDEX_FIELDS:
+            if idx_it.get(fk) != det_it.get(fk):
+                errors.append(
+                    f"council index/detail drift {iid}.{fk}: index={idx_it.get(fk)!r} != detail={det_it.get(fk)!r}"
+                )
+
     # All-layer URL validation (plans, budgets, bids, proposals)
     plans_by_city = {}
-    for p in layers["plans"].get("items", []):
-        cid = p.get("cityId", "?")
+    for idx, p in enumerate(layers["plans"].get("items", [])):
+        cid = p.get("cityId")
+        if cid not in VALID_CITY_IDS:
+            errors.append(f"plans[{idx}]: invalid or missing cityId {cid!r}")
+            cid = str(cid or f"idx_{idx}")
+        elif cid in plans_by_city:
+            errors.append(f"plans/{cid}: duplicate cityId")
         plans_by_city[cid] = p
         top_url = p.get("officialUrl")
         if not is_valid_http_url(top_url):
@@ -581,8 +942,13 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             _check_sources_urls(sub.get("sources"), f"plans/{cid}.{key}", errors)
 
     budgets_by_city = {}
-    for b in layers["budgets"].get("items", []):
-        cid = b.get("cityId", "?")
+    for idx, b in enumerate(layers["budgets"].get("items", [])):
+        cid = b.get("cityId")
+        if cid not in VALID_CITY_IDS:
+            errors.append(f"budgets[{idx}]: invalid or missing cityId {cid!r}")
+            cid = str(cid or f"idx_{idx}")
+        elif cid in budgets_by_city:
+            errors.append(f"budgets/{cid}: duplicate cityId")
         budgets_by_city[cid] = b
         if b.get("officialUrl") and not is_valid_http_url(b.get("officialUrl")):
             errors.append(f"budgets/{cid}: invalid officialUrl {b.get('officialUrl')!r}")
@@ -593,33 +959,82 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 errors.append(f"budgets/{cid}: note contains legacy internal token {tok!r}")
 
     bids_by_control = {}
-    for b in layers["bids"].get("items", []):
+    seen_bid_rkeys = set()
+    for idx, b in enumerate(layers["bids"].get("items", [])):
         cno = b.get("controlNo")
-        if cno:
-            bids_by_control[cno] = b
-        b_url = b.get("officialUrl")
-        if not is_valid_http_url(b_url):
-            errors.append(f"bids/{cno}: invalid or missing officialUrl {b_url!r}")
+        ctx = f"bids/{cno}" if isinstance(cno, str) and cno.strip() else f"bids[{idx}]"
+        if not isinstance(cno, str) or not cno.strip() or cno != cno.strip():
+            errors.append(f"{ctx}: invalid or missing controlNo {cno!r}")
+        elif cno in bids_by_control:
+            errors.append(f"{ctx}: duplicate controlNo {cno!r}")
         else:
-            for utok in FORBIDDEN_BID_URL_TOKENS:
-                if utok in b_url:
-                    errors.append(f"bids/{cno}: officialUrl must not use unreachable action URL token {utok!r}")
+            bids_by_control[cno] = b
+
+        rkey = b.get("recordKey")
+        if not isinstance(rkey, str) or not rkey.strip():
+            errors.append(f"{ctx}: invalid or missing recordKey {rkey!r}")
+        elif rkey in seen_bid_rkeys:
+            errors.append(f"{ctx}: duplicate recordKey {rkey!r}")
+        else:
+            seen_bid_rkeys.add(rkey)
+
+        b_city = b.get("cityId")
+        if b_city not in VALID_CITY_IDS:
+            errors.append(f"{ctx}: invalid or missing cityId {b_city!r}")
+
         a_basis = b.get("amountBasis")
         if a_basis not in VALID_BID_AMOUNT_BASES:
             errors.append(
-                f"bids/{cno}: amountBasis must be one of {sorted(VALID_BID_AMOUNT_BASES)}, got {a_basis!r}"
+                f"{ctx}: amountBasis must be one of {sorted(VALID_BID_AMOUNT_BASES)}, got {a_basis!r}"
             )
+        amt = b.get("amount")
+        if amt is None:
+            if a_basis != "unknown":
+                errors.append(f"{ctx}: amount is null but amountBasis={a_basis!r}")
+        elif isinstance(amt, bool) or not isinstance(amt, (int, float)) or amt < 0:
+            errors.append(f"{ctx}: amount must be non-negative number, got {amt!r}")
+
+        if not parse_iso_date(b.get("openDate")):
+            errors.append(f"{ctx}: invalid or missing openDate {b.get('openDate')!r}")
+
+        cat = b.get("category")
+        if cat not in VALID_BID_CATEGORIES:
+            errors.append(f"{ctx}: invalid category {cat!r}")
+        c_status = b.get("contractStatus")
+        if c_status not in VALID_BID_CONTRACT_STATUSES:
+            errors.append(f"{ctx}: invalid contractStatus {c_status!r}")
+        dl_status = b.get("directLinkStatus")
+        if dl_status not in VALID_BID_DIRECT_LINK_STATUSES:
+            errors.append(f"{ctx}: invalid directLinkStatus {dl_status!r}")
+        v_status = b.get("verificationStatus")
+        if v_status not in VALID_BID_VERIFICATION_STATUSES:
+            errors.append(f"{ctx}: invalid verificationStatus {v_status!r}")
+
+        b_url = b.get("officialUrl")
+        if not is_valid_http_url(b_url):
+            errors.append(f"{ctx}: invalid or missing officialUrl {b_url!r}")
+        else:
+            for utok in FORBIDDEN_BID_URL_TOKENS:
+                if utok in b_url:
+                    errors.append(f"{ctx}: officialUrl must not use unreachable action URL token {utok!r}")
         b_vn = str(b.get("verificationNote") or "")
         for tok in FORBIDDEN_LEGACY_NOTE_TOKENS:
             if tok in b_vn:
-                errors.append(f"bids/{cno}: verificationNote contains legacy internal token {tok!r}")
-        _check_sources_urls(b.get("sources"), f"bids/{cno}", errors)
+                errors.append(f"{ctx}: verificationNote contains legacy internal token {tok!r}")
+        _check_sources_urls(b.get("sources"), ctx, errors)
     for idx, ex in enumerate(layers["bids"].get("exceptions", [])):
         if isinstance(ex, dict) and ex.get("sourceUrl") and not is_valid_http_url(ex.get("sourceUrl")):
             errors.append(f"bids.exceptions[{idx}]: invalid sourceUrl {ex.get('sourceUrl')!r}")
 
-    council_by_id = {it["id"]: it for it in items}
-    proposals_by_id = {p.get("id"): p for p in layers["proposals"].get("items", []) if p.get("id")}
+    proposals_by_id = {}
+    for idx, p in enumerate(layers["proposals"].get("items", [])):
+        pid = p.get("id")
+        if not isinstance(pid, str) or not pid.strip() or any(ch.isspace() for ch in pid):
+            errors.append(f"proposals[{idx}]: invalid or missing id {pid!r}")
+        elif pid in proposals_by_id:
+            errors.append(f"proposals/{pid}: duplicate id")
+        else:
+            proposals_by_id[pid] = p
 
     # Ensure no bid is linked to both an already-ordered proposal and a non-ordered proposal
     bid_to_order_flags = {}
@@ -690,6 +1105,18 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     for prop in layers["proposals"].get("items", []):
         pid = prop.get("id", "?")
         pcity = prop.get("cityId")
+        if pcity not in VALID_CITY_IDS:
+            errors.append(f"proposals/{pid}: invalid or missing cityId {pcity!r}")
+        ai_state = prop.get("aiState")
+        if ai_state not in VALID_PROPOSAL_AI_STATES:
+            errors.append(f"proposals/{pid}: invalid aiState {ai_state!r}")
+        is_ordered = prop.get("isAlreadyOrdered")
+        if not isinstance(is_ordered, bool):
+            errors.append(f"proposals/{pid}: isAlreadyOrdered must be boolean, got {is_ordered!r}")
+        elif ai_state in VALID_PROPOSAL_AI_STATES and is_ordered != (ai_state == "ordered_follow"):
+            errors.append(
+                f"proposals/{pid}: isAlreadyOrdered ({is_ordered}) != (aiState == 'ordered_follow') (aiState={ai_state!r})"
+            )
         if not is_valid_http_url(prop.get("officialUrl")):
             errors.append(f"proposals/{pid}: invalid or missing officialUrl {prop.get('officialUrl')!r}")
         _check_sources_urls(prop.get("sources"), f"proposals/{pid}", errors)
@@ -717,18 +1144,10 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                     seen_check_q_ids.add(q_id)
                 if not isinstance(q_text, str) or not q_text.strip():
                     errors.append(f"{q_ctx}: text must be a non-empty string")
-                else:
-                    for tok in FORBIDDEN_VISIBLE_TOKENS:
-                        if tok in q_text:
-                            errors.append(f"{q_ctx}: text contains forbidden internal token {tok!r}")
 
         summary30 = prop.get("summary30")
         if not isinstance(summary30, str) or len(summary30.strip()) < 20:
             errors.append(f"proposals/{pid}: summary30 must be a string with at least 20 chars")
-        else:
-            for tok in FORBIDDEN_VISIBLE_TOKENS:
-                if tok in summary30:
-                    errors.append(f"proposals/{pid}: summary30 contains forbidden internal token {tok!r}")
 
         confidence = prop.get("confidence")
         if not isinstance(confidence, dict):
@@ -742,10 +1161,11 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 )
             if not isinstance(c_reason, str) or not c_reason.strip():
                 errors.append(f"proposals/{pid}: confidence.reason must be a non-empty string")
-            else:
-                for tok in FORBIDDEN_VISIBLE_TOKENS:
-                    if tok in c_reason:
-                        errors.append(f"proposals/{pid}: confidence.reason contains forbidden internal token {tok!r}")
+
+        full_visible_text = extract_proposal_visible_text(prop)
+        for tok in FORBIDDEN_VISIBLE_TOKENS:
+            if tok in full_visible_text:
+                errors.append(f"proposals/{pid}: visible text contains forbidden internal token {tok!r}")
 
         p_inote = str(prop.get("internalNote") or "")
         for tok in FORBIDDEN_LEGACY_NOTE_TOKENS:
@@ -956,7 +1376,7 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             if council_updated and council_updated > lv_date:
                 stale_reasons.append(f"council ({council_updated_raw})")
             for cid in refs.get("councils", []):
-                ci = council_by_id.get(cid)
+                ci = council_detail_by_id.get(cid) or council_by_id.get(cid)
                 ret = str(ci.get("retrievedAt") or "")[:10] if ci else ""
                 cd = parse_iso_date(ret)
                 if cd and cd > lv_date:
@@ -978,6 +1398,7 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 )
 
     prop_exceptions = layers["proposals"].get("exceptions", [])
+    abolished_proposal_ids = set()
     if not isinstance(prop_exceptions, list):
         errors.append("proposals.exceptions: must be a list")
     else:
@@ -989,16 +1410,18 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             for req_k in ("id", "title", "abolishedAt", "reason"):
                 if not isinstance(ex.get(req_k), str) or not ex.get(req_k).strip():
                     errors.append(f"{ctx}: missing or invalid {req_k!r}")
+            if isinstance(ex.get("id"), str) and ex.get("id").strip():
+                abolished_proposal_ids.add(ex["id"].strip())
             if ex.get("abolishedAt") and not parse_iso_date(ex.get("abolishedAt")):
                 errors.append(f"{ctx}: abolishedAt must be ISO date")
 
     ledger_path = root / "state" / "collection-ledger.json"
     if ledger_path.exists():
-        _validate_ledger(ledger_path, errors)
+        _validate_ledger(ledger_path, errors, council_index=index)
 
     queue_path = root / DEFAULT_REVIEW_QUEUE_REL
     if queue_path.exists():
-        _validate_review_queue(queue_path, proposals_by_id, errors)
+        _validate_review_queue(queue_path, proposals_by_id, errors, abolished_ids=abolished_proposal_ids)
 
     pk_path = root / DEFAULT_PRODUCT_KEYWORDS_REL
     pk_count = 0
@@ -1006,6 +1429,18 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         pk_count = _validate_product_keywords(pk_path, errors)
     elif root.resolve() == ROOT.resolve():
         errors.append(f"product-keywords file missing: {pk_path}")
+
+    sources_path = root / DEFAULT_SOURCES_CONFIG_REL
+    if sources_path.exists():
+        _validate_sources_config(sources_path, errors, expected_city_ids=city_keys)
+    elif root.resolve() == ROOT.resolve():
+        errors.append(f"sources config file missing: {sources_path}")
+
+    gaps_path = root / DEFAULT_KNOWN_GAPS_REL
+    if gaps_path.exists():
+        _validate_known_gaps_config(gaps_path, errors)
+    elif root.resolve() == ROOT.resolve():
+        errors.append(f"known-gaps config file missing: {gaps_path}")
 
     current_metrics = {
         "layers": {
