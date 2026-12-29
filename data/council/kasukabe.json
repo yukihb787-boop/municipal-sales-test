@@ -1232,10 +1232,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%E9%96%D8%81@%88%EA%97%98&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244348&UNID=K_R0809160010180",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%E9%96%D8%81@%88%EA%97%98&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244348&UNID=K_R0809160010180",
+     "label": "会議録本文（VOICES・鈴木 一利）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260916_ceb22ac8fa",
@@ -1263,10 +1277,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244286&UNID=K_R0809160010118",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244286&UNID=K_R0809160010118",
+     "label": "会議録本文（VOICES・木村 圭一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260916_b97d6a2c39",
@@ -1294,10 +1322,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Ap%93c%81@%96%AD%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244232&UNID=K_R080916001064",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Ap%93c%81@%96%AD%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244232&UNID=K_R080916001064",
+     "label": "会議録本文（VOICES・角田 妙子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260916_77aecbf291",
@@ -1326,10 +1368,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%A2%95%94%81@%89%EB%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244416&UNID=K_R0809160010248",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%A2%95%94%81@%89%EB%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244416&UNID=K_R0809160010248",
+     "label": "会議録本文（VOICES・阿部 雅一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260916_3748b60bec",
@@ -1357,10 +1413,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244286&UNID=K_R0809160010118",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244286&UNID=K_R0809160010118",
+     "label": "会議録本文（VOICES・木村 圭一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260916_2706860df3",
@@ -1388,10 +1458,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%E9%96%D8%81@%88%EA%97%98&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244348&UNID=K_R0809160010180",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%E9%96%D8%81@%88%EA%97%98&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244348&UNID=K_R0809160010180",
+     "label": "会議録本文（VOICES・鈴木 一利）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260916_20defaeb10",
@@ -1419,10 +1503,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Ap%93c%81@%96%AD%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244232&UNID=K_R080916001064",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Ap%93c%81@%96%AD%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244232&UNID=K_R080916001064",
+     "label": "会議録本文（VOICES・角田 妙子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260916_0e8d3d27c9",
@@ -1453,10 +1551,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%A2%95%94%81@%89%EB%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244416&UNID=K_R0809160010248",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）／かすかべ議会だより第85号（令和8年9月定例会号）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%A2%95%94%81@%89%EB%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E16%93%FA-10%8D%86&KGNO=1440&FINO=2364&HUID=244416&UNID=K_R0809160010248",
+     "label": "会議録本文（VOICES・阿部 雅一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260915_f314b7e850",
@@ -1485,10 +1597,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%96%EC%81@%82%C6%82%B5%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E15%93%FA-09%8D%86&KGNO=1440&FINO=2362&HUID=244012&UNID=K_R0809150009186",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%96%EC%81@%82%C6%82%B5%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E15%93%FA-09%8D%86&KGNO=1440&FINO=2362&HUID=244012&UNID=K_R0809150009186",
+     "label": "会議録本文（VOICES・大野 とし子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260915_ba83a80c30",
@@ -1517,10 +1643,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%BD%91%F2%81@%88%EA%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E15%93%FA-09%8D%86&KGNO=1440&FINO=2362&HUID=244094&UNID=K_R0809150009268",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%BD%91%F2%81@%88%EA%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E15%93%FA-09%8D%86&KGNO=1440&FINO=2362&HUID=244094&UNID=K_R0809150009268",
+     "label": "会議録本文（VOICES・平沢 一博）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260915_abd8064bfe",
@@ -1549,10 +1689,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8CK%8C%B4%81@%8DO%8E%F7&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E15%93%FA-09%8D%86&KGNO=1440&FINO=2362&HUID=243958&UNID=K_R0809150009132",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8CK%8C%B4%81@%8DO%8E%F7&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E15%93%FA-09%8D%86&KGNO=1440&FINO=2362&HUID=243958&UNID=K_R0809150009132",
+     "label": "会議録本文（VOICES・桑原 弘樹）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260915_7f147602a4",
@@ -1580,10 +1734,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%BD%91%F2%81@%88%EA%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E15%93%FA-09%8D%86&KGNO=1440&FINO=2362&HUID=244094&UNID=K_R0809150009268",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%BD%91%F2%81@%88%EA%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E15%93%FA-09%8D%86&KGNO=1440&FINO=2362&HUID=244094&UNID=K_R0809150009268",
+     "label": "会議録本文（VOICES・平沢 一博）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_b26cbfe569",
@@ -1611,10 +1779,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89K%8C%8E%81@%95%90%95F&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243475&UNID=K_R08091100086",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89K%8C%8E%81@%95%90%95F&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243475&UNID=K_R08091100086",
+     "label": "会議録本文（VOICES・卯月 武彦）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_b11622a5c5",
@@ -1643,10 +1825,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243721&UNID=K_R0809110008252",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243721&UNID=K_R0809110008252",
+     "label": "会議録本文（VOICES・落合 桜花）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_9c9327d930",
@@ -1675,10 +1871,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90Y%96%EC%81@%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243795&UNID=K_R0809110008326",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90Y%96%EC%81@%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243795&UNID=K_R0809110008326",
+     "label": "会議録本文（VOICES・榛野 博）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_79e94db80c",
@@ -1706,10 +1916,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243721&UNID=K_R0809110008252",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243721&UNID=K_R0809110008252",
+     "label": "会議録本文（VOICES・落合 桜花）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_68b6cc5b70",
@@ -1738,10 +1962,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90%85%8F%91%81@%97S%94%FC%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243539&UNID=K_R080911000870",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90%85%8F%91%81@%97S%94%FC%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243539&UNID=K_R080911000870",
+     "label": "会議録本文（VOICES・水書 祐美子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_617c865c6f",
@@ -1769,10 +2007,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96k%92J%81@%91%E5%92n&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243593&UNID=K_R0809110008124",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96k%92J%81@%91%E5%92n&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243593&UNID=K_R0809110008124",
+     "label": "会議録本文（VOICES・北谷 大地）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_5727634035",
@@ -1801,10 +2053,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%97%A2%81@%8F%B8&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243683&UNID=K_R0809110008214",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%97%A2%81@%8F%B8&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243683&UNID=K_R0809110008214",
+     "label": "会議録本文（VOICES・大里 昇）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_4b3e0975b1",
@@ -1832,10 +2098,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96k%92J%81@%91%E5%92n&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243593&UNID=K_R0809110008124",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96k%92J%81@%91%E5%92n&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243593&UNID=K_R0809110008124",
+     "label": "会議録本文（VOICES・北谷 大地）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_24413eb8b5",
@@ -1864,10 +2144,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89K%8C%8E%81@%95%90%95F&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243475&UNID=K_R08091100086",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89K%8C%8E%81@%95%90%95F&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243475&UNID=K_R08091100086",
+     "label": "会議録本文（VOICES・卯月 武彦）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_1be8a4cc97",
@@ -1896,10 +2190,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%97%A2%81@%8F%B8&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243683&UNID=K_R0809110008214",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%97%A2%81@%8F%B8&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243683&UNID=K_R0809110008214",
+     "label": "会議録本文（VOICES・大里 昇）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260911_02d7c92e9e",
@@ -1927,10 +2235,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243721&UNID=K_R0809110008252",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E11%93%FA-08%8D%86&KGNO=1440&FINO=2361&HUID=243721&UNID=K_R0809110008252",
+     "label": "会議録本文（VOICES・落合 桜花）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_fde076c843",
@@ -1958,10 +2280,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%C9%93%A1%81@%88%EA%97m&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243064&UNID=K_R08090900076",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%C9%93%A1%81@%88%EA%97m&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243064&UNID=K_R08090900076",
+     "label": "会議録本文（VOICES・伊藤 一洋）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_f3ddfd6536",
@@ -1989,10 +2325,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243280&UNID=K_R0809090007222",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243280&UNID=K_R0809090007222",
+     "label": "会議録本文（VOICES・鬼丸 裕史）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_ee76399149",
@@ -2021,10 +2371,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243182&UNID=K_R0809090007124",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243182&UNID=K_R0809090007124",
+     "label": "会議録本文（VOICES・奥沢 裕介）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_d5def7c67d",
@@ -2052,10 +2416,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89i%93c%81@%94%F2%96P&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243332&UNID=K_R0809090007274",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89i%93c%81@%94%F2%96P&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243332&UNID=K_R0809090007274",
+     "label": "会議録本文（VOICES・永田 飛鳳）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_ba48bd78ff",
@@ -2083,10 +2461,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Bg%93c%81@%96%AB&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243134&UNID=K_R080909000776",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Bg%93c%81@%96%AB&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243134&UNID=K_R080909000776",
+     "label": "会議録本文（VOICES・吉田 稔）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_97f6cea376",
@@ -2115,10 +2507,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Bg%93c%81@%96%AB&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243134&UNID=K_R080909000776",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Bg%93c%81@%96%AB&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243134&UNID=K_R080909000776",
+     "label": "会議録本文（VOICES・吉田 稔）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_836095f036",
@@ -2146,10 +2552,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243280&UNID=K_R0809090007222",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243280&UNID=K_R0809090007222",
+     "label": "会議録本文（VOICES・鬼丸 裕史）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_6befc8d7fd",
@@ -2177,10 +2597,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89i%93c%81@%94%F2%96P&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243332&UNID=K_R0809090007274",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89i%93c%81@%94%F2%96P&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243332&UNID=K_R0809090007274",
+     "label": "会議録本文（VOICES・永田 飛鳳）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_3d49d31727",
@@ -2208,10 +2642,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%C9%93%A1%81@%88%EA%97m&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243064&UNID=K_R08090900076",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%C9%93%A1%81@%88%EA%97m&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243064&UNID=K_R08090900076",
+     "label": "会議録本文（VOICES・伊藤 一洋）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260909_1bf68dd35b",
@@ -2239,10 +2687,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243182&UNID=K_R0809090007124",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E09%93%FA-07%8D%86&KGNO=1440&FINO=2358&HUID=243182&UNID=K_R0809090007124",
+     "label": "会議録本文（VOICES・奥沢 裕介）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_fb06ec91f4",
@@ -2270,10 +2732,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242842&UNID=K_R0809080006177",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242842&UNID=K_R0809080006177",
+     "label": "会議録本文（VOICES・中村 貴彰）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_f407e534f4",
@@ -2301,10 +2777,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/cgi/voiweb.exe?ACT=100&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&FINO=2357&FINOS=2337%2C2338%2C2339%2C2341%2C2343%2C2345%2C2357%2C2358%2C2361%2C2362%2C2364%2C2366%2C2310%2C2311%2C2312%2C2320%2C2321%2C2324%2C2325%2C2327%2C2330%2C2263%2C2264%2C2266%2C2267%2C2270%2C2272%2C2274%2C2284%2C2287%2C2288%2C2289%2C2291%2C2292&PAGE=1&HIT=34&AHIT=-1&YEAR=2026",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8F@%91%9C%81@%89p%92j&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242729&UNID=K_R080908000664",
    "sourceTitle": "春日部市議会 会議録検索（令和8年9月定例会 09月08日-06号）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8F@%91%9C%81@%89p%92j&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242729&UNID=K_R080908000664",
+     "label": "会議録本文（VOICES・宗像 英男）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/voices/cgi/voiweb.exe?ACT=100&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&FINO=2357&FINOS=2337%2C2338%2C2339%2C2341%2C2343%2C2345%2C2357%2C2358%2C2361%2C2362%2C2364%2C2366%2C2310%2C2311%2C2312%2C2320%2C2321%2C2324%2C2325%2C2327%2C2330%2C2263%2C2264%2C2266%2C2267%2C2270%2C2272%2C2274%2C2284%2C2287%2C2288%2C2289%2C2291%2C2292&PAGE=1&HIT=34&AHIT=-1&YEAR=2026",
+     "label": "議会公式ページ"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_b988871a69",
@@ -2332,10 +2822,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%87%93c%81@%94%FC%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242993&UNID=K_R0809080006328",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%87%93c%81@%94%FC%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242993&UNID=K_R0809080006328",
+     "label": "会議録本文（VOICES・島田 美智子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_a93c8a87af",
@@ -2363,10 +2867,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%A1%8C%B4%81@%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242671&UNID=K_R08090800066",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%A1%8C%B4%81@%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242671&UNID=K_R08090800066",
+     "label": "会議録本文（VOICES・藤原 智子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_7ea1c61d91",
@@ -2394,10 +2912,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8D%E8%81@%90i&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242779&UNID=K_R0809080006114",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8D%E8%81@%90i&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242779&UNID=K_R0809080006114",
+     "label": "会議録本文（VOICES・山崎 進）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_7ca66c7e98",
@@ -2425,10 +2957,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8D%E8%81@%90i&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242779&UNID=K_R0809080006114",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8D%E8%81@%90i&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242779&UNID=K_R0809080006114",
+     "label": "会議録本文（VOICES・山崎 進）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_3bcd1ebbe0",
@@ -2456,10 +3002,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8F@%91%9C%81@%89p%92j&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242729&UNID=K_R080908000664",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8F@%91%9C%81@%89p%92j&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242729&UNID=K_R080908000664",
+     "label": "会議録本文（VOICES・宗像 英男）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_3adf434766",
@@ -2487,10 +3047,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%87%93c%81@%94%FC%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242993&UNID=K_R0809080006328",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%87%93c%81@%94%FC%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242993&UNID=K_R0809080006328",
+     "label": "会議録本文（VOICES・島田 美智子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_0f8ef6d054",
@@ -2519,10 +3093,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第85号の主質問Q&A要約で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242842&UNID=K_R0809080006177",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242842&UNID=K_R0809080006177",
+     "label": "会議録本文（VOICES・中村 貴彰）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260908_02587c053b",
@@ -2551,10 +3139,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%87%93c%81@%94%FC%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242993&UNID=K_R0809080006328",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年9月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%87%93c%81@%94%FC%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82X%8C%8E%92%E8%97%E1%89%EF%81%7C09%8C%8E08%93%FA-06%8D%86&KGNO=1440&FINO=2357&HUID=242993&UNID=K_R0809080006328",
+     "label": "会議録本文（VOICES・島田 美智子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260616_e982135d2d",
@@ -2584,10 +3186,24 @@
     "確認範囲注記（confirmed）: 概要。議会だより第84号の断片で確認、2026-12-27補完"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95x%93c%81@%96L&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1742&UNID=K_R0806160007110",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）／かすかべ議会だより第84号（令和8年6月定例会号）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95x%93c%81@%96L&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1742&UNID=K_R0806160007110",
+     "label": "会議録本文（VOICES・富田 豊）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260616_c5540b3b79",
@@ -2617,10 +3233,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96k%92J%81@%91%E5%92n&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1638&UNID=K_R08061600076",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96k%92J%81@%91%E5%92n&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1638&UNID=K_R08061600076",
+     "label": "会議録本文（VOICES・北谷 大地）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260616_ab3645f226",
@@ -2650,10 +3280,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8C%C3%91%F2%81@%8Dk%8D%EC&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1796&UNID=K_R0806160007164",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8C%C3%91%F2%81@%8Dk%8D%EC&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1796&UNID=K_R0806160007164",
+     "label": "会議録本文（VOICES・古沢 耕作）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260616_9f7407b5a9",
@@ -2683,10 +3327,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90Y%96%EC%81@%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1684&UNID=K_R080616000752",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90Y%96%EC%81@%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1684&UNID=K_R080616000752",
+     "label": "会議録本文（VOICES・榛野 博）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260616_86d99f0b2e",
@@ -2716,10 +3374,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8CK%8C%B4%81@%8DO%8E%F7&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1850&UNID=K_R0806160007218",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8CK%8C%B4%81@%8DO%8E%F7&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E16%93%FA-07%8D%86&KGNO=1&FINO=8&HUID=1850&UNID=K_R0806160007218",
+     "label": "会議録本文（VOICES・桑原 弘樹）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260615_d70c4f8f80",
@@ -2751,10 +3423,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%A2%95%94%81@%89%EB%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1345&UNID=K_R080615000668",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%A2%95%94%81@%89%EB%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1345&UNID=K_R080615000668",
+     "label": "会議録本文（VOICES・阿部 雅一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260615_8d46878ae8",
@@ -2784,10 +3470,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1505&UNID=K_R0806150006228",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1505&UNID=K_R0806150006228",
+     "label": "会議録本文（VOICES・中村 貴彰）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260615_712d625406",
@@ -2817,10 +3517,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1409&UNID=K_R0806150006132",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1409&UNID=K_R0806150006132",
+     "label": "会議録本文（VOICES・木村 圭一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260615_29531f47b8",
@@ -2850,10 +3564,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1409&UNID=K_R0806150006132",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1409&UNID=K_R0806150006132",
+     "label": "会議録本文（VOICES・木村 圭一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260615_20c51559e0",
@@ -2883,10 +3611,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%96%EC%81@%82%C6%82%B5%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1283&UNID=K_R08061500066",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%96%EC%81@%82%C6%82%B5%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1283&UNID=K_R08061500066",
+     "label": "会議録本文（VOICES・大野 とし子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260615_1f69e398ca",
@@ -2916,10 +3658,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%96%EC%81@%82%C6%82%B5%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1283&UNID=K_R08061500066",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%96%EC%81@%82%C6%82%B5%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1283&UNID=K_R08061500066",
+     "label": "会議録本文（VOICES・大野 とし子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260615_10544b25c5",
@@ -2949,10 +3705,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1505&UNID=K_R0806150006228",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1505&UNID=K_R0806150006228",
+     "label": "会議録本文（VOICES・中村 貴彰）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260615_0e1ba15d40",
@@ -2982,10 +3752,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1409&UNID=K_R0806150006132",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E15%93%FA-06%8D%86&KGNO=1&FINO=7&HUID=1409&UNID=K_R0806150006132",
+     "label": "会議録本文（VOICES・木村 圭一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260611_ca667e904f",
@@ -3015,10 +3799,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%93%93%A1%81@%8D%CA%90%B6&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1045&UNID=K_R080611000560",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%93%93%A1%81@%8D%CA%90%B6&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1045&UNID=K_R080611000560",
+     "label": "会議録本文（VOICES・遠藤 彩生）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260611_b597b2562d",
@@ -3047,10 +3845,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%87%93c%81@%94%FC%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1226&UNID=K_R0806110005241",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%87%93c%81@%94%FC%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1226&UNID=K_R0806110005241",
+     "label": "会議録本文（VOICES・島田 美智子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260611_6260a955ca",
@@ -3079,10 +3891,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1107&UNID=K_R0806110005122",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1107&UNID=K_R0806110005122",
+     "label": "会議録本文（VOICES・落合 桜花）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260611_5aa8398aaa",
@@ -3112,10 +3938,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1107&UNID=K_R0806110005122",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1107&UNID=K_R0806110005122",
+     "label": "会議録本文（VOICES・落合 桜花）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260611_456cabb176",
@@ -3145,10 +3985,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1107&UNID=K_R0806110005122",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%97%8E%8D%87%81@%8D%F7%89%D4&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=1107&UNID=K_R0806110005122",
+     "label": "会議録本文（VOICES・落合 桜花）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260611_21412eec58",
@@ -3179,10 +4033,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8F@%91%9C%81@%89p%92j&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=991&UNID=K_R08061100056",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8F@%91%9C%81@%89p%92j&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E11%93%FA-05%8D%86&KGNO=1&FINO=6&HUID=991&UNID=K_R08061100056",
+     "label": "会議録本文（VOICES・宗像 英男）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260609_c87f33e425",
@@ -3211,10 +4079,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=663&UNID=K_R080609000464",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=663&UNID=K_R080609000464",
+     "label": "会議録本文（VOICES・奥沢 裕介）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260609_bcf9e40caf",
@@ -3243,10 +4125,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=663&UNID=K_R080609000464",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=663&UNID=K_R080609000464",
+     "label": "会議録本文（VOICES・奥沢 裕介）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260609_733a6ebc97",
@@ -3276,10 +4172,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%BD%91%F2%81@%88%EA%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=770&UNID=K_R0806090004171",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%BD%91%F2%81@%88%EA%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=770&UNID=K_R0806090004171",
+     "label": "会議録本文（VOICES・平沢 一博）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260609_72ac8ea871",
@@ -3309,10 +4219,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Bg%93c%81@%96%AB&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=605&UNID=K_R08060900046",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Bg%93c%81@%96%AB&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=605&UNID=K_R08060900046",
+     "label": "会議録本文（VOICES・吉田 稔）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260609_6a7668a317",
@@ -3342,10 +4266,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89K%8C%8E%81@%95%90%95F&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=844&UNID=K_R0806090004245",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89K%8C%8E%81@%95%90%95F&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=844&UNID=K_R0806090004245",
+     "label": "会議録本文（VOICES・卯月 武彦）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260609_5b27dc218b",
@@ -3376,10 +4314,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%A1%8C%B4%81@%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=713&UNID=K_R0806090004114",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%93%A1%8C%B4%81@%92q%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E09%93%FA-04%8D%86&KGNO=1&FINO=5&HUID=713&UNID=K_R0806090004114",
+     "label": "会議録本文（VOICES・藤原 智子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260608_de87b5ce02",
@@ -3408,10 +4360,24 @@
     "確認範囲注記（confirmed）: 概要。関連性は中程度"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej%09&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=478&UNID=K_R0806080003219",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej%09&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=478&UNID=K_R0806080003219",
+     "label": "会議録本文（VOICES・鬼丸 裕史）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260608_b2e1a05204",
@@ -3442,10 +4408,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%C9%93%A1%81@%88%EA%97m&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=544&UNID=K_R0806080003285",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%C9%93%A1%81@%88%EA%97m&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=544&UNID=K_R0806080003285",
+     "label": "会議録本文（VOICES・伊藤 一洋）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260608_9d2f22c96c",
@@ -3475,10 +4455,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8D%E8%81@%90i&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=265&UNID=K_R08060800036",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号（令和8年6月定例会号）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8D%E8%81@%90i&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=265&UNID=K_R08060800036",
+     "label": "会議録本文（VOICES・山崎 進）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260608_38c17a7d6a",
@@ -3508,10 +4502,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%97%A2%81@%8F%B8&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=327&UNID=K_R080608000368",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%97%A2%81@%8F%B8&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=327&UNID=K_R080608000368",
+     "label": "会議録本文（VOICES・大里 昇）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260608_2ca6018342",
@@ -3541,10 +4549,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8F%BC%96%7B%81@%8D_%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=365&UNID=K_R0806080003106",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8F%BC%96%7B%81@%8D_%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=365&UNID=K_R0806080003106",
+     "label": "会議録本文（VOICES・松本 浩一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260608_272b5b801e",
@@ -3574,10 +4596,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%97%A2%81@%8F%B8&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=327&UNID=K_R080608000368",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第84号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%97%A2%81@%8F%B8&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=327&UNID=K_R080608000368",
+     "label": "会議録本文（VOICES・大里 昇）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260608_12b965ce0b",
@@ -3606,10 +4642,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej%09&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=478&UNID=K_R0806080003219",
    "sourceTitle": "春日部市議会 発言通告一覧表（令和8年6月定例会）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej%09&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82U%8C%8E%92%E8%97%E1%89%EF%81%7C06%8C%8E08%93%FA-03%8D%86&KGNO=1&FINO=4&HUID=478&UNID=K_R0806080003219",
+     "label": "会議録本文（VOICES・鬼丸 裕史）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260317_8234ca3786",
@@ -3640,10 +4690,24 @@
     "確認範囲注記（confirmed）: 概要。関連性は中程度"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8C%FB%81@%8D%84%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E17%93%FA-11%8D%86&KGNO=1390&FINO=2291&HUID=237207&UNID=K_R0803170011259",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8C%FB%81@%8D%84%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E17%93%FA-11%8D%86&KGNO=1390&FINO=2291&HUID=237207&UNID=K_R0803170011259",
+     "label": "会議録本文（VOICES・山口 剛一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260317_5d72787f63",
@@ -3674,10 +4738,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8C%FB%81@%8D%84%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E17%93%FA-11%8D%86&KGNO=1390&FINO=2291&HUID=237207&UNID=K_R0803170011259",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8ER%8C%FB%81@%8D%84%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E17%93%FA-11%8D%86&KGNO=1390&FINO=2291&HUID=237207&UNID=K_R0803170011259",
+     "label": "会議録本文（VOICES・山口 剛一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260316_e495239708",
@@ -3706,10 +4784,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%A2%95%94%81@%89%EB%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E16%93%FA-10%8D%86&KGNO=1390&FINO=2289&HUID=236880&UNID=K_R0803160010198",
    "sourceTitle": "春日部市議会 発言通告一覧表",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%A2%95%94%81@%89%EB%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E16%93%FA-10%8D%86&KGNO=1390&FINO=2289&HUID=236880&UNID=K_R0803160010198",
+     "label": "会議録本文（VOICES・阿部 雅一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260316_e47052c279",
@@ -3739,10 +4831,24 @@
     "確認範囲注記（confirmed）: 概要。関連性は中程度"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%96%EC%81@%82%C6%82%B5%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E16%93%FA-10%8D%86&KGNO=1390&FINO=2289&HUID=236762&UNID=K_R080316001080",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%91%E5%96%EC%81@%82%C6%82%B5%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E16%93%FA-10%8D%86&KGNO=1390&FINO=2289&HUID=236762&UNID=K_R080316001080",
+     "label": "会議録本文（VOICES・大野 とし子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260316_d28e23909d",
@@ -3773,10 +4879,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%CD%88%E4%81@%94%FC%8Bv&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E16%93%FA-10%8D%86&KGNO=1390&FINO=2289&HUID=236870&UNID=K_R0803160010188",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%CD%88%E4%81@%94%FC%8Bv&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E16%93%FA-10%8D%86&KGNO=1390&FINO=2289&HUID=236870&UNID=K_R0803160010188",
+     "label": "会議録本文（VOICES・河井 美久）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260316_2a8b503359",
@@ -3808,10 +4928,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Bg%93c%81@%96%AB&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E16%93%FA-10%8D%86&KGNO=1390&FINO=2289&HUID=236816&UNID=K_R0803160010134",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8Bg%93c%81@%96%AB&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E16%93%FA-10%8D%86&KGNO=1390&FINO=2289&HUID=236816&UNID=K_R0803160010134",
+     "label": "会議録本文（VOICES・吉田 稔）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260312_b81be72b49",
@@ -3840,10 +4974,24 @@
     "確認範囲注記（confirmed）: 概要。関連性は中程度"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%C0%96%D8%95q%8Cb&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236567&UNID=K_R0803120009172",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%C0%96%D8%95q%8Cb&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236567&UNID=K_R0803120009172",
+     "label": "会議録本文（VOICES・並木 敏恵）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260312_ab364a73e8",
@@ -3873,10 +5021,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%89%BA%81@%8EO%8E%7D%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236509&UNID=K_R0803120009114",
    "sourceTitle": "春日部市議会 発言通告一覧表",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%89%BA%81@%8EO%8E%7D%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236509&UNID=K_R0803120009114",
+     "label": "会議録本文（VOICES・木下 三枝子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260312_a10762546c",
@@ -3906,10 +5068,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%89%BA%81@%8EO%8E%7D%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236509&UNID=K_R0803120009114",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%89%BA%81@%8EO%8E%7D%8Eq&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236509&UNID=K_R0803120009114",
+     "label": "会議録本文（VOICES・木下 三枝子）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260312_6fc0f73f8f",
@@ -3939,10 +5115,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236437&UNID=K_R080312000942",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236437&UNID=K_R080312000942",
+     "label": "会議録本文（VOICES・中村 貴彰）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260312_653deb6997",
@@ -3972,10 +5162,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236437&UNID=K_R080312000942",
    "sourceTitle": "春日部市議会 発言通告一覧表",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%92%86%91%BA%81@%8BM%8F%B2&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236437&UNID=K_R080312000942",
+     "label": "会議録本文（VOICES・中村 貴彰）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260312_61e31d3319",
@@ -4005,10 +5209,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%C0%96%D8%95q%8Cb&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236567&UNID=K_R0803120009172",
    "sourceTitle": "春日部市議会 発言通告一覧表",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%C0%96%D8%95q%8Cb&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236567&UNID=K_R0803120009172",
+     "label": "会議録本文（VOICES・並木 敏恵）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260312_35dcc0807b",
@@ -4037,10 +5255,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%C9%93%A1%81@%88%EA%97m&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236627&UNID=K_R0803120009232",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%88%C9%93%A1%81@%88%EA%97m&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E12%93%FA-09%8D%86&KGNO=1390&FINO=2288&HUID=236627&UNID=K_R0803120009232",
+     "label": "会議録本文（VOICES・伊藤 一洋）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=2",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260310_ffffb20813",
@@ -4069,10 +5301,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236170&UNID=K_R080310000892",
    "sourceTitle": "春日部市議会 発言通告一覧表",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236170&UNID=K_R080310000892",
+     "label": "会議録本文（VOICES・奥沢 裕介）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260310_c88eafbee0",
@@ -4102,10 +5348,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236128&UNID=K_R080310000850",
    "sourceTitle": "春日部市議会 発言通告一覧表",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236128&UNID=K_R080310000850",
+     "label": "会議録本文（VOICES・鬼丸 裕史）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260310_c81df7700d",
@@ -4135,10 +5395,24 @@
     "確認範囲注記（confirmed）: 概要。関連性は中程度"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236322&UNID=K_R0803100008244",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%96%D8%91%BA%81@%8C%5C%88%EA&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236322&UNID=K_R0803100008244",
+     "label": "会議録本文（VOICES・木村 圭一）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260310_9bbe4dab83",
@@ -4167,10 +5441,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%EF%93c%81@%8Bg%8DK&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236218&UNID=K_R0803100008140",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%EF%93c%81@%8Bg%8DK&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236218&UNID=K_R0803100008140",
+     "label": "会議録本文（VOICES・会田 吉幸）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260310_8cf243d75d",
@@ -4201,10 +5489,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236128&UNID=K_R080310000850",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8BS%8A%DB%81@%97T%8Ej&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236128&UNID=K_R080310000850",
+     "label": "会議録本文（VOICES・鬼丸 裕史）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260310_8bed3a6561",
@@ -4234,10 +5536,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90%85%8F%C0%81@%93%FA%8Fo%95v%09&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236084&UNID=K_R08031000086",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90%85%8F%C0%81@%93%FA%8Fo%95v%09&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236084&UNID=K_R08031000086",
+     "label": "会議録本文（VOICES・水沼 日出夫）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260310_608e0c237a",
@@ -4268,10 +5584,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90%85%8F%C0%81@%93%FA%8Fo%95v%09&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236084&UNID=K_R08031000086",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90%85%8F%C0%81@%93%FA%8Fo%95v%09&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236084&UNID=K_R08031000086",
+     "label": "会議録本文（VOICES・水沼 日出夫）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260310_5b2b2d3d4a",
@@ -4301,10 +5631,24 @@
     "確認範囲注記（confirmed）: 概要。関連性は中程度"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236170&UNID=K_R080310000892",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%89%9C%91%F2%81@%97T%89%EE&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E10%93%FA-08%8D%86&KGNO=1390&FINO=2287&HUID=236170&UNID=K_R080310000892",
+     "label": "会議録本文（VOICES・奥沢 裕介）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260309_fb3bf1753c",
@@ -4335,10 +5679,24 @@
     "確認範囲注記（confirmed）: 主質問部分。小項目個別答弁はprovisional"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8D%A1%94%F6%81@%88%C0%93%BF&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E09%93%FA-07%8D%86&KGNO=1390&FINO=2284&HUID=235745&UNID=K_R08030900076",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号（令和8年3月定例会号）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%8D%A1%94%F6%81@%88%C0%93%BF&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E09%93%FA-07%8D%86&KGNO=1390&FINO=2284&HUID=235745&UNID=K_R08030900076",
+     "label": "会議録本文（VOICES・今尾 安徳）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260309_51315e3742",
@@ -4368,10 +5726,24 @@
     "確認範囲注記（confirmed）: 概要"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%BD%91%F2%81@%88%EA%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E09%93%FA-07%8D%86&KGNO=1390&FINO=2284&HUID=235995&UNID=K_R0803090007256",
    "sourceTitle": "春日部市議会 発言通告一覧表／かすかべ議会だより第83号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%95%BD%91%F2%81@%88%EA%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E09%93%FA-07%8D%86&KGNO=1390&FINO=2284&HUID=235995&UNID=K_R0803090007256",
+     "label": "会議録本文（VOICES・平沢 一博）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   },
   {
    "id": "kasukabe_20260309_1ebd329ae0",
@@ -4401,10 +5773,24 @@
     "再質問・個別小項目の詳細は会議録本文の範囲で確認済み。予算化・実施時期等の細部は答弁要旨に記載の範囲に限る。"
    ],
    "closed": null,
-   "officialUrl": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+   "officialUrl": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90Y%96%EC%81@%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E09%93%FA-07%8D%86&KGNO=1390&FINO=2284&HUID=235919&UNID=K_R0803090007180",
    "sourceTitle": "春日部市議会 発言通告一覧表",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www.kasukabe-shigikai.jp/voices/CGI/voiweb.exe?ACT=200&KENSAKU=1&SORT=0&KTYP=2,3&FBMODE1=SYNONYM&FBMODE2=SYNONYM&FBMODE3=SYNONYM&FBMODE4=SYNONYM&FBCHK=AND&KGTP=1,2&NAMES=%90Y%96%EC%81@%94%8E&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%82R%8C%8E%92%E8%97%E1%89%EF%81%7C03%8C%8E09%93%FA-07%8D%86&KGNO=1390&FINO=2284&HUID=235919&UNID=K_R0803090007180",
+     "label": "会議録本文（VOICES・榛野 博）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.kasukabe-shigikai.jp/g07_Shitsumon.asp?exp=&smode=0&nenfrom=&nento=&kword1=&kword2=&giin1=&giin2=&jsection=&kensu=100&kaigi=&kubun=&party=&amode=0&Sflg=2&Kmode=0&FBKEY1=&FBKEY2=&TITL=&FYY=2026&FMM=3&FDD=1&TYY=2026&TMM=3&TDD=31&NAME=&iPageNum=1",
+     "label": "一般質問一覧"
+    }
+   ]
   }
  ]
 }

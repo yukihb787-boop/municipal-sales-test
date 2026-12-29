@@ -39,7 +39,7 @@ PUBLIC_FIELDS = [
     "id", "cityId", "meetingDate", "session", "sessionKey", "category",
     "theme", "questionSummary", "answerSummary", "answererRole", "stance",
     "progress", "progressBucket", "pascoFields", "facts", "unknowns", "closed",
-    "officialUrl", "sourceTitle", "retrievedAt", "status",
+    "officialUrl", "sources", "sourceTitle", "retrievedAt", "status",
 ]
 # Slim subset loaded up front for cross-city search.
 INDEX_FIELDS = [

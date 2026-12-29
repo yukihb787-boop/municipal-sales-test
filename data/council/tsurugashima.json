@@ -470,7 +470,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1793248792_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第219号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248792_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260918_c5bd00e706",
@@ -502,7 +510,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-18）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260918_a58725c8a8",
@@ -534,7 +550,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-18）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260918_820a3077a3",
@@ -567,7 +591,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-18）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260918_3f450f50f0",
@@ -600,7 +632,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-18）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260917_433e20efb0",
@@ -632,7 +672,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-17）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260917_22b7d607f2",
@@ -665,7 +713,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1793248796_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第219号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248796_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260916_dd2afc13a4",
@@ -696,7 +752,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第3回定例会 本会議 2026-09-16）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=370&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260916_9ed54f6792",
@@ -729,7 +793,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1793248792_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第219号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248792_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260916_490b4aabd5",
@@ -762,7 +834,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1793248792_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第219号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248792_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260916_4798957fa4",
@@ -795,7 +875,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1793248788_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第219号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248788_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260916_32e98b335d",
@@ -828,7 +916,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1793248788_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第219号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1793248788_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260616_c561640eef",
@@ -861,7 +957,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-16）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260616_938a03be53",
@@ -894,7 +998,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-16）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260616_2cb4ee5d5d",
@@ -926,7 +1038,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-16）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260615_9462225d77",
@@ -959,7 +1079,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466419_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第218号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466419_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260615_8467c9221c",
@@ -992,7 +1120,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-15）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260615_549b675aeb",
@@ -1025,7 +1161,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-15）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260615_50c3e9d167",
@@ -1057,7 +1201,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第218号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260615_2fc7146ea3",
@@ -1090,7 +1242,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第218号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260615_063d459163",
@@ -1122,7 +1282,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-15）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260612_e1e3df48be",
@@ -1154,7 +1322,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466407_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第218号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466407_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260612_be5177e1b8",
@@ -1187,7 +1363,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-12）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260612_be320bb58b",
@@ -1220,7 +1404,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第218号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466416_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260612_8d3cada045",
@@ -1252,7 +1444,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-12）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260612_79124aa149",
@@ -1284,7 +1484,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第2回定例会 本会議 2026-06-12）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=366&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260612_443218d302",
@@ -1316,7 +1524,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1785466419_doc_318_0.pdf",
    "sourceTitle": "つるがしま市議会だより第218号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1785466419_doc_318_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260318_5ef08bb144",
@@ -1347,7 +1563,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-18）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260318_5c1249a352",
@@ -1379,7 +1603,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-18）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260318_56e83d14f0",
@@ -1411,7 +1643,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1777521619_doc_586_0.pdf",
    "sourceTitle": "つるがしま市議会だより第217号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521619_doc_586_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260318_2c3bbddb53",
@@ -1443,7 +1683,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-18）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260318_0254bf4d1a",
@@ -1475,7 +1723,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-18）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260317_92afa7bc4b",
@@ -1508,7 +1764,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
    "sourceTitle": "つるがしま市議会だより第217号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260317_1b537d5951",
@@ -1541,7 +1805,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
    "sourceTitle": "つるがしま市議会だより第217号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260316_d4be6cb95a",
@@ -1574,7 +1846,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
    "sourceTitle": "つるがしま市議会だより第217号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521615_doc_586_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260316_a05f6579cd",
@@ -1608,7 +1888,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1777521611_doc_586_0.pdf",
    "sourceTitle": "つるがしま市議会だより第217号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521611_doc_586_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260316_5e1f3d5319",
@@ -1641,7 +1929,15 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/data/doc/1777521607_doc_586_0.pdf",
    "sourceTitle": "つるがしま市議会だより第217号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777521607_doc_586_0.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "tsurugashima_20260316_1c933f924d",
@@ -1672,7 +1968,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "鶴ヶ島市議会会議録（令和8年第1回定例会 本会議 2026-03-16）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tsurugashima/MinuteView.html?council_id=362&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   }
  ]
 }

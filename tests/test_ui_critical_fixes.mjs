@@ -1148,7 +1148,7 @@ async function runUiTests() {
     const sayamaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/sayama.json"), "utf8"));
     const sayamaView = sayamaData.items.find((i) => i.officialUrl.includes("g07_ShitsumonView.asp"));
     const irumaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/iruma.json"), "utf8"));
-    const irumaPdf = irumaData.items.find((i) => i.officialUrl.includes("gikai214.pdf"));
+    const irumaDirect = irumaData.items.find((i) => i.officialUrl.includes("voiweb.exe") && i.officialUrl.includes("ACT=200"));
     const hannoData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/hanno.json"), "utf8"));
     const hannoPdf = hannoData.items.find((i) => i.officialUrl.includes("0812situmon.pdf"));
     const hidakaData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/hidaka.json"), "utf8"));
@@ -1197,7 +1197,7 @@ async function runUiTests() {
 
     await checkCouncilModalBadge("ageo", ageoMinute.id, "badge-spec-direct", "直リンク");
     await checkCouncilModalBadge("sayama", sayamaView.id, "badge-spec-list", "一覧");
-    await checkCouncilModalBadge("iruma", irumaPdf.id, "badge-spec-list", "一覧");
+    await checkCouncilModalBadge("iruma", irumaDirect.id, "badge-spec-direct", "直リンク");
     await checkCouncilModalBadge("hanno", hannoPdf.id, "badge-spec-list", "一覧");
     await checkCouncilModalBadge("hidaka", hidaka12.id, "badge-spec-list", "一覧");
     console.log("PASS [Now-roadmap]: Folded verification/internal notes, Japanese headings, strict council '直リンク' badge");

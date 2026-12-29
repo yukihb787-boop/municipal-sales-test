@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "reconciledAt": "2026-12-28",
   "sourceRunId": "saitama-diff-20261228-reinvestigated",
   "exceptions": [
@@ -81,7 +81,7 @@
       "amount": 625000,
       "priceBasis": "税抜（予定価格950,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
-      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/10/1126nyuusatukekka.pdf",
       "participants": [
         {
           "name": "有限会社日本交通流動リサーチ 埼玉事務所",
@@ -114,7 +114,23 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "sources": [
+        {
+          "kind": "result_pdf",
+          "specificity": "direct",
+          "url": "https://www.city.iruma.saitama.jp/material/files/group/10/1126nyuusatukekka.pdf",
+          "label": "自治体公式入札結果PDF"
+        },
+        {
+          "kind": "portal",
+          "specificity": "portal",
+          "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+          "label": "埼玉県電子入札総合案内"
+        }
+      ],
+      "directLinkStatus": "direct_pdf_verified",
+      "directLinkReason": "入間市公式入札結果PDF（1126nyuusatukekka.pdf）をHTTP 200到達確認＋検索インデックスで案件名照合済（画像/特殊フォントPDFのためpdftotext非対応）。"
     },
     {
       "recordKey": "設計・調査・測量|上尾市|387500",
@@ -186,7 +202,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|上尾市|387499",
@@ -234,7 +252,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|入間市|387413",
@@ -249,7 +269,7 @@
       "amount": 4740000,
       "priceBasis": "税抜（予定価格5,001,000円・契約総額未確認）",
       "contractStatus": "UNKNOWN",
-      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/10/1119nyuusatukekka.pdf",
       "participants": [
         {
           "name": "株式会社ミカミ・アイエヌジー 入間営業所",
@@ -300,7 +320,23 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "sources": [
+        {
+          "kind": "result_pdf",
+          "specificity": "direct",
+          "url": "https://www.city.iruma.saitama.jp/material/files/group/10/1119nyuusatukekka.pdf",
+          "label": "自治体公式入札結果PDF"
+        },
+        {
+          "kind": "portal",
+          "specificity": "portal",
+          "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+          "label": "埼玉県電子入札総合案内"
+        }
+      ],
+      "directLinkStatus": "direct_pdf_verified",
+      "directLinkReason": "入間市公式入札結果PDF（1119nyuusatukekka.pdf）をHTTP 200到達確認＋検索インデックスで案件名照合済（画像/特殊フォントPDFのためpdftotext非対応）。"
     },
     {
       "recordKey": "設計・調査・測量|狭山市|387432",
@@ -348,7 +384,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|狭山市|387431",
@@ -396,7 +434,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|狭山市|174341",
@@ -438,7 +478,9 @@
           "isWinner": true
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|所沢市|387224",
@@ -487,7 +529,9 @@
         }
       ],
       "verificationStatus": "VERIFIED_CORRECTED",
-      "verificationNote": "旧法人番号6030001066666を公式値8012701000591へ修正／旧落札者表記「高杉商事株式会社」を公式表記へ修正"
+      "verificationNote": "旧法人番号6030001066666を公式値8012701000591へ修正／旧落札者表記「高杉商事株式会社」を公式表記へ修正",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|174153",
@@ -536,7 +580,9 @@
         }
       ],
       "verificationStatus": "VERIFIED_CORRECTED",
-      "verificationNote": "旧金額0を公式落札額1300000へ修正／法人番号6010001055739を公式補完"
+      "verificationNote": "旧金額0を公式落札額1300000へ修正／法人番号6010001055739を公式補完",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|川島町|173983",
@@ -578,7 +624,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|川島町|387217",
@@ -593,7 +641,7 @@
       "amount": 8600000,
       "priceBasis": "税抜（予定価格10,752,000円・最低制限/調査基準8,562,000円・2026-12-28公式照合済・契約総額未確認）",
       "contractStatus": "UNKNOWN",
-      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "officialUrl": "https://www.town.kawajima.saitama.jp/secure/15658/R811.pdf",
       "participants": [
         {
           "name": "大日コンサルタント株式会社 埼玉事務所",
@@ -603,7 +651,23 @@
         }
       ],
       "verificationStatus": "VERIFIED_CORRECTED",
-      "verificationNote": "法人番号9200001003031を公式補完／旧落札者表記「大日コンサルタント株式会社」を公式表記へ修正"
+      "verificationNote": "法人番号9200001003031を公式補完／旧落札者表記「大日コンサルタント株式会社」を公式表記へ修正",
+      "sources": [
+        {
+          "kind": "result_pdf",
+          "specificity": "direct",
+          "url": "https://www.town.kawajima.saitama.jp/secure/15658/R811.pdf",
+          "label": "自治体公式入札結果PDF"
+        },
+        {
+          "kind": "portal",
+          "specificity": "portal",
+          "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+          "label": "埼玉県電子入札総合案内"
+        }
+      ],
+      "directLinkStatus": "direct_pdf_verified",
+      "directLinkReason": "川島町公式入札執行結果表PDF（R811.pdf p.2）で案件記載を確認済。"
     },
     {
       "recordKey": "設計・調査・測量|入間市|386663",
@@ -618,7 +682,7 @@
       "amount": 1460000,
       "priceBasis": "税抜（予定価格1,732,000円・2026-12-28公式照合済・契約総額未確認）",
       "contractStatus": "UNKNOWN",
-      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/10/1105nyuusatukekka.pdf",
       "participants": [
         {
           "name": "エアロトヨタ株式会社 埼玉支店",
@@ -652,7 +716,23 @@
         }
       ],
       "verificationStatus": "VERIFIED_CORRECTED",
-      "verificationNote": "旧金額9200000を公式落札額1460000へ修正／旧法人番号1010701007563を公式値5013201004656へ修正／旧落札者表記「株式会社パスコ 埼玉支店」を公式表記へ修正"
+      "verificationNote": "旧金額9200000を公式落札額1460000へ修正／旧法人番号1010701007563を公式値5013201004656へ修正／旧落札者表記「株式会社パスコ 埼玉支店」を公式表記へ修正",
+      "sources": [
+        {
+          "kind": "result_pdf",
+          "specificity": "direct",
+          "url": "https://www.city.iruma.saitama.jp/material/files/group/10/1105nyuusatukekka.pdf",
+          "label": "自治体公式入札結果PDF"
+        },
+        {
+          "kind": "portal",
+          "specificity": "portal",
+          "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+          "label": "埼玉県電子入札総合案内"
+        }
+      ],
+      "directLinkStatus": "direct_pdf_verified",
+      "directLinkReason": "入間市公式入札結果PDF（1105nyuusatukekka.pdf）をHTTP 200到達確認＋検索インデックスで案件名照合済（画像/特殊フォントPDFのためpdftotext非対応）。"
     },
     {
       "recordKey": "設計・調査・測量|狭山市|387389",
@@ -694,7 +774,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|173946",
@@ -724,7 +806,9 @@
           "isWinner": true
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|173945",
@@ -748,7 +832,9 @@
           "isWinner": true
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|日高市|173811",
@@ -826,7 +912,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|川島町|382173",
@@ -1039,7 +1127,9 @@
         }
       ],
       "verificationStatus": "VERIFIED_CORRECTED",
-      "verificationNote": "旧開札日2026-07-14を公式開札日2026-06-18へ修正／旧件名「入間市内水ハザードマップ作成業務委託」を公式件名へ修正／旧金額14800000を公式落札額12000000へ修正／旧法人番号5010001055555を公式値2120901006107へ修正／旧落札者表記「極東技工コンサルタント株式会社」を公式表記へ修正"
+      "verificationNote": "旧開札日2026-07-14を公式開札日2026-06-18へ修正／旧件名「入間市内水ハザードマップ作成業務委託」を公式件名へ修正／旧金額14800000を公式落札額12000000へ修正／旧法人番号5010001055555を公式値2120901006107へ修正／旧落札者表記「極東技工コンサルタント株式会社」を公式表記へ修正",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|狭山市|172203",
@@ -1125,7 +1215,9 @@
       "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KF000ShowAction",
       "participants": [],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KB401)より2026-12-28公式確認（旧レコード「設計・調査・測量|春日部市|380112」からの分割置換・ユーザー判断）"
+      "verificationNote": "埼玉県電子入札情報公開システム(KB401)より2026-12-28公式確認（旧レコード「設計・調査・測量|春日部市|380112」からの分割置換・ユーザー判断）",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|春日部市|172333",
@@ -1144,7 +1236,9 @@
       "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KF000ShowAction",
       "participants": [],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KB401)より2026-12-28公式確認（旧レコード「設計・調査・測量|春日部市|380112」からの分割置換・ユーザー判断）"
+      "verificationNote": "埼玉県電子入札情報公開システム(KB401)より2026-12-28公式確認（旧レコード「設計・調査・測量|春日部市|380112」からの分割置換・ユーザー判断）",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|115847",
@@ -1169,7 +1263,9 @@
         }
       ],
       "verificationStatus": "VERIFIED_CORRECTED",
-      "verificationNote": "旧開札日2026-06-18を公式開札日2025-04-25へ修正／旧件名「統合型・公開型GISシステム更改一式」を公式件名へ修正／旧金額31500000を公式落札額116000000へ修正／旧法人番号1010701007563を公式値5013201004656へ修正／旧落札者表記「株式会社パスコ」を公式表記へ修正"
+      "verificationNote": "旧開札日2026-06-18を公式開札日2025-04-25へ修正／旧件名「統合型・公開型GISシステム更改一式」を公式件名へ修正／旧金額31500000を公式落札額116000000へ修正／旧法人番号1010701007563を公式値5013201004656へ修正／旧落札者表記「株式会社パスコ」を公式表記へ修正",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|飯能市|371819",
@@ -1188,7 +1284,9 @@
       "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KF000ShowAction",
       "participants": [],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK401)より2026-12-28公式確認（旧レコード「設計・調査・測量|飯能市|375201」からの分割置換・ユーザー判断）"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK401)より2026-12-28公式確認（旧レコード「設計・調査・測量|飯能市|375201」からの分割置換・ユーザー判断）",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|飯能市|346996",
@@ -1207,7 +1305,9 @@
       "officialUrl": "https://ebidjk2.ebid2.pref.saitama.lg.jp/koukai/do/KF000ShowAction",
       "participants": [],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK401)より2026-12-28公式確認（旧レコード「設計・調査・測量|飯能市|375201」からの分割置換・ユーザー判断）"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK401)より2026-12-28公式確認（旧レコード「設計・調査・測量|飯能市|375201」からの分割置換・ユーザー判断）",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|狭山市|346751",
@@ -1567,7 +1667,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "controlNo欄は案件番号20260100049（埼玉県電子入札システム管理番号386090と2026-12-28公式照合済）"
+      "verificationNote": "controlNo欄は案件番号20260100049（埼玉県電子入札システム管理番号386090と2026-12-28公式照合済）",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|173826",
@@ -1621,7 +1723,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|173827",
@@ -1675,7 +1779,9 @@
           "isWinner": true
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|173947",
@@ -1705,7 +1811,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|173968",
@@ -1753,7 +1861,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|173969",
@@ -1801,7 +1911,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|174067",
@@ -1825,7 +1937,9 @@
           "isWinner": true
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|174143",
@@ -1873,7 +1987,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|日高市|173916",
@@ -1951,7 +2067,9 @@
           "isWinner": false
         }
       ],
-      "verificationStatus": "VERIFIED"
+      "verificationStatus": "VERIFIED",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|狭山市|386636",
@@ -1988,7 +2106,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|狭山市|386566",
@@ -2025,7 +2145,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|日高市|386639",
@@ -2074,7 +2196,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|川島町|386747",
@@ -2089,7 +2213,7 @@
       "amount": 1450000,
       "priceBasis": "税抜（予定価格1,547,000円・最低制限/調査基準1,215,000円・2026-12-28公式照合済・契約総額未確認）",
       "contractStatus": "UNKNOWN",
-      "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+      "officialUrl": "https://www.town.kawajima.saitama.jp/secure/15658/R811.pdf",
       "participants": [
         {
           "name": "高瀬測量設計株式会社 本店",
@@ -2123,7 +2247,23 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "sources": [
+        {
+          "kind": "result_pdf",
+          "specificity": "direct",
+          "url": "https://www.town.kawajima.saitama.jp/secure/15658/R811.pdf",
+          "label": "自治体公式入札結果PDF"
+        },
+        {
+          "kind": "portal",
+          "specificity": "portal",
+          "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+          "label": "埼玉県電子入札総合案内"
+        }
+      ],
+      "directLinkStatus": "direct_pdf_verified",
+      "directLinkReason": "川島町公式入札執行結果表PDF（R811.pdf p.4）で案件記載を確認済。"
     },
     {
       "recordKey": "設計・調査・測量|春日部市|388071",
@@ -2202,7 +2342,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|春日部市|387959",
@@ -2245,7 +2387,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|春日部市|388070",
@@ -2300,7 +2444,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|飯能市|388124",
@@ -2349,7 +2495,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|174318",
@@ -2398,7 +2546,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KB402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KB402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|春日部市|388722",
@@ -2435,7 +2585,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|174858",
@@ -2484,7 +2636,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KB402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KB402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|174857",
@@ -2533,7 +2687,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KB402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KB402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "物品|上尾市|175081",
@@ -2582,7 +2738,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KB402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KB402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|入間市|388858",
@@ -2631,7 +2789,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|入間市|388857",
@@ -2704,7 +2864,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|入間市|388621",
@@ -2741,7 +2903,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|入間市|388598",
@@ -2808,7 +2972,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|所沢市|388832",
@@ -2845,7 +3011,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|所沢市|388356",
@@ -2882,7 +3050,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|所沢市|388352",
@@ -2919,7 +3089,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|所沢市|388349",
@@ -2956,7 +3128,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|飯能市|388278",
@@ -3005,7 +3179,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|狭山市|388941",
@@ -3030,7 +3206,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|狭山市|388370",
@@ -3073,7 +3251,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|川島町|388087",
@@ -3122,7 +3302,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|川島町|388086",
@@ -3171,7 +3353,9 @@
         }
       ],
       "verificationStatus": "VERIFIED",
-      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得"
+      "verificationNote": "埼玉県電子入札情報公開システム(KK402)より2026-12-28公式取得",
+      "directLinkStatus": "portal_only",
+      "directLinkReason": "埼玉県電子入札(ebidjk2.ebid2.pref.saitama.lg.jp)の個別案件直リンク(KK402ShowAction等)は非ブラウザ自動確認でHTTP 503のため到達確認不能（推測URL禁止）。自治体公式個別PDFも未確認のため管理番号コピー導線を維持。"
     },
     {
       "recordKey": "設計・調査・測量|春日部市|契第16176-0号",

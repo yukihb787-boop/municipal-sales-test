@@ -529,7 +529,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-11.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-11.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_20260910_3942e2a982",
@@ -560,7 +568,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-11.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-11.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_20260910_2b8cfefe98",
@@ -590,7 +606,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-10.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-10.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_20260910_270ab3ac25",
@@ -620,7 +644,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-10.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-10.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_d9d54c068e",
@@ -651,7 +683,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-8.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-8.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_ba54ab227f",
@@ -682,7 +722,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-6.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-6.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_b10dd59e6e",
@@ -712,7 +760,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-7.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-7.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_8e6d554016",
@@ -743,7 +799,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-6.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-6.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_613b9785c1",
@@ -773,7 +837,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-7.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-7.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_5e6ff22347",
@@ -803,7 +875,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-11.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-11.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_5763ae3809",
@@ -833,7 +913,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-9.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-9.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_50d314e4ee",
@@ -863,7 +951,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-11.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-11.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_43a6c1a6cb",
@@ -893,7 +989,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-10.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-10.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_29ea8630d1",
@@ -923,7 +1027,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-6.pdf",
    "sourceTitle": "日高市議会だより第133号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R812-6.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hidaka_20260610_7a5ec3d9de",
@@ -953,7 +1065,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260610_22feb4f6cc",
@@ -983,7 +1103,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260609_42b5199a86",
@@ -1013,7 +1141,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260609_382b8e57e2",
@@ -1043,7 +1179,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260609_364d18c789",
@@ -1073,7 +1217,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_c6e323a801",
@@ -1104,7 +1256,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_8b109d1fe0",
@@ -1135,7 +1295,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_5cbdfed83e",
@@ -1166,7 +1334,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_517a7868f1",
@@ -1197,7 +1373,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_42ebb650b9",
@@ -1228,7 +1412,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
    "sourceTitle": "日高市議会だより第132号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R0808allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260312_6458bc9f0f",
@@ -1261,7 +1453,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260312_5e576974a3",
@@ -1293,7 +1493,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/saihidaka/SpMinuteView.html?council_id=384&schedule_id=6",
    "sourceTitle": "日高市議会公式会議録（令和8年第2回定例会 3月12日）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/saihidaka/SpMinuteView.html?council_id=384&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hidaka_20260312_346de091aa",
@@ -1324,7 +1532,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/saihidaka/SpMinuteView.html?council_id=384&schedule_id=6",
    "sourceTitle": "日高市議会公式会議録（令和8年第2回定例会 3月12日）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/saihidaka/SpMinuteView.html?council_id=384&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hidaka_20260311_e2da1d9703",
@@ -1355,7 +1571,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260311_8a717dcbe5",
@@ -1386,7 +1610,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260311_50b122b0d2",
@@ -1417,7 +1649,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260310_eefb27a6c5",
@@ -1448,7 +1688,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260310_870066a91b",
@@ -1479,7 +1727,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260310_415c0139fe",
@@ -1510,7 +1766,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_20260310_02df6106d3",
@@ -1542,7 +1806,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_9277ff9aa3",
@@ -1572,7 +1844,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "hidaka_undated_073834010d",
@@ -1602,7 +1882,15 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
    "sourceTitle": "日高市議会だより第131号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/30/R805allpage.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   }
  ]
 }

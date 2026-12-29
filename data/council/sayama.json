@@ -561,7 +561,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=837&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=837&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260917_94bb31711f",
@@ -664,7 +672,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=836&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=836&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260917_4f5b328cf4",
@@ -698,7 +714,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=833&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=833&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260916_ba3c1e40a6",
@@ -764,7 +788,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=832&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=832&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260916_67578224ee",
@@ -796,7 +828,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=830&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=830&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260916_580e1c251a",
@@ -901,7 +941,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=829&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=829&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260915_e6957f320b",
@@ -934,7 +982,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=827&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=827&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260915_d1c99f47ed",
@@ -967,7 +1023,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=826&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=826&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260915_cdbd4cd1e4",
@@ -999,7 +1063,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=823&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=823&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260915_c2e1f909d3",
@@ -1031,7 +1103,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=823&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=823&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260915_a7bda3ee10",
@@ -1098,7 +1178,15 @@
    "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=823&kword1=&kword2=",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.231 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=823&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260915_5802b64e84",
@@ -1197,10 +1285,24 @@
     "電子図書館の導入時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=821&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
+     "label": "会議録本文（VOICES・06月17日-05号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=821&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260617_dc4799d0f9",
@@ -1228,10 +1330,24 @@
     "回収体制変更の時期、回収量・事故件数"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2232",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
    "sourceTitle": "狭山市議会 会議録（令和8年第2回定例会 2026-06-17）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
+     "label": "会議録本文（VOICES・06月17日-05号）"
+    },
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2232",
+     "label": "会議録本文（既存URL）"
+    }
+   ]
   },
   {
    "id": "sayama_20260617_b0f1c65491",
@@ -1260,10 +1376,24 @@
     "改築事業費の年次計画"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=818&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
+     "label": "会議録本文（VOICES・06月17日-05号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=818&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260617_819f5d816b",
@@ -1293,10 +1423,24 @@
     "委託費・契約期間の詳細"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=817&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
+     "label": "会議録本文（VOICES・06月17日-05号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=817&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260617_53b805f5b8",
@@ -1325,10 +1469,24 @@
     "転換促進の数値目標、補助拡充の有無"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2232",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
    "sourceTitle": "狭山市議会 会議録（令和8年第2回定例会 2026-06-17）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=534&FINO=2232&UNID=k_R08061700051",
+     "label": "会議録本文（VOICES・06月17日-05号）"
+    },
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2232",
+     "label": "会議録本文（既存URL）"
+    }
+   ]
   },
   {
    "id": "sayama_20260616_db249e33d5",
@@ -1356,10 +1514,24 @@
     "会議録本文（答弁全文）"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=813&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=813&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260616_c8e45ffa59",
@@ -1389,10 +1561,24 @@
     "浸水対策事業の時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=812&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=812&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260616_b9b8ed032c",
@@ -1421,10 +1607,24 @@
     "工事費・指定管理料の扱い"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=814&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=814&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260616_6b47f87b8d",
@@ -1453,10 +1653,24 @@
     "拡充の時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=811&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=811&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260616_6658881d90",
@@ -1485,10 +1699,24 @@
     "担当課長のミッション・成果指標"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=811&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=811&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260616_3f7145dd0d",
@@ -1516,10 +1744,24 @@
     "施設別改修時期、予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2231",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
    "sourceTitle": "狭山市議会 会議録（令和8年第2回定例会 2026-06-16）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=534&FINO=2231&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2231",
+     "label": "会議録本文（既存URL）"
+    }
+   ]
   },
   {
    "id": "sayama_20260615_e37a5467d2",
@@ -1548,10 +1790,24 @@
     "更新事業費・時期の詳細"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=807&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=807&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260615_e01ad34ec6",
@@ -1580,10 +1836,24 @@
     "補助制度化の時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=805&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=805&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260615_d7229489e4",
@@ -1611,10 +1881,24 @@
     "品目集約の費用対効果の試算、検討時期"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2230",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
    "sourceTitle": "狭山市議会 会議録（令和8年第2回定例会 2026-06-15）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2230",
+     "label": "会議録本文（既存URL）"
+    }
+   ]
   },
   {
    "id": "sayama_20260615_94fd887afd",
@@ -1642,10 +1926,24 @@
     "拡幅工事の時期、予算、代替策"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2230",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
    "sourceTitle": "狭山市議会 会議録（令和8年第2回定例会 2026-06-15）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2230",
+     "label": "会議録本文（既存URL）"
+    }
+   ]
   },
   {
    "id": "sayama_20260615_7380275662",
@@ -1674,10 +1972,24 @@
     "調節池整備の完成時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=806&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.230 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=534&FINO=2230&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=806&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260310_c52eced88f",
@@ -1706,10 +2018,24 @@
     "代替交通の実施時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=803&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E10%93%FA-07%8D%86&KGNO=530&FINO=2218&UNID=k_R08031000071",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E10%93%FA-07%8D%86&KGNO=530&FINO=2218&UNID=k_R08031000071",
+     "label": "会議録本文（VOICES・03月10日-07号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=803&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260310_752e2bea71",
@@ -1738,10 +2064,24 @@
     "交差点改良工事の着手・完了時期、予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2218",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E10%93%FA-07%8D%86&KGNO=530&FINO=2218&UNID=k_R08031000071",
    "sourceTitle": "狭山市議会 会議録（令和8年第1回定例会 2026-03-10）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E10%93%FA-07%8D%86&KGNO=530&FINO=2218&UNID=k_R08031000071",
+     "label": "会議録本文（VOICES・03月10日-07号）"
+    },
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2218",
+     "label": "会議録本文（既存URL）"
+    }
+   ]
   },
   {
    "id": "sayama_20260310_6594866852",
@@ -1770,10 +2110,24 @@
     "導入方式・時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=804&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E10%93%FA-07%8D%86&KGNO=530&FINO=2218&UNID=k_R08031000071",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E10%93%FA-07%8D%86&KGNO=530&FINO=2218&UNID=k_R08031000071",
+     "label": "会議録本文（VOICES・03月10日-07号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=804&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260309_713f87be97",
@@ -1803,10 +2157,24 @@
     "確認範囲注記（confirmed）: 一部のみ確認"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=798&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E09%93%FA-06%8D%86&KGNO=530&FINO=2217&UNID=k_R08030900061",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E09%93%FA-06%8D%86&KGNO=530&FINO=2217&UNID=k_R08030900061",
+     "label": "会議録本文（VOICES・03月09日-06号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=798&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260309_60ba6bc1a9",
@@ -1836,10 +2204,24 @@
     "空家活用の制度化の有無"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=793&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E09%93%FA-06%8D%86&KGNO=530&FINO=2217&UNID=k_R08030900061",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E09%93%FA-06%8D%86&KGNO=530&FINO=2217&UNID=k_R08030900061",
+     "label": "会議録本文（VOICES・03月09日-06号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=793&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260309_52b5fcc821",
@@ -1869,10 +2251,24 @@
     "適応策の事業化・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=796&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E09%93%FA-06%8D%86&KGNO=530&FINO=2217&UNID=k_R08030900061",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E09%93%FA-06%8D%86&KGNO=530&FINO=2217&UNID=k_R08030900061",
+     "label": "会議録本文（VOICES・03月09日-06号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=796&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260309_2ced3c24c1",
@@ -1902,10 +2298,24 @@
     "防災アプリ導入の時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=794&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E09%93%FA-06%8D%86&KGNO=530&FINO=2217&UNID=k_R08030900061",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E09%93%FA-06%8D%86&KGNO=530&FINO=2217&UNID=k_R08030900061",
+     "label": "会議録本文（VOICES・03月09日-06号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=794&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260306_fe6d1a86da",
@@ -1935,10 +2345,24 @@
     "拡幅工事の完了時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=787&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
+     "label": "会議録本文（VOICES・03月06日-05号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=787&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260306_ec4be6ecba",
@@ -1967,10 +2391,24 @@
     "対策箇所・予算の詳細"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=787&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
+     "label": "会議録本文（VOICES・03月06日-05号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=787&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260306_c1f4effabe",
@@ -2002,10 +2440,24 @@
     "確認範囲注記（confirmed）: 一部のみ確認"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=791&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
+     "label": "会議録本文（VOICES・03月06日-05号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=791&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260306_bf9a269b69",
@@ -2033,10 +2485,24 @@
     "管理計画認定の年次進捗、支援事業の予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2216",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
    "sourceTitle": "狭山市議会 会議録（令和8年第1回定例会 2026-03-06）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
+     "label": "会議録本文（VOICES・03月06日-05号）"
+    },
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2216",
+     "label": "会議録本文（既存URL）"
+    }
+   ]
   },
   {
    "id": "sayama_20260306_80b7e43dd6",
@@ -2066,10 +2532,24 @@
     "路線別の整備時期・予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=789&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
+     "label": "会議録本文（VOICES・03月06日-05号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=789&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260306_4b4d9b931c",
@@ -2098,10 +2578,24 @@
     "ホームドア設置時期"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=792&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
+     "label": "会議録本文（VOICES・03月06日-05号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=792&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260306_1045e1e1cc",
@@ -2132,10 +2626,24 @@
     "確認範囲注記（confirmed）: 関連部分の一部のみ確認"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=790&kword1=&kword2=",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
    "sourceTitle": "狭山市議会　一般質問要旨／さやま議会だよりNo.229 一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
+     "label": "会議録本文（VOICES・03月06日-05号）"
+    },
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://sayama.gijiroku.com/g07_ShitsumonView.asp?SrchID=790&kword1=&kword2=",
+     "label": "質問要旨ページ（会議録本文未掲載）"
+    }
+   ]
   },
   {
    "id": "sayama_20260306_06d5965c9e",
@@ -2163,10 +2671,24 @@
     "施設の除却・統廃合の具体的時期、予算"
    ],
    "closed": null,
-   "officialUrl": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2216",
+   "officialUrl": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
    "sourceTitle": "狭山市議会 会議録（令和8年第1回定例会 2026-03-06）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-05%8D%86&KGNO=530&FINO=2216&UNID=k_R08030600051",
+     "label": "会議録本文（VOICES・03月06日-05号）"
+    },
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://sayama.gijiroku.com/voices2/minutes.html?FINO=2216",
+     "label": "会議録本文（既存URL）"
+    }
+   ]
   }
  ]
 }

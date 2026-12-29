@@ -2128,7 +2128,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260924_b19cfe57bc",
@@ -2160,7 +2168,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260924_a6579b2215",
@@ -2192,7 +2208,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260924_770a406a69",
@@ -2224,7 +2248,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260924_655d1c3ca8",
@@ -2256,7 +2288,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260924_5e90d49f78",
@@ -2287,7 +2327,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260924_3df3c7e7d8",
@@ -2319,7 +2367,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_ee499b40b1",
@@ -2350,7 +2406,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_eb65f11013",
@@ -2383,7 +2447,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_dc5381a961",
@@ -2414,7 +2486,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_d0221ce2ef",
@@ -2445,7 +2525,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_b2d7606369",
@@ -2476,7 +2564,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_9433cfbdb8",
@@ -2508,7 +2604,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_927d070a0a",
@@ -2539,7 +2643,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_6536344122",
@@ -2571,7 +2683,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_5ea25e4e57",
@@ -2602,7 +2722,15 @@
    "officialUrl": "https://smart.discussvision.net/smart/tenant/tokorozawa/WebView/rd/speech.html?council_id=58&schedule_id=7&playlist_id=2&speaker_id=29&target_year=2026",
    "sourceTitle": "所沢市議会 議会中継 発言内容（令和8年9月定例会議 9月18日 一般質問 松本明信）／一般質問通告書（令和8年第5回（9月）定例会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://smart.discussvision.net/smart/tenant/tokorozawa/WebView/rd/speech.html?council_id=58&schedule_id=7&playlist_id=2&speaker_id=29&target_year=2026",
+     "label": "議会映像・発言記録"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_4ea4bd6afc",
@@ -2635,7 +2763,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_41a4a60bd6",
@@ -2667,7 +2803,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_3abfd167be",
@@ -2699,7 +2843,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_2d36f3f993",
@@ -2730,7 +2882,15 @@
    "officialUrl": "https://smart.discussvision.net/smart/tenant/tokorozawa/WebView/rd/speech.html?council_id=58&schedule_id=7&playlist_id=2&speaker_id=29&target_year=2026",
    "sourceTitle": "所沢市議会 議会中継 発言内容（令和8年9月定例会議 9月18日 一般質問 松本明信）／ところざわ市議会だより第220号／一般質問通告書（令和8年第5回（9月）定例会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://smart.discussvision.net/smart/tenant/tokorozawa/WebView/rd/speech.html?council_id=58&schedule_id=7&playlist_id=2&speaker_id=29&target_year=2026",
+     "label": "議会映像・発言記録"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260918_2a611092d6",
@@ -2762,7 +2922,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_cc3e720b20",
@@ -2795,7 +2963,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_cb518a3eb1",
@@ -2828,7 +3004,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_aeee7c72ce",
@@ -2859,7 +3043,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_ab0a2017a1",
@@ -2891,7 +3083,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_a336ec6148",
@@ -2923,7 +3123,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_9772f29d39",
@@ -2955,7 +3163,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_7903ae118a",
@@ -2986,7 +3202,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_7666e7347d",
@@ -3018,7 +3242,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_330019abe5",
@@ -3050,7 +3282,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_25bbf649cf",
@@ -3081,7 +3321,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_128d972af3",
@@ -3113,7 +3361,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_100fc46c8f",
@@ -3145,7 +3401,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260917_05b7d29029",
@@ -3177,7 +3441,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_ff2d10ec12",
@@ -3208,7 +3480,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_f92609d74f",
@@ -3239,7 +3519,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_f00c5fd0b4",
@@ -3271,7 +3559,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_e3bc80228d",
@@ -3302,7 +3598,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_df9132ce87",
@@ -3334,7 +3638,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_d300aae366",
@@ -3367,7 +3679,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_96d76417ed",
@@ -3400,7 +3720,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_81033067fd",
@@ -3432,7 +3760,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_51fae573d9",
@@ -3464,7 +3800,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_502db807f4",
@@ -3495,7 +3839,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_4fbd0c2f67",
@@ -3527,7 +3879,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_4212fc2e3b",
@@ -3559,7 +3919,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_32e0196f8f",
@@ -3592,7 +3960,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_2715c28352",
@@ -3623,7 +3999,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260916_0a5ed35858",
@@ -3654,7 +4038,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_f9ee430810",
@@ -3685,7 +4077,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問／一般質問通告書（令和8年第5回（9月）定例会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_eacfeb7572",
@@ -3716,7 +4116,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_ea0366f531",
@@ -3748,7 +4156,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問／一般質問通告書（令和8年第5回（9月）定例会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_e32af1d414",
@@ -3779,7 +4195,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_ddd1c8004e",
@@ -3810,7 +4234,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_d642cac70b",
@@ -3842,7 +4274,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_d3ce33d8d5",
@@ -3874,7 +4314,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_c81c945cd2",
@@ -3906,7 +4354,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_c422bb83bd",
@@ -3938,7 +4394,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_bc2a5283cd",
@@ -3970,7 +4434,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_a5d22f6a6a",
@@ -4001,7 +4473,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_3c9ee4f49b",
@@ -4032,7 +4512,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_2d75523c51",
@@ -4064,7 +4552,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_19439f0496",
@@ -4096,7 +4592,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第5回（9月）定例会議、2026-09-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=191&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_0d8de4374e",
@@ -4127,7 +4631,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_0c0da1de43",
@@ -4158,7 +4670,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問／一般質問通告書（令和8年第5回（9月）定例会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260915_00df2cd13e",
@@ -4190,7 +4710,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
    "sourceTitle": "ところざわ市議会だより第220号（令和8年9月定例会議、2026年11月15日発行）一般質問／一般質問通告書（令和8年第5回（9月）定例会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/gikaihounew.files/220all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260619_ebf06261c0",
@@ -4222,7 +4750,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260619_e5dc0641ce",
@@ -4253,7 +4789,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260619_bcb9017f70",
@@ -4285,7 +4829,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260619_abbb60526b",
@@ -4316,7 +4868,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260619_a974223b37",
@@ -4348,7 +4908,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260619_92d88894a9",
@@ -4379,7 +4947,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260619_05877b85a2",
@@ -4410,7 +4986,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_f8300eea43",
@@ -4441,7 +5025,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_b6f746c92e",
@@ -4472,7 +5064,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_aed139fedb",
@@ -4503,7 +5103,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_a663269d8b",
@@ -4535,7 +5143,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_a22c76b739",
@@ -4566,7 +5182,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_9e9a43d6f9",
@@ -4597,7 +5221,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_947c05bd00",
@@ -4628,7 +5260,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_88468534b7",
@@ -4659,7 +5299,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_82614517f9",
@@ -4690,7 +5338,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_6fc9ce40d5",
@@ -4721,7 +5377,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_643f896112",
@@ -4753,7 +5417,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_50662cce59",
@@ -4785,7 +5457,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_4b7f30a0af",
@@ -4816,7 +5496,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_37425e4a41",
@@ -4847,7 +5535,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_19694fd025",
@@ -4878,7 +5574,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260618_0d500c0271",
@@ -4909,7 +5613,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_dc973cfe10",
@@ -4940,7 +5652,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_c135d20209",
@@ -4971,7 +5691,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_ad699c9b6e",
@@ -5002,7 +5730,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_9d9319a73d",
@@ -5034,7 +5770,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_9181f15108",
@@ -5065,7 +5809,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_72ea9f8e64",
@@ -5096,7 +5848,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_72640471d4",
@@ -5127,7 +5887,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_674da8199b",
@@ -5159,7 +5927,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_6510917f9c",
@@ -5190,7 +5966,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_473f3833b0",
@@ -5221,7 +6005,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_3c8cb136d1",
@@ -5252,7 +6044,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_378336a4a0",
@@ -5283,7 +6083,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_1992d0d896",
@@ -5315,7 +6123,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_18a0956271",
@@ -5347,7 +6163,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_12748a5856",
@@ -5378,7 +6202,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_0e233a87b0",
@@ -5410,7 +6242,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260617_03c53ecdae",
@@ -5441,7 +6281,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_fcf2f871c3",
@@ -5472,7 +6320,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_f85077db4c",
@@ -5504,7 +6360,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_d3314dc0d8",
@@ -5536,7 +6400,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_c32c9acc9f",
@@ -5567,7 +6439,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_bd7deb8c3e",
@@ -5598,7 +6478,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_9afff837aa",
@@ -5630,7 +6518,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_87fb2290ac",
@@ -5661,7 +6557,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_5c40204639",
@@ -5723,7 +6627,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_3d6e717dd6",
@@ -5754,7 +6666,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_1a9ac38d26",
@@ -5785,7 +6705,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_1862873253",
@@ -5816,7 +6744,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_13e82fc046",
@@ -5847,7 +6783,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260616_0e6841b743",
@@ -5879,7 +6823,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_ee0f32b91f",
@@ -5910,7 +6862,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_ed6ca479cf",
@@ -5942,7 +6902,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_e242e17c3b",
@@ -5973,7 +6941,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_ddfb75c4b7",
@@ -6004,7 +6980,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_d67fc1777a",
@@ -6035,7 +7019,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_cea3849021",
@@ -6066,7 +7058,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_caf607dee6",
@@ -6097,7 +7097,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_683272141d",
@@ -6128,7 +7136,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問／一般質問通告書（令和8年第4回（6月）定例会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_623b45c96c",
@@ -6159,7 +7175,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
    "sourceTitle": "ところざわ市議会だより第219号（令和8年6月定例会議、2026年8月15日発行）一般質問",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/219all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_1bb8693af8",
@@ -6190,7 +7214,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260615_0a6b8b7bad",
@@ -6221,7 +7253,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
    "sourceTitle": "公式会議録（令和8年第4回（6月）定例会議、2026-06-15本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=190&schedule_id=5",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260324_eeae68ca08",
@@ -6253,7 +7293,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=10",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=10",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260324_db62820e69",
@@ -6285,7 +7333,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260324_667a0b4f3e",
@@ -6317,7 +7373,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=10",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=10",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260324_634fc7dda7",
@@ -6348,7 +7412,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_d31bc26fa8",
@@ -6379,7 +7451,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_cb7e45b146",
@@ -6410,7 +7490,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_b5e1961ad7",
@@ -6442,7 +7530,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_9c4462e112",
@@ -6473,7 +7569,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_9a4dc9b57d",
@@ -6504,7 +7608,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_91d2b361ea",
@@ -6536,7 +7648,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_676437e013",
@@ -6568,7 +7688,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_628a1394d8",
@@ -6600,7 +7728,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_624f2db0c4",
@@ -6632,7 +7768,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_543b072cfd",
@@ -6663,7 +7807,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_2e8c48cd24",
@@ -6695,7 +7847,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260323_0a59a60634",
@@ -6727,7 +7887,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-23本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=9",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260319_f827003259",
@@ -6759,7 +7927,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260319_e2bfbabfb7",
@@ -6790,7 +7966,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260319_84a9b91ba2",
@@ -6821,7 +8005,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260319_65e4dbbbe5",
@@ -6852,7 +8044,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260319_5710da716b",
@@ -6883,7 +8083,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260319_4d158a83d0",
@@ -6914,7 +8122,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260319_421d1643b1",
@@ -6946,7 +8162,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260319_01e1065a02",
@@ -6978,7 +8202,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-19本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=8",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_f97d860b2d",
@@ -7010,7 +8242,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_d155444f1d",
@@ -7042,7 +8282,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_c9a48d0e07",
@@ -7073,7 +8321,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_b38273bcc8",
@@ -7104,7 +8360,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_aae86fc27e",
@@ -7135,7 +8399,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_a8c6eea372",
@@ -7166,7 +8438,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_a7ea5e771d",
@@ -7197,7 +8477,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_9462255e26",
@@ -7260,7 +8548,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_86a605b46b",
@@ -7291,7 +8587,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_7198d73672",
@@ -7323,7 +8627,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_6dc648eca5",
@@ -7355,7 +8667,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_535fd80ed6",
@@ -7386,7 +8706,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_5245beb26b",
@@ -7418,7 +8746,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_402d122c5e",
@@ -7450,7 +8786,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_07f932f0ba",
@@ -7481,7 +8825,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260318_03dadd154e",
@@ -7512,7 +8864,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=7",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_d6e03f835c",
@@ -7543,7 +8903,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_d277ddc046",
@@ -7574,7 +8942,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_a2f083c3b2",
@@ -7606,7 +8982,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_96b159a522",
@@ -7638,7 +9022,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_88f66d36f6",
@@ -7669,7 +9061,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_8536c06dd6",
@@ -7700,7 +9100,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_78f5a50754",
@@ -7731,7 +9139,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_6a25710dee",
@@ -7762,7 +9178,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_4a85d372aa",
@@ -7794,7 +9218,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_472fce063a",
@@ -7826,7 +9258,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
    "sourceTitle": "公式会議録（令和8年第2回（2月）定例会議、2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/tokorozawa/SpMinuteView.html?tenant_id=213&council_id=188&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "tokorozawa_20260317_10ebaa1f72",
@@ -7858,7 +9298,15 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
    "sourceTitle": "ところざわ市議会だより第218号（令和8年2月定例会議、2026年5月15日発行）一般質問／一般質問通告書（令和8年第2回（2月）定例会議（一般質問は2026年3月））",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.tokorozawa.saitama.jp/shigikai/dayori/dayori_R8.files/218all.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   }
  ]
 }

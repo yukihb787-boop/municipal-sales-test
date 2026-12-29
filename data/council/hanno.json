@@ -1326,7 +1326,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-25本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_c88a49fa64",
@@ -1358,7 +1366,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_c4fe5b8a69",
@@ -1390,7 +1406,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_ab43f4d0fe",
@@ -1421,7 +1445,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-25本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_8ff1f104b8",
@@ -1454,7 +1486,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_6e2a278b6e",
@@ -1485,7 +1525,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-25本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_602e9c323e",
@@ -1517,7 +1565,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_574e1b5454",
@@ -1550,7 +1606,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_45eb32a83e",
@@ -1582,7 +1646,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_400d81b9dd",
@@ -1615,7 +1687,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_21ecea7adb",
@@ -1647,7 +1727,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260925_03ad428bd2",
@@ -1678,7 +1766,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-25本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_f2c0fe212b",
@@ -1709,7 +1805,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_d51550bc03",
@@ -1741,7 +1845,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_d2006ae9da",
@@ -1772,7 +1884,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_cc61720ec3",
@@ -1805,7 +1925,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_b0894f6363",
@@ -1836,7 +1964,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_9df9a8aaff",
@@ -1868,7 +2004,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_8e7abfda95",
@@ -1900,7 +2044,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_8c44ed0282",
@@ -1933,7 +2085,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_793d2081b6",
@@ -1965,7 +2125,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_5c21351970",
@@ -1998,7 +2166,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_5b4a3867db",
@@ -2031,7 +2207,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_5326093e06",
@@ -2063,7 +2247,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_3ccc0f0bd7",
@@ -2095,7 +2287,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260924_1a146b932b",
@@ -2126,7 +2326,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-24本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_b9b9c89e9f",
@@ -2158,7 +2366,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_a517d98467",
@@ -2190,7 +2406,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_8cf2738faa",
@@ -2221,7 +2445,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_8bb721a88f",
@@ -2253,7 +2485,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_811355ac27",
@@ -2286,7 +2526,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_5eaf328378",
@@ -2319,7 +2567,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_4b7cb298d5",
@@ -2351,7 +2607,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_11534f8fd2",
@@ -2383,7 +2647,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_05a1598442",
@@ -2417,7 +2689,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
    "sourceTitle": "【一般質問】令和8年9月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/0809shitumon.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260918_03c8630c25",
@@ -2448,7 +2728,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第3回定例会（9月定例会） 会議録（2026-09-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=141&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260618_ffaef87402",
@@ -2479,7 +2767,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第2回定例会（6月定例会） 会議録（2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260618_eed75a9b87",
@@ -2511,7 +2807,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260618_dbfdaa4223",
@@ -2543,7 +2847,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260618_cdb403bc1a",
@@ -2575,7 +2887,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260618_cb67bc88b7",
@@ -2607,7 +2927,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第2回定例会（6月定例会） 会議録（2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260618_699e02c881",
@@ -2638,7 +2966,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第2回定例会（6月定例会） 会議録（2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260618_6980628ff6",
@@ -2670,7 +3006,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260618_566c5ec3ea",
@@ -2702,7 +3046,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260618_0cd8bb15c8",
@@ -2733,7 +3085,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第2回定例会（6月定例会） 会議録（2026-06-18本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260617_d5bb0c3ea4",
@@ -2766,7 +3126,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260617_cd0f4ca7f1",
@@ -2797,7 +3165,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第2回定例会（6月定例会） 会議録（2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260617_ca464e8a25",
@@ -2830,7 +3206,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260617_889a0e0bfd",
@@ -2864,7 +3248,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260617_818bb03065",
@@ -2896,7 +3288,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260617_5c7cc9a1f1",
@@ -2930,7 +3330,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260617_5a318f4513",
@@ -2963,7 +3371,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260617_3cc462dd4c",
@@ -2994,7 +3410,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第2回定例会（6月定例会） 会議録（2026-06-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260617_035453892c",
@@ -3027,7 +3451,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260616_f3069b50d6",
@@ -3059,7 +3491,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260616_d91993378c",
@@ -3091,7 +3531,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260616_c9e9be8a8d",
@@ -3124,7 +3572,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260616_c58b7dace4",
@@ -3156,7 +3612,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260616_b85e141ea2",
@@ -3188,7 +3652,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第2回定例会（6月定例会） 会議録（2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260616_a9b98b6c17",
@@ -3219,7 +3691,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第2回定例会（6月定例会） 会議録（2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260616_a34779aa2a",
@@ -3252,7 +3732,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260616_7bc10463c0",
@@ -3284,7 +3772,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第2回定例会（6月定例会） 会議録（2026-06-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=140&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260616_12c784a47d",
@@ -3316,7 +3812,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
    "sourceTitle": "【一般質問】令和8年6月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/situmonn86.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260317_b4f11019c4",
@@ -3348,7 +3852,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第1回定例会（3月定例会） 会議録（2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260317_73744b1884",
@@ -3380,7 +3892,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260317_4a3a18242a",
@@ -3412,7 +3932,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260317_479c8e8f9b",
@@ -3445,7 +3973,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260317_3d0ab3bf57",
@@ -3477,7 +4013,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260317_270e68d54b",
@@ -3509,7 +4053,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第1回定例会（3月定例会） 会議録（2026-03-17本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=6&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260316_d558c87db3",
@@ -3540,7 +4092,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第1回定例会（3月定例会） 会議録（2026-03-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260316_ab7145e041",
@@ -3573,7 +4133,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260316_94c5686938",
@@ -3605,7 +4173,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260316_77e2290c3e",
@@ -3637,7 +4213,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第1回定例会（3月定例会） 会議録（2026-03-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260316_505292757b",
@@ -3669,7 +4253,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第1回定例会（3月定例会） 会議録（2026-03-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260316_346040b231",
@@ -3701,7 +4293,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260316_3167d4d612",
@@ -3732,7 +4332,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第1回定例会（3月定例会） 会議録（2026-03-16本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=5&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260316_0eb65617c7",
@@ -3765,7 +4373,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260312_f24a1d14be",
@@ -3798,7 +4414,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260312_d7e7edfafe",
@@ -3830,7 +4454,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260312_badebd1849",
@@ -3863,7 +4495,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260312_b767f75a45",
@@ -3895,7 +4535,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260312_a0e41f44f6",
@@ -3928,7 +4576,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260312_8d4c2267d4",
@@ -3960,7 +4616,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
    "sourceTitle": "飯能市議会 令和8年第1回定例会（3月定例会） 会議録（2026-03-12本会議）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/hanno/MinuteView.html?council_id=139&schedule_id=4&is_search=false&view_years=2026",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "hanno_20260312_743cf600ca",
@@ -3992,7 +4656,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "hanno_20260312_72185b6731",
@@ -4025,7 +4697,15 @@
    "officialUrl": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
    "sourceTitle": "【一般質問】令和8年3月定例会（飯能市公式）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.city.hanno.lg.jp/material/files/group/45/ippannsitumon8-3.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   }
  ]
 }

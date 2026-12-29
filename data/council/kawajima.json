@@ -369,7 +369,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
    "sourceTitle": "令和８年第５回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260915_bcabc91cd2",
@@ -404,7 +412,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
    "sourceTitle": "令和８年第５回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260915_2c47840fc9",
@@ -437,7 +453,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/kawajima/SpMinuteView.html?tenant_id=175&council_id=123&schedule_id=6",
    "sourceTitle": "川島町議会 会議録検索システム 令和8年第5回定例会（9月）2026-09-15本会議会議録（加藤進議員 一般質問「県道、日高川島線の進捗状況について」）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/kawajima/SpMinuteView.html?tenant_id=175&council_id=123&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "kawajima_20260914_d4cd927712",
@@ -472,7 +496,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
    "sourceTitle": "令和８年第５回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260914_94568dca85",
@@ -506,7 +538,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
    "sourceTitle": "令和８年第５回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260914_7df3e40aae",
@@ -541,7 +581,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
    "sourceTitle": "令和８年第５回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260914_5d6785ac96",
@@ -575,7 +623,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
    "sourceTitle": "令和８年第５回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR8.9.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260609_ae21716b95",
@@ -609,7 +665,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
    "sourceTitle": "令和８年第３回定例会 一般質問事項（質問者８名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260609_6ffa4241ea",
@@ -643,7 +707,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
    "sourceTitle": "令和８年第３回定例会 一般質問事項（質問者８名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260609_3b48ef6ca2",
@@ -678,7 +750,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
    "sourceTitle": "令和８年第３回定例会 一般質問事項（質問者８名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260608_e986879249",
@@ -712,7 +792,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
    "sourceTitle": "令和８年第３回定例会 一般質問事項（質問者８名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260608_95a4bdba34",
@@ -746,7 +834,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
    "sourceTitle": "令和８年第３回定例会 一般質問事項（質問者８名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260608_672a0cb782",
@@ -781,7 +877,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
    "sourceTitle": "令和８年第３回定例会 一般質問事項（質問者８名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonnitirannR8.6.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260317_fa727b69cc",
@@ -815,7 +919,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
    "sourceTitle": "令和８年第２回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260317_eed9132965",
@@ -850,7 +962,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
    "sourceTitle": "令和８年第２回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260317_a8725e6cac",
@@ -885,7 +1005,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
    "sourceTitle": "令和８年第２回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260317_5bb1f87d6e",
@@ -917,7 +1045,15 @@
    "officialUrl": "https://ssp.kaigiroku.net/tenant/kawajima/SpMinuteView.html?tenant_id=175&council_id=120&schedule_id=6",
    "sourceTitle": "川島町議会 会議録検索システム 令和8年第2回定例会（3月）2026-03-17本会議会議録（菊地敏昭議員 一般質問「防災・減災について」）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://ssp.kaigiroku.net/tenant/kawajima/SpMinuteView.html?tenant_id=175&council_id=120&schedule_id=6",
+     "label": "会議録本文"
+    }
+   ]
   },
   {
    "id": "kawajima_20260317_2300dfb507",
@@ -951,7 +1087,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
    "sourceTitle": "令和８年第２回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260316_e4ad3162b3",
@@ -986,7 +1130,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
    "sourceTitle": "令和８年第２回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260316_6e8c3ee802",
@@ -1021,7 +1173,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
    "sourceTitle": "令和８年第２回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260316_2f6efe6ae8",
@@ -1056,7 +1216,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
    "sourceTitle": "令和８年第２回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260316_2f6c264dc3",
@@ -1091,7 +1259,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
    "sourceTitle": "令和８年第２回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   },
   {
    "id": "kawajima_20260316_2d0e75067a",
@@ -1126,7 +1302,15 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
    "sourceTitle": "令和８年第２回定例会 一般質問事項（質問者７名）- 川島町公式サイト",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "question_notice",
+     "specificity": "list",
+     "url": "https://www.town.kawajima.saitama.jp/secure/4022/ippannsitumonR0803.pdf",
+     "label": "通告・質問一覧PDF"
+    }
+   ]
   }
  ]
 }

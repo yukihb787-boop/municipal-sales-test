@@ -965,10 +965,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
+     "label": "会議録本文（VOICES・09月17日-06号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260917_c267cccb93",
@@ -997,10 +1011,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
+     "label": "会議録本文（VOICES・09月17日-06号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260917_a75972fbf2",
@@ -1028,10 +1056,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
+     "label": "会議録本文（VOICES・09月17日-06号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260917_6db30abb12",
@@ -1059,10 +1101,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
+     "label": "会議録本文（VOICES・09月17日-06号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260917_007c8d90eb",
@@ -1091,10 +1147,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E17%93%FA-06%8D%86&KGNO=524&FINO=1957&UNID=k_R08091700061",
+     "label": "会議録本文（VOICES・09月17日-06号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260916_cd6c384a5c",
@@ -1123,10 +1193,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
+     "label": "会議録本文（VOICES・09月16日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260916_7627db0913",
@@ -1154,10 +1238,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
+     "label": "会議録本文（VOICES・09月16日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260916_47c9098347",
@@ -1186,10 +1284,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
+     "label": "会議録本文（VOICES・09月16日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260916_1082b6fae0",
@@ -1218,10 +1330,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
+     "label": "会議録本文（VOICES・09月16日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260916_0d965a0e56",
@@ -1249,10 +1375,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E16%93%FA-05%8D%86&KGNO=524&FINO=1956&UNID=k_R08091600051",
+     "label": "会議録本文（VOICES・09月16日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260915_cb66abd0df",
@@ -1280,10 +1420,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
+     "label": "会議録本文（VOICES・09月15日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260915_a4d476d3c2",
@@ -1311,10 +1465,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
+     "label": "会議録本文（VOICES・09月15日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260915_7f06a0beae",
@@ -1343,10 +1511,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
+     "label": "会議録本文（VOICES・09月15日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260915_72795727a1",
@@ -1375,10 +1557,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
+     "label": "会議録本文（VOICES・09月15日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260915_58dcfd6aad",
@@ -1406,10 +1602,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
+     "label": "会議録本文（VOICES・09月15日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260915_50b6e0652a",
@@ -1437,10 +1647,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
+     "label": "会議録本文（VOICES・09月15日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260915_3d788a6764",
@@ -1468,10 +1692,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
+     "label": "会議録本文（VOICES・09月15日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260915_2c9ffeff39",
@@ -1500,10 +1738,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
    "sourceTitle": "いるま市議会だよりNo.216 令和8年9月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82X%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82R%89%F1%81j%81%7C09%8C%8E15%93%FA-04%8D%86&KGNO=524&FINO=1955&UNID=k_R08091500041",
+     "label": "会議録本文（VOICES・09月15日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai216.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260617_ba4e3fa5b9",
@@ -1531,10 +1783,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=519&FINO=1941&UNID=k_R08061700051",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=519&FINO=1941&UNID=k_R08061700051",
+     "label": "会議録本文（VOICES・06月17日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260617_9f6295587f",
@@ -1562,10 +1828,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=519&FINO=1941&UNID=k_R08061700051",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=519&FINO=1941&UNID=k_R08061700051",
+     "label": "会議録本文（VOICES・06月17日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260617_7c5d5b0ae5",
@@ -1593,10 +1873,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=519&FINO=1941&UNID=k_R08061700051",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E17%93%FA-05%8D%86&KGNO=519&FINO=1941&UNID=k_R08061700051",
+     "label": "会議録本文（VOICES・06月17日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260616_f0811bfc18",
@@ -1624,10 +1918,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260616_d016922c26",
@@ -1656,10 +1964,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260616_addd6cc870",
@@ -1688,10 +2010,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260616_9b3bb7e02e",
@@ -1719,10 +2055,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260616_82269a9ea8",
@@ -1750,10 +2100,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260616_651dc06f88",
@@ -1782,10 +2146,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260616_3b01a06f3c",
@@ -1814,10 +2192,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E16%93%FA-04%8D%86&KGNO=519&FINO=1940&UNID=k_R08061600041",
+     "label": "会議録本文（VOICES・06月16日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260615_fc93d7a121",
@@ -1846,10 +2238,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260615_e833f26e28",
@@ -1877,10 +2283,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260615_d4c53adc38",
@@ -1910,10 +2330,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&KGNO=519&FINO=1939",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
    "sourceTitle": "入間市議会情報公開システム VOICES/Web 会議録（令和8年6月定例会（第2回）06月15日-03号）",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&KGNO=519&FINO=1939",
+     "label": "会議録本文（既存URL）"
+    }
+   ]
   },
   {
    "id": "iruma_20260615_bd91ae64a2",
@@ -1941,10 +2375,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260615_90c37ea033",
@@ -1972,10 +2420,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260615_34eae18fad",
@@ -2003,10 +2465,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260615_087a792fd2",
@@ -2034,10 +2510,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
    "sourceTitle": "いるま市議会だよりNo.215 令和8年6月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82U%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82Q%89%F1%81j%81%7C06%8C%8E15%93%FA-03%8D%86&KGNO=519&FINO=1939&UNID=k_R08061500031",
+     "label": "会議録本文（VOICES・06月15日-03号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai215.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260306_d751d32f1a",
@@ -2066,10 +2556,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-06%8D%86&KGNO=515&FINO=1928&UNID=k_R08030600061",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-06%8D%86&KGNO=515&FINO=1928&UNID=k_R08030600061",
+     "label": "会議録本文（VOICES・03月06日-06号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260306_b8f05e00a6",
@@ -2097,10 +2601,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-06%8D%86&KGNO=515&FINO=1928&UNID=k_R08030600061",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-06%8D%86&KGNO=515&FINO=1928&UNID=k_R08030600061",
+     "label": "会議録本文（VOICES・03月06日-06号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260306_8a60c1c9c5",
@@ -2128,10 +2646,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-06%8D%86&KGNO=515&FINO=1928&UNID=k_R08030600061",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-06%8D%86&KGNO=515&FINO=1928&UNID=k_R08030600061",
+     "label": "会議録本文（VOICES・03月06日-06号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260306_16ddbc7355",
@@ -2159,10 +2691,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-06%8D%86&KGNO=515&FINO=1928&UNID=k_R08030600061",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E06%93%FA-06%8D%86&KGNO=515&FINO=1928&UNID=k_R08030600061",
+     "label": "会議録本文（VOICES・03月06日-06号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_f39a341d6e",
@@ -2190,10 +2736,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_e6de02a4dc",
@@ -2222,10 +2782,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_dd30f7c6b4",
@@ -2253,10 +2827,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_b475482f7f",
@@ -2284,10 +2872,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_b1fcb5628f",
@@ -2315,10 +2917,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_a7f23e798f",
@@ -2346,10 +2962,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_9a588fc13b",
@@ -2377,10 +3007,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_965773e715",
@@ -2409,10 +3053,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_8fa9676d95",
@@ -2441,10 +3099,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_50fbff4666",
@@ -2472,10 +3144,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_506dd9290e",
@@ -2503,10 +3189,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260305_075996fc4d",
@@ -2534,10 +3234,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E05%93%FA-05%8D%86&KGNO=515&FINO=1927&UNID=k_R08030500051",
+     "label": "会議録本文（VOICES・03月05日-05号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260304_dd5add2075",
@@ -2566,10 +3280,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
+     "label": "会議録本文（VOICES・03月04日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260304_b0ce96fe88",
@@ -2597,10 +3325,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
+     "label": "会議録本文（VOICES・03月04日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260304_8f3ad4982b",
@@ -2628,10 +3370,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
+     "label": "会議録本文（VOICES・03月04日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260304_83d1439f75",
@@ -2659,10 +3415,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
+     "label": "会議録本文（VOICES・03月04日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260304_4ed9ebf484",
@@ -2690,10 +3460,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
+     "label": "会議録本文（VOICES・03月04日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260304_2ff76581ea",
@@ -2721,10 +3505,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
+     "label": "会議録本文（VOICES・03月04日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   },
   {
    "id": "iruma_20260304_0c6b554760",
@@ -2752,10 +3550,24 @@
     "関連計画・入札との関係"
    ],
    "closed": null,
-   "officialUrl": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+   "officialUrl": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
    "sourceTitle": "いるま市議会だよりNo.214 令和8年3月定例会号",
    "retrievedAt": "2026-12-27T20:04:11+09:00",
-   "status": "confirmed"
+   "status": "confirmed",
+   "sources": [
+    {
+     "kind": "minutes",
+     "specificity": "direct",
+     "url": "https://www3.city.iruma.saitama.jp/voices/cgi/voiweb.exe?ACT=200&KENSAKU=0&SORT=0&KTYP=0,1,2,3&KGTP=1&FYY=2026&TYY=2026&TITL_SUBT=%97%DF%98a%81@%82W%94N%81@%81@%82R%8C%8E%81@%92%E8%97%E1%89%EF%81i%91%E6%82P%89%F1%81j%81%7C03%8C%8E04%93%FA-04%8D%86&KGNO=515&FINO=1926&UNID=k_R08030400041",
+     "label": "会議録本文（VOICES・03月04日-04号）"
+    },
+    {
+     "kind": "list",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/50/gikai214.pdf",
+     "label": "議会だよりPDF（全体）"
+    }
+   ]
   }
  ]
 }
