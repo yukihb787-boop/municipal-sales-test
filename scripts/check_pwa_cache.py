@@ -72,6 +72,8 @@ DEFAULT_SHELL_FILES = (
     "assets/app.css",
     "assets/app-meta.js",
     "assets/app-shared.js",
+    "assets/app-data.js",
+    "assets/app-notes.js",
     "assets/app-export.js",
     "assets/app.js",
     "manifest.webmanifest",

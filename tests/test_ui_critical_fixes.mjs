@@ -418,6 +418,8 @@ function createAppHarness(opts = {}) {
   const html = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const appMetaJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-meta.js"), "utf8");
   const appSharedJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-shared.js"), "utf8");
+  const appDataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-data.js"), "utf8");
+  const appNotesJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-notes.js"), "utf8");
   const appExportJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-export.js"), "utf8");
   const appJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app.js"), "utf8");
 
@@ -681,6 +683,8 @@ function createAppHarness(opts = {}) {
 
   vm.runInNewContext(appMetaJs, sandbox, { filename: "assets/app-meta.js" });
   vm.runInNewContext(appSharedJs, sandbox, { filename: "assets/app-shared.js" });
+  vm.runInNewContext(appDataJs, sandbox, { filename: "assets/app-data.js" });
+  vm.runInNewContext(appNotesJs, sandbox, { filename: "assets/app-notes.js" });
   // assets/app-export.js is intentionally NOT executed at boot (lazy-loaded on MD export)
   vm.runInNewContext(appJs, sandbox, { filename: "assets/app.js" });
   doc.dispatchEvent({ type: "DOMContentLoaded" });
@@ -736,6 +740,8 @@ async function runServiceWorkerTests() {
   assert.ok(swCode.includes('url.pathname.endsWith("/config/product-keywords.json")'), "sw.js fetch handler must runtime-cache product-keywords.json");
   assert.ok(shellMatch[1].includes('"./assets/app-meta.js"'), "sw.js SHELL must cache ./assets/app-meta.js");
   assert.ok(shellMatch[1].includes('"./assets/app-shared.js"'), "sw.js SHELL must cache ./assets/app-shared.js");
+  assert.ok(shellMatch[1].includes('"./assets/app-data.js"'), "sw.js SHELL must cache ./assets/app-data.js");
+  assert.ok(shellMatch[1].includes('"./assets/app-notes.js"'), "sw.js SHELL must cache ./assets/app-notes.js");
   assert.ok(shellMatch[1].includes('"./assets/app-export.js"'), "sw.js SHELL must keep ./assets/app-export.js for offline MD export");
   assert.ok(shellMatch[1].includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
   for (const legacyPng of [
@@ -2371,9 +2377,9 @@ async function runUiTests() {
     });
     assert.ok(digestCliMd.includes("急ぎ仮説ダイジェスト") && !digestCliMd.includes("### 直近の議会動向サマリ【事実】"), "MD --digest must emit urgent-only digest");
     // A-12 concurrency limit check on saveAllCitiesOffline (direct fetch tracking)
-    const appSrc = fs.readFileSync(path.join(REPO_ROOT, "assets/app.js"), "utf8");
-    assert.ok(appSrc.includes("OFFLINE_SAVE_CONCURRENCY = 4"), "app.js must define OFFLINE_SAVE_CONCURRENCY = 4");
-    assert.ok(appSrc.includes("runWithConcurrency(taskFns, OFFLINE_SAVE_CONCURRENCY)"), "saveAllCitiesOffline must use runWithConcurrency");
+    const appDataSrc = fs.readFileSync(path.join(REPO_ROOT, "assets/app-data.js"), "utf8");
+    assert.ok(appDataSrc.includes("OFFLINE_SAVE_CONCURRENCY = 4"), "app-data.js must define OFFLINE_SAVE_CONCURRENCY = 4");
+    assert.ok(appDataSrc.includes("runWithConcurrency(taskFns, OFFLINE_SAVE_CONCURRENCY)"), "saveAllCitiesOffline must use runWithConcurrency");
     console.log("PASS [Stage2 A-05/A-06/A-11/A-12 UI]: UNVERIFIED badge/filter/notice, bid.sources[] modal/MD, onboarding metadata, MD --region/--digest, concurrency limit");
 
     // -----------------------------------------------------------------------
