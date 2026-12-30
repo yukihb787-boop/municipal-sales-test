@@ -720,7 +720,7 @@ async function runServiceWorkerTests() {
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
   assert.match(versionMatch[1], /^v\d+-\d+$/, `sw.js VERSION must match v<major>-<minor>, got ${versionMatch[1]}`);
-  assert.equal(versionMatch[1], "v3-25", `sw.js VERSION must be bumped to v3-25, got ${versionMatch[1]}`);
+  assert.equal(versionMatch[1], "v3-26", `sw.js VERSION must be bumped to v3-26, got ${versionMatch[1]}`);
   const shellMatch = /const\s+SHELL\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   const dataMatch = /const\s+DATA\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   assert.ok(shellMatch && dataMatch, "sw.js must define SHELL and DATA");
@@ -881,7 +881,7 @@ async function runServiceWorkerTests() {
   assert.ok(await fakeCaches.match(ledgerUrl), "collection-ledger.json 200 JSON must be runtime-cached");
 
   // 4d. Navigation fallback: './' serves cached './index.html' offline
-  const idxBucket = await fakeCaches.open("v3-25");
+  const idxBucket = await fakeCaches.open("v3-26");
   await idxBucket.put("./index.html", new Response("<!doctype html><title>cached</title>", {
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" }
@@ -1584,6 +1584,21 @@ async function runUiTests() {
       bidQ.value = "";
       doc.getElementById("bid-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
       await app.flushMicrotasks();
+    }
+    if (bidsJson.items.length > 50) {
+      const initialBidCards = doc.querySelectorAll("#bids-list .item-card");
+      assert.equal(initialBidCards.length, 50, "Bids tab should initially paginate to 50 cards");
+      const bidsMoreWrap = doc.getElementById("bids-more-wrap");
+      const bidsMoreBtn = doc.getElementById("btn-bids-more");
+      assert.ok(bidsMoreWrap && !bidsMoreWrap.classList.contains("hidden"), "#bids-more-wrap must be visible when >50 bids");
+      assert.ok(bidsMoreBtn && bidsMoreBtn.textContent.includes("もっと見る"), "#btn-bids-more must show Japanese load-more label");
+      bidsMoreBtn.click();
+      await app.flushMicrotasks();
+      assert.equal(
+        doc.querySelectorAll("#bids-list .item-card").length,
+        Math.min(100, bidsJson.items.length),
+        "Clicking #btn-bids-more must expand rendered bid cards to 100"
+      );
     }
     console.log("PASS [Major/Minor UI]: Budget sources/items, amountBasis tags, CONTRACT_AMOUNT_RECORDED, Japanese exception status");
 

@@ -26,16 +26,16 @@
   },
   "bids": {
    "updatedAt": "2026-12-29",
-   "reconciledAt": "2026-12-29",
+   "reconciledAt": "2026-12-30",
    "cadenceDays": 14,
    "nextCheckAt": "2027-01-12",
-   "totalItems": 70,
+   "totalItems": 844,
    "exceptionsCount": 10,
    "byCity": [
     {
      "cityId": "kasukabe",
      "name": "春日部市",
-     "itemCount": 8,
+     "itemCount": 101,
      "latestOpenDate": "2026-12-22",
      "unknownExceptionCount": 0,
      "state": "complete"
@@ -43,7 +43,7 @@
     {
      "cityId": "ageo",
      "name": "上尾市",
-     "itemCount": 17,
+     "itemCount": 137,
      "latestOpenDate": "2026-12-25",
      "unknownExceptionCount": 1,
      "state": "partial"
@@ -51,7 +51,7 @@
     {
      "cityId": "iruma",
      "name": "入間市",
-     "itemCount": 9,
+     "itemCount": 140,
      "latestOpenDate": "2026-12-24",
      "unknownExceptionCount": 1,
      "state": "partial"
@@ -59,7 +59,7 @@
     {
      "cityId": "tokorozawa",
      "name": "所沢市",
-     "itemCount": 5,
+     "itemCount": 44,
      "latestOpenDate": "2026-12-24",
      "unknownExceptionCount": 1,
      "state": "partial"
@@ -67,7 +67,7 @@
     {
      "cityId": "hanno",
      "name": "飯能市",
-     "itemCount": 4,
+     "itemCount": 165,
      "latestOpenDate": "2026-12-08",
      "unknownExceptionCount": 1,
      "state": "partial"
@@ -75,7 +75,7 @@
     {
      "cityId": "sayama",
      "name": "狭山市",
-     "itemCount": 12,
+     "itemCount": 100,
      "latestOpenDate": "2026-12-16",
      "unknownExceptionCount": 0,
      "state": "complete"
@@ -83,7 +83,7 @@
     {
      "cityId": "tsurugashima",
      "name": "鶴ヶ島市",
-     "itemCount": 6,
+     "itemCount": 27,
      "latestOpenDate": "2026-12-07",
      "unknownExceptionCount": 2,
      "state": "partial"
@@ -91,7 +91,7 @@
     {
      "cityId": "hidaka",
      "name": "日高市",
-     "itemCount": 3,
+     "itemCount": 70,
      "latestOpenDate": "2026-10-29",
      "unknownExceptionCount": 2,
      "state": "partial"
@@ -99,7 +99,7 @@
     {
      "cityId": "kawajima",
      "name": "川島町",
-     "itemCount": 6,
+     "itemCount": 60,
      "latestOpenDate": "2026-12-07",
      "unknownExceptionCount": 1,
      "state": "partial"

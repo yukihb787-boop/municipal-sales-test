@@ -1,11 +1,11 @@
 {
  "schemaVersion": 1,
- "updatedAt": "2026-12-29",
- "reason": "新規仮説候補21件（C01〜C21）追加（18件→39件）",
+ "updatedAt": "2026-12-30",
+ "reason": "Phase4統合JSONから担当9自治体×商材台帳一致774件を補完（70件→844件）",
  "layers": {
   "plans": 9,
   "budgets": 9,
-  "bids": 70,
+  "bids": 844,
   "proposals": 39,
   "council": 939
  },
