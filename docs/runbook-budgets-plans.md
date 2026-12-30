@@ -34,7 +34,7 @@
 ### B. 計画・施政方針更新（`data/plans.json`）
 1. 新規・改訂された総合計画、DX推進計画、都市計画マスタープラン、令和X年度施政方針の公式ページ・PDFを確認する。
 2. `retrievedAt`（ISO日付）を更新し、PDFがない・HTMLのみの資料は `pdfUrl: null`＋`verificationNote` で明示する。
-3. 仮説が参照する計画PDFが差し替わった場合は、`proposals.json` の `planSources[].pdfPage` / `printedPage` / `quote`（40文字以内）を再照合する（自動変更は最小限にし、内容変更は `docs/runbook-proposals.md` で人の判断を経る）。
+3. 仮説が参照する計画PDFが差し替わった場合は、`proposals.json` の `planSources[].pdfPage` / `printedPage` / `quote`（40文字以内）を再照合する（自動変更は最小限にし、内容変更は `docs/runbook-proposals.md` で人の判断を経る）。必要に応じ手動CLI `scripts/verify_plan_pages.py`（`--pdf-dir` / `--pdf-map` / `--fetch --strict`、予算確認は `--include-budgets`）でページズレを検査する（外部PDF取得を伴うためGitHub Actions CIでは実行しない）。
 
 ### C. manifest同期・仮説波及キュー起票
 - `python3 scripts/sync_manifest.py` を実行して `data/manifest.json` の `layers.budgets` / `layers.plans` の `updatedAt`・`count` および `generatedAt` を統一同期する。
@@ -67,6 +67,9 @@ python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
 python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
 python3 scripts/export_brief_md.py --check
+# 手動PDFページ検証（CI対象外、ローカルPDFまたは --fetch 利用）
+# python3 scripts/verify_plan_pages.py --pdf-dir <dir> --strict
+# python3 scripts/verify_plan_pages.py --pdf-map <map.json> --include-budgets --strict
 # 必要に応じて再生成: python3 scripts/export_brief_md.py -o /path/to/copilot_brief_all.md
 ```
 - 計画・予算のレコード数は通常9自治体固定のため減少しない。意図的な変更で減少する場合は人の承認後に `--update-baseline --reason "<理由>"` を実行する。

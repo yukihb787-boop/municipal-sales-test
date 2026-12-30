@@ -435,7 +435,7 @@
           return formatSessionKey(sk) + " " + b.total + "件（確認済" + b.confirmed + "・未確認" + (b.provisional + b.unknown) + "・取下等" + b.withdrawn + "）";
         }).join(" / "));
       }
-      lines.push("- ※ 12月会期は会議録未公表等により答弁未確認を含みます。「検討」は実施決定を意味しません。");
+      lines.push("- ※ 会議録未公表等の会期は答弁未確認を含みます。「検討」は実施決定を意味しません。");
       lines.push("");
 
       const confirmed = sortCouncilByDateDesc(cityCouncilItems.filter(function (it) {

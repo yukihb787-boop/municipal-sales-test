@@ -1,4 +1,4 @@
-# 自治体営業参謀 v3
+# パブリック・アイ（自治体営業参謀 v3）
 
 埼玉県内9自治体の公開情報（総合計画・DX計画・施政方針・予算・入札・営業仮説・議会記録）を統合した、ビルド不要の静的Webアプリです。外部CDN・外部フォント・外部APIは使用しません。
 
@@ -9,7 +9,10 @@
 ├── index.html             # 画面骨格（ハッシュルーティング5タブ＋自治体詳細＋モーダル）
 ├── assets/
 │   ├── app.css            # モバイル（340px〜）およびPC対応スタイル
-│   └── app.js             # データ読込・検索・詳細遅延取得・訪問メモ・自己診断
+│   ├── app-meta.js        # config/app-meta.json から自動生成する共通定数・URL分類ロジック
+│   ├── app-export.js      # Copilot用ブリーフMD生成（遅延読込）
+│   ├── app.js             # データ読込・検索・詳細遅延取得・訪問メモ・自己診断
+│   └── icon.svg           # アプリアイコン（SVGベクター）
 ├── data/                  # 公開データ層（読み取り専用）
 │   ├── manifest.json      # 各レイヤーの更新日・件数・集計
 │   ├── plans.json         # 総合計画・DX計画・施政方針
@@ -18,15 +21,18 @@
 │   ├── proposals.json     # 営業仮説（新規候補と既発注・フォローを分離）
 │   └── council/
 │       ├── index.json     # 議会一覧（初期読込対象）
-│       └── <cityId>.json  # 自治体別の議会詳細（モーダル表示時に遅延取得）
+│       └── <cityId>.json  # 自治体別の議会詳細（delta形式、モーダル表示時に遅延取得）
 ├── config/
+│   ├── app-meta.json      # 共通定数・URL具体性分類ルールの正本
 │   ├── known-gaps.json    # 議会の既知ギャップ定義
 │   ├── product-keywords.json  # 商材キーワード台帳
 │   ├── sessions.json      # 予定会期マスタ（build_ledger先行生成用）
 │   └── sources.json       # 公式情報源・巡回周期・停止窓の台帳
 ├── state/
-│   ├── collection-ledger.json    # 自治体×会期の収集・試行記録台帳（schemaVersion 2）
-│   └── validation-baseline.json  # 検証ベースライン（件数・confirmed減少検知）
+│   ├── collection-ledger.json       # 自治体×会期の収集・試行記録台帳（schemaVersion 2）
+│   ├── proposal-review-queue.json   # 影響分析で起票された営業仮説見直しキュー
+│   ├── proposal-source-snapshots.json  # 営業仮説根拠ソースの鮮度検知スナップショット
+│   └── validation-baseline.json     # 検証ベースライン（件数・confirmed減少検知）
 ├── docs/
 │   ├── update-pipeline.md        # 定期更新・取得漏れ防止の設計
 │   ├── council-data-schema.md    # 議会内部データ形式・ID規則（undated 20件含む）・再現手順
@@ -34,19 +40,30 @@
 │   ├── runbook-bids.md           # ランブック: 入札更新
 │   ├── runbook-budgets-plans.md  # ランブック: 予算・計画・施政方針更新
 │   └── runbook-proposals.md      # ランブック: 営業仮説見直し
+├── .github/
+│   ├── pull_request_template.md  # PRテンプレート
+│   └── workflows/validate.yml    # GitHub Actions 定期・PR検証ワークフロー
+├── tests/
+│   ├── test_data_pipeline.py     # データ検証・パイプライン・CLI Python単体テスト
+│   └── test_ui_critical_fixes.mjs # UI/SW/MD出力シミュレーション検証（Node）
 ├── manifest.webmanifest / sw.js  # PWA（オフラインでも最後のデータを表示）
 └── scripts/
+    ├── app_meta.py            # config/app-meta.json 読込・URL具体性分類共通モジュール
     ├── atomic_io.py           # 原子的書き込み・排他ロック・ステージング基盤
     ├── analyze_impact.py      # 原典変更の影響分析・見直しキュー起票
+    ├── build_app_meta.py      # assets/app-meta.js の決定論的生成・同期検査
     ├── build_council_data.py  # 外部一括議会JSON→公開変換（互換・ラウンドトリップ用）
     ├── build_ledger.py        # 収集台帳の生成・試行記録更新（排他ロック・冪等）
     ├── check_freshness.py     # レイヤー鮮度（巡回周期超過）チェック
     ├── check_pwa_cache.py     # sw.js VERSIONとデータ世代の整合チェック
+    ├── council_loader.py      # 議会index＋delta詳細の共通マージローダー
     ├── diff_report.py         # 更新前後の件数・状態遷移・新規/削除Markdownレポート
     ├── export_brief_md.py     # 社内Copilot掛け合わせ用ブリーフMD出力・検査（公開情報のみ）
     ├── patch_council_session.py  # 議会公開正本の自治体×会期部分差分マージCLI
     ├── sync_manifest.py       # data/manifest.json の決定論的統一同期
-    └── validate_data.py       # manifest・新スキーマ・ベースライン減少検知の検証
+    ├── sync_source_snapshots.py  # state/proposal-source-snapshots.json の同期・ドリフト検査
+    ├── validate_data.py       # manifest・新スキーマ・ベースライン減少検知の検証
+    └── verify_plan_pages.py   # 計画・予算PDFページ番号/引用の手動検証CLI（CI対象外）
 ```
 
 ## ローカル起動方法
@@ -66,10 +83,12 @@ python3 -m http.server 8000
 3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式（計画の公式URL/PDF URL含む）・営業仮説 `evidenceRefs` および `planSources`（計画PDFページ参照）の整合性・仮説と参照入札の更新日ズレ警告をチェックします。
 
 ```bash
-node --check assets/app.js && node --check sw.js && node --check tests/test_ui_critical_fixes.mjs
+node --check assets/app-meta.js && node --check assets/app-export.js && node --check assets/app.js && node --check sw.js && node --check tests/test_ui_critical_fixes.mjs
+python3 scripts/build_app_meta.py --check
 python3 scripts/validate_data.py
 python3 scripts/build_ledger.py
 python3 scripts/sync_manifest.py --check
+python3 scripts/sync_source_snapshots.py --check
 python3 scripts/check_pwa_cache.py --base HEAD --target WORKTREE
 python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs
@@ -77,6 +96,10 @@ python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
 python3 scripts/export_brief_md.py --check
 ```
+
+- **運用位置付けの補足**:
+  - `scripts/sync_source_snapshots.py`: 営業仮説の根拠ソース鮮度検知スナップショット（`state/proposal-source-snapshots.json`）を管理します。人の判断で `data/proposals.json` を更新した後に `--write` で同期し、`--check` でドリフト0を確認します。
+  - `scripts/verify_plan_pages.py`: 計画・予算PDFの更新時に、固定された `pdfPage` / `quote` のページズレを手動検証するCLIです（`--pdf-dir` / `--pdf-map` / `--fetch --strict`）。外部PDF取得を伴うためGitHub Actions CIでは実行しません。
 
 ### 社内Copilot掛け合わせ用MD出力
 

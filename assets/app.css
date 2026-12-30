@@ -378,7 +378,6 @@ textarea {
 }
 
 /* Cards & Panels */
-.info-card,
 .notice-card,
 .panel-block,
 .filter-panel,
@@ -392,7 +391,6 @@ textarea {
   overflow-wrap: anywhere;
 }
 
-.info-card,
 .notice-card,
 .panel-block,
 .filter-panel {

@@ -653,7 +653,7 @@ def _render_city_council_summary(city_council_items, council_detail_by_id):
             )
         lines.append("- **会期別内訳**: " + " / ".join(sk_parts))
     lines.append(
-        "- ※ 12月会期は会議録未公表等により答弁未確認を含みます。「検討」は実施決定を意味しません。"
+        "- ※ 会議録未公表等の会期は答弁未確認を含みます。「検討」は実施決定を意味しません。"
     )
 
     confirmed = _sort_council_newest(

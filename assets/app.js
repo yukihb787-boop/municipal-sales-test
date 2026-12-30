@@ -1270,7 +1270,7 @@
     const timeText = formatShortMonthDayTime(meta.savedAt);
     const btnLabel = state.offlineSaveInProgress
       ? "オフライン保存中..."
-      : "全" + total + "自治体をオフライン保存（約1.8MB）";
+      : "全" + total + "自治体をオフライン保存（約1.5MB）";
 
     document.querySelectorAll("[data-offline-save-all]").forEach(function (btn) {
       btn.disabled = state.offlineSaveInProgress;
@@ -2029,7 +2029,7 @@
     );
     const recentConfirmed = confirmedCouncil.slice(0, 5);
 
-    // Group sessions to separate answer-pending sessions (e.g., 12月会期) dynamically from data
+    // Group sessions to separate answer-pending sessions dynamically from data
     const sessionGroups = {};
     councilAll.forEach(function (it) {
       const sk = it.sessionKey || "不明";
