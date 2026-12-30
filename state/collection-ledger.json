@@ -1,6 +1,6 @@
 {
  "schemaVersion": 3,
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "layer": "all",
  "states": [
   "complete",
@@ -433,12 +433,12 @@
    ]
   },
   "proposals": {
-   "updatedAt": "2026-12-29",
+   "updatedAt": "2026-12-30",
    "cadenceDays": 31,
-   "nextCheckAt": "2027-01-29",
+   "nextCheckAt": "2027-01-30",
    "totalItems": 39,
-   "oldestLastVerifiedAt": "2026-12-29",
-   "newestLastVerifiedAt": "2026-12-29",
+   "oldestLastVerifiedAt": "2026-12-30",
+   "newestLastVerifiedAt": "2026-12-30",
    "staleCount": 0,
    "reviewQueue": {
     "open": 0,
