@@ -17,6 +17,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from atomic_io import atomic_write_json  # noqa: E402
+from bids_loader import load_bids_merged  # noqa: E402
 from council_loader import merge_council_maps  # noqa: E402
 
 SNAPSHOT_LAYERS = ("plans", "budgets", "bids", "councils")
@@ -40,7 +41,7 @@ def load_snapshot_for_root(root_dir):
     snap = {
         "plans": _read_json_if_exists(root / "data" / "plans.json"),
         "budgets": _read_json_if_exists(root / "data" / "budgets.json"),
-        "bids": _read_json_if_exists(root / "data" / "bids.json"),
+        "bids": load_bids_merged(root),
         "proposals": _read_json_if_exists(root / "data" / "proposals.json"),
         "council_index": _read_json_if_exists(root / "data" / "council" / "index.json"),
         "council_details": {},
@@ -63,11 +64,22 @@ def build_source_lookups(snap):
         for p in ((snap.get("plans") or {}).get("items") or [])
         if isinstance(p, dict) and p.get("cityId")
     }
-    budgets_by_city = {
-        b.get("cityId"): b
-        for b in ((snap.get("budgets") or {}).get("items") or [])
-        if isinstance(b, dict) and b.get("cityId")
-    }
+    budgets_by_city = {}
+    budget_items_by_id = {}
+    for b in ((snap.get("budgets") or {}).get("items") or []):
+        if not isinstance(b, dict) or not b.get("cityId"):
+            continue
+        cid = b["cityId"]
+        budgets_by_city[cid] = b
+        for it in (b.get("items") or []):
+            if isinstance(it, dict) and it.get("id"):
+                budget_items_by_id[it["id"]] = (cid, b.get("fiscalYear"), it, b)
+        for arch in (b.get("archives") or []):
+            if not isinstance(arch, dict):
+                continue
+            for it in (arch.get("items") or []):
+                if isinstance(it, dict) and it.get("id"):
+                    budget_items_by_id[it["id"]] = (cid, arch.get("fiscalYear"), it, arch)
     bids_by_cno = {
         b.get("controlNo"): b
         for b in ((snap.get("bids") or {}).get("items") or [])
@@ -80,6 +92,7 @@ def build_source_lookups(snap):
     return {
         "plans_by_city": plans_by_city,
         "budgets_by_city": budgets_by_city,
+        "budget_items_by_id": budget_items_by_id,
         "bids_by_cno": bids_by_cno,
         "council_by_id": council_by_id,
     }
@@ -109,21 +122,39 @@ def compute_proposal_source_snapshot(prop, snap, lookups=None):
         plans_out[pref] = entry
 
     budgets_out = {}
+    budget_items_by_id = lookups.get("budget_items_by_id") or {}
     for bref in sorted(set(x for x in (refs.get("budgets") or []) if isinstance(x, str) and x)):
         bud = lookups["budgets_by_city"].get(bref)
-        if not isinstance(bud, dict):
-            continue
-        item_ids = sorted(
-            it["id"]
-            for it in (bud.get("items") or [])
-            if isinstance(it, dict) and it.get("id") and pid in (it.get("proposalIds") or [])
-        )
-        budgets_out[bref] = {
-            "hash": canon_hash_8(bud),
-            "fiscalYear": bud.get("fiscalYear"),
-            "status": bud.get("status"),
-            "itemIds": item_ids,
-        }
+        if isinstance(bud, dict):
+            all_items = list(bud.get("items") or [])
+            archive_fys = []
+            for arch in (bud.get("archives") or []):
+                if isinstance(arch, dict):
+                    if arch.get("fiscalYear"):
+                        archive_fys.append(arch["fiscalYear"])
+                    all_items.extend(arch.get("items") or [])
+            item_ids = sorted(
+                it["id"]
+                for it in all_items
+                if isinstance(it, dict) and it.get("id") and pid in (it.get("proposalIds") or [])
+            )
+            entry = {
+                "hash": canon_hash_8(bud),
+                "fiscalYear": bud.get("fiscalYear"),
+                "status": bud.get("status"),
+                "itemIds": item_ids,
+            }
+            if archive_fys:
+                entry["archiveFiscalYears"] = sorted(set(archive_fys))
+            budgets_out[bref] = entry
+        elif bref in budget_items_by_id:
+            _, fy, bit, container = budget_items_by_id[bref]
+            budgets_out[bref] = {
+                "hash": canon_hash_8(bit),
+                "fiscalYear": fy,
+                "status": container.get("status"),
+                "itemIds": [bref],
+            }
 
     bids_out = {}
     for cno in sorted(set(x for x in (refs.get("bids") or []) if isinstance(x, str) and x)):

@@ -26,6 +26,8 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from bids_loader import has_split_bids  # noqa: E402
 
 VERSION_RE = re.compile(r'const\s+VERSION\s*=\s*"([^"]+)"')
 VERSION_TUPLE_RE = re.compile(r"^v(\d+)-(\d+)$")
@@ -34,7 +36,7 @@ ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LAYER_DATA_PATHS = {
     "plans": "data/plans.json",
     "budgets": "data/budgets.json",
-    "bids": "data/bids.json",
+    "bids": "data/bids/index.json",
     "proposals": "data/proposals.json",
     "council": "data/council/index.json",
 }
@@ -42,10 +44,29 @@ REQUIRED_DATA_ASSETS = [
     "./data/manifest.json",
     "./data/plans.json",
     "./data/budgets.json",
-    "./data/bids.json",
+    "./data/bids/index.json",
     "./data/proposals.json",
     "./data/council/index.json",
 ]
+
+
+def _resolve_layer_data_paths(root):
+    paths = dict(LAYER_DATA_PATHS)
+    if not has_split_bids(root) and (pathlib.Path(root) / "data" / "bids.json").exists():
+        paths["bids"] = "data/bids.json"
+    return paths
+
+
+def _resolve_required_data_assets(root):
+    bids_rel = "./data/bids/index.json" if has_split_bids(root) else "./data/bids.json"
+    return [
+        "./data/manifest.json",
+        "./data/plans.json",
+        "./data/budgets.json",
+        bids_rel,
+        "./data/proposals.json",
+        "./data/council/index.json",
+    ]
 DEFAULT_SHELL_FILES = (
     "index.html",
     "assets/app.css",
@@ -189,7 +210,7 @@ def check_pwa_consistency(root=ROOT):
             rel = _norm_rel(entry)
             if not (root / rel).exists():
                 errors.append(f"sw.js DATA: missing file {entry!r}")
-        for req in REQUIRED_DATA_ASSETS:
+        for req in _resolve_required_data_assets(root):
             if req not in data_set:
                 errors.append(f"sw.js DATA: missing required cache entry {req!r}")
 
@@ -199,7 +220,7 @@ def check_pwa_consistency(root=ROOT):
         return errors, warnings, info
 
     layer_dates = []
-    for name, rel in LAYER_DATA_PATHS.items():
+    for name, rel in _resolve_layer_data_paths(root).items():
         m_layer = layers.get(name)
         if not isinstance(m_layer, dict):
             errors.append(f"manifest.json: missing layer {name!r}")

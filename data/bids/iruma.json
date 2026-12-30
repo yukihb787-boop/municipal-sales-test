@@ -1,0 +1,7299 @@
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "iruma",
+ "name": "入間市",
+ "updatedAt": "2026-12-30",
+ "counts": {
+  "total": 140
+ },
+ "templates": {
+  "verificationNotes": {
+   "vn_0": "【補完・旧由来未照合】Phase4統合JSON（旧由来）から補完。2026-12-30時点は埼玉県電子入札共同システムの年末年始メンテナンス（12/29〜1/3停止）のため個別原票の再検索は未実施（同由来の層化サンプル49件は自治体公式PDFで100%一致を確認済）。",
+   "vn_1": "【補完・原票照合済（自治体公式PDF）】Phase4統合JSON（旧由来）から補完。2026-12-30に自治体公式入札結果PDFで案件名・落札者・落札額の一致を確認済。",
+   "vn_2": "埼玉県電子入札情報公開システムより2026-12-28公式取得",
+   "vn_3": "【補完・原票照合済（Phase4監査）】Phase4統合JSON（work-20261031・2026-10-31取得）から補完。Phase4監査で県電子入札共同システム原票と番号・名称・開札日・落札者・金額・全応札行を照合済（2026-12-30は年末年始停止中のため再検索未実施）。"
+  },
+  "directLinkReasons": {
+   "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
+   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
+  },
+  "sources": {
+   "src_0": {
+    "kind": "portal",
+    "specificity": "portal",
+    "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+    "label": "埼玉県電子入札総合案内"
+   },
+   "src_1": {
+    "kind": "result_pdf",
+    "specificity": "direct",
+    "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0623_kouji.pdf",
+    "label": "自治体公式入札結果PDF"
+   },
+   "src_2": {
+    "kind": "result_pdf",
+    "specificity": "direct",
+    "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0602_kouji.pdf",
+    "label": "自治体公式入札結果PDF"
+   },
+   "src_3": {
+    "kind": "result_pdf",
+    "specificity": "direct",
+    "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0701_kouji.pdf",
+    "label": "自治体公式入札結果PDF"
+   }
+  }
+ },
+ "items": [
+  {
+   "recordKey": "設計・調査・測量|入間市|388857",
+   "controlNo": "388857",
+   "participants": [
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 10300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 10700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 10233000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 10100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 8551000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 10400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建エンジニヤリング 北関東事務所",
+     "amount": 11150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 10750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|388858",
+   "controlNo": "388858",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 1660000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|388598",
+   "controlNo": "388598",
+   "participants": [
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 5638000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 5600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水道設計社 狭山営業所",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 5670000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東朋エンジニアリング 所沢営業所",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 5690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 5250000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|388621",
+   "controlNo": "388621",
+   "participants": [
+    {
+     "name": "株式会社山口商会 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社 入間支店",
+     "amount": 1176000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創成 本店",
+     "amount": 1105600,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|入間市|市HP-20261208-01",
+   "controlNo": "市HP-20261208-01",
+   "participants": [
+    {
+     "name": "株式会社日立システムズ 関東甲信越支社 第一営業本部",
+     "amount": 9881200,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNote": "入間市公式HP「令和8年度 入札結果（物品）」12月8日入札分PDFより2026-12-28公式取得",
+   "directLinkReason": "入間市公式HP「令和8年度 入札結果（物品）」一覧ページで確認済。",
+   "sources": [
+    {
+     "kind": "list_page",
+     "specificity": "list",
+     "url": "https://www.city.iruma.saitama.jp/soshiki/kanzaika/nyusatsu_keiyaku/9/2/14881.html",
+     "label": "入間市公式入札結果一覧（物品）"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|387705",
+   "controlNo": "387705",
+   "participants": [
+    {
+     "name": "有限会社日本交通流動リサーチ 埼玉事務所",
+     "amount": 625000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 840000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 950700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "エヌエス環境株式会社 東京支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "directLinkReason": "入間市公式入札結果PDF（1126nyuusatukekka.pdf）で案件記載を確認済。",
+   "sourceRefs": [
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/1126nyuusatukekka.pdf",
+     "label": "自治体公式入札結果PDF"
+    },
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|387413",
+   "controlNo": "387413",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 4790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 4850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "高瀬測量設計株式会社 入間営業所",
+     "amount": 4790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 4740000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 4790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 4800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 4800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 4900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReason": "入間市公式入札結果PDF（1119nyuusatukekka.pdf）で案件記載を確認済。",
+   "sourceRefs": [
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/1119nyuusatukekka.pdf",
+     "label": "自治体公式入札結果PDF"
+    },
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|386663",
+   "controlNo": "386663",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 3980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 2050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 1460000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "入間市公式入札結果PDFおよび埼玉県電子入札情報公開システムにて金額・法人番号・落札者表記を公式確認済。",
+   "directLinkReason": "入間市公式入札結果PDF（1105nyuusatukekka.pdf）で案件記載を確認済。",
+   "sourceRefs": [
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/1105nyuusatukekka.pdf",
+     "label": "自治体公式入札結果PDF"
+    },
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|386047",
+   "controlNo": "386047",
+   "projectNo": "2650000097",
+   "participants": [
+    {
+     "name": "トーカイテック株式会社　入間営業所",
+     "amount": 3400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社新東京技研　本店",
+     "amount": 3540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング　入間営業所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ　入間営業所",
+     "amount": 3590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計　入間事務所",
+     "amount": 3660000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_3",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|385972",
+   "controlNo": "385972",
+   "projectNo": "20263178961",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー　入間営業所",
+     "amount": 3340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社　入間営業所",
+     "amount": 3450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "高瀬測量設計株式会社　入間営業所",
+     "amount": 3390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計　入間支店",
+     "amount": 3340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社　入間営業所",
+     "amount": 3290000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成　本店",
+     "amount": 3350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社　入間営業所",
+     "amount": 3330000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社　入間支店",
+     "amount": 3450000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_3",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|384190",
+   "controlNo": "384190",
+   "projectNo": "20263176431",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 11100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイテック 埼玉営業所",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中野技術 本店",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 11600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 埼玉営業所",
+     "amount": 12500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 10980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社弘洋第一コンサルタンツ 東京支社さいたま営業所",
+     "amount": 10500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|384011",
+   "controlNo": "384011",
+   "projectNo": "2650000096",
+   "participants": [
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 8720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 8640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 8600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 8701000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 8300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 8820000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|383230",
+   "controlNo": "383230",
+   "projectNo": "20263175851",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 12800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 11500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 埼玉営業所",
+     "amount": 11100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 11400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|382868",
+   "controlNo": "382868",
+   "projectNo": "20263175261",
+   "participants": [
+    {
+     "name": "大日本ダイヤコンサルタント株式会社 関東支社",
+     "amount": 21000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 19200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 19800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 21100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 20500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建エンジニヤリング 北関東事務所",
+     "amount": 20500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 20300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 20930000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|382308",
+   "controlNo": "382308",
+   "projectNo": "2650000091",
+   "participants": [
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 16800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 17320000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 16100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 16300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 16800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 16600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 16480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 17000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|382316",
+   "controlNo": "382316",
+   "projectNo": "2650000092",
+   "participants": [
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 12200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 11500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 12200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 12500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 12150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 12680000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|382330",
+   "controlNo": "382330",
+   "projectNo": "2650000094",
+   "participants": [
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 6450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 6360000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 6080000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|381150",
+   "controlNo": "381150",
+   "projectNo": "20263173881",
+   "participants": [
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 13900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 14049000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 13000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 13890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 14950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 14100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|380257",
+   "controlNo": "380257",
+   "projectNo": "20263172881",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8190000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 3600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 4420000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|379161",
+   "controlNo": "379161",
+   "projectNo": "2693000046",
+   "participants": [
+    {
+     "name": "株式会社山口商会 本店",
+     "amount": 2150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社 入間支店",
+     "amount": 2180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創成 本店",
+     "amount": 2100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社向上舎 本店",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|379169",
+   "controlNo": "379169",
+   "participants": [
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 14500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 13200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社極東技工コンサルタント 埼玉事務所",
+     "amount": 12000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 20000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日産技術コンサルタント 埼玉事務所",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 14800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "埼玉県電子入札情報公開システムにて開札日・件名・落札額・法人番号・落札者表記を公式確認済。",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|378191",
+   "controlNo": "378191",
+   "projectNo": "2692000315",
+   "participants": [
+    {
+     "name": "株式会社山口商会 本店",
+     "amount": 7140000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オール 本店",
+     "amount": 7310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社 入間支店",
+     "amount": 7000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社創成 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社向上舎 本店",
+     "amount": 7250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|378155",
+   "controlNo": "378155",
+   "projectNo": "20263169731",
+   "participants": [
+    {
+     "name": "株式会社第一建築設計事務所 本店",
+     "amount": 13550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社カトウ建築事務所 埼玉事務所",
+     "amount": 15600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大誠建築設計事務所 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "合同会社灯設計 本店",
+     "amount": 8900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ジャパンアセスメントオフイス 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社土屋建築研究所 埼玉支所",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本設計 本店",
+     "amount": 8980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社見沢工務所 本店",
+     "amount": 10600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社桂設計 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|377584",
+   "controlNo": "377584",
+   "projectNo": "20263166611",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 30000000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|374967",
+   "controlNo": "374967",
+   "projectNo": "20253161271",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 1960000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 1900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 1920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 1930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 1960000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0416nyuusatukekka.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|367835",
+   "controlNo": "367835",
+   "projectNo": "20253151811",
+   "participants": [
+    {
+     "name": "公共地研株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 2800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 1500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 2560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|367849",
+   "controlNo": "367849",
+   "projectNo": "20253152301",
+   "participants": [
+    {
+     "name": "株式会社エイテック 埼玉営業所",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中野技術 本店",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 埼玉営業所",
+     "amount": 10330000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 10150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 10150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社弘洋第一コンサルタンツ 東京支社さいたま営業所",
+     "amount": 9700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ＧＩＳ関東 川越支店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|367850",
+   "controlNo": "367850",
+   "projectNo": "20253152381",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 4000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 4150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 4070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 4090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|365581",
+   "controlNo": "365581",
+   "projectNo": "20253150501",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "フジ地中情報株式会社 東京支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 11800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社丸菱行政地図 さいたま営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 11200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 12300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|363777",
+   "controlNo": "363777",
+   "projectNo": "20253148591",
+   "participants": [
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 7439000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 6350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 6600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 6600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 5700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 6740000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|363781",
+   "controlNo": "363781",
+   "projectNo": "20253149041",
+   "participants": [
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 5800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建エンジニヤリング 北関東事務所",
+     "amount": 6200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|360268",
+   "controlNo": "360268",
+   "projectNo": "2592000286",
+   "participants": [
+    {
+     "name": "株式会社山口商会 本店",
+     "amount": 900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "加藤商事株式会社 入間支店",
+     "amount": 950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創成 本店",
+     "amount": 970000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|359862",
+   "controlNo": "359862",
+   "projectNo": "20253142471",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 26800000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|359870",
+   "controlNo": "359870",
+   "projectNo": "20253142541",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2920000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|358458",
+   "controlNo": "358458",
+   "projectNo": "2593000033",
+   "participants": [
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 40500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日産技術コンサルタント 埼玉事務所",
+     "amount": 44000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 40000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 45000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 41000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社極東技工コンサルタント 埼玉事務所",
+     "amount": 38000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 46100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 45720000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|354208",
+   "controlNo": "354208",
+   "projectNo": "20243129101",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 10720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大日コンサルタント株式会社 埼玉事務所",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 9800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 10600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 10400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建エンジニヤリング 北関東事務所",
+     "amount": 11600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 10330000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0116nyuusatukekka-koujitou.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|351369",
+   "controlNo": "351369",
+   "projectNo": "20243126571",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 13130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 13610000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大日コンサルタント株式会社 埼玉事務所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 12400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 12750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 13600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建エンジニヤリング 北関東事務所",
+     "amount": 13200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|350525",
+   "controlNo": "350525",
+   "projectNo": "2492000259",
+   "participants": [
+    {
+     "name": "株式会社山口商会 本店",
+     "amount": 1177000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社 入間支店",
+     "amount": 1121000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創成 本店",
+     "amount": 1003000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|349714",
+   "controlNo": "349714",
+   "projectNo": "20243124941",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 1720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 1700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|351798",
+   "controlNo": "351798",
+   "projectNo": "20243124801",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|349292",
+   "controlNo": "349292",
+   "projectNo": "20243124491",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 6980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 6980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 6940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 6920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 6950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 6780000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 6950000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|349294",
+   "controlNo": "349294",
+   "projectNo": "20243123911",
+   "participants": [
+    {
+     "name": "株式会社ＧＩＳ関東 川越支店",
+     "amount": 9450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 9850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 9700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 埼玉営業所",
+     "amount": 9620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社弘洋第一コンサルタンツ 東京支社さいたま営業所",
+     "amount": 8700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 10200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中野技術 本店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 10500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|347614",
+   "controlNo": "347614",
+   "projectNo": "20243122321",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ＧＩＳ関東 川越支店",
+     "amount": 9660000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 10200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社丸菱行政地図 さいたま営業所",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 9980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 9420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 10500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|347615",
+   "controlNo": "347615",
+   "projectNo": "20243122471",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 4650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 4650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 4620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 4550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 4570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 4500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|347449",
+   "controlNo": "347449",
+   "projectNo": "2450000084",
+   "participants": [
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 3500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 3900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 4070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|346708",
+   "controlNo": "346708",
+   "projectNo": "20243120341",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 1060000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ＧＩＳ関東 川越支店",
+     "amount": 1300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|346156",
+   "controlNo": "346156",
+   "projectNo": "20243120121",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 5680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 5590000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 5620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 5680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 5650000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|344963",
+   "controlNo": "344963",
+   "projectNo": "20243118361",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "カツミテクノ株式会社 本店",
+     "amount": 10400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 9950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社双葉 埼玉営業所",
+     "amount": 10780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＧＩＳ関東 川越支店",
+     "amount": 10550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 9700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社四門 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本都市技術株式会社 埼玉事務所",
+     "amount": 10600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 10550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0711nyuusatukekka.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|344964",
+   "controlNo": "344964",
+   "projectNo": "20243118691",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 2280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 2250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 2200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 2250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|344558",
+   "controlNo": "344558",
+   "projectNo": "20243117881",
+   "participants": [
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 3270000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "富士コンサルタンツ株式会社 埼玉営業所",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 1550000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|343978",
+   "controlNo": "343978",
+   "projectNo": "20243115411",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 6380000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＵＲリンケージ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 12700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日さく 東日本支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 10000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三井共同建設コンサルタント株式会社 北関東事務所",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 10400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 10600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|343478",
+   "controlNo": "343478",
+   "projectNo": "2450000083",
+   "participants": [
+    {
+     "name": "株式会社光エンジニアリング 入間営業所",
+     "amount": 3500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 3550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 3720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 3650000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|343439",
+   "controlNo": "343439",
+   "projectNo": "20243116761",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2450000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|342892",
+   "controlNo": "342892",
+   "projectNo": "20243115551",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 7800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 8130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 8170000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|341716",
+   "controlNo": "341716",
+   "projectNo": "20243114061",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1750000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 1820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 1820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|341717",
+   "controlNo": "341717",
+   "projectNo": "20243113751",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 3680000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 3900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3740000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|341718",
+   "controlNo": "341718",
+   "projectNo": "20243114391",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 1275000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 1250000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1320000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 1300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|340242",
+   "controlNo": "340242",
+   "projectNo": "20243111051",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 11200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 11150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社トーニチコンサルタント 北関東事務所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 10500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 11400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "大日本ダイヤコンサルタント株式会社 関東支社",
+     "amount": 9800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社中央技術コンサルタンツ 北関東支店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|340246",
+   "controlNo": "340246",
+   "projectNo": "20243112031",
+   "participants": [
+    {
+     "name": "大日コンサルタント株式会社 埼玉事務所",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 13980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 14100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 7090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 13600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 5900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 18400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|340247",
+   "controlNo": "340247",
+   "projectNo": "20243111421",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 26000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 27000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 29500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 26400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 18500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 28000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 28000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 26050000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|338136",
+   "controlNo": "338136",
+   "projectNo": "2492000228",
+   "participants": [
+    {
+     "name": "加藤商事株式会社 入間支店",
+     "amount": 3150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社創成 本店",
+     "amount": 3210000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "管清工業株式会社 北関東営業所",
+     "amount": 3180000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|335315",
+   "controlNo": "335315",
+   "projectNo": "20233097101",
+   "participants": [
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 870000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 960000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 790000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 860000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|334665",
+   "controlNo": "334665",
+   "projectNo": "500001010101120",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 1550000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|333976",
+   "controlNo": "333976",
+   "projectNo": "20233096641",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 1590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 1560000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 1620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 1620000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|333741",
+   "controlNo": "333741",
+   "projectNo": "20233096351",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 4230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 4240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 4140000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 4280000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|333308",
+   "controlNo": "333308",
+   "projectNo": "20233096111",
+   "participants": [
+    {
+     "name": "株式会社大誠建築設計事務所 埼玉事務所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社第一建築設計事務所 本店",
+     "amount": 17949500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "灯建築設計室 本店",
+     "amount": 9150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社池下設計 建築設計部埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社桂設計さいたま事務所 本店",
+     "amount": 15800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社カトウ建築事務所 埼玉事務所",
+     "amount": 12300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社土屋建築研究所 埼玉支所",
+     "amount": 11500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|333331",
+   "controlNo": "333331",
+   "projectNo": "20233095621",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 2580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 2650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 2540000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|332404",
+   "controlNo": "332404",
+   "projectNo": "20233094771",
+   "participants": [
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ソレイユ さいたま支店",
+     "amount": 2350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 2490000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 2000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|332034",
+   "controlNo": "332034",
+   "projectNo": "20233093871",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 3680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3590000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|332036",
+   "controlNo": "332036",
+   "projectNo": "20233094341",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 3520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 3650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 0,
+     "status": "無効",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3440000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|331636",
+   "controlNo": "331636",
+   "projectNo": "20233093861",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 9700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 9100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 9400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|331637",
+   "controlNo": "331637",
+   "projectNo": "20233093721",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 1520000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 1550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 1540000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|330597",
+   "controlNo": "330597",
+   "projectNo": "20233091671",
+   "participants": [
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 11200000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 10700000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 8800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 12000000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ウエスコ 関東支社",
+     "amount": 11500000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "大同情報技術株式会社 本店",
+     "amount": 11000000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社弘洋第一コンサルタンツ 東京支社さいたま営業所",
+     "amount": 8300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 10500000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 9700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|328904",
+   "controlNo": "328904",
+   "projectNo": "20233090641",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 9450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 10300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 10860000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 10354000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営都市空間株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 11110000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 9100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|328905",
+   "controlNo": "328905",
+   "projectNo": "20233090911",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 1450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|327758",
+   "controlNo": "327758",
+   "projectNo": "20233088341",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 1050000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 1880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 1250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 2050000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|327433",
+   "controlNo": "327433",
+   "projectNo": "20233088221",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3770000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 3890000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|327436",
+   "controlNo": "327436",
+   "projectNo": "20233087881",
+   "participants": [
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 19950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大日コンサルタント株式会社 埼玉事務所",
+     "amount": 20770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 19700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社トーニチコンサルタント 北関東事務所",
+     "amount": 22700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 19550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千代田コンサルタント 埼玉営業所",
+     "amount": 20000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 19550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 19300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 21000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|326863",
+   "controlNo": "326863",
+   "projectNo": "2350000077",
+   "participants": [
+    {
+     "name": "株式会社日本水道設計社 狭山営業所",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 5920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 5850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 5750000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 0,
+     "status": "無効",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|326326",
+   "controlNo": "326326",
+   "projectNo": "20233087151",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 4000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 4000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 4000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 3920000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|326334",
+   "controlNo": "326334",
+   "projectNo": "20233087291",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 15600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 12760000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 13300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＧＩＳ関東 川越支店",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 10100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 12500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 10450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 10680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 11900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 10400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|325606",
+   "controlNo": "325606",
+   "projectNo": "20233086341",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 1820000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 1960000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 1900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 1860000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 1900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|325607",
+   "controlNo": "325607",
+   "projectNo": "20233086351",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 4700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 4450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 5100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4360000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 4940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営都市空間株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 4900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 4940000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|324485",
+   "controlNo": "324485",
+   "projectNo": "2350000076",
+   "participants": [
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 2650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 2640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 2650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 2650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 2680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 2500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|324050",
+   "controlNo": "324050",
+   "projectNo": "20233082701",
+   "participants": [
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 10200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 9980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社長大 北関東支店",
+     "amount": 11530000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 11500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大日本コンサルタント株式会社 関東支社",
+     "amount": 6780000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/R050615_kouji.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|322926",
+   "controlNo": "322926",
+   "projectNo": "20233079281",
+   "participants": [
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 7700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 7150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社長大 北関東支店",
+     "amount": 7820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 8550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大日本コンサルタント株式会社 関東支社",
+     "amount": 6300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 7640000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_2"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|322927",
+   "controlNo": "322927",
+   "projectNo": "20233081901",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 8200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 8430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_2"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|322136",
+   "controlNo": "322136",
+   "projectNo": "20233078181",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 21800000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0518_kouji.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|315305",
+   "controlNo": "315305",
+   "projectNo": "20223058251",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 3240000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3340000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|314950",
+   "controlNo": "314950",
+   "projectNo": "2250000073",
+   "participants": [
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 2480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 2430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 2300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 2410000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 2530000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 2480000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|313605",
+   "controlNo": "313605",
+   "projectNo": "20223057051",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 4340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 4260000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 4340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 4340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 4420000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|313243",
+   "controlNo": "313243",
+   "projectNo": "20223055881",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 3280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 3210000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3290000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|312820",
+   "controlNo": "312820",
+   "projectNo": "20223055781",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 1120000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 1980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 1380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|312125",
+   "controlNo": "312125",
+   "projectNo": "20223054621",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1830000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 1870000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 1900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 1950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 1920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 1920000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|311709",
+   "controlNo": "311709",
+   "projectNo": "20223052731",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 3040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 2990000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3050000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|311718",
+   "controlNo": "311718",
+   "projectNo": "20223053001",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 8665000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "第一航業株式会社 さいたま営業所",
+     "amount": 8000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 9100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 9100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ウエスコ 東京支社",
+     "amount": 8600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大同情報技術株式会社 本店",
+     "amount": 9400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|310264",
+   "controlNo": "310264",
+   "projectNo": "20223052231",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 10880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 11690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 11300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 10150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 9980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|310265",
+   "controlNo": "310265",
+   "projectNo": "20223051971",
+   "participants": [
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2440000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2440000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 2300000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|309753",
+   "controlNo": "309753",
+   "projectNo": "20223050361",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 2980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 2940000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|307685",
+   "controlNo": "307685",
+   "projectNo": "2250000068",
+   "participants": [
+    {
+     "name": "株式会社日本水道設計社 狭山営業所",
+     "amount": 2350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 2200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 2370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 2480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 2450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 2480000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|307686",
+   "controlNo": "307686",
+   "projectNo": "2250000065",
+   "participants": [
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 3050000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 3170000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 3160000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 3220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 3150000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|307687",
+   "controlNo": "307687",
+   "projectNo": "2250000069",
+   "participants": [
+    {
+     "name": "株式会社光エンジニアリング 狭山営業所",
+     "amount": 2300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 2410000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 2440000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 2570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 2730000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|307688",
+   "controlNo": "307688",
+   "projectNo": "2250000066",
+   "participants": [
+    {
+     "name": "株式会社日本水道設計社 狭山営業所",
+     "amount": 2900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ワールドリサーチ 入間営業所",
+     "amount": 2780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 2800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 2720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 2600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 2850000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|307452",
+   "controlNo": "307452",
+   "projectNo": "20223047491",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 17000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 17500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本都市技術株式会社 埼玉事務所",
+     "amount": 16200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 16900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 17000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アーバンデザインコンサルタント 埼玉事務所",
+     "amount": 14441000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三井共同建設コンサルタント株式会社 北関東事務所",
+     "amount": 13500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社森緑地設計事務所 埼玉事務所",
+     "amount": 16900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|306580",
+   "controlNo": "306580",
+   "projectNo": "20223045321",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 3580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|306581",
+   "controlNo": "306581",
+   "projectNo": "20223046201",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 3770000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|306377",
+   "controlNo": "306377",
+   "projectNo": "2250000064",
+   "participants": [
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 2560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2515000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 2590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 2400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|306051",
+   "controlNo": "306051",
+   "projectNo": "20223045391",
+   "participants": [
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 5533000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大日コンサルタント株式会社 埼玉事務所",
+     "amount": 6560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 5450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 5500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社長大 北関東支店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 5150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "大日本コンサルタント株式会社 関東支社",
+     "amount": 4800000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|306064",
+   "controlNo": "306064",
+   "projectNo": "20223042791",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 8200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 8893000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 8100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|305903",
+   "controlNo": "305903",
+   "projectNo": "20223045041",
+   "participants": [
+    {
+     "name": "大日コンサルタント株式会社 埼玉事務所",
+     "amount": 14080000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 13700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社トーニチコンサルタント 北関東事務所",
+     "amount": 14300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 13800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千代田コンサルタント 埼玉営業所",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 13600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 13200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 15300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 13720000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_1"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|305905",
+   "controlNo": "305905",
+   "projectNo": "20223045571",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 3680000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_1"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|305907",
+   "controlNo": "305907",
+   "projectNo": "20223045591",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3290000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3180000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 3320000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_1"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|303478",
+   "controlNo": "303478",
+   "projectNo": "20223038701",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 4150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 4150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 4090000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0525_kouji.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|303198",
+   "controlNo": "303198",
+   "projectNo": "20223038781",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 19000000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0519_kouji.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|300861",
+   "controlNo": "300861",
+   "projectNo": "20223032901",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 7700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 8400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 8050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0414_kouji_s.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|296002",
+   "controlNo": "296002",
+   "projectNo": "20213019971",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 3370000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|294336",
+   "controlNo": "294336",
+   "projectNo": "20213017541",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 20950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 24000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＧＩＳ関東 川越支店",
+     "amount": 21700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 23940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 22800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 22400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 23500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 21850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 22700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|293926",
+   "controlNo": "293926",
+   "projectNo": "20213016621",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3080000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3120000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3120000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|292915",
+   "controlNo": "292915",
+   "projectNo": "2150000062",
+   "participants": [
+    {
+     "name": "株式会社光エンジニアリング 狭山営業所",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 3650000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 3940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|292847",
+   "controlNo": "292847",
+   "projectNo": "20213014921",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 2180000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 2350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 2240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 2250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|292173",
+   "controlNo": "292173",
+   "projectNo": "2150000558",
+   "participants": [
+    {
+     "name": "株式会社日本水道設計社 狭山営業所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 3900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 3750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 3550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 3810000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|290296",
+   "controlNo": "290296",
+   "projectNo": "2150000059",
+   "participants": [
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 4590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 4150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 4050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 3980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 4240000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|289987",
+   "controlNo": "289987",
+   "projectNo": "20213010121",
+   "participants": [
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 14410000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大日コンサルタント株式会社 埼玉事務所",
+     "amount": 13950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 13800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社トーニチコンサルタント 北関東事務所",
+     "amount": 14300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 13800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 13700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 13000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 13870000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|290010",
+   "controlNo": "290010",
+   "projectNo": "20213011041",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 9600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 9400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 9400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 7000000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|290011",
+   "controlNo": "290011",
+   "projectNo": "20213011111",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 3700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 3900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|289171",
+   "controlNo": "289171",
+   "projectNo": "20213009371",
+   "participants": [
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 3070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 3070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3080000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 3000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社エムツウ補償構造設計 入間支店",
+     "amount": 3070000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|288948",
+   "controlNo": "288948",
+   "projectNo": "2150000056",
+   "participants": [
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 2430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 2460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 2450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 2480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 2380000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|288952",
+   "controlNo": "288952",
+   "projectNo": "2150000057",
+   "participants": [
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 2480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 2400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 2480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 2450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 2480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|288391",
+   "controlNo": "288391",
+   "projectNo": "20213008021",
+   "participants": [
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ナミキ測量設計 本店",
+     "amount": 6600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 6690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社入間測量設計 本店",
+     "amount": 6740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 6860000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 7300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社武蔵測量 本店",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|288410",
+   "controlNo": "288410",
+   "projectNo": "20213008581",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 2260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 2380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 2230000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 2270000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|287893",
+   "controlNo": "287893",
+   "projectNo": "20213003861",
+   "participants": [
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 1600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 1790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 1940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_3"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|287899",
+   "controlNo": "287899",
+   "projectNo": "20213003851",
+   "participants": [
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 2420000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 2800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 2650000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_3"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|287925",
+   "controlNo": "287925",
+   "projectNo": "20213006431",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 5910000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 5560000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 6068000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|287929",
+   "controlNo": "287929",
+   "projectNo": "20213004791",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 2500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 3990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 5100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 4550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|286056",
+   "controlNo": "286056",
+   "projectNo": "2151000054",
+   "participants": [
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 2350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 2150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 2156000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 2050000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 2150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 2150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 2150000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|285066",
+   "controlNo": "285066",
+   "projectNo": "20213000791",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 2150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 2190000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0527_kouji.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|284335",
+   "controlNo": "284335",
+   "projectNo": "20213000781",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 入間営業所",
+     "amount": 2640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 入間支店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 入間営業所",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 入間営業所",
+     "amount": 2620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 2550000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0520_kouji.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|283192",
+   "controlNo": "283192",
+   "projectNo": "2192000124",
+   "participants": [
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 15600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 13200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 12400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 13100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|282601",
+   "controlNo": "282601",
+   "projectNo": "20212995551",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 24500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤチホ 埼玉支店",
+     "amount": 26000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＧＩＳ関東 川越支店",
+     "amount": 25000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 23360000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 26200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 入間営業所",
+     "amount": 9750000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 25500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 24000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 16970000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0422_kouji.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|入間市|279658",
+   "controlNo": "279658",
+   "projectNo": "20202986171",
+   "participants": [
+    {
+     "name": "株式会社日本設計コンサルタント 入間営業所",
+     "amount": 970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 入間営業所",
+     "amount": 900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 870000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 入間営業所",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 入間事務所",
+     "amount": 800000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/10/0121_kouji.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  }
+ ]
+}

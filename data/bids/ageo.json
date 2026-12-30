@@ -1,0 +1,6488 @@
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "ageo",
+ "name": "上尾市",
+ "updatedAt": "2026-12-30",
+ "counts": {
+  "total": 137
+ },
+ "templates": {
+  "verificationNotes": {
+   "vn_0": "【補完・旧由来未照合】Phase4統合JSON（旧由来）から補完。2026-12-30時点は埼玉県電子入札共同システムの年末年始メンテナンス（12/29〜1/3停止）のため個別原票の再検索は未実施（同由来の層化サンプル49件は自治体公式PDFで100%一致を確認済）。",
+   "vn_1": "埼玉県電子入札情報公開システムより2026-12-28公式取得"
+  },
+  "directLinkReasons": {
+   "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
+   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
+  },
+  "sources": {
+   "src_0": {
+    "kind": "portal",
+    "specificity": "portal",
+    "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+    "label": "埼玉県電子入札総合案内"
+   }
+  }
+ },
+ "items": [
+  {
+   "recordKey": "物品|上尾市|175081",
+   "controlNo": "175081",
+   "participants": [
+    {
+     "name": "有限会社三協ビル管理",
+     "amount": 3008000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社下水管理興業",
+     "amount": 2980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サンスイ 北関東支店",
+     "amount": 2760000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社TSビルシステム 上尾営業所",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設備",
+     "amount": 2700000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|174857",
+   "controlNo": "174857",
+   "participants": [
+    {
+     "name": "株式会社内田洋行 営業支援統括グループ",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "TOPPAN株式会社 大宮共創センター",
+     "amount": 3078000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "リコージャパン株式会社 デジタルサービス営業本部 埼玉支社 公共文教営業部",
+     "amount": 2480000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社石川コンピュータ・センター 東京支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日立システムズフィールドサービス さいたまオフィス",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|174858",
+   "controlNo": "174858",
+   "participants": [
+    {
+     "name": "Acrocityソリューションズ株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社Blueship",
+     "amount": 3999800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "TOPPAN株式会社 大宮共創センター",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "リコージャパン株式会社 デジタルサービス営業本部 埼玉支社 公共文教営業部",
+     "amount": 2980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大塚商会 LA事業部北関東LA販売課",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|174318",
+   "controlNo": "174318",
+   "participants": [
+    {
+     "name": "株式会社KSKテクノサポート さいたま支社",
+     "amount": 4384000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社埼玉電算センター",
+     "amount": 5595890,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アクト・ジャパン",
+     "amount": 4737440,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光ビジネスフォーム株式会社 さいたま営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "TOPPAN株式会社 大宮共創センター",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|387499",
+   "controlNo": "387499",
+   "participants": [
+    {
+     "name": "ASUNO設計株式会社 本店",
+     "amount": 969000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 1200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|387500",
+   "controlNo": "387500",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 2020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 1950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 1980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 2020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 2005000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2010000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|174143",
+   "controlNo": "174143",
+   "participants": [
+    {
+     "name": "株式会社情報化ビジネス",
+     "amount": 3680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社吉野印刷",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社A Planning",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヒラノ",
+     "amount": 2870000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社彩プランニング",
+     "amount": 2999000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|174153",
+   "controlNo": "174153",
+   "participants": [
+    {
+     "name": "北海道地図株式会社 東京支店",
+     "amount": 1380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国土地図株式会社 埼玉営業所",
+     "amount": 1340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武揚堂 埼玉営業所",
+     "amount": 1300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 1430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "内外地図株式会社",
+     "amount": 1416000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "埼玉県電子入札情報公開システムにて落札額・法人番号を公式確認済。",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|173968",
+   "controlNo": "173968",
+   "participants": [
+    {
+     "name": "株式会社内田洋行 営業支援統括グループ",
+     "amount": 3083000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ドラゴン株式会社",
+     "amount": 2887500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "リコージャパン株式会社 デジタルサービス営業本部 埼玉支社 公共文教営業部",
+     "amount": 2500500,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大塚商会 LA事業部北関東LA販売課",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社石川コンピュータ・センター 東京支社",
+     "amount": 3019000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|173969",
+   "controlNo": "173969",
+   "participants": [
+    {
+     "name": "富士電機ITソリューション株式会社",
+     "amount": 1510080,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日興通信株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社スリーウエイ",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "リコージャパン株式会社 デジタルサービス営業本部 埼玉支社 公共文教営業部",
+     "amount": 1500400,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社テラ．コーポレーション 上尾出張所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|174067",
+   "controlNo": "174067",
+   "participants": [
+    {
+     "name": "NECキャピタルソリューション株式会社 関東支店",
+     "amount": 29990,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|173826",
+   "controlNo": "173826",
+   "participants": [
+    {
+     "name": "株式会社早田工務店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "SVシステム株式会社",
+     "amount": 1300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社前島建設工業",
+     "amount": 1245000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "上尾管材株式会社",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社松沢設備",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社本舘工業",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|173827",
+   "controlNo": "173827",
+   "participants": [
+    {
+     "name": "有限会社ニュークリーン 上尾支店",
+     "amount": 1790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高橋工務所 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エヌテックサービス 上尾営業所",
+     "amount": 1640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平野消火器有限会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社TSビルシステム 上尾営業所",
+     "amount": 1780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 1518000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|173945",
+   "controlNo": "173945",
+   "participants": [
+    {
+     "name": "ソフトバンク株式会社",
+     "amount": 4067560,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|173946",
+   "controlNo": "173946",
+   "participants": [
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 8781560,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "NiX JAPAN株式会社 埼玉営業所",
+     "amount": 6103000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|173947",
+   "controlNo": "173947",
+   "participants": [
+    {
+     "name": "有限会社宇井縫製",
+     "amount": 23209500,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 24047400,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|385226",
+   "controlNo": "385226",
+   "projectNo": "37664",
+   "participants": [
+    {
+     "name": "株式会社みどり設計　本店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＣＯＣ　本店",
+     "amount": 9015000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭防災設備株式会社　本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＲｅＶＩＮ　本店",
+     "amount": 9370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社保全工学研究所　埼玉事務所",
+     "amount": 11574000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ビソー工業株式会社　本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社サトウ設計　本店",
+     "amount": 9374000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大誠建築設計事務所　埼玉事務所",
+     "amount": 11500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイボウ　上尾営業所",
+     "amount": 9027000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計　本店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社亦野建築設計事務所　さいたま支社",
+     "amount": 8890000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アライ設計　本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本設計　本店",
+     "amount": 9324000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高岡建築設計事務所　本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "【補完・原票照合済（Phase4監査）】Phase4統合JSON（work-20261031・2026-10-31取得）から補完。Phase4監査で県電子入札共同システム原票と番号・名称・開札日・落札者・金額・全応札行を照合済（2026-12-30は年末年始停止中のため再検索未実施）。",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|383525",
+   "controlNo": "383525",
+   "projectNo": "37636",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 4650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 4700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 4750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 4662000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 4620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 4530000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 4620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|383531",
+   "controlNo": "383531",
+   "projectNo": "37625",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 3550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 3650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 3530000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 3568000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3530000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 3495000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|380894",
+   "controlNo": "380894",
+   "projectNo": "37403",
+   "participants": [
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4250000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 4450000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|380353",
+   "controlNo": "380353",
+   "projectNo": "37358",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 2410000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 2390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 2420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 2340000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 2395000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2380000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|380032",
+   "controlNo": "380032",
+   "projectNo": "37218",
+   "participants": [
+    {
+     "name": "キタイ設計株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 10544000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 8236000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社テイコク さいたま営業所",
+     "amount": 8237000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|380053",
+   "controlNo": "380053",
+   "projectNo": "37278",
+   "participants": [
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 35985000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|377709",
+   "controlNo": "377709",
+   "projectNo": "37170",
+   "participants": [
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 4300000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "応用地質株式会社 東京支社",
+     "amount": 5775000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "川崎地質株式会社 北関東支店",
+     "amount": 7221000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "復建調査設計株式会社 埼玉事務所",
+     "amount": 5813000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アサノ大成基礎エンジニアリング 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東建ジオテック 本店",
+     "amount": 5720000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "ジオ・サーチ株式会社 埼玉事務所",
+     "amount": 5792000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社テイコク さいたま営業所",
+     "amount": 5812000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|170991",
+   "controlNo": "170991",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社エヌテックサービス 上尾営業所",
+     "amount": 990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉総合ビル管理株式会社",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭ビル管理株式会社 上尾営業所",
+     "amount": 990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社本舘工業",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 980000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|377239",
+   "controlNo": "377239",
+   "projectNo": "37048",
+   "participants": [
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 2020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 1930000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 1970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 1980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2020000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|377593",
+   "controlNo": "377593",
+   "projectNo": "37004",
+   "participants": [
+    {
+     "name": "株式会社セリオス 埼玉営業所",
+     "amount": 12969000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国内測量設計株式会社 本店",
+     "amount": 12980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 12968000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社測技社 本店",
+     "amount": 12969000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋シビル 本店",
+     "amount": 12969000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "空間情報サービス株式会社 本店",
+     "amount": 12970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 14860000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社本州 本店",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "カツミテクノ株式会社 本店",
+     "amount": 12969000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＧＩＳ関東 本店",
+     "amount": 16400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社カワコン 埼玉支店",
+     "amount": 13190000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 13202000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 14910000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 15800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 13200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社富士測量 本店",
+     "amount": 13200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "浦和測量設計株式会社 本店",
+     "amount": 14700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 15800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東都コンサルタント 本店",
+     "amount": 14969000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 16000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大洋画地 本店",
+     "amount": 13600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 16180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|376599",
+   "controlNo": "376599",
+   "projectNo": "37007",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 7600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 7300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 7641000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 7420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 7402000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 7520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 7600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|376031",
+   "controlNo": "376031",
+   "projectNo": "36870",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 174000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 177000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 169000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 172000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 175000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 172000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 171500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 173200,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 175000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|376032",
+   "controlNo": "376032",
+   "projectNo": "36871",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 174000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 177000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 169000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 172000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 175000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 172000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 171500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 173200,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 175000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|124162",
+   "controlNo": "124162",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "北海道地図株式会社 東京支店",
+     "amount": 6057000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国土地図株式会社",
+     "amount": 6050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武揚堂",
+     "amount": 6000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 6260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "内外地図株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|375672",
+   "controlNo": "375672",
+   "projectNo": "36856",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 6850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 6900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 6790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 6780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 6850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 6780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 6785000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 6800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 6680000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|375678",
+   "controlNo": "375678",
+   "projectNo": "36858",
+   "participants": [
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 3310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "応用地質株式会社 東京支社",
+     "amount": 2634000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "川崎地質株式会社 北関東支店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "復建調査設計株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アサノ大成基礎エンジニアリング 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東建ジオテック 本店",
+     "amount": 3310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ジオ・サーチ株式会社 埼玉事務所",
+     "amount": 2649000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社テイコク さいたま営業所",
+     "amount": 3319000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|374992",
+   "controlNo": "374992",
+   "projectNo": "36656",
+   "participants": [
+    {
+     "name": "株式会社二和 本店",
+     "amount": 2180000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 2235000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2240000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|122962",
+   "controlNo": "122962",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 26100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 23500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|372547",
+   "controlNo": "372547",
+   "projectNo": "35917",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 3570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 上尾事務所",
+     "amount": 3682000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3480000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 3541400,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 上尾営業所",
+     "amount": 3540000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|372549",
+   "controlNo": "372549",
+   "projectNo": "35983",
+   "participants": [
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 1964000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 1970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 880000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 1950000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|121507",
+   "controlNo": "121507",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "三菱ＨＣキャピタル株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ＮＴＴ・ＴＣリース株式会社 関東支店",
+     "amount": 52700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＦＬＣＳ株式会社 関東信越支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "りそなリース株式会社",
+     "amount": 51200,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮＥＣキャピタルソリューション株式会社 関東支店",
+     "amount": 49600,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ＪＥＣＣ",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "みずほ東芝リース株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|370841",
+   "controlNo": "370841",
+   "projectNo": "35642",
+   "participants": [
+    {
+     "name": "株式会社コーセツコンサルタント 上尾事務所",
+     "amount": 1682000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ウエスト工業 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 1640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 1680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 1590000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 1630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 上尾出張所",
+     "amount": 1682000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|370865",
+   "controlNo": "370865",
+   "projectNo": "35635",
+   "participants": [
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 1460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 1720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 1338000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|120045",
+   "controlNo": "120045",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "日興通信株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤマダデンキ 大宮宮前営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "空間情報サービス株式会社",
+     "amount": 1980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本フィールド・エンジニアリング株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "リブロス株式会社",
+     "amount": 2270000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|367952",
+   "controlNo": "367952",
+   "projectNo": "35366",
+   "participants": [
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 990000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|367955",
+   "controlNo": "367955",
+   "projectNo": "35173",
+   "participants": [
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 3480000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 3535000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3580000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|367959",
+   "controlNo": "367959",
+   "projectNo": "35378",
+   "participants": [
+    {
+     "name": "株式会社二和 本店",
+     "amount": 6850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 6680000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 6770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 6742000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 6800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 6790000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|366143",
+   "controlNo": "366143",
+   "projectNo": "35266",
+   "participants": [
+    {
+     "name": "株式会社高岡建築設計事務所 本店",
+     "amount": 8860000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 8100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 7350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 7314300,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社千葉構造設計コンサルタント 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|365750",
+   "controlNo": "365750",
+   "projectNo": "35244",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 3530000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 3532000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3510000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3530000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|363863",
+   "controlNo": "363863",
+   "projectNo": "35102",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 3407000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3330000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 3420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|361913",
+   "controlNo": "361913",
+   "projectNo": "34935",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 3987000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 4030000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3940000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 4020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 3980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3990000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|117328",
+   "controlNo": "117328",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "一般財団法人建築保全センター",
+     "amount": 3006000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|361957",
+   "controlNo": "361957",
+   "projectNo": "34858",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 10750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 10650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 10580000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 11130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 10750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|361981",
+   "controlNo": "361981",
+   "projectNo": "34837",
+   "participants": [
+    {
+     "name": "株式会社セリオス 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社井沢設計 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建技術コンサルタント 埼玉事務所",
+     "amount": 22004000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 22002000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 22004000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 22004000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 22004000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 22000000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 上尾事務所",
+     "amount": 22004000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トレンドデザイン株式会社 さいたま事務所",
+     "amount": 22001000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリンピアコンサルタント 埼玉営業所",
+     "amount": 22001000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "横浜ウォーター株式会社 本店",
+     "amount": 21835000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日産技術コンサルタント 埼玉事務所",
+     "amount": 22000000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 22004000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|361987",
+   "controlNo": "361987",
+   "projectNo": "34839",
+   "participants": [
+    {
+     "name": "株式会社中央設計技術研究所 埼玉事務所",
+     "amount": 15682000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 15682000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 15682000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 15682000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 上尾営業所",
+     "amount": 15545000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エヌ・エス・シー・エンジニアリング 埼玉支店",
+     "amount": 15680000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 15680000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "トレンドデザイン株式会社 さいたま事務所",
+     "amount": 15681000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日産技術コンサルタント 埼玉事務所",
+     "amount": 15680000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 15682000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 15678000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建技術コンサルタント 埼玉事務所",
+     "amount": 15680000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 15681000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|362123",
+   "controlNo": "362123",
+   "projectNo": "34864",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 7983000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 9900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境・グリーンエンジニア 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アーバンデザインコンサルタント 埼玉事務所",
+     "amount": 8032000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三井共同建設コンサルタント株式会社 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 7981000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 7987000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社森緑地設計事務所 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東光コンサルタンツ 本社事業部",
+     "amount": 7981000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セリオス 埼玉営業所",
+     "amount": 7987000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "八千代エンジニヤリング株式会社 関東センター",
+     "amount": 7987000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社テレウス 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "応用技術株式会社 本店",
+     "amount": 7982000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社都市計画研究所 本店",
+     "amount": 7975000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 9330000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|116958",
+   "controlNo": "116958",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社石川コンピュータ・センター 東京支社",
+     "amount": 27540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社フューチャーイン 東京支店",
+     "amount": 18870000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三谷コンピュータ株式会社",
+     "amount": 47900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ぎょうせい 関東支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エフコムマーケティング",
+     "amount": 0,
+     "status": "無効",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|360665",
+   "controlNo": "360665",
+   "projectNo": "34761",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 5663000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 5600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 5626000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 5540000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|360670",
+   "controlNo": "360670",
+   "projectNo": "34766",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 7170000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 7238000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 7214000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 7240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 7000000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|360671",
+   "controlNo": "360671",
+   "projectNo": "34762",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 6071000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 6139000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 6130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 6000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 6100000,
+     "status": "一抜け",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|359597",
+   "controlNo": "359597",
+   "projectNo": "34626",
+   "participants": [
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "無効",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 上尾事務所",
+     "amount": 0,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "トレンドデザイン株式会社 さいたま事務所",
+     "amount": 15582000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 15583000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 19419000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 15582000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 15583000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|359328",
+   "controlNo": "359328",
+   "projectNo": "34637",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 853000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 885000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|357988",
+   "controlNo": "357988",
+   "projectNo": "34535",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 5400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 6063000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 6063000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|115847",
+   "controlNo": "115847",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 116000000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNote": "埼玉県電子入札情報公開システムにて開札日・件名・落札額・法人番号・落札者表記を公式確認済。",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|357946",
+   "controlNo": "357946",
+   "projectNo": "34448",
+   "participants": [
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 117000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 115000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 118000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 114000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 118000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|357947",
+   "controlNo": "357947",
+   "projectNo": "34449",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 118880,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 115000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 118000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 114000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 118000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|357948",
+   "controlNo": "357948",
+   "projectNo": "34466",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 3500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|357196",
+   "controlNo": "357196",
+   "projectNo": "34324",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 3450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3310000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|353129",
+   "controlNo": "353129",
+   "projectNo": "33342",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 1170000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 2640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|352506",
+   "controlNo": "352506",
+   "projectNo": "33268",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 670000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 895000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社桑子建築設計事務所 本店",
+     "amount": 894000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|352015",
+   "controlNo": "352015",
+   "projectNo": "33242",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 890000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 1160000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 1150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|348777",
+   "controlNo": "348777",
+   "projectNo": "32994",
+   "participants": [
+    {
+     "name": "株式会社高岡建築設計事務所 本店",
+     "amount": 8100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 7200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 6561000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 7300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千葉構造設計コンサルタント 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|347350",
+   "controlNo": "347350",
+   "projectNo": "32958",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 3205000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 0,
+     "status": "無効",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3180000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|346099",
+   "controlNo": "346099",
+   "projectNo": "32828",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 10100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 9800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 10090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 10180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 9970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 9980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|345428",
+   "controlNo": "345428",
+   "projectNo": "32817",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 5896000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 5890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 5900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 5940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 5950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 5750000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 5900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|345215",
+   "controlNo": "345215",
+   "projectNo": "32693",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 8615000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 8600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 8650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 8500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 8620000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|343963",
+   "controlNo": "343963",
+   "projectNo": "32695",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 5500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 6168000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 6168000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "グリーン・コンサルタント株式会社 関東営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|110040",
+   "controlNo": "110040",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東朋産業株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社本舘工業",
+     "amount": 758000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉総合ビル管理株式会社",
+     "amount": 730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭ビル管理株式会社 上尾営業所",
+     "amount": 730000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|342276",
+   "controlNo": "342276",
+   "projectNo": "32382",
+   "participants": [
+    {
+     "name": "株式会社エヌ・エス・シー・エンジニアリング 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 25591000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 25591000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三井共同建設コンサルタント株式会社 北関東事務所",
+     "amount": 25591000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 25591000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 25609000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 上尾事務所",
+     "amount": 25592000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 25592000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリンピアコンサルタント 埼玉営業所",
+     "amount": 25591000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 25584000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 25591000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 25589000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社復建技術コンサルタント 埼玉事務所",
+     "amount": 25591000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|339484",
+   "controlNo": "339484",
+   "projectNo": "32209",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 97500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 97500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 94000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 96000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤマト測建 上尾支店",
+     "amount": 98500,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|339486",
+   "controlNo": "339486",
+   "projectNo": "32210",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 97400,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 97200,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 94000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 96000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 97000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|339087",
+   "controlNo": "339087",
+   "projectNo": "32188",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 3720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3650000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|336016",
+   "controlNo": "336016",
+   "projectNo": "31246",
+   "participants": [
+    {
+     "name": "株式会社東京設計事務所 上尾事務所",
+     "amount": 38500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|335547",
+   "controlNo": "335547",
+   "projectNo": "31304",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 1030000,
+     "status": "一抜け",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 1030000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 1000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 1060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ヤマト測建 上尾支店",
+     "amount": 1040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|335548",
+   "controlNo": "335548",
+   "projectNo": "31308",
+   "participants": [
+    {
+     "name": "ランドサーベイ株式会社 本店",
+     "amount": 860000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 830000,
+     "status": "一抜け",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 860000,
+     "status": "一抜け",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤマト測建 上尾支店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|333414",
+   "controlNo": "333414",
+   "projectNo": "31028",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 870000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 1249000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 1250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社桑子建築設計事務所 本店",
+     "amount": 1250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|333416",
+   "controlNo": "333416",
+   "projectNo": "31008",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 621600,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 545000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|333418",
+   "controlNo": "333418",
+   "projectNo": "30985",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 1900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 2090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 1799000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 1680000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|332758",
+   "controlNo": "332758",
+   "projectNo": "30968",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 664000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 660000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 650000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤマト測建 上尾支店",
+     "amount": 664000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 678000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|332134",
+   "controlNo": "332134",
+   "projectNo": "30899",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 2820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 2750000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2835000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|330229",
+   "controlNo": "330229",
+   "projectNo": "30792",
+   "participants": [
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 1420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 1350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 1394000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|328537",
+   "controlNo": "328537",
+   "projectNo": "30663",
+   "participants": [
+    {
+     "name": "株式会社高岡建築設計事務所 本店",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 6490000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 5460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 5350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社千葉構造設計コンサルタント 本店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|103580",
+   "controlNo": "103580",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 920000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東朋産業株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社本舘工業",
+     "amount": 932000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉総合ビル管理株式会社",
+     "amount": 930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭ビル管理株式会社 上尾営業所",
+     "amount": 925000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|320014",
+   "controlNo": "320014",
+   "projectNo": "29921",
+   "participants": [
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 92500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 93000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 90500,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤマト測建 上尾支店",
+     "amount": 92600,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 92250,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|320016",
+   "controlNo": "320016",
+   "projectNo": "29922",
+   "participants": [
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 92500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 93000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 90500,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 上尾支社",
+     "amount": 92000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 92250,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|319687",
+   "controlNo": "319687",
+   "projectNo": "29918",
+   "participants": [
+    {
+     "name": "株式会社東亜測量設計 上尾支店",
+     "amount": 3170000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 3150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 3000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 3070000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|318064",
+   "controlNo": "318064",
+   "projectNo": "29309",
+   "participants": [
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 570000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|317895",
+   "controlNo": "317895",
+   "projectNo": "29178",
+   "participants": [
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 2520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 2450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2470000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|317052",
+   "controlNo": "317052",
+   "projectNo": "29017",
+   "participants": [
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 420000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 455000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 430000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|316308",
+   "controlNo": "316308",
+   "projectNo": "28848",
+   "participants": [
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 540000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 560000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|314764",
+   "controlNo": "314764",
+   "projectNo": "28736",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 1150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 1000000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 1200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|314694",
+   "controlNo": "314694",
+   "projectNo": "28699",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 780000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 2310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 2250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 1848000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|312893",
+   "controlNo": "312893",
+   "projectNo": "28652",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 445000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 810000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社桑子建築設計事務所 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|312979",
+   "controlNo": "312979",
+   "projectNo": "28632",
+   "participants": [
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2870000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 2800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤマト測建 上尾支店",
+     "amount": 2890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2850000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|306321",
+   "controlNo": "306321",
+   "projectNo": "28155",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 2320000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2330000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 2300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|306325",
+   "controlNo": "306325",
+   "projectNo": "28171",
+   "participants": [
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 635000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 627000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 620000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|304768",
+   "controlNo": "304768",
+   "projectNo": "28022",
+   "participants": [
+    {
+     "name": "株式会社高岡建築設計事務所 本店",
+     "amount": 7040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 5730000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 6780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千葉構造設計コンサルタント 本店",
+     "amount": 6880000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|304100",
+   "controlNo": "304100",
+   "projectNo": "27956",
+   "participants": [
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 1280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 1270000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 1240000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 1300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 1260000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|96666",
+   "controlNo": "96666",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 875000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東朋産業株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社本舘工業",
+     "amount": 882000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉総合ビル管理株式会社",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭ビル管理株式会社 上尾営業所",
+     "amount": 879000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|303880",
+   "controlNo": "303880",
+   "projectNo": "27841",
+   "participants": [
+    {
+     "name": "トーカイテック株式会社 上尾営業所",
+     "amount": 25000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 19369000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 25400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 上尾営業所",
+     "amount": 25090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 25000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 上尾事務所",
+     "amount": 24000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社光エンジニアリング 上尾営業所",
+     "amount": 26000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|303284",
+   "controlNo": "303284",
+   "projectNo": "27798",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 4800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 4850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 4840000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 4830000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|300911",
+   "controlNo": "300911",
+   "projectNo": "27537",
+   "participants": [
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 0,
+     "status": "無効",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 88000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 89000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 87000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 90000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|300951",
+   "controlNo": "300951",
+   "projectNo": "27539",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 88200,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 88000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 89000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 87000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 90000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|298483",
+   "controlNo": "298483",
+   "projectNo": "26889",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 1555000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 1520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 1510000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 1500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 1520000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|298486",
+   "controlNo": "298486",
+   "projectNo": "26899",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 551000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 560000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|296121",
+   "controlNo": "296121",
+   "projectNo": "26704",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 1150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 1250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 1000000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|296159",
+   "controlNo": "296159",
+   "projectNo": "26728",
+   "participants": [
+    {
+     "name": "株式会社英設計事務所 上尾営業所",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 1560000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ウエスト工業 本店",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 上尾支店",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|294887",
+   "controlNo": "294887",
+   "projectNo": "26645",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 670000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 665000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 670000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|294888",
+   "controlNo": "294888",
+   "projectNo": "26644",
+   "participants": [
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2710000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 2670000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤマト測建 上尾支店",
+     "amount": 2720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|292200",
+   "controlNo": "292200",
+   "projectNo": "26511",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 上尾支社",
+     "amount": 7150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 7250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|292201",
+   "controlNo": "292201",
+   "projectNo": "26513",
+   "participants": [
+    {
+     "name": "株式会社オカマツエンヂニアリング 上尾支店",
+     "amount": 0,
+     "status": "無効",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 85000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 84000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 83000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 83500,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|291685",
+   "controlNo": "291685",
+   "projectNo": "26458",
+   "participants": [
+    {
+     "name": "一般財団法人日本環境衛生センター 本店",
+     "amount": 25399000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 29010000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|291153",
+   "controlNo": "291153",
+   "projectNo": "26467",
+   "participants": [
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ＡＳＵＮＯ設計株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社菅野建築設計事務所 本店",
+     "amount": 810000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 764640,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社桑子建築設計事務所 本店",
+     "amount": 820000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|288984",
+   "controlNo": "288984",
+   "projectNo": "26312",
+   "participants": [
+    {
+     "name": "株式会社高岡建築設計事務所 本店",
+     "amount": 6800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 5700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社はが建築社 本店",
+     "amount": 6262000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 5900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千葉構造設計コンサルタント 本店",
+     "amount": 6600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|287041",
+   "controlNo": "287041",
+   "projectNo": "26249",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 7960000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 7960000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|287042",
+   "controlNo": "287042",
+   "projectNo": "26271",
+   "participants": [
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 2850000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ヤマト測建 上尾支店",
+     "amount": 2900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2870000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|287215",
+   "controlNo": "287215",
+   "projectNo": "26226",
+   "participants": [
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 15165000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 15176000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社高徳建設 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 15159000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 15163000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 19000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|287216",
+   "controlNo": "287216",
+   "projectNo": "26198",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 13099000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エヌ・エス・シー・エンジニアリング 埼玉支店",
+     "amount": 13107000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日産技術コンサルタント 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 13106000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 13106000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 13107000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 13107000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 関東支店",
+     "amount": 13107000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 13108000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|89937",
+   "controlNo": "89937",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社大川工業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイボウ 上尾営業所",
+     "amount": 160000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社高橋工務所 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社本舘工業",
+     "amount": 536000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉総合ビル管理株式会社",
+     "amount": 440000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|284149",
+   "controlNo": "284149",
+   "projectNo": "26086",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 3797000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央開発株式会社 関東支店",
+     "amount": 4773000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|282346",
+   "controlNo": "282346",
+   "projectNo": "25823",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 本店",
+     "amount": 84700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 84000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 84000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 83000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "協和一水株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 83260,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|282415",
+   "controlNo": "282415",
+   "projectNo": "25814",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 本店",
+     "amount": 84700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 84000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 84000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 83000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 83260,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|280395",
+   "controlNo": "280395",
+   "projectNo": "25158",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 本店",
+     "amount": 750000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 780000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|280396",
+   "controlNo": "280396",
+   "projectNo": "25156",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 本店",
+     "amount": 690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 670000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|280397",
+   "controlNo": "280397",
+   "projectNo": "25157",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 本店",
+     "amount": 645000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 625000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 660000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 610000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|280398",
+   "controlNo": "280398",
+   "projectNo": "25159",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 本店",
+     "amount": 590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 570000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|87486",
+   "controlNo": "87486",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社ＭＪＣ 減災事業部",
+     "amount": 26800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 24740000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アクリーグ株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 31420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドブレイン株式会社",
+     "amount": 27130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイエンスクラフト",
+     "amount": 34800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ぎょうせい 関東支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社総合環境計画 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "応用地質株式会社 東京事務所",
+     "amount": 27700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|87487",
+   "controlNo": "87487",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社中央ジオマチックス さいたま営業所",
+     "amount": 13000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ＭＪＣ 減災事業部",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイエンスクラフト",
+     "amount": 16800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ぎょうせい 関東支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|上尾市|87488",
+   "controlNo": "87488",
+   "projectNo": "********",
+   "participants": [
+    {
+     "name": "株式会社中央ジオマチックス さいたま営業所",
+     "amount": 11000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社武揚堂 埼玉営業所",
+     "amount": 11300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "北海道地図株式会社 東京支店",
+     "amount": 11320000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ぎょうせい 関東支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|上尾市|279766",
+   "controlNo": "279766",
+   "projectNo": "25066",
+   "participants": [
+    {
+     "name": "株式会社新日本エグザ 本店",
+     "amount": 2890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アドバンス 本店",
+     "amount": 2870000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社共英測量設計 本店",
+     "amount": 2820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社二和 本店",
+     "amount": 2800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 2830000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  }
+ ]
+}

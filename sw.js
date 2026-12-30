@@ -4,7 +4,7 @@
    Only caches responses with res.ok && JSON content-type;
    cache miss returns a 503 JSON Response (never undefined).
    Bump VERSION whenever the shell or SW logic changes. */
-const VERSION = "v3-27";
+const VERSION = "v3-28";
 const NETWORK_TIMEOUT_MS = 2500;
 
 const SHELL = [
@@ -20,10 +20,10 @@ const DATA = [
   "./data/manifest.json",
   "./data/plans.json",
   "./data/budgets.json",
-  "./data/bids.json",
+  "./data/bids/index.json",
   "./data/proposals.json",
   "./data/council/index.json",
-  "./state/proposal-review-queue.json",
+  "./state/proposal-review-summary.json",
 ];
 
 function isCacheableJsonResponse(res) {

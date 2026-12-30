@@ -1,0 +1,5152 @@
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "kasukabe",
+ "name": "春日部市",
+ "updatedAt": "2026-12-30",
+ "counts": {
+  "total": 101
+ },
+ "templates": {
+  "verificationNotes": {
+   "vn_0": "【補完・旧由来未照合】Phase4統合JSON（旧由来）から補完。2026-12-30時点は埼玉県電子入札共同システムの年末年始メンテナンス（12/29〜1/3停止）のため個別原票の再検索は未実施（同由来の層化サンプル49件は自治体公式PDFで100%一致を確認済）。",
+   "vn_1": "埼玉県電子入札情報公開システムより2026-12-28公式取得",
+   "vn_2": "埼玉県電子入札情報公開システム（物品区分）にて2026-12-28公式確認。応札参加者一覧のうち落札者のみ収録（他応札者は電子入札システムで再確認待ち）。"
+  },
+  "directLinkReasons": {
+   "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
+   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。",
+   "dlr_2": "春日部市公式HPの個別入札結果公表ページおよび入札経過調書PDFを確認済。"
+  },
+  "sources": {
+   "src_0": {
+    "kind": "portal",
+    "specificity": "portal",
+    "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+    "label": "埼玉県電子入札総合案内"
+   }
+  }
+ },
+ "items": [
+  {
+   "recordKey": "設計・調査・測量|春日部市|388722",
+   "controlNo": "388722",
+   "participants": [
+    {
+     "name": "O・Mテクノ株式会社 本店",
+     "amount": 690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 660000,
+     "status": "採用",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 685000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|388070",
+   "controlNo": "388070",
+   "participants": [
+    {
+     "name": "O・Mテクノ株式会社 本店",
+     "amount": 1890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1935000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1860000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1910000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1870000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|388071",
+   "controlNo": "388071",
+   "participants": [
+    {
+     "name": "株式会社オリンピアコンサルタント 草加営業所",
+     "amount": 27022800,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ピーシーレールウェイコンサルタント 埼玉営業所",
+     "amount": 27022800,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社井沢設計 埼玉営業所",
+     "amount": 29340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 38604000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 27022800,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "冨洋設計株式会社 さいたま営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日産技術コンサルタント 埼玉事務所",
+     "amount": 27022800,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 30883200,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 34400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "NiXJAPAN株式会社 埼玉営業所",
+     "amount": 27022800,
+     "status": "くじ",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|387959",
+   "controlNo": "387959",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東部営業所",
+     "amount": 35000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東洋設計事務所 春日部出張所",
+     "amount": 39000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 40700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本技術サービス株式会社 埼玉事務所",
+     "amount": 41792000,
+     "status": "無効",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|春日部市|契第16443-0号",
+   "controlNo": "契第16443-0号",
+   "participants": [
+    {
+     "name": "株式会社マイクロフィッシュ 東京営業所",
+     "amount": 893620,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ナカバヤシ株式会社 東京本社",
+     "amount": 893620,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社埼玉電算センター",
+     "amount": 1276600,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "富士ソフトサービスビューロ株式会社",
+     "amount": 893620,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "春日部市公式HP「入札経過調書」(令和8年10月14日告示第525号・業種2070電算業務)PDFより2026-12-28公式取得",
+   "directLinkReasonRef": "dlr_2",
+   "sources": [
+    {
+     "kind": "result_page",
+     "specificity": "direct",
+     "url": "https://www.city.kasukabe.lg.jp/jigyoshamuke/nyusatsu_keiyaku/nyusatsukekkaichiran/58/39320.html",
+     "label": "春日部市公式入札結果ページ"
+    },
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.kasukabe.lg.jp/material/files/group/45/nyuusatukekka.pdf",
+     "label": "入札経過調書PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|契第16176-0号",
+   "controlNo": "契第16176-0号",
+   "participants": [
+    {
+     "name": "株式会社アタル開発",
+     "amount": 1930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "O・Mテクノ株式会社",
+     "amount": 1900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所",
+     "amount": 1955000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ",
+     "amount": 1940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント",
+     "amount": 1930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社",
+     "amount": 1910000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "春日部市公式HP「入札経過調書」(令和8年10月9日告示第513号)PDFより2026-12-28公式取得",
+   "directLinkReasonRef": "dlr_2",
+   "sources": [
+    {
+     "kind": "result_page",
+     "specificity": "direct",
+     "url": "https://www.city.kasukabe.lg.jp/jigyoshamuke/nyusatsu_keiyaku/nyusatsukekkaichiran/42/39120.html",
+     "label": "春日部市公式入札結果ページ"
+    },
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.kasukabe.lg.jp/material/files/group/36/nyuusatukeikasho1.pdf",
+     "label": "入札経過調書PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "物品|春日部市|172333",
+   "controlNo": "172333",
+   "participants": [
+    {
+     "name": "株式会社東京建設コンサルタント 春日部営業所",
+     "amount": 25422600,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|春日部市|172335",
+   "controlNo": "172335",
+   "participants": [
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 21650000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|379468",
+   "controlNo": "379468",
+   "projectNo": "公告契約第080129号",
+   "participants": [
+    {
+     "name": "株式会社オリンピアコンサルタント 草加営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日産技術コンサルタント 埼玉事務所",
+     "amount": 39194400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 39194400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 48750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 39194400,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 55992000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本技術サービス株式会社 埼玉事務所",
+     "amount": 45077000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|379154",
+   "controlNo": "379154",
+   "projectNo": "公告契約第080121号",
+   "participants": [
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 15973300,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 15973300,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 15973300,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 15973300,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 15973300,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 15973300,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "ピーシー技研株式会社 春日部営業所",
+     "amount": 15973300,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 15973300,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 15973300,
+     "status": "くじ",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|379155",
+   "controlNo": "379155",
+   "projectNo": "公告契約第080122号",
+   "participants": [
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 14610400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 14610400,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 14610400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 14610400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 14610400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 14610400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "ピーシー技研株式会社 春日部営業所",
+     "amount": 14610400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 14610400,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 14610400,
+     "status": "くじ",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|378036",
+   "controlNo": "378036",
+   "projectNo": "公告契約第080113号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2955000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2860000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2880000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|春日部市|170750",
+   "controlNo": "170750",
+   "projectNo": "契約公告第085022号",
+   "participants": [
+    {
+     "name": "大日本ダイヤコンサルタント株式会社 関東支社",
+     "amount": 16410100,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 16410100,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千代田コンサルタント 埼玉営業所",
+     "amount": 16410100,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸ ＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 16411000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 20400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サンワコン 埼玉営業所",
+     "amount": 16410100,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 16410100,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創建 埼玉支店",
+     "amount": 16410100,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイ・ディー・エー 埼玉営業所",
+     "amount": 16410100,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三井共同建設コンサルタント株式会社 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社フジヤマ 埼玉営業所",
+     "amount": 16410000,
+     "status": "失格（最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社国際開発コンサルタンツ 北関東事務所",
+     "amount": 16410100,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営都市空間株式会社 埼玉事務所",
+     "amount": 16800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|春日部市|170758",
+   "controlNo": "170758",
+   "projectNo": "契約公告第085023号",
+   "participants": [
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 8710100,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三井共同建設コンサルタント株式会社 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 8710000,
+     "status": "失格（最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千代田コンサルタント 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸ ＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 9954000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|春日部市|170876",
+   "controlNo": "170876",
+   "projectNo": "契約公告第085021号",
+   "participants": [
+    {
+     "name": "アクリーグ株式会社 埼玉営業所",
+     "amount": 12800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社フジヤマ 埼玉営業所",
+     "amount": 12500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日野 埼玉営業所",
+     "amount": 10930000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|377002",
+   "controlNo": "377002",
+   "projectNo": "公告契約第080071号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 305000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 315000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 309000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 309000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 315000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 306000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|377003",
+   "controlNo": "377003",
+   "projectNo": "公告契約第080072号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 306000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 311000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 308000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 309000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 312000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 305000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|377004",
+   "controlNo": "377004",
+   "projectNo": "公告契約第080073号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 308000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 312000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 307000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 308000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 314000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 310000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|377005",
+   "controlNo": "377005",
+   "projectNo": "公告契約第080074号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 310000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 314000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 309000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 308000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 317000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 310000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|377006",
+   "controlNo": "377006",
+   "projectNo": "公告契約第080075号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 5310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 5355000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 5280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 5280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 5220000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 5250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|377007",
+   "controlNo": "377007",
+   "projectNo": "公告契約第080076号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 5090000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 5255000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 5150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 5100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 5180000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 5100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|377008",
+   "controlNo": "377008",
+   "projectNo": "公告契約第080077号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 5100000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 5285000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 5180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 5080000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 5170000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 5100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|376586",
+   "controlNo": "376586",
+   "projectNo": "随委08-04-02",
+   "participants": [
+    {
+     "name": "日本都市技術株式会社 埼玉事務所",
+     "amount": 13500000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|371317",
+   "controlNo": "371317",
+   "projectNo": "公告契約第070245号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2155000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2090000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2110000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|371179",
+   "controlNo": "371179",
+   "projectNo": "公告契約第070242号",
+   "participants": [
+    {
+     "name": "有限会社勝建築設計事務所 本店",
+     "amount": 3200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社高梨建築設計事務所 本店",
+     "amount": 3570000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|368958",
+   "controlNo": "368958",
+   "projectNo": "公告契約第070220号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1405000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1370000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1390000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|368959",
+   "controlNo": "368959",
+   "projectNo": "公告契約第070221号",
+   "participants": [
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1605000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1560000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|364410",
+   "controlNo": "364410",
+   "projectNo": "公告契約第070163号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1580000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1660000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1655000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1590000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|364412",
+   "controlNo": "364412",
+   "projectNo": "公告契約第070164号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1405000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1360000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|361020",
+   "controlNo": "361020",
+   "projectNo": "公告契約第070122号",
+   "participants": [
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本品質株式会社 埼玉営業所",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 10702300,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 春日部営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ピーシー技研株式会社 春日部営業所",
+     "amount": 10702300,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|361021",
+   "controlNo": "361021",
+   "projectNo": "公告契約第070123号",
+   "participants": [
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本品質株式会社 埼玉営業所",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 10668700,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 春日部営業所",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 10668700,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ピーシー技研株式会社 春日部営業所",
+     "amount": 10668700,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|361022",
+   "controlNo": "361022",
+   "projectNo": "公告契約第070124号",
+   "participants": [
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 3968300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本品質株式会社 埼玉営業所",
+     "amount": 3968300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 3968300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 3968300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 3968300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 3898300,
+     "status": "失格（最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 春日部営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 3968300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 3968300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 3968300,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 3968300,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "ピーシー技研株式会社 春日部営業所",
+     "amount": 3968300,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|361027",
+   "controlNo": "361027",
+   "projectNo": "公告契約第070134号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2540000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2655000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|361028",
+   "controlNo": "361028",
+   "projectNo": "公告契約第070135号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2040000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2105000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2060000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|361030",
+   "controlNo": "361030",
+   "projectNo": "公告契約第070137号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 3780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 3760000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 3790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 3875000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 3790000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|359458",
+   "controlNo": "359458",
+   "projectNo": "公告契約第070106号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 4780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 4760000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 4750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 4805000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 4680000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 4700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|359444",
+   "controlNo": "359444",
+   "projectNo": "公告契約第070063号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 296000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 303000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 299000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 311000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 296000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 293000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|359446",
+   "controlNo": "359446",
+   "projectNo": "公告契約第070064号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 295000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 304000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 298000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 293000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 294000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|359448",
+   "controlNo": "359448",
+   "projectNo": "公告契約第070065号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 294000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 302000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 298000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 311000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 297000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 295000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|361095",
+   "controlNo": "361095",
+   "projectNo": "公告契約第070062号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 297000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 305000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 294000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 299000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|355546",
+   "controlNo": "355546",
+   "projectNo": "公告契約第070039号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 4230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 4270000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 4210000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 4255000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 4130000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 4160000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|355548",
+   "controlNo": "355548",
+   "projectNo": "公告契約第070041号",
+   "participants": [
+    {
+     "name": "八木設計 本店",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "栗原建築設計 本店",
+     "amount": 8100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社勝建築設計事務所 本店",
+     "amount": 7550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "清水建築設計 本店",
+     "amount": 7600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アクサン計画研究所 本店",
+     "amount": 8111000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|355549",
+   "controlNo": "355549",
+   "projectNo": "公告契約第070042号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 7290000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 7330000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 7260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 7505000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 7230000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 7260000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|353801",
+   "controlNo": "353801",
+   "projectNo": "公告契約第060220号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1330000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1355000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1320000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|351088",
+   "controlNo": "351088",
+   "projectNo": "公告契約第060206号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 945000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 930000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|347725",
+   "controlNo": "347725",
+   "projectNo": "公告契約第060182号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1160000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1155000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1120000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|346193",
+   "controlNo": "346193",
+   "projectNo": "公告契約第060156号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 7280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 7250000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 7320000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 7365000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 7280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 7330000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|346194",
+   "controlNo": "346194",
+   "projectNo": "公告契約第060157号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2540000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2615000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|346195",
+   "controlNo": "346195",
+   "projectNo": "公告契約第060158号",
+   "participants": [
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 27390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和建設コンサルタンツ株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 21974000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ＮＥテクノ株式会社 本店",
+     "amount": 19251400,
+     "status": "失格（最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋シビル 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 27500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 27502000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 春日部営業所",
+     "amount": 27502000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 27450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 19251400,
+     "status": "失格（最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 27502000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社スリーエスコンサルタンツ 埼玉営業所",
+     "amount": 27000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|346206",
+   "controlNo": "346206",
+   "projectNo": "公告契約第060160号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 253000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 257000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 266000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 265000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 270000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|346208",
+   "controlNo": "346208",
+   "projectNo": "公告契約第060161号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 3740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 3700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 3730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 3755000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 3750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 3770000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|344291",
+   "controlNo": "344291",
+   "projectNo": "公告契約第060133号",
+   "participants": [
+    {
+     "name": "サンコーコンサルタント株式会社 春日部営業所",
+     "amount": 17616900,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社テイコク さいたま営業所",
+     "amount": 17616900,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "応用地質株式会社 東京事務所",
+     "amount": 17616900,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "ジオ・サーチ株式会社 埼玉事務所",
+     "amount": 17616900,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社片平新日本技研 埼玉事務所",
+     "amount": 18140000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|344292",
+   "controlNo": "344292",
+   "projectNo": "公告契約第060134号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1440000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1455000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1410000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|344293",
+   "controlNo": "344293",
+   "projectNo": "公告契約第060135号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1010000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1085000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1030000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1020000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|344298",
+   "controlNo": "344298",
+   "projectNo": "公告契約第060140号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 5810000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 5700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 5770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 5805000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 5750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 5770000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|342406",
+   "controlNo": "342406",
+   "projectNo": "公告契約第060095号",
+   "participants": [
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 15900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 11176200,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 11176200,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 11176200,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 11176200,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 11176200,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 11176200,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "ピーシー技研株式会社 春日部営業所",
+     "amount": 11176200,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 11176200,
+     "status": "くじ",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|342407",
+   "controlNo": "342407",
+   "projectNo": "公告契約第060096号",
+   "participants": [
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 15200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 10648400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 10648400,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 10648400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 10648400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 10648400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 10648400,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "ピーシー技研株式会社 春日部営業所",
+     "amount": 10648400,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 10648400,
+     "status": "くじ",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|342418",
+   "controlNo": "342418",
+   "projectNo": "公告契約第060110号",
+   "participants": [
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 8600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 8740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 8845000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 8800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 8880000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|341054",
+   "controlNo": "341054",
+   "projectNo": "公告契約第060076号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1340000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1405000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|332413",
+   "controlNo": "332413",
+   "projectNo": "公告契約第050235号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1140000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1110000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1155000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1120000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|332418",
+   "controlNo": "332418",
+   "projectNo": "公告契約第050234号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1470000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1505000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1460000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|330110",
+   "controlNo": "330110",
+   "projectNo": "公告契約第050206号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1120000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1190000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1175000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1130000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|328885",
+   "controlNo": "328885",
+   "projectNo": "公告契約第050188号",
+   "participants": [
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 49500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 春日部営業所",
+     "amount": 48700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 49500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ショーサン 春日部営業所",
+     "amount": 48500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 49000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "浦和測量設計株式会社 春日部支社",
+     "amount": 48400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 48290000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|328345",
+   "controlNo": "328345",
+   "projectNo": "公告契約第050172号",
+   "participants": [
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 31990000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 32200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 32900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 32500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 32090000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|328346",
+   "controlNo": "328346",
+   "projectNo": "公告契約第050173号",
+   "participants": [
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 28100000,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 27700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 27700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 27400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 27490000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|328352",
+   "controlNo": "328352",
+   "projectNo": "公告契約第050189号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1390000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1455000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1490000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|328356",
+   "controlNo": "328356",
+   "projectNo": "公告契約第050176号",
+   "participants": [
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 11610000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 12905000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 9033500,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 9033500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 9033500,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|328358",
+   "controlNo": "328358",
+   "projectNo": "公告契約第050177号",
+   "participants": [
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 11770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 12394000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 春日部営業所",
+     "amount": 8675800,
+     "status": "失格（一抜け）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 8675800,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 8675800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 8675800,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|324647",
+   "controlNo": "324647",
+   "projectNo": "公告契約第050139号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 978000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 995000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 960000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|324649",
+   "controlNo": "324649",
+   "projectNo": "公告契約第050142号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 3070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 3000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 3090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 3085000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 3060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 3010000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|323029",
+   "controlNo": "323029",
+   "projectNo": "公告契約第050109号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1930000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2010000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2035000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1950000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|323030",
+   "controlNo": "323030",
+   "projectNo": "公告契約第050111号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 4350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 4260000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 4310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 4385000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 4290000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 4270000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|323031",
+   "controlNo": "323031",
+   "projectNo": "公告契約第050112号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 3090000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 3180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 3150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 3265000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 3120000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|322280",
+   "controlNo": "322280",
+   "projectNo": "公告契約第050097号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1470000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1430000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1495000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1440000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|322281",
+   "controlNo": "322281",
+   "projectNo": "公告契約第050098号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1370000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1425000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1380000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|322285",
+   "controlNo": "322285",
+   "projectNo": "公告契約第050102号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 10630000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 10950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 11155000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 10700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|314539",
+   "controlNo": "314539",
+   "projectNo": "随委04-11-1",
+   "participants": [
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 440000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 442000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 450000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|309966",
+   "controlNo": "309966",
+   "projectNo": "公告契約第040176号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1255500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1210000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|308510",
+   "controlNo": "308510",
+   "projectNo": "公告契約第040157号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2030000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2105000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2050000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|308512",
+   "controlNo": "308512",
+   "projectNo": "公告契約第040160号",
+   "participants": [
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 10810800,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 15300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 10810800,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 春日部営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 11583000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジャスト 埼玉営業所",
+     "amount": 10810800,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 10810800,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 10810800,
+     "status": "くじ",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|308513",
+   "controlNo": "308513",
+   "projectNo": "公告契約第040161号",
+   "participants": [
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 10418100,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 10418100,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 14700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 10418100,
+     "status": "一抜け",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 春日部営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 11770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 春日部支店",
+     "amount": 11162000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジャスト 埼玉営業所",
+     "amount": 10418100,
+     "status": "失格（くじ）",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 10418100,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|304530",
+   "controlNo": "304530",
+   "projectNo": "公告契約第040134号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2068500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2030000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|304532",
+   "controlNo": "304532",
+   "projectNo": "公告契約第040133号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2562500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2530000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|304533",
+   "controlNo": "304533",
+   "projectNo": "公告契約第040135号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2010000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2035500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1970000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|303652",
+   "controlNo": "303652",
+   "projectNo": "公告契約第040117号",
+   "participants": [
+    {
+     "name": "株式会社コイデ 春日部事務所",
+     "amount": 3920700,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計事務所 春日部出張所",
+     "amount": 4900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 春日部事務所",
+     "amount": 3920700,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 春日部出張所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 5601000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 春日部事務所",
+     "amount": 5600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 東部営業所",
+     "amount": 3920700,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社水工技建コンサルタント 春日部営業所",
+     "amount": 5320000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 5040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 春日部営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 春日部事務所",
+     "amount": 3920700,
+     "status": "くじ",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 5601000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|298953",
+   "controlNo": "298953",
+   "projectNo": "公告契約第040007号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2440000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2470000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2525000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2460000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|298490",
+   "controlNo": "298490",
+   "projectNo": "随委04-1-1",
+   "participants": [
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 385000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 385000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 380000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|295160",
+   "controlNo": "295160",
+   "projectNo": "公告契約第030184号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 3340000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 3350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 3460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 3360000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|292671",
+   "controlNo": "292671",
+   "projectNo": "公告契約第030171号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1190000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1190000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1210000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1180000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|291038",
+   "controlNo": "291038",
+   "projectNo": "公告契約第030153号",
+   "participants": [
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 10208800,
+     "status": "失格(最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 14530000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 14000000,
+     "status": "一抜け",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 春日部営業所",
+     "amount": 14584000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 東部営業所",
+     "amount": 14584000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 10208800,
+     "status": "失格（最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 14584000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 春日部事務所",
+     "amount": 14584000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 14584000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|291039",
+   "controlNo": "291039",
+   "projectNo": "公告契約第030152号",
+   "participants": [
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉東部営業所",
+     "amount": 10413900,
+     "status": "失格(最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 春日部営業所",
+     "amount": 14820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 春日部営業所",
+     "amount": 14282000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 春日部営業所",
+     "amount": 14877000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 東部営業所",
+     "amount": 14877000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 10413900,
+     "status": "失格（最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 春日部営業所",
+     "amount": 14877000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 春日部事務所",
+     "amount": 14877000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 春日部支社",
+     "amount": 14877000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|287278",
+   "controlNo": "287278",
+   "projectNo": "公告契約第030134号",
+   "participants": [
+    {
+     "name": "冨洋設計株式会社 さいたま営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 28164500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 28164500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コイデ 春日部事務所",
+     "amount": 28164500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日産技術コンサルタント 埼玉事務所",
+     "amount": 28164500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 28164500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千代田コンサルタント 埼玉営業所",
+     "amount": 40235000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 38000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 28164500,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社パスコ 春日部営業所",
+     "amount": 28164500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 28164500,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|287281",
+   "controlNo": "287281",
+   "projectNo": "公告契約第030135号",
+   "participants": [
+    {
+     "name": "冨洋設計株式会社 さいたま営業所",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 春日部事務所",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 22052800,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央設計技術研究所 埼玉事務所",
+     "amount": 23430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エヌ・エス・シー・エンジニアリング 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日産技術コンサルタント 埼玉事務所",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社昭和設計 埼玉事務所",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社極東技工コンサルタント 埼玉事務所",
+     "amount": 22052800,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|287288",
+   "controlNo": "287288",
+   "projectNo": "公告契約第030132号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1590000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1660000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1670000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1620000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|285728",
+   "controlNo": "285728",
+   "projectNo": "公告契約第030108号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 4280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 4240000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 4310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 4260000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|285729",
+   "controlNo": "285729",
+   "projectNo": "公告契約第030109号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2320000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2360000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|285730",
+   "controlNo": "285730",
+   "projectNo": "公告契約第030107号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 6050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 春日部支社",
+     "amount": 5950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 5890000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 6030000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 5950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 春日部営業所",
+     "amount": 6050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 春日部営業所",
+     "amount": 4361000,
+     "status": "失格（最低制限価格）",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サクラプランニング 春日部支店",
+     "amount": 5910000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ショーサン 春日部営業所",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|285736",
+   "controlNo": "285736",
+   "projectNo": "公告契約第030113号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 1780000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 1820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 1810000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 1850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 1870000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|285737",
+   "controlNo": "285737",
+   "projectNo": "公告契約第030112号",
+   "participants": [
+    {
+     "name": "株式会社ケイ・エス・テクノ 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 2590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 2540000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協立設計事務所 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 2610000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 2560000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|284535",
+   "controlNo": "284535",
+   "projectNo": "公告契約第030095号",
+   "participants": [
+    {
+     "name": "株式会社アタル開発 本店",
+     "amount": 5213500,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｏ・Ｍテクノ株式会社 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サクラプランニング 春日部支店",
+     "amount": 5118400,
+     "status": "失格(最低制限価格)",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シンセイコンサルタント 本店",
+     "amount": 7230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "埼玉コンサルタント株式会社 春日部支社",
+     "amount": 7120000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "浦和測量設計株式会社 春日部支社",
+     "amount": 5840000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜測地株式会社 本店",
+     "amount": 7160000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|春日部市|283154",
+   "controlNo": "283154",
+   "projectNo": "随委03-04-05",
+   "participants": [
+    {
+     "name": "昭和株式会社 春日部営業所",
+     "amount": 6200000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  }
+ ]
+}

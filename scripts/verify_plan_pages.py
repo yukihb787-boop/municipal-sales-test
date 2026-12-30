@@ -193,22 +193,27 @@ def collect_pdf_targets(root=ROOT, include_budgets=False):
             if not isinstance(city, dict):
                 continue
             cid = city.get("cityId")
-            for idx, bit in enumerate(city.get("items") or []):
-                if not isinstance(bit, dict):
-                    continue
-                pdf_page = bit.get("pdfPage")
-                if not (isinstance(pdf_page, int) and not isinstance(pdf_page, bool) and pdf_page >= 1):
-                    continue
-                targets.append({
-                    "layer": "budgets",
-                    "ownerId": bit.get("id") or f"{cid}:{bit.get('name') or idx}",
-                    "ref": f"{cid}:{bit.get('name') or ''}",
-                    "index": idx,
-                    "pdfUrl": bit.get("sourceUrl"),
-                    "pdfPage": pdf_page,
-                    "printedPage": bit.get("printedPage"),
-                    "quote": None,
-                })
+            item_groups = [city.get("items") or []]
+            for arch in city.get("archives") or []:
+                if isinstance(arch, dict):
+                    item_groups.append(arch.get("items") or [])
+            for grp in item_groups:
+                for idx, bit in enumerate(grp):
+                    if not isinstance(bit, dict):
+                        continue
+                    pdf_page = bit.get("pdfPage")
+                    if not (isinstance(pdf_page, int) and not isinstance(pdf_page, bool) and pdf_page >= 1):
+                        continue
+                    targets.append({
+                        "layer": "budgets",
+                        "ownerId": bit.get("id") or f"{cid}:{bit.get('name') or idx}",
+                        "ref": f"{cid}:{bit.get('name') or ''}",
+                        "index": idx,
+                        "pdfUrl": bit.get("sourceUrl"),
+                        "pdfPage": pdf_page,
+                        "printedPage": bit.get("printedPage"),
+                        "quote": bit.get("quote"),
+                    })
     return targets
 
 

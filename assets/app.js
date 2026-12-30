@@ -32,7 +32,7 @@
   const APP_EXPORT_SCRIPT_PATH = "assets/app-export.js";
   const PRODUCT_KEYWORDS_PATH = "config/product-keywords.json";
   const COLLECTION_LEDGER_PATH = "state/collection-ledger.json";
-  const REVIEW_QUEUE_PATH = "state/proposal-review-queue.json";
+  const REVIEW_QUEUE_PATH = "state/proposal-review-summary.json";
   const PRODUCT_PRIORITY_META = {};
   const PRODUCT_PRIORITY_RANK = {};
   Object.keys(APP_META.productPriorityMeta || {}).forEach(function (k) {
@@ -129,6 +129,7 @@
     loadErrors: {},
     cityNameMap: new Map(CITY_ORDER.map(function (c) { return [c.cityId, c.name]; })),
     councilDetails: {}, // cityId -> { status, data, map, error }
+    bidDetails: {}, // cityId -> { status, data, mapByRecordKey, mapByControlNo, error, promise }
     ledgerLoad: { status: "idle", promise: null },
     productKeywords: { status: "idle", data: null, error: "", promise: null },
     productKeywordsQuery: "",
@@ -553,11 +554,23 @@
     }
     if (planStale) staleLayers.push("計画");
 
-    // 2. budgets (only when proposal references budgets)
+    // 2. budgets (per-city updatedAt when proposal references budgets)
     const budgetRefs = Array.isArray(refs.budgets) ? refs.budgets : [];
-    if (baseDate && budgetRefs.length > 0 && budgetsUpdated && budgetsUpdated > baseDate) {
-      staleLayers.push("予算");
-      staleDetails.push("予算 (" + budgetsUpdated + ")");
+    if (baseDate && budgetRefs.length > 0) {
+      let budgetStale = false;
+      const seenBudgetCities = new Set();
+      budgetRefs.forEach(function (bref) {
+        const bObj = findBudgetByCityId(bref) || findBudgetByCityId(p && p.cityId);
+        const targetCid = (bObj && bObj.cityId) || bref;
+        if (seenBudgetCities.has(targetCid)) return;
+        seenBudgetCities.add(targetCid);
+        const bDate = (bObj && bObj.updatedAt) || budgetsUpdated;
+        if (bDate && bDate > baseDate) {
+          budgetStale = true;
+          staleDetails.push("予算 (" + bDate + ")");
+        }
+      });
+      if (budgetStale) staleLayers.push("予算");
     }
 
     // 3. bids (per referenced bid openDate)
@@ -837,23 +850,72 @@
     if (displaySources.length > 0) {
       out += '<div class="mt-8"><p class="kv-label">公式予算資料PDF・関連ページ</p><ul class="bullet-list">' +
         displaySources.map(function (s) {
-          return '<li>' + renderExternalLink(s.url, s.label || s.url, "", "budgets") + '</li>';
+          return '<li>' + renderExternalLink(s.url, s.title || s.label || s.url, "", "budgets") + '</li>';
         }).join("") +
       '</ul></div>';
     }
     const rawItems = Array.isArray(budget.items) ? budget.items : [];
-    const items = filterProposalId
-      ? rawItems.filter(function (it) { return Array.isArray(it && it.proposalIds) && it.proposalIds.indexOf(filterProposalId) !== -1; })
-      : rawItems;
-    if (items.length > 0) {
-      out += '<div class="mt-8"><p class="kv-label">' + (filterProposalId ? '関連する予算事業明細' : '主要事業明細') + '（' + escapeHtml(String(items.length)) + '件）</p><ul class="bullet-list">' +
-        items.map(function (it) {
+    const archives = Array.isArray(budget.archives) ? budget.archives : [];
+    const matchedEntries = [];
+    rawItems.forEach(function (it) {
+      if (!it || typeof it !== "object") return;
+      if (!filterProposalId || (Array.isArray(it.proposalIds) && it.proposalIds.indexOf(filterProposalId) !== -1)) {
+        matchedEntries.push({ fy: "", item: it });
+      }
+    });
+    if (filterProposalId) {
+      archives.forEach(function (arch) {
+        if (!arch || typeof arch !== "object") return;
+        const aFy = arch.fiscalYear || "過年度";
+        (Array.isArray(arch.items) ? arch.items : []).forEach(function (it) {
+          if (it && Array.isArray(it.proposalIds) && it.proposalIds.indexOf(filterProposalId) !== -1) {
+            matchedEntries.push({ fy: aFy, item: it });
+          }
+        });
+      });
+    }
+    if (matchedEntries.length > 0) {
+      out += '<div class="mt-8"><p class="kv-label">' + (filterProposalId ? '関連する予算事業明細' : '主要事業明細') + '（' + escapeHtml(String(matchedEntries.length)) + '件）</p><ul class="bullet-list">' +
+        matchedEntries.map(function (entry) {
+          const it = entry.item;
           const itemUrl = buildBudgetItemPdfUrl(it);
           const pageLabel = it.pdfPage ? (" (p." + escapeHtml(String(it.pdfPage)) + ")") : "";
           const linkHtml = itemUrl ? (" " + renderExternalLink(itemUrl, (it.sourceLabel || "原典PDF") + pageLabel, "", "budgets")) : "";
-          return '<li><strong>' + escapeHtml(it.name || "事業名未記載") + '</strong>：' + escapeHtml(it.amount || "金額未確認") + linkHtml + '</li>';
+          const fyBadge = entry.fy ? ('<span class="tag">FY' + escapeHtml(String(entry.fy)) + 'アーカイブ</span> ') : "";
+          return '<li>' + fyBadge + '<strong>' + escapeHtml(it.name || "事業名未記載") + '</strong>：' + escapeHtml(it.amount || "金額未確認") + linkHtml + '</li>';
         }).join("") +
       '</ul></div>';
+    }
+    if (!filterProposalId && archives.length > 0) {
+      out += '<details class="disclosure mt-8" data-budget-archives="1">' +
+        '<summary>過年度予算アーカイブ（' + escapeHtml(String(archives.length)) + '年度分）</summary>' +
+        '<div class="disclosure-body">' +
+        archives.map(function (arch) {
+          if (!arch || typeof arch !== "object") return "";
+          const archItems = Array.isArray(arch.items) ? arch.items : [];
+          return '<div class="evidence-item mt-8">' +
+            '<div class="badge-row">' +
+              '<span class="tag">FY' + escapeHtml(String(arch.fiscalYear || "過年度")) + '</span>' +
+              renderBudgetStatusBadge(arch.status) +
+              (arch.budgetType ? '<span class="tag">' + escapeHtml(arch.budgetType) + '</span>' : "") +
+            '</div>' +
+            '<p class="evidence-item-title">' + escapeHtml(arch.title || "予算概要未記載") + '</p>' +
+            '<p class="evidence-item-meta">金額記載: <strong>' + escapeHtml(arch.amount || "未確認") + '</strong></p>' +
+            (safeHttpUrl(arch.officialUrl)
+              ? '<div class="mt-4">' + renderExternalLink(arch.officialUrl, "公式予算ページ", "", "budgets", arch) + '</div>'
+              : "") +
+            (archItems.length > 0
+              ? '<ul class="bullet-list mt-4">' + archItems.map(function (it) {
+                  const itemUrl = buildBudgetItemPdfUrl(it);
+                  const pageLabel = it.pdfPage ? (" (p." + escapeHtml(String(it.pdfPage)) + ")") : "";
+                  const linkHtml = itemUrl ? (" " + renderExternalLink(itemUrl, (it.sourceLabel || "原典PDF") + pageLabel, "", "budgets")) : "";
+                  return '<li><strong>' + escapeHtml(it.name || "事業名未記載") + '</strong>：' + escapeHtml(it.amount || "金額未確認") + linkHtml + '</li>';
+                }).join("") + '</ul>'
+              : "") +
+          '</div>';
+        }).join("") +
+        '</div>' +
+      '</details>';
     }
     return out;
   }
@@ -1273,7 +1335,7 @@
     const timeText = formatShortMonthDayTime(meta.savedAt);
     const btnLabel = state.offlineSaveInProgress
       ? "オフライン保存中..."
-      : "全" + total + "自治体をオフライン保存（約1.5MB）";
+      : "全" + total + "自治体をオフライン保存（約2.5MB）";
 
     document.querySelectorAll("[data-offline-save-all]").forEach(function (btn) {
       btn.disabled = state.offlineSaveInProgress;
@@ -1319,8 +1381,14 @@
 
       const results = await Promise.all(
         CITY_ORDER.map(function (c) {
-          return loadCityCouncilDetail(c.cityId, true).then(function (entry) {
-            return { cityId: c.cityId, ok: entry && entry.status === "loaded" };
+          return Promise.all([
+            loadCityCouncilDetail(c.cityId, true),
+            loadCityBidDetail(c.cityId, true)
+          ]).then(function (pair) {
+            return {
+              cityId: c.cityId,
+              ok: Boolean(pair[0] && pair[0].status === "loaded" && pair[1] && pair[1].status === "loaded")
+            };
           });
         }).concat([
           loadProductKeywords(true).then(function () {
@@ -1476,6 +1544,95 @@
       } catch (e) {
         entry.status = "error";
         entry.error = e && e.message ? e.message : "詳細データの取得に失敗しました";
+      } finally {
+        entry.promise = null;
+      }
+      return entry;
+    })();
+
+    return entry.promise;
+  }
+
+  function expandBidDetailItem(rawIt, templates) {
+    if (!rawIt || typeof rawIt !== "object") return {};
+    const tpl = (templates && typeof templates === "object") ? templates : {};
+    const vnMap = (tpl.verificationNotes && typeof tpl.verificationNotes === "object") ? tpl.verificationNotes : {};
+    const dlrMap = (tpl.directLinkReasons && typeof tpl.directLinkReasons === "object") ? tpl.directLinkReasons : {};
+    const srcMap = (tpl.sources && typeof tpl.sources === "object") ? tpl.sources : {};
+    const out = {};
+    Object.keys(rawIt).forEach(function (k) {
+      const v = rawIt[k];
+      if (k === "verificationNoteRef") {
+        if (Object.prototype.hasOwnProperty.call(vnMap, v)) out.verificationNote = vnMap[v];
+      } else if (k === "directLinkReasonRef") {
+        if (Object.prototype.hasOwnProperty.call(dlrMap, v)) out.directLinkReason = dlrMap[v];
+      } else if (k === "sourceRefs") {
+        if (Array.isArray(v)) {
+          out.sources = v.map(function (entry) {
+            if (typeof entry === "string" && Object.prototype.hasOwnProperty.call(srcMap, entry)) {
+              return Object.assign({}, srcMap[entry]);
+            }
+            return entry && typeof entry === "object" ? Object.assign({}, entry) : entry;
+          }).filter(Boolean);
+        }
+      } else {
+        out[k] = v;
+      }
+    });
+    return out;
+  }
+
+  function getMergedBidRecord(baseBid) {
+    if (!baseBid || typeof baseBid !== "object") return baseBid;
+    const entry = state.bidDetails[baseBid.cityId];
+    if (!entry || entry.status !== "loaded") return baseBid;
+    const det = (baseBid.recordKey && entry.mapByRecordKey.get(baseBid.recordKey)) ||
+      (baseBid.controlNo && entry.mapByControlNo.get(baseBid.controlNo)) || null;
+    if (!det) return baseBid;
+    return Object.assign({}, baseBid, det);
+  }
+
+  async function loadCityBidDetail(cityId, forceRetry) {
+    if (!CITY_ID_SET.has(cityId)) {
+      return { status: "error", data: null, mapByRecordKey: new Map(), mapByControlNo: new Map(), error: "不明な自治体IDです" };
+    }
+    const existing = state.bidDetails[cityId];
+    if (existing && !forceRetry) {
+      if (existing.status === "loaded") return existing;
+      if (existing.status === "loading" && existing.promise) return existing.promise;
+    }
+
+    const entry = {
+      status: "loading",
+      data: null,
+      mapByRecordKey: new Map(),
+      mapByControlNo: new Map(),
+      error: "",
+      promise: null
+    };
+    state.bidDetails[cityId] = entry;
+    const path = "data/bids/" + encodeURIComponent(cityId) + ".json";
+
+    entry.promise = (async function () {
+      try {
+        const json = await fetchJsonStrict(path);
+        const templates = json && json.templates ? json.templates : null;
+        const mapByRecordKey = new Map();
+        const mapByControlNo = new Map();
+        (json.items || []).forEach(function (rawIt) {
+          if (!rawIt || typeof rawIt !== "object") return;
+          const expanded = expandBidDetailItem(rawIt, templates);
+          if (expanded.recordKey) mapByRecordKey.set(expanded.recordKey, expanded);
+          if (expanded.controlNo) mapByControlNo.set(expanded.controlNo, expanded);
+        });
+        entry.status = "loaded";
+        entry.data = json;
+        entry.mapByRecordKey = mapByRecordKey;
+        entry.mapByControlNo = mapByControlNo;
+        entry.error = "";
+      } catch (e) {
+        entry.status = "error";
+        entry.error = e && e.message ? e.message : "入札詳細データの取得に失敗しました";
       } finally {
         entry.promise = null;
       }
@@ -2638,7 +2795,9 @@
   }
 
   function renderBidCardHtml(b) {
-    const participantsCount = Array.isArray(b.participants) ? b.participants.length : 0;
+    const participantsCount = typeof b.participantsCount === "number"
+      ? b.participantsCount
+      : (Array.isArray(b.participants) ? b.participants.length : 0);
     const contractText = formatContractStatus(b.contractStatus);
     const contractCls = !b.contractStatus || b.contractStatus === "UNKNOWN" ? "badge-unknown" : "badge-ok";
     const amountBasisLabel = formatAmountBasis(b.amountBasis);
@@ -3628,6 +3787,17 @@
     const councilIdSet = new Set(councilItems.map(function (c) { return c.id; }));
     const planMap = new Map(((state.data.plans && state.data.plans.items) || []).map(function (p) { return [p.cityId, p]; }));
     const budgetIdSet = new Set(((state.data.budgets && state.data.budgets.items) || []).map(function (b) { return b.cityId; }));
+    const budgetItemIdSet = new Set();
+    ((state.data.budgets && state.data.budgets.items) || []).forEach(function (b) {
+      (Array.isArray(b && b.items) ? b.items : []).forEach(function (it) {
+        if (it && it.id) budgetItemIdSet.add(it.id);
+      });
+      (Array.isArray(b && b.archives) ? b.archives : []).forEach(function (arch) {
+        (Array.isArray(arch && arch.items) ? arch.items : []).forEach(function (it) {
+          if (it && it.id) budgetItemIdSet.add(it.id);
+        });
+      });
+    });
 
     proposalItems.forEach(function (p) {
       const refs = p && p.evidenceRefs;
@@ -3667,7 +3837,7 @@
         });
       }
       (refs.budgets || []).forEach(function (bref) {
-        if (!budgetIdSet.has(bref)) missingEvidence.push(p.id + ":budget=" + bref);
+        if (!budgetIdSet.has(bref) && !budgetItemIdSet.has(bref)) missingEvidence.push(p.id + ":budget=" + bref);
       });
       const f = getProposalFreshness(p);
       if (f.isStale || (!f.lastVerified && f.layerBidLag)) skewWarnings += 1;
@@ -5172,29 +5342,19 @@
     }
   }
 
-  function openBidDetailModal(bidKey, opts) {
-    const options = opts || {};
-    const wasOpen = state.modal.open;
-    const shouldPushHistory = !options.fromStack && (!wasOpen || Boolean(options.pushCurrent));
-    if (options.pushCurrent) {
-      pushCurrentModalToStack();
-    } else if (!options.fromStack) {
-      state.modal.stack = [];
-    }
-
-    const items = (state.data.bids && state.data.bids.items) || [];
-    const b = items.find(function (x) {
-      return x.recordKey === bidKey || x.controlNo === bidKey;
-    });
-    if (!b) return;
-
-    state.modal.type = "bid";
-    state.modal.itemId = b.recordKey || b.controlNo || bidKey;
-    state.modal.cityId = b.cityId;
-
+  function renderBidDetailModalBodyHtml(b, detailState, detailError) {
     const participants = Array.isArray(b.participants) ? b.participants : [];
+    const expectedCount = typeof b.participantsCount === "number" ? b.participantsCount : participants.length;
     let partHtml = '<p class="muted-text">この案件の応札者一覧データは未収録です。</p>';
-    if (participants.length > 0) {
+    if (detailState === "loading") {
+      partHtml = '<p class="muted-text">応札参加者・検証注記を読み込んでいます...</p>';
+    } else if (detailState === "error") {
+      partHtml =
+        '<div class="alert-box alert-error">' +
+          '<p>入札詳細データ（応札者・検証注記）を取得できませんでした（' + escapeHtml(detailError || "通信エラー") + '）。</p>' +
+          '<button type="button" class="btn btn-secondary mt-8" id="btn-retry-bid-detail">再試行</button>' +
+        '</div>';
+    } else if (participants.length > 0) {
       partHtml =
         '<div class="table-scroll">' +
           '<table class="data-table">' +
@@ -5239,8 +5399,9 @@
       : "";
 
     const relatedProps = (b.controlNo && state.backlinks.bidToProposals.get(b.controlNo)) || [];
+    const shownCount = detailState === "loaded" ? participants.length : expectedCount;
 
-    const bodyHtml =
+    return (
       qualityWarnHtml +
       '<div class="badge-row">' +
         '<span class="badge badge-info">' + escapeHtml(getCityName(b.cityId)) + '</span>' +
@@ -5262,15 +5423,74 @@
         '</div>' +
       '</div>' +
       '<div class="modal-section">' +
-        '<h3 class="modal-section-title">応札参加者（' + escapeHtml(String(participants.length)) + '者）</h3>' +
+        '<h3 class="modal-section-title">応札参加者（' + escapeHtml(String(shownCount)) + '者）</h3>' +
         partHtml +
       '</div>' +
       renderRelatedProposalsSectionHtml(relatedProps) +
-      verificationNoteHtml;
+      verificationNoteHtml
+    );
+  }
 
-    openModal(getCityName(b.cityId) + " / 入札詳細", b.title || "入札詳細", bodyHtml, "", {
+  function openBidDetailModal(bidKey, opts) {
+    const options = opts || {};
+    const wasOpen = state.modal.open;
+    const shouldPushHistory = !options.fromStack && (!wasOpen || Boolean(options.pushCurrent));
+    if (options.pushCurrent) {
+      pushCurrentModalToStack();
+    } else if (!options.fromStack) {
+      state.modal.stack = [];
+    }
+
+    const items = (state.data.bids && state.data.bids.items) || [];
+    const baseBid = items.find(function (x) {
+      return x.recordKey === bidKey || x.controlNo === bidKey;
+    });
+    if (!baseBid) return;
+
+    const modalItemId = baseBid.recordKey || baseBid.controlNo || bidKey;
+    state.modal.type = "bid";
+    state.modal.itemId = modalItemId;
+    state.modal.cityId = baseBid.cityId;
+
+    const hasInlineDetails = Array.isArray(baseBid.participants);
+    const detEntry = state.bidDetails[baseBid.cityId];
+    const isLoaded = hasInlineDetails || Boolean(detEntry && detEntry.status === "loaded");
+    const mergedNow = isLoaded ? getMergedBidRecord(baseBid) : baseBid;
+
+    const bodyHtml = renderBidDetailModalBodyHtml(
+      mergedNow,
+      isLoaded ? "loaded" : "loading",
+      ""
+    );
+
+    openModal(getCityName(baseBid.cityId) + " / 入札詳細", baseBid.title || "入札詳細", bodyHtml, "", {
       pushHistory: shouldPushHistory
     });
+
+    if (!isLoaded && baseBid.cityId) {
+      const bindRetryAndRefresh = function (forceRetry) {
+        loadCityBidDetail(baseBid.cityId, forceRetry).then(function (entry) {
+          if (!state.modal.open || state.modal.type !== "bid" || state.modal.itemId !== modalItemId) {
+            return;
+          }
+          const bodyEl = document.getElementById("modal-body");
+          if (!bodyEl) return;
+          if (entry && entry.status === "loaded") {
+            bodyEl.innerHTML = renderBidDetailModalBodyHtml(getMergedBidRecord(baseBid), "loaded", "");
+          } else {
+            bodyEl.innerHTML = renderBidDetailModalBodyHtml(baseBid, "error", entry && entry.error);
+            const retryBtn = document.getElementById("btn-retry-bid-detail");
+            if (retryBtn) {
+              retryBtn.addEventListener("click", function () {
+                bodyEl.innerHTML = renderBidDetailModalBodyHtml(baseBid, "loading", "");
+                bindRetryAndRefresh(true);
+              });
+            }
+          }
+        });
+      };
+      bindRetryAndRefresh(false);
+    }
   }
 
   /* ==========================================================================

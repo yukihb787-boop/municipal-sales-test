@@ -20,6 +20,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from atomic_io import StagingBatch  # noqa: E402
+from bids_loader import load_bids_index_only  # noqa: E402
 
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 DEFAULT_VERSION = "3.0.0"
@@ -66,11 +67,11 @@ def _compute_council_counts(index_data):
     }
 
 
-def build_manifest(root=ROOT, council_index=None):
+def build_manifest(root=ROOT, council_index=None, bids_index=None):
     """Build deterministic manifest payload from layer JSON files under ``root``.
 
-    ``council_index`` may be passed directly when validating/staging an updated
-    index before committing it to disk.
+    ``council_index`` / ``bids_index`` may be passed directly when
+    validating/staging an updated index before committing it to disk.
     """
     root = pathlib.Path(root)
     manifest_path = root / "data" / "manifest.json"
@@ -82,12 +83,19 @@ def build_manifest(root=ROOT, council_index=None):
     dates = []
 
     for name in SIMPLE_LAYERS:
-        layer_path = root / "data" / f"{name}.json"
-        data = _load_json(layer_path)
+        if name == "bids":
+            data = bids_index if bids_index is not None else load_bids_index_only(root)
+            if not isinstance(data, dict):
+                raise FileNotFoundError(f"bids data missing under {root}")
+            label_path = "data/bids/index.json" if (root / "data" / "bids" / "index.json").exists() or bids_index is not None else "data/bids.json"
+        else:
+            layer_path = root / "data" / f"{name}.json"
+            data = _load_json(layer_path)
+            label_path = f"data/{name}.json"
         items = data.get("items")
         if not isinstance(items, list):
-            raise ValueError(f"data/{name}.json: items must be a list")
-        updated_at = _require_iso_date(data.get("updatedAt"), f"data/{name}.json updatedAt")
+            raise ValueError(f"{label_path}: items must be a list")
+        updated_at = _require_iso_date(data.get("updatedAt"), f"{label_path} updatedAt")
         freq = (existing_layers.get(name) or {}).get("frequency") or DEFAULT_FREQUENCIES[name]
         layers[name] = {
             "updatedAt": updated_at,

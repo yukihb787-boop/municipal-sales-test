@@ -30,6 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import PLAN_KEYS as PLAN_SECTIONS  # noqa: E402
 from atomic_io import atomic_write_text  # noqa: E402
+from bids_loader import load_bids_from_git, load_bids_merged  # noqa: E402
 
 TARGET_FILES = {
     "plans": "data/plans.json",
@@ -55,7 +56,7 @@ DIFF_LAYERS = (
 )
 
 PLAN_SECTION_FIELDS = ("title", "summary", "url", "pdfUrl", "status", "keyPillars", "retrievedAt", "verificationNote")
-BUDGET_TRACK_FIELDS = ("fiscalYear", "status", "amount", "title", "officialUrl", "sources")
+BUDGET_TRACK_FIELDS = ("fiscalYear", "status", "amount", "title", "officialUrl", "updatedAt", "sources", "archives")
 BID_TRACK_FIELDS = (
     "amount", "winner", "officialUrl", "sources", "openDate", "title", "priceBasis",
     "verificationStatus", "directLinkStatus", "contractStatus", "amountBasis",
@@ -113,7 +114,12 @@ def _read_json_from_git(ref, rel_path, repo_root):
 
 def load_snapshot_from_dir(root_dir):
     root = pathlib.Path(root_dir)
-    snap = {key: _read_json_if_exists(root / rel) for key, rel in TARGET_FILES.items()}
+    snap = {}
+    for key, rel in TARGET_FILES.items():
+        if key == "bids":
+            snap[key] = load_bids_merged(root)
+        else:
+            snap[key] = _read_json_if_exists(root / rel)
     details = {}
     ci = snap.get("council")
     if isinstance(ci, dict):
@@ -128,7 +134,12 @@ def load_snapshot_from_dir(root_dir):
 
 
 def load_snapshot_from_git(ref, repo_root=ROOT):
-    snap = {key: _read_json_from_git(ref, rel, repo_root) for key, rel in TARGET_FILES.items()}
+    snap = {}
+    for key, rel in TARGET_FILES.items():
+        if key == "bids":
+            snap[key] = load_bids_from_git(ref, repo_root)
+        else:
+            snap[key] = _read_json_from_git(ref, rel, repo_root)
     details = {}
     ci = snap.get("council")
     if isinstance(ci, dict):
@@ -305,10 +316,10 @@ def _detect_content_changes(layer, before_item, after_item):
         for fk in BUDGET_TRACK_FIELDS:
             if before_item.get(fk) != after_item.get(fk):
                 changed_fields.append(fk)
-                if fk != "sources":
-                    highlights.append(f"{fk}: {_fmt_val(before_item.get(fk))} -> {_fmt_val(after_item.get(fk))}")
+                if fk in ("sources", "archives"):
+                    highlights.append(f"{fk}: {len(before_item.get(fk) or [])} -> {len(after_item.get(fk) or [])}")
                 else:
-                    highlights.append(f"sources: {len(before_item.get(fk) or [])} -> {len(after_item.get(fk) or [])}")
+                    highlights.append(f"{fk}: {_fmt_val(before_item.get(fk))} -> {_fmt_val(after_item.get(fk))}")
         b_sub = {_budget_subitem_key(x): x for x in (before_item.get("items") or []) if isinstance(x, dict) and _budget_subitem_key(x)}
         a_sub = {_budget_subitem_key(x): x for x in (after_item.get("items") or []) if isinstance(x, dict) and _budget_subitem_key(x)}
         for k in sorted(set(a_sub) - set(b_sub)):
