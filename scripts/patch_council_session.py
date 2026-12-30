@@ -28,11 +28,14 @@ import collections
 import datetime
 import json
 import pathlib
+import re
 import sys
+import unicodedata
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from app_meta import classify_url_specificity  # noqa: E402
 from atomic_io import StagingBatch  # noqa: E402
 from build_council_data import (  # noqa: E402
     COUNCIL_DETAIL_SCHEMA_VERSION,
@@ -57,6 +60,35 @@ from sync_manifest import build_manifest  # noqa: E402
 STATUS_RANK = {"unknown": 0, "provisional": 1, "confirmed": 2}
 DERIVED_FIELDS = {"sessionKey", "progressBucket", "closed"}
 ALLOWED_PATCH_FIELDS = set(PUBLIC_FIELDS) - DERIVED_FIELDS
+THEME_NORM_RE = re.compile(r"[\s\u3000・、。，．,./／\-―－‐（）()「」『』【】\[\]<>＜＞:：;；]+")
+
+
+def _normalize_theme_key(theme):
+    norm = unicodedata.normalize("NFKC", str(theme or "")).lower()
+    return THEME_NORM_RE.sub("", norm)
+
+
+def _merge_council_sources(prev_sources, incoming_sources):
+    """Union-merge council sources[] keyed by normalized URL, preserving existing entries."""
+    merged = []
+    index_by_url = {}
+    for src_list in (prev_sources or [], incoming_sources or []):
+        if not isinstance(src_list, list):
+            continue
+        for src in src_list:
+            if not isinstance(src, dict):
+                continue
+            url = str(src.get("url") or "").strip()
+            key = url.lower() if url else json.dumps(src, ensure_ascii=False, sort_keys=True)
+            if key in index_by_url:
+                existing = merged[index_by_url[key]]
+                for sk, sv in src.items():
+                    if sv is not None and sv != "":
+                        existing[sk] = sv
+            else:
+                index_by_url[key] = len(merged)
+                merged.append(dict(src))
+    return merged
 
 
 def _is_valid_http_url(url):
@@ -170,6 +202,18 @@ def _validate_staged_council(root, city_entries, updated_city_payloads, staged_i
             if it.get("closed") == "withdrawn":
                 if it.get("progress") != "未確認" or it.get("progressBucket") != "未確認":
                     raise ValueError(f"council/{cid} {iid}: withdrawn item must have progress='未確認'")
+            # A-09: confirmed quality gate
+            if it.get("status") == "confirmed":
+                ans_sum = str(it.get("answerSummary") or "").strip()
+                if not ans_sum or ans_sum == "未確認":
+                    raise ValueError(
+                        f"council/{cid} {iid}: confirmed item requires substantive answerSummary (got {ans_sum!r})"
+                    )
+                url_str = str(it.get("officialUrl") or "")
+                if "g07_shitsumon.asp" in url_str.lower():
+                    raise ValueError(
+                        f"council/{cid} {iid}: confirmed item must not use question-list URL {url_str!r}"
+                    )
             detail_by_id[iid] = it
             all_items.append(it)
 
@@ -200,6 +244,7 @@ def patch_council_session(
     updated_at=None,
     retrieved_at=None,
     allow_status_downgrade=False,
+    require_id=False,
     rebuild_index_only=False,
     dry_run=False,
 ):
@@ -312,11 +357,55 @@ def patch_council_session(
                 )
             item_id = explicit_id
         else:
+            if require_id:
+                raise ValueError(
+                    f"patch.items[{idx}]: --require-id is set, explicit 'id' is required for every patch item"
+                )
             session_label = filtered.get("session")
             if not session_label:
                 raise ValueError(f"patch.items[{idx}]: new item without id requires 'session'")
             theme = filtered.get("theme") or ""
+            norm_theme = _normalize_theme_key(theme)
             meeting_date = filtered.get("meetingDate")
+            inc_member = str(filtered.get("member") or "").strip()
+            inc_status = filtered.get("status")
+            # A-09: prevent accidental duplicate creation when undated item or same-theme provisional exists
+            if norm_theme:
+                for exist_id in sorted(target_cell_ids):
+                    ex_it = by_id.get(exist_id)
+                    if not ex_it:
+                        continue
+                    ex_norm_theme = _normalize_theme_key(ex_it.get("theme"))
+                    if not ex_norm_theme:
+                        continue
+                    is_undated = "_undated_" in exist_id
+                    same_member = bool(inc_member and inc_member == str(ex_it.get("member") or "").strip())
+                    theme_match = ex_norm_theme == norm_theme
+                    theme_overlap = (
+                        same_member
+                        and min(len(ex_norm_theme), len(norm_theme)) >= 6
+                        and (ex_norm_theme in norm_theme or norm_theme in ex_norm_theme)
+                    )
+                    is_exact_same_undated = (
+                        is_undated
+                        and ex_it.get("session") == session_label
+                        and ex_it.get("meetingDate") == meeting_date
+                        and (ex_it.get("theme") or "").strip() == theme.strip()
+                    )
+                    if is_undated and not is_exact_same_undated and (theme_match or theme_overlap):
+                        raise ValueError(
+                            f"patch.items[{idx}]: potential duplicate of undated item {exist_id!r} "
+                            f"in {city_id}/{session_key}; specify explicit 'id' to update in-place"
+                        )
+                    if (
+                        theme_match
+                        and ex_it.get("status") in ("provisional", "unknown")
+                        and (ex_it.get("meetingDate") != meeting_date or inc_status == "confirmed")
+                    ):
+                        raise ValueError(
+                            f"patch.items[{idx}]: potential duplicate of existing item {exist_id!r} "
+                            f"in {city_id}/{session_key}; specify explicit 'id' to update in-place"
+                        )
             seq = 0
             while True:
                 cand_id = make_council_id(city_id, session_label, meeting_date, theme, seq=seq)
@@ -346,12 +435,39 @@ def patch_council_session(
             # Field-level merge: preserve hand-edited fields omitted by the patch.
             merged_raw = dict(prev)
             for k, v in filtered.items():
-                if k == "id":
+                if k in ("id", "sources"):
                     continue
                 merged_raw[k] = v
             merged_raw["id"] = item_id
             merged_raw["cityId"] = city_id
             merged_raw["sessionKey"] = session_key
+
+            # A-09: union-merge sources[] and auto-archive old officialUrl when replaced
+            prev_url = str(prev.get("officialUrl") or "").strip()
+            next_url = str(merged_raw.get("officialUrl") or "").strip()
+            has_sources_update = "sources" in filtered
+            url_changed = bool(prev_url and next_url and prev_url != next_url)
+            if has_sources_update or url_changed:
+                combined_sources = _merge_council_sources(
+                    prev.get("sources"),
+                    filtered.get("sources") if has_sources_update else None,
+                )
+                if url_changed and not any(
+                    str(s.get("url") or "").strip().lower() == prev_url.lower()
+                    for s in combined_sources
+                ):
+                    archive_kind = (
+                        "question_notice"
+                        if (prev.get("status") in ("provisional", "unknown") or "shitsumon" in prev_url.lower())
+                        else "list"
+                    )
+                    combined_sources.append({
+                        "kind": archive_kind,
+                        "label": prev.get("sourceTitle") or ("質問通告等（旧出典）" if archive_kind == "question_notice" else "旧出典"),
+                        "url": prev_url,
+                        "specificity": classify_url_specificity(prev_url, "council", item=prev),
+                    })
+                merged_raw["sources"] = combined_sources
 
             # Guard against accidental status downgrade
             prev_status = prev.get("status")
@@ -433,7 +549,7 @@ def patch_council_session(
     old_city_text = city_path.read_text(encoding="utf-8")
     new_city_text = json.dumps(new_city_payload, ensure_ascii=False, indent=1) + "\n"
 
-    index_overrides = {city_id: new_city_full_payload} if new_city_text != old_city_text else {}
+    index_overrides = {city_id: new_city_full_payload} if (has_item_changes or new_city_text != old_city_text) else {}
     validate_overrides = {city_id: new_city_payload} if new_city_text != old_city_text else {}
     staged_index, summary = rebuild_index_from_public(
         root=root,
@@ -498,6 +614,8 @@ def parse_args(argv):
     parser.add_argument("--retrieved-at", help="Default retrievedAt ISO timestamp for added/updated items")
     parser.add_argument("--allow-status-downgrade", action="store_true",
                         help="Allow downgrading confirmed/provisional status")
+    parser.add_argument("--require-id", action="store_true",
+                        help="Require explicit 'id' on every patch item (prevents undated/theme duplicate creation)")
     parser.add_argument("--rebuild-index-only", action="store_true",
                         help="Rebuild index.json and manifest.json from public city files only")
     parser.add_argument("--dry-run", action="store_true", help="Stage and validate without writing files")
@@ -528,6 +646,7 @@ def main(argv=None):
                 updated_at=args.updated_at,
                 retrieved_at=args.retrieved_at,
                 allow_status_downgrade=args.allow_status_downgrade,
+                require_id=args.require_id,
                 dry_run=args.dry_run,
             )
     except (ValueError, json.JSONDecodeError, FileNotFoundError) as exc:

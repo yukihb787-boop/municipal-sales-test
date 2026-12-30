@@ -1,16 +1,18 @@
 {
   "schemaVersion": 1,
   "cities": [
-    { "cityId": "kasukabe", "name": "春日部市" },
-    { "cityId": "ageo", "name": "上尾市" },
-    { "cityId": "iruma", "name": "入間市" },
-    { "cityId": "tokorozawa", "name": "所沢市" },
-    { "cityId": "hanno", "name": "飯能市" },
-    { "cityId": "sayama", "name": "狭山市" },
-    { "cityId": "tsurugashima", "name": "鶴ヶ島市" },
-    { "cityId": "hidaka", "name": "日高市" },
-    { "cityId": "kawajima", "name": "川島町" }
+    { "cityId": "kasukabe", "name": "春日部市", "region": "東部", "tier": "core", "status": "active" },
+    { "cityId": "ageo", "name": "上尾市", "region": "県央", "tier": "core", "status": "active" },
+    { "cityId": "iruma", "name": "入間市", "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "tokorozawa", "name": "所沢市", "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "hanno", "name": "飯能市", "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "sayama", "name": "狭山市", "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "tsurugashima", "name": "鶴ヶ島市", "region": "川越比企", "tier": "core", "status": "active" },
+    { "cityId": "hidaka", "name": "日高市", "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "kawajima", "name": "川島町", "region": "川越比企", "tier": "core", "status": "active" }
   ],
+  "validCityTiers": ["core", "standard", "watch"],
+  "validCityStatuses": ["active", "onboarding"],
   "storageKeys": {
     "notes": "msl_v254_user_notes",
     "reports": "msl_v254_reports",
@@ -100,7 +102,16 @@
     "total": "総額ベース",
     "monthly": "月額（総額ではない）",
     "unit": "単価契約（総額ではない）",
-    "unknown": "総額未確認（賃貸借等）"
+    "unknown": "総額未確認（単価/月額・賃貸借等）"
+  },
+  "validBidTaxTypes": ["tax_excluded", "tax_included", "unknown"],
+  "validPdfTextStatuses": ["text", "image_pdf", "split_unverified"],
+  "bidVerificationStatusMeta": {
+    "VERIFIED": { "label": "原票照合済", "cls": "badge-confirmed" },
+    "VERIFIED_CORRECTED": { "label": "原票照合・訂正済", "cls": "badge-confirmed" },
+    "UNVERIFIED": { "label": "原票未照合", "cls": "badge-warn" },
+    "NOT_FOUND_DELETE_RECOMMENDED": { "label": "実在未確認（削除推奨）", "cls": "badge-fail" },
+    "SIMILAR_ONLY_HOLD": { "label": "類似別案件（保留）", "cls": "badge-warn" }
   },
   "amountBasisFallback": "金額形態未確認",
   "contractStatusLabels": {

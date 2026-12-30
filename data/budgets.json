@@ -21,31 +21,36 @@
      "kind": "budget_book",
      "specificity": "list",
      "title": "令和8年度当初予算書",
-     "url": "https://www.city.kasukabe.lg.jp/shiseijoho/yosan_kessan_zaiseijokyo/yosan/35435.html"
+     "url": "https://www.city.kasukabe.lg.jp/shiseijoho/yosan_kessan_zaiseijokyo/yosan/35435.html",
+     "pdfTextStatus": "split_unverified"
     },
     {
      "kind": "budget_summary",
      "specificity": "list",
      "title": "令和8年度当初予算事業別概要書",
-     "url": "https://www.city.kasukabe.lg.jp/shiseijoho/yosan_kessan_zaiseijokyo/yosan/35436.html"
+     "url": "https://www.city.kasukabe.lg.jp/shiseijoho/yosan_kessan_zaiseijokyo/yosan/35436.html",
+     "pdfTextStatus": "split_unverified"
     },
     {
      "kind": "press_release",
      "specificity": "direct",
      "title": "令和8年度一般会計当初予算（発表資料PDF）",
-     "url": "https://www.city.kasukabe.lg.jp/material/files/group/2/20260212_yosan.pdf"
+     "url": "https://www.city.kasukabe.lg.jp/material/files/group/2/20260212_yosan.pdf",
+     "pdfTextStatus": "text"
     },
     {
      "kind": "supplementary",
      "specificity": "direct",
      "title": "令和8年度一般会計補正予算（第5号）PDF",
-     "url": "https://www.city.kasukabe.lg.jp/material/files/group/2/hosei5gou.pdf"
+     "url": "https://www.city.kasukabe.lg.jp/material/files/group/2/hosei5gou.pdf",
+     "pdfTextStatus": "text"
     },
     {
      "kind": "supplementary",
      "specificity": "direct",
      "title": "令和8年度一般会計補正予算（第6号）PDF",
-     "url": "https://www.city.kasukabe.lg.jp/material/files/group/2/hosei6gou.pdf"
+     "url": "https://www.city.kasukabe.lg.jp/material/files/group/2/hosei6gou.pdf",
+     "pdfTextStatus": "text"
     }
    ],
    "items": [
@@ -126,7 +131,8 @@
      "kind": "supplementary",
      "specificity": "direct",
      "title": "令和8年度9月補正予算の概要（PDF）",
-     "url": "https://www.city.ageo.lg.jp/uploaded/attachment/121838.pdf"
+     "url": "https://www.city.ageo.lg.jp/uploaded/attachment/121838.pdf",
+     "pdfTextStatus": "text"
     },
     {
      "kind": "supplementary",
@@ -138,7 +144,8 @@
      "kind": "supplementary",
      "specificity": "direct",
      "title": "令和8年度12月補正予算の概要（PDF）",
-     "url": "https://www.city.ageo.lg.jp/uploaded/attachment/123581.pdf"
+     "url": "https://www.city.ageo.lg.jp/uploaded/attachment/123581.pdf",
+     "pdfTextStatus": "text"
     },
     {
      "kind": "supplementary",
@@ -204,7 +211,8 @@
      "kind": "supplementary",
      "specificity": "direct",
      "title": "令和8年度一般会計補正予算概要（第5号）PDF",
-     "url": "https://www.city.iruma.saitama.jp/material/files/group/7/hoseigaiyouR8_5.pdf"
+     "url": "https://www.city.iruma.saitama.jp/material/files/group/7/hoseigaiyouR8_5.pdf",
+     "pdfTextStatus": "text"
     },
     {
      "kind": "decision",
@@ -283,7 +291,8 @@
      "kind": "supplementary",
      "specificity": "direct",
      "title": "令和8年度一般会計補正予算（第2号）議案第85号 PDF",
-     "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/shichougian/reiwa8nendai5kaiteireikai.files/R8-gian-085.pdf"
+     "url": "https://www.city.tokorozawa.saitama.jp/shiseijoho/shichougian/reiwa8nendai5kaiteireikai.files/R8-gian-085.pdf",
+     "pdfTextStatus": "text"
     }
    ],
    "items": [
@@ -373,7 +382,8 @@
      "kind": "supplementary",
      "specificity": "direct",
      "title": "一般会計補正予算書及び説明書（第2号）PDF",
-     "url": "https://www.city.sayama.saitama.jp/shisei/zaisei/yosan/r8yosansyo.files/R8ippan2.pdf"
+     "url": "https://www.city.sayama.saitama.jp/shisei/zaisei/yosan/r8yosansyo.files/R8ippan2.pdf",
+     "pdfTextStatus": "text"
     },
     {
      "kind": "supplementary",
@@ -450,7 +460,8 @@
      "kind": "budget_book",
      "specificity": "direct",
      "title": "令和8年度日高市一般会計予算書 PDF",
-     "url": "https://www.city.hidaka.lg.jp/material/files/group/6/R8_ippan.pdf"
+     "url": "https://www.city.hidaka.lg.jp/material/files/group/6/R8_ippan.pdf",
+     "pdfTextStatus": "text"
     },
     {
      "kind": "budget_summary",
@@ -529,19 +540,22 @@
      "kind": "supplementary",
      "specificity": "direct",
      "title": "一般会計補正予算書（第4号・12月）PDF",
-     "url": "https://www.town.kawajima.saitama.jp/secure/15765/R8_ippannhosei4gou.pdf"
+     "url": "https://www.town.kawajima.saitama.jp/secure/15765/R8_ippannhosei4gou.pdf",
+     "pdfTextStatus": "image_pdf"
     },
     {
      "kind": "supplementary",
      "specificity": "direct",
      "title": "一般会計補正予算書（第5号・12月）PDF",
-     "url": "https://www.town.kawajima.saitama.jp/secure/15765/R8_ippannhosei5gou.pdf"
+     "url": "https://www.town.kawajima.saitama.jp/secure/15765/R8_ippannhosei5gou.pdf",
+     "pdfTextStatus": "image_pdf"
     },
     {
      "kind": "supplementary",
      "specificity": "direct",
      "title": "水道・下水道事業会計補正予算書（第2号・12月）PDF",
-     "url": "https://www.town.kawajima.saitama.jp/secure/15765/R8_suidou-gesuihosei2gou.pdf"
+     "url": "https://www.town.kawajima.saitama.jp/secure/15765/R8_suidou-gesuihosei2gou.pdf",
+     "pdfTextStatus": "text"
     },
     {
      "kind": "supplementary",

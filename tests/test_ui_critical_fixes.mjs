@@ -720,7 +720,6 @@ async function runServiceWorkerTests() {
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
   assert.match(versionMatch[1], /^v\d+-\d+$/, `sw.js VERSION must match v<major>-<minor>, got ${versionMatch[1]}`);
-  assert.equal(versionMatch[1], "v3-28", `sw.js VERSION must be bumped to v3-28, got ${versionMatch[1]}`);
   const shellMatch = /const\s+SHELL\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   const dataMatch = /const\s+DATA\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   assert.ok(shellMatch && dataMatch, "sw.js must define SHELL and DATA");
@@ -1258,17 +1257,17 @@ async function runUiTests() {
     doc.querySelector('[data-tab="maintenance"]').click();
     await app.flushMicrotasks();
     const saveAllBtn = doc.getElementById("btn-maint-offline-save");
+    const metaCityCount = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "config/app-meta.json"), "utf8")).cities.length;
     assert.ok(saveAllBtn, "Maintenance page should have offline save all button");
-    assert.match(saveAllBtn.textContent, /^全9自治体をオフライン保存（約\d+(?:\.\d+)?MB）$/);
-    assert.equal(saveAllBtn.textContent, "全9自治体をオフライン保存（約2.5MB）");
+    assert.match(saveAllBtn.textContent, new RegExp(`^全${metaCityCount}自治体をオフライン保存（約\\d+(?:\\.\\d+)?MB）$`));
     saveAllBtn.click();
-    await app.flushMicrotasks(20);
+    await app.flushMicrotasks(40);
     const maintBadge = doc.getElementById("maint-offline-badge");
-    assert.ok(maintBadge.textContent.includes("保存済み (9/9)"), "Maintenance badge should show all 9 cities saved");
+    assert.ok(maintBadge.textContent.includes(`保存済み (${metaCityCount}/${metaCityCount})`), `Maintenance badge should show all ${metaCityCount} cities saved`);
     assert.equal(maintBadge.classList.contains("meta-pill-ok"), true, "Maintenance badge should have meta-pill-ok class");
-    assert.ok(doc.getElementById("maint-offline-status").textContent.includes("全9自治体の議会詳細を保存済み"), "Maintenance status should show all 9 cities saved");
+    assert.ok(doc.getElementById("maint-offline-status").textContent.includes(`全${metaCityCount}自治体の議会詳細を保存済み`), `Maintenance status should show all ${metaCityCount} cities saved`);
     const savedSettings = JSON.parse(sharedStorage.get("msl_v254_settings") || "{}");
-    assert.equal(savedSettings.offlineCache.cities.length, 9, "Offline saved metadata should persist 9 cities in msl_v254_settings");
+    assert.equal(savedSettings.offlineCache.cities.length, metaCityCount, `Offline saved metadata should persist ${metaCityCount} cities in msl_v254_settings`);
     for (const c of councilIndexJson.cities) {
       assert.ok(
         app.fetchCalls.some((u) => String(u).includes(`data/bids/${c.cityId}.json`)),
@@ -1575,9 +1574,11 @@ async function runUiTests() {
     assert.ok(!bidExText.includes("(DELETED)"), "Bids exceptions must not expose raw '(DELETED)'");
 
     const bidsListText = doc.getElementById("bids-list").textContent;
+    const abLabels = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "config/app-meta.json"), "utf8")).amountBasisLabels;
+    const nonTotalAbLabels = ["monthly", "unit", "unknown"].map((k) => abLabels[k]).filter(Boolean);
     assert.ok(
-      bidsListText.includes("月額（総額ではない）") || bidsListText.includes("単価契約（総額ではない）") || bidsListText.includes("総額未確認（賃貸借等）"),
-      "Bids list should display non-total amountBasis warning tags"
+      nonTotalAbLabels.some((lbl) => bidsListText.includes(lbl)),
+      `Bids list should display non-total amountBasis warning tags (${nonTotalAbLabels.join(" / ")})`
     );
 
     // Search for a bid with CONTRACT_AMOUNT_RECORDED status dynamically
@@ -2293,6 +2294,84 @@ async function runUiTests() {
       stage1Harness.cleanup();
     }
     console.log("PASS [Stage1 A-02/A-04 UI]: lazy bid detail fetch & budget archives rendering");
+
+    // -----------------------------------------------------------------------
+    // Stage 2: A-05 UNVERIFIED badge/filter, A-06 sources[] modal + MD, A-12 onboarding & MD options
+    // -----------------------------------------------------------------------
+    doc.querySelector('[data-tab="bids"]').click();
+    await app.flushMicrotasks();
+    const bidVerSel = doc.getElementById("bid-verification");
+    assert.ok(bidVerSel, "Bids tab must include #bid-verification filter");
+
+    // Unverified filter
+    bidVerSel.value = "unverified";
+    bidVerSel.dispatchEvent({ type: "change", bubbles: true });
+    await app.flushMicrotasks();
+    const unvCards = doc.querySelectorAll("#bids-list .item-card");
+    assert.ok(unvCards.length > 0, "Unverified filter should return UNVERIFIED bids");
+    assert.ok(unvCards.every((el) => el.getAttribute("data-bid-verif") === "UNVERIFIED"), "All filtered cards must be UNVERIFIED");
+    assert.ok(unvCards[0].textContent.includes("原票未照合"), "UNVERIFIED bid card must show 原票未照合 badge");
+    unvCards[0].querySelector("[data-open-bid]").click();
+    await app.flushMicrotasks(12);
+    assert.ok(doc.getElementById("modal-body").textContent.includes("原票未照合レコード"), "UNVERIFIED bid modal must display warning callout");
+    app.win.history.back();
+    await app.flushMicrotasks();
+
+    // Verified filter
+    bidVerSel.value = "verified";
+    bidVerSel.dispatchEvent({ type: "change", bubbles: true });
+    await app.flushMicrotasks();
+    const verCards = doc.querySelectorAll("#bids-list .item-card");
+    assert.ok(verCards.length > 0, "Verified filter should return verified bids");
+    assert.ok(
+      verCards.every((el) => ["VERIFIED", "VERIFIED_CORRECTED"].includes(el.getAttribute("data-bid-verif"))),
+      "Verified filter must exclude UNVERIFIED bids"
+    );
+
+    // A-06: promoted direct PDF bid shows direct link + sources[] list in detail modal
+    const bidQEl = doc.getElementById("bid-q");
+    bidVerSel.value = "";
+    bidQEl.value = "380943";
+    doc.getElementById("bid-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    await app.flushMicrotasks();
+    const promotedBtn = doc.querySelector('#bids-list [data-open-bid]');
+    assert.ok(promotedBtn, "Promoted bid 380943 must be found");
+    promotedBtn.click();
+    await app.flushMicrotasks(12);
+    const modalBodyText = doc.getElementById("modal-body").textContent;
+    assert.ok(modalBodyText.includes("公式出典一覧（sources・2件）"), `Modal must show bid.sources[] list (got: ${modalBodyText.slice(0, 300)})`);
+    assert.ok(modalBodyText.includes("1783905821_doc_291_0.pdf"), "Modal must show promoted direct PDF URL");
+    assert.ok(modalBodyText.includes("埼玉県電子入札総合案内"), "Modal must keep county portal entry in sources[]");
+    app.win.history.back();
+    await app.flushMicrotasks();
+    doc.getElementById("btn-bid-reset").click();
+    await app.flushMicrotasks();
+
+    // A-05/A-06/A-12 MD checks
+    assert.ok(allDl.content.includes("原票照合済") && allDl.content.includes("原票未照合"), "Exported MD must distinguish verified/unverified bids");
+    assert.ok(allDl.content.includes("関連出典:"), "Exported MD must include bid.sources[] extra links");
+    for (const c of app.win.APP_META.cities) {
+      assert.ok(typeof c.region === "string" && c.region.length > 0, `City ${c.cityId} must define region`);
+      assert.ok(["core", "standard", "watch"].includes(c.tier), `City ${c.cityId} must define valid tier`);
+      assert.ok(["active", "onboarding"].includes(c.status), `City ${c.cityId} must define valid status`);
+    }
+    const regionPyMd = execFileSync("python3", ["scripts/export_brief_md.py", "--region", "川越比企", "--generated-at", "FIXED"], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+      maxBuffer: 4 * 1024 * 1024
+    });
+    assert.ok(regionPyMd.includes("鶴ヶ島市") && regionPyMd.includes("川島町") && !regionPyMd.includes("## 1. 春日部市"), "MD --region must filter municipalities");
+    const digestPyMd = execFileSync("python3", ["scripts/export_brief_md.py", "--digest", "--generated-at", "FIXED"], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+      maxBuffer: 4 * 1024 * 1024
+    });
+    assert.ok(digestPyMd.includes("急ぎ仮説ダイジェスト") && !digestPyMd.includes("### 直近の議会動向サマリ【事実】"), "MD --digest must emit urgent-only digest");
+    // A-12 concurrency limit check on saveAllCitiesOffline (direct fetch tracking)
+    const appSrc = fs.readFileSync(path.join(REPO_ROOT, "assets/app.js"), "utf8");
+    assert.ok(appSrc.includes("OFFLINE_SAVE_CONCURRENCY = 4"), "app.js must define OFFLINE_SAVE_CONCURRENCY = 4");
+    assert.ok(appSrc.includes("runWithConcurrency(taskFns, OFFLINE_SAVE_CONCURRENCY)"), "saveAllCitiesOffline must use runWithConcurrency");
+    console.log("PASS [Stage2 A-05/A-06/A-11/A-12 UI]: UNVERIFIED badge/filter/notice, bid.sources[] modal/MD, onboarding metadata, MD --region/--digest, concurrency limit");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved

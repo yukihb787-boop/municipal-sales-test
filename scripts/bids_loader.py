@@ -56,6 +56,8 @@ DETAIL_FIELDS = (
     "verificationNote",
     "directLinkReason",
     "sources",
+    "taxType",
+    "estimatedPrice",
     "deletionReason",
 )
 
@@ -91,6 +93,8 @@ FULL_FIELD_ORDER = (
     "directLinkReason",
     "sources",
     "amountBasis",
+    "taxType",
+    "estimatedPrice",
     "dataQualityFlag",
     "deletionRecommended",
     "deletionReason",
@@ -309,6 +313,10 @@ def build_delta_bid_city_payload(city_id, name, updated_at, full_items):
                 row["sources"] = srcs
         if "deletionReason" in it and it["deletionReason"] is not None:
             row["deletionReason"] = it["deletionReason"]
+        if "taxType" in it and it["taxType"] is not None:
+            row["taxType"] = it["taxType"]
+        if "estimatedPrice" in it and it["estimatedPrice"] is not None:
+            row["estimatedPrice"] = it["estimatedPrice"]
         det_items.append(row)
 
     payload = {

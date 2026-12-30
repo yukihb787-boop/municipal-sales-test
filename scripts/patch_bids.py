@@ -217,6 +217,48 @@ def _validate_bids_items(items):
                 raise ValueError(f"{ctx}: amount is null but amountBasis={b.get('amountBasis')!r}")
         elif isinstance(amt, bool) or not isinstance(amt, (int, float)) or amt < 0:
             raise ValueError(f"{ctx}: invalid amount {amt!r}")
+        # A-08: amountBasis <-> priceBasis contradiction check
+        pb_text = str(b.get("priceBasis") or "")
+        a_basis = b.get("amountBasis")
+        if a_basis == "total":
+            for bad_tok in ("総額ではない", "単価契約", "月額", "単価/月額混在注意"):
+                if bad_tok in pb_text:
+                    raise ValueError(
+                        f"{ctx}: amountBasis='total' contradicts priceBasis containing {bad_tok!r} ({pb_text!r})"
+                    )
+        elif a_basis == "monthly" and "単価契約" in pb_text and "月額" not in pb_text:
+            raise ValueError(f"{ctx}: amountBasis='monthly' contradicts priceBasis {pb_text!r}")
+        elif a_basis == "unit" and "月額" in pb_text and "単価" not in pb_text:
+            raise ValueError(f"{ctx}: amountBasis='unit' contradicts priceBasis {pb_text!r}")
+        # A-08: winnerCorpNo empty-string prohibition
+        if "winnerCorpNo" in b and b["winnerCorpNo"] is not None:
+            wc = b["winnerCorpNo"]
+            if not isinstance(wc, str) or not wc.strip() or wc != wc.strip():
+                raise ValueError(f"{ctx}: winnerCorpNo must be null or non-empty trimmed string, got {wc!r}")
+        # A-08: participants structure check
+        pts = b.get("participants")
+        if pts is not None:
+            if not isinstance(pts, list):
+                raise ValueError(f"{ctx}: participants must be a list")
+            winner_cnt = 0
+            has_is_winner = False
+            for p_idx, pt in enumerate(pts):
+                if not isinstance(pt, dict) or not isinstance(pt.get("name"), str) or not pt["name"].strip():
+                    raise ValueError(f"{ctx}.participants[{p_idx}]: invalid participant object")
+                if "isWinner" in pt:
+                    has_is_winner = True
+                    if not isinstance(pt["isWinner"], bool):
+                        raise ValueError(f"{ctx}.participants[{p_idx}]: isWinner must be boolean")
+                    if pt["isWinner"] is True:
+                        winner_cnt += 1
+                pamt = pt.get("amount")
+                if pamt is not None and (isinstance(pamt, bool) or not isinstance(pamt, (int, float)) or pamt < 0):
+                    raise ValueError(f"{ctx}.participants[{p_idx}]: invalid amount {pamt!r}")
+            if len(pts) > 0 and has_is_winner and winner_cnt != 1:
+                raise ValueError(f"{ctx}: participants must contain exactly 1 isWinner=true entry, got {winner_cnt}")
+        if "participantsIncomplete" in b and b["participantsIncomplete"] is not None:
+            if not isinstance(b["participantsIncomplete"], bool):
+                raise ValueError(f"{ctx}: participantsIncomplete must be boolean")
         if b.get("contractStatus") not in VALID_BID_CONTRACT_STATUSES:
             raise ValueError(f"{ctx}: invalid contractStatus {b.get('contractStatus')!r}")
         if b.get("directLinkStatus") not in VALID_BID_DIRECT_LINK_STATUSES:
@@ -237,6 +279,13 @@ def _validate_bids_items(items):
         for s_idx, s in enumerate(b.get("sources") or []):
             if isinstance(s, dict) and s.get("url") and not _is_valid_http_url(s.get("url")):
                 raise ValueError(f"{ctx}.sources[{s_idx}]: invalid URL {s.get('url')!r}")
+        # A-06: sources[] direct link vs directLinkStatus='portal_only' consistency
+        if b.get("directLinkStatus") == "portal_only":
+            for s in b.get("sources") or []:
+                if isinstance(s, dict) and s.get("specificity") == "direct" and _is_valid_http_url(s.get("url")):
+                    raise ValueError(
+                        f"{ctx}: sources[] has direct link {s.get('url')!r} but directLinkStatus is 'portal_only'"
+                    )
 
 
 def _find_cross_channel_match(incoming, existing_items):
@@ -453,6 +502,8 @@ def patch_bids(
             if not isinstance(raw_item, dict):
                 raise ValueError(f"patch.items[{p_idx}]: must be an object")
             inc = dict(raw_item)
+            if inc.get("winnerCorpNo") == "":
+                inc["winnerCorpNo"] = None
             cid = inc.get("cityId")
             if cid not in VALID_CITY_IDS:
                 raise ValueError(f"patch.items[{p_idx}]: invalid cityId {cid!r}")

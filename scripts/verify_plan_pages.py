@@ -44,6 +44,55 @@ def normalize_pdf_text(text):
     return norm
 
 
+_BUDGET_NAME_SPLIT_RE = re.compile(r"[\s\u3000（）()「」『』【】\[\]/／・、。，．:：;；]+")
+_BUDGET_AMOUNT_RE = re.compile(r"\d{1,3}(?:,\d{3})+|\d{4,}")
+_BUDGET_GENERIC_TOKENS = {"事業", "工事", "委託", "委託料", "業務", "整備", "当初", "補正", "一般会計", "特別会計"}
+
+
+def _extract_budget_fallback_tokens(name, amount):
+    """Extract normalized keywords and numeric amount tokens for budget PDF fallback matching."""
+    name_tokens = []
+    seen_name = set()
+    for part in _BUDGET_NAME_SPLIT_RE.split(unicodedata.normalize("NFKC", str(name or ""))):
+        tok = part.strip()
+        if not tok:
+            continue
+        cleaned = re.sub(r"(業務委託料|委託料|整備工事|整備事業|管理事業|推進事業|事業|工事)$", "", tok)
+        candidates = [cleaned, tok] if (cleaned and cleaned != tok) else [tok]
+        for cand in candidates:
+            nc = normalize_pdf_text(cand)
+            if len(nc) >= 3 and nc not in _BUDGET_GENERIC_TOKENS and nc not in seen_name:
+                seen_name.add(nc)
+                name_tokens.append(nc)
+
+    amount_tokens = []
+    seen_amt = set()
+    amt_norm = unicodedata.normalize("NFKC", str(amount or ""))
+    # Skip parent-total notes like "内訳額は…未記載" when extracting specific amount
+    for m in _BUDGET_AMOUNT_RE.findall(amt_norm):
+        digits = m.replace(",", "")
+        if len(digits) >= 3 and digits not in seen_amt:
+            seen_amt.add(digits)
+            amount_tokens.append(digits)
+    return name_tokens, amount_tokens
+
+
+def _match_budget_fallback(norm_page, name_tokens, amount_tokens):
+    """Return list of matched tokens if a budget PDF page matches fallback keywords/amounts."""
+    if not norm_page:
+        return []
+    page_digits = re.sub(r",", "", norm_page)
+    matched_names = [t for t in name_tokens if t in norm_page]
+    matched_amts = [a for a in amount_tokens if a in page_digits]
+    if matched_names and (not amount_tokens or matched_amts):
+        return matched_names + matched_amts
+    if len(matched_names) >= 2:
+        return matched_names
+    if not name_tokens and matched_amts:
+        return matched_amts
+    return []
+
+
 def _is_valid_http_url(url):
     if not isinstance(url, str) or not url.strip() or url != url.strip():
         return False
@@ -193,26 +242,35 @@ def collect_pdf_targets(root=ROOT, include_budgets=False):
             if not isinstance(city, dict):
                 continue
             cid = city.get("cityId")
-            item_groups = [city.get("items") or []]
+            item_groups = [(city.get("items") or [], city.get("sources") or [])]
             for arch in city.get("archives") or []:
                 if isinstance(arch, dict):
-                    item_groups.append(arch.get("items") or [])
-            for grp in item_groups:
+                    item_groups.append((arch.get("items") or [], arch.get("sources") or []))
+            for grp, src_list in item_groups:
+                src_status_by_url = {
+                    s.get("url"): s.get("pdfTextStatus")
+                    for s in src_list
+                    if isinstance(s, dict) and s.get("url") and s.get("pdfTextStatus")
+                }
                 for idx, bit in enumerate(grp):
                     if not isinstance(bit, dict):
                         continue
                     pdf_page = bit.get("pdfPage")
                     if not (isinstance(pdf_page, int) and not isinstance(pdf_page, bool) and pdf_page >= 1):
                         continue
+                    s_url = bit.get("sourceUrl")
                     targets.append({
                         "layer": "budgets",
                         "ownerId": bit.get("id") or f"{cid}:{bit.get('name') or idx}",
                         "ref": f"{cid}:{bit.get('name') or ''}",
                         "index": idx,
-                        "pdfUrl": bit.get("sourceUrl"),
+                        "pdfUrl": s_url,
                         "pdfPage": pdf_page,
                         "printedPage": bit.get("printedPage"),
                         "quote": bit.get("quote"),
+                        "itemName": bit.get("name"),
+                        "itemAmount": bit.get("amount"),
+                        "pdfTextStatus": bit.get("pdfTextStatus") or src_status_by_url.get(s_url),
                     })
     return targets
 
@@ -249,14 +307,74 @@ def verify_single_target(target, pdf_path, search_window=3, search_all=False, pa
 
     if not norm_quote:
         if not norm_page:
+            pts_note = f" (pdfTextStatus={target.get('pdfTextStatus')})" if target.get("pdfTextStatus") else ""
             return {
                 **target,
                 "localPdf": str(pdf_path),
                 "totalPages": total_pages,
                 "status": "unverifiable_image_pdf",
                 "foundOnPages": [],
-                "detail": "page text empty (likely scanned image PDF)",
+                "detail": f"page text empty (likely scanned image PDF){pts_note}",
             }
+        # A-10: fallback keyword + amount matching for budgets when quote is omitted
+        if target.get("layer") == "budgets" and (target.get("itemName") or target.get("itemAmount")):
+            name_tokens, amount_tokens = _extract_budget_fallback_tokens(
+                target.get("itemName"), target.get("itemAmount")
+            )
+            if name_tokens or amount_tokens:
+                hits = _match_budget_fallback(norm_page, name_tokens, amount_tokens)
+                if hits:
+                    return {
+                        **target,
+                        "localPdf": str(pdf_path),
+                        "totalPages": total_pages,
+                        "status": "ok_fallback_matched",
+                        "foundOnPages": [page_num],
+                        "detail": f"fallback matched on pdfPage {page_num}: {hits[:4]}",
+                    }
+                # Search adjacent/all pages for shift detection
+                if total_pages is not None:
+                    if search_all:
+                        fb_candidates = [p for p in range(1, total_pages + 1) if p != page_num]
+                    else:
+                        lo = max(1, page_num - max(0, search_window))
+                        hi = min(total_pages, page_num + max(0, search_window))
+                        fb_candidates = [p for p in range(lo, hi + 1) if p != page_num]
+                else:
+                    lo = max(1, page_num - max(0, search_window))
+                    hi = page_num + max(0, search_window)
+                    fb_candidates = [p for p in range(lo, hi + 1) if p != page_num]
+                fb_found = []
+                for cand in fb_candidates:
+                    try:
+                        cnorm = normalize_pdf_text(get_page(cand))
+                    except RuntimeError:
+                        continue
+                    if _match_budget_fallback(cnorm, name_tokens, amount_tokens):
+                        fb_found.append(cand)
+                if fb_found:
+                    return {
+                        **target,
+                        "localPdf": str(pdf_path),
+                        "totalPages": total_pages,
+                        "status": "page_shifted",
+                        "foundOnPages": fb_found,
+                        "detail": (
+                            f"fallback tokens missing on pdfPage {page_num}, "
+                            f"found on page(s) {fb_found}"
+                        ),
+                    }
+                return {
+                    **target,
+                    "localPdf": str(pdf_path),
+                    "totalPages": total_pages,
+                    "status": "quote_not_found",
+                    "foundOnPages": [],
+                    "detail": (
+                        f"fallback budget keywords/amount not found on pdfPage {page_num} "
+                        f"or searched pages ({url})"
+                    ),
+                }
         return {
             **target,
             "localPdf": str(pdf_path),
@@ -463,7 +581,7 @@ def main(argv=None):
             f"fails={report['failCount']} counts={report['counts']}"
         )
         for r in report["results"]:
-            if r["status"] not in ("ok", "ok_page_in_range_no_quote", "skipped_no_local_pdf"):
+            if r["status"] not in ("ok", "ok_fallback_matched", "ok_page_in_range_no_quote", "skipped_no_local_pdf"):
                 print(
                     f"- [{r['status']}] {r['ownerId']} {r['ref']} p.{r['pdfPage']}: {r['detail']}"
                 )

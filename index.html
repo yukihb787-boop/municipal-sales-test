@@ -218,7 +218,7 @@
             <button type="submit" class="btn btn-primary" aria-label="入札を検索">検索</button>
           </div>
         </div>
-        <div class="filter-grid filter-grid-3">
+        <div class="filter-grid filter-grid-4">
           <div class="filter-field">
             <label for="bid-city" class="field-label">自治体</label>
             <select id="bid-city" class="select-input"></select>
@@ -226,6 +226,14 @@
           <div class="filter-field">
             <label for="bid-category" class="field-label">区分</label>
             <select id="bid-category" class="select-input"></select>
+          </div>
+          <div class="filter-field">
+            <label for="bid-verification" class="field-label">照合状況</label>
+            <select id="bid-verification" class="select-input">
+              <option value="">すべて（未照合含む）</option>
+              <option value="verified">照合済みのみ</option>
+              <option value="unverified">原票未照合のみ</option>
+            </select>
           </div>
           <div class="filter-field filter-actions">
             <button type="button" class="btn btn-secondary btn-block" id="btn-bid-reset">条件をクリア</button>

@@ -27,7 +27,7 @@
    },
    "budgets": {
     "kasukabe": {
-     "hash": "574f4ff8",
+     "hash": "153916e9",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -46,13 +46,13 @@
      "verificationStatus": "VERIFIED"
     },
     "契第16176-0号": {
-     "hash": "fa7fe38f",
+     "hash": "1efaec1f",
      "openDate": "2026-10-30",
      "amount": 1900000,
      "verificationStatus": "VERIFIED"
     },
     "契第16443-0号": {
-     "hash": "2c7831a1",
+     "hash": "69e0dafc",
      "openDate": "2026-11-02",
      "amount": 893620,
      "verificationStatus": "VERIFIED"
@@ -94,7 +94,7 @@
    },
    "budgets": {
     "ageo": {
-     "hash": "ea3120c5",
+     "hash": "30064211",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -140,7 +140,7 @@
    },
    "budgets": {
     "ageo": {
-     "hash": "ea3120c5",
+     "hash": "30064211",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -189,7 +189,7 @@
    },
    "budgets": {
     "iruma": {
-     "hash": "b327ff0c",
+     "hash": "2bf7189c",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -239,7 +239,7 @@
    },
    "budgets": {
     "iruma": {
-     "hash": "b327ff0c",
+     "hash": "2bf7189c",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -283,7 +283,7 @@
    },
    "budgets": {
     "tokorozawa": {
-     "hash": "17dc9a1a",
+     "hash": "1e0298bd",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -572,7 +572,7 @@
    },
    "budgets": {
     "hidaka": {
-     "hash": "d263ca11",
+     "hash": "80a241a0",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -629,7 +629,7 @@
    },
    "budgets": {
     "kawajima": {
-     "hash": "e487bdbb",
+     "hash": "511aa962",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -704,7 +704,7 @@
    },
    "budgets": {
     "ageo": {
-     "hash": "ea3120c5",
+     "hash": "30064211",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -750,7 +750,7 @@
    },
    "budgets": {
     "kawajima": {
-     "hash": "e487bdbb",
+     "hash": "511aa962",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -1152,7 +1152,7 @@
    },
    "budgets": {
     "kawajima": {
-     "hash": "e487bdbb",
+     "hash": "511aa962",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -1162,19 +1162,19 @@
    },
    "bids": {
     "338937": {
-     "hash": "e7755894",
+     "hash": "6d2eb1eb",
      "openDate": "2024-04-25",
      "amount": 2740000,
      "verificationStatus": "VERIFIED"
     },
     "357608": {
-     "hash": "3ad84670",
+     "hash": "f3145a77",
      "openDate": "2025-04-30",
      "amount": 3020000,
      "verificationStatus": "VERIFIED"
     },
     "379293": {
-     "hash": "533d92c1",
+     "hash": "3136b5e2",
      "openDate": "2026-06-19",
      "amount": 3500000,
      "verificationStatus": "VERIFIED"
@@ -1352,7 +1352,7 @@
    },
    "budgets": {
     "tokorozawa": {
-     "hash": "17dc9a1a",
+     "hash": "1e0298bd",
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemIds": [
@@ -1576,7 +1576,7 @@
    "budgets": {},
    "bids": {
     "385369": {
-     "hash": "e19f901e",
+     "hash": "deda32a1",
      "openDate": "2026-09-25",
      "amount": 22320000,
      "verificationStatus": "VERIFIED"

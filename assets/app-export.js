@@ -49,7 +49,10 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
-  function buildCopilotBriefMarkdown(targetCityId, generatedAtStr, ctx) {
+  function buildCopilotBriefMarkdown(targetCityId, generatedAtStr, ctx, opts) {
+    const options = opts && typeof opts === "object" ? opts : {};
+    const targetRegion = options.region ? String(options.region).trim() : "";
+    const digestMode = Boolean(options.digest);
     const meta = ctx.meta || global.APP_META;
     const data = ctx.data || {};
     const cityOrder = ctx.cityOrder || meta.cities;
@@ -60,6 +63,7 @@
     const isOrderedProposal = ctx.isOrderedProposal;
     const getEffectiveCouncilStatus = ctx.getEffectiveCouncilStatus;
     const getLoadedCouncilDetailById = ctx.getLoadedCouncilDetailById;
+    const getMergedBidRecord = ctx.getMergedBidRecord || function (b) { return b; };
     const findPlanSourceForRef = ctx.findPlanSourceForRef;
     const buildPdfPageUrl = ctx.buildPdfPageUrl;
     const formatPdfPageBadgeText = ctx.formatPdfPageBadgeText;
@@ -86,6 +90,25 @@
     function specLabel(url, layer, item) {
       const code = classifyUrlSpecificity(url, layer, item);
       return (specificityMeta[code] && specificityMeta[code].label) || "URLなし";
+    }
+
+    function extraBidSourcesLine(bid, indent) {
+      const mainUrl = safeHttpUrl(bid && bid.officialUrl);
+      const srcs = Array.isArray(bid && bid.sources) ? bid.sources : [];
+      const seen = new Set(mainUrl ? [mainUrl] : []);
+      const parts = [];
+      srcs.forEach(function (s) {
+        if (!s || typeof s !== "object") return;
+        const u = safeHttpUrl(s.url);
+        if (!u || seen.has(u)) return;
+        seen.add(u);
+        const sSpec = (s.specificity === "direct" || s.specificity === "list" || s.specificity === "portal")
+          ? ((specificityMeta[s.specificity] && specificityMeta[s.specificity].label) || "URLなし")
+          : specLabel(u, "bids", { sources: [s] });
+        parts.push(link(u, s.label || s.title || u) + "（" + sSpec + "）");
+      });
+      if (!parts.length) return "";
+      return indent + "- 関連出典: " + parts.join(" / ");
     }
 
     function councilStatusLabel(status) {
@@ -386,8 +409,9 @@
           const spec = classifyUrlSpecificity(bid.officialUrl, "bids", bid);
           const specLbl = (specificityMeta[spec] && specificityMeta[spec].label) || "URLなし";
           const portalNote = spec === "portal" ? (" ※ポータルトップのため管理番号 `" + bid.controlNo + "` で検索") : "";
+          const verPrefix = bid.verificationStatus === "UNVERIFIED" ? "[原票未照合] " : "";
           lines.push(
-            "  - 管理番号 `" + bid.controlNo + "`｜開札日: " + mdSingleLine(bid.openDate, "未確認") +
+            "  - " + verPrefix + "管理番号 `" + bid.controlNo + "`｜開札日: " + mdSingleLine(bid.openDate, "未確認") +
             "｜区分: " + mdSingleLine(bid.category, "未確認") +
             "｜案件名: " + mdSingleLine(bid.title) +
             "｜落札者: " + mdSingleLine(bid.winner, "未確認") +
@@ -395,6 +419,8 @@
             "｜契約: " + formatContractStatus(bid.contractStatus) +
             " — " + link(bid.officialUrl, "入札出典") + "（" + specLbl + "）" + portalNote
           );
+          const extraSrc = extraBidSourcesLine(bid, "    ");
+          if (extraSrc) lines.push(extraSrc);
         });
       }
 
@@ -498,10 +524,16 @@
 
     function renderCityBidSummary(cityBids, cityExceptions) {
       const validBids = sortBidsByOpenDateDesc(cityBids.filter(function (b) { return !isFlaggedBid(b); }));
+      const verifiedCount = validBids.filter(function (b) {
+        return b.verificationStatus === "VERIFIED" || b.verificationStatus === "VERIFIED_CORRECTED";
+      }).length;
+      const unverifiedCount = validBids.filter(function (b) {
+        return b.verificationStatus === "UNVERIFIED";
+      }).length;
       const lines = [
         "### 直近の入札動向サマリ【事実】",
         "",
-        "- **収録件数**: " + validBids.length + "件（金額は原典記載値のまま・税区分/単位の合算換算なし・0件でも発注なしの証明ではありません）",
+        "- **収録件数**: " + validBids.length + "件（原票照合済 " + verifiedCount + "件 / 原票未照合 " + unverifiedCount + "件・金額は原典記載値のまま・税区分/単位の合算換算なし・0件でも発注なしの証明ではありません）",
         ""
       ];
       const top5 = validBids.slice(0, 5);
@@ -514,14 +546,17 @@
           const spec = classifyUrlSpecificity(b.officialUrl, "bids", b);
           const specLbl = (specificityMeta[spec] && specificityMeta[spec].label) || "URLなし";
           const portalNote = spec === "portal" ? (" ※管理番号 `" + b.controlNo + "` で検索") : "";
+          const verPrefix = b.verificationStatus === "UNVERIFIED" ? "[原票未照合] " : "";
           lines.push(
-            "- " + mdSingleLine(b.openDate, "開札日未確認") + "｜管理番号 `" + b.controlNo + "`" +
+            "- " + verPrefix + mdSingleLine(b.openDate, "開札日未確認") + "｜管理番号 `" + b.controlNo + "`" +
             "｜" + mdSingleLine(b.category, "区分未確認") + "｜" + mdSingleLine(b.title) +
             "｜落札者: " + mdSingleLine(b.winner, "未確認") +
             "｜金額: " + formatBidAmount(b.amount) + "（" + formatAmountBasis(b.amountBasis) + "／" + mdSingleLine(b.priceBasis, "区分未確認") + "）" +
             "｜" + formatContractStatus(b.contractStatus) +
             " — " + link(b.officialUrl, "入札出典") + "（" + specLbl + "）" + portalNote
           );
+          const extraSrc = extraBidSourcesLine(b, "  ");
+          if (extraSrc) lines.push(extraSrc);
         });
       }
       if (cityExceptions.length > 0) {
@@ -540,16 +575,26 @@
     }
 
     const selectedCity = targetCityId && cityIdSet.has(targetCityId) ? targetCityId : "";
-    const targetCities = selectedCity
-      ? [{ cityId: selectedCity, name: getCityName(selectedCity) }]
-      : cityOrder.slice();
+    let targetCities;
+    if (selectedCity) {
+      targetCities = [{ cityId: selectedCity, name: getCityName(selectedCity) }];
+    } else if (targetRegion) {
+      targetCities = cityOrder.filter(function (c) { return c.region === targetRegion; });
+      if (!targetCities.length) {
+        throw new Error("Unknown region: " + targetRegion);
+      }
+    } else {
+      targetCities = cityOrder.slice();
+    }
     const targetIdSet = new Set(targetCities.map(function (c) { return c.cityId; }));
 
     const manifest = data.manifest || {};
     const mLayers = manifest.layers || {};
     const plansItems = (data.plans && data.plans.items) || [];
     const budgetsItems = (data.budgets && data.budgets.items) || [];
-    const bidsAll = (data.bids && data.bids.items) || [];
+    const bidsAll = ((data.bids && data.bids.items) || []).map(function (b) {
+      return b ? (getMergedBidRecord(b) || b) : b;
+    });
     const bidsExceptions = (data.bids && data.bids.exceptions) || [];
     const proposalsAll = (data.proposals && data.proposals.items) || [];
     const councilAll = (data.councilIndex && data.councilIndex.items) || [];
@@ -562,8 +607,17 @@
     });
     const councilIdxById = new Map(councilAll.map(function (c) { return [c.id, c]; }));
 
-    const targetProposals = proposalsAll.filter(function (p) { return targetIdSet.has(p.cityId); });
+    const targetProposalsAll = proposalsAll.filter(function (p) { return targetIdSet.has(p.cityId); });
+    const targetProposals = digestMode
+      ? targetProposalsAll.filter(function (p) { return !isOrderedProposal(p) && p.aiState === "urgent"; })
+      : targetProposalsAll;
     const targetBids = bidsAll.filter(function (b) { return targetIdSet.has(b.cityId) && !isFlaggedBid(b); });
+    const targetBidsVerified = targetBids.filter(function (b) {
+      return b.verificationStatus === "VERIFIED" || b.verificationStatus === "VERIFIED_CORRECTED";
+    }).length;
+    const targetBidsUnverified = targetBids.filter(function (b) {
+      return b.verificationStatus === "UNVERIFIED";
+    }).length;
     const targetCouncils = councilAll.filter(function (c) { return targetIdSet.has(c.cityId); });
     const cStats = councilCounts(targetCouncils);
 
@@ -587,7 +641,11 @@
 
     const scopeText = selectedCity
       ? (getCityName(selectedCity) + "（" + selectedCity + "・" + targetProposals.length + "仮説）")
-      : ("全自治体（" + targetCities.length + "自治体・全" + targetProposals.length + "仮説）");
+      : (targetRegion
+        ? ("エリア: " + targetRegion + "（" + targetCities.length + "自治体・" + targetProposals.length + "仮説" + (digestMode ? "・急ぎダイジェスト" : "") + "）")
+        : (digestMode
+          ? ("急ぎ仮説ダイジェスト（" + targetCities.length + "自治体・急ぎ" + targetProposals.length + "仮説）")
+          : ("全自治体（" + targetCities.length + "自治体・全" + targetProposals.length + "仮説）")));
 
     let lines = [
       "# 自治体営業参謀 公開情報ブリーフ（社内Copilot掛け合わせ用）",
@@ -621,7 +679,7 @@
       "",
       "- 対象自治体数: " + targetCities.length + "自治体",
       "- 営業仮説: 計" + targetProposals.length + "件（新規提案候補 " + newProps.length + "件［急ぎ " + urgentCount + " / 仕込み " + nurtureCount + "］ / 既発注・フォロー " + orderedCount + "件）",
-      "- 公開入札記録: " + targetBids.length + "件（実在未確認フラグ除外）",
+      "- 公開入札記録: " + targetBids.length + "件（うち原票照合済 " + targetBidsVerified + "件 / 原票未照合 " + targetBidsUnverified + "件・実在未確認フラグ除外）",
       "- 公開議会記録: 計" + cStats.total + "件（答弁確認済 " + cStats.confirmed + " / 質問まで確認 " + cStats.provisional + " / 題名のみ確認 " + cStats.unknown + " / 答弁なし・取り下げ等 " + cStats.withdrawn + "）",
       "",
       "### 自治体別一覧",
@@ -695,12 +753,14 @@
         });
       }
 
-      const cityCouncils = targetCouncils.filter(function (x) { return x.cityId === c.cityId; });
-      lines = lines.concat(renderCityCouncilSummary(c.cityId, cityCouncils));
+      if (!digestMode) {
+        const cityCouncils = targetCouncils.filter(function (x) { return x.cityId === c.cityId; });
+        lines = lines.concat(renderCityCouncilSummary(c.cityId, cityCouncils));
 
-      const cityBids = bidsAll.filter(function (b) { return b.cityId === c.cityId; });
-      const cityEx = bidsExceptions.filter(function (ex) { return ex.cityId === c.cityId; });
-      lines = lines.concat(renderCityBidSummary(cityBids, cityEx));
+        const cityBids = bidsAll.filter(function (b) { return b.cityId === c.cityId; });
+        const cityEx = bidsExceptions.filter(function (ex) { return ex.cityId === c.cityId; });
+        lines = lines.concat(renderCityBidSummary(cityBids, cityEx));
+      }
     });
 
     return lines.join("\n").replace(/\n+$/, "") + "\n";
