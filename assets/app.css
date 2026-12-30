@@ -470,7 +470,129 @@ textarea {
   box-shadow: inset 0 0 0 1px #94a3b8;
 }
 
-/* City Cards Grid */
+/* City Cards Grid & Prefecture/Region Hierarchy */
+.home-fy-bar {
+  margin-bottom: 10px;
+}
+
+.home-fy-chips {
+  margin-bottom: 6px;
+}
+
+.home-fy-note {
+  margin: 0 0 6px;
+  font-size: 0.84rem;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+
+.city-hierarchy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pref-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pref-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.pref-group-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+}
+
+.region-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.region-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.region-group-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.region-group-count {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.bids-companies-entry {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.company-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.company-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.company-card-name {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+  overflow-wrap: anywhere;
+}
+
+.company-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.company-card-foot {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
 .city-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

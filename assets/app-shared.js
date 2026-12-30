@@ -353,6 +353,177 @@
     return out;
   }
 
+  function getFiscalYearFromDate(val) {
+    if (typeof val !== "string") return null;
+    const trimmed = val.trim();
+    const m = /^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?$/.exec(trimmed);
+    if (!m) return null;
+    const year = Number(m[1]);
+    const month = Number(m[2]);
+    if (!Number.isInteger(year) || !Number.isInteger(month) || month < 1 || month > 12) {
+      return null;
+    }
+    return month >= 4 ? year : year - 1;
+  }
+
+  function getCouncilItemFiscalYear(item) {
+    if (!item || typeof item !== "object") return null;
+    const fromMeeting = getFiscalYearFromDate(item.meetingDate);
+    if (fromMeeting !== null) return fromMeeting;
+    return getFiscalYearFromDate(item.sessionKey);
+  }
+
+  function getBidItemFiscalYear(item) {
+    if (!item || typeof item !== "object") return null;
+    return getFiscalYearFromDate(item.openDate);
+  }
+
+  function formatFiscalYearLabel(fy) {
+    const num = Number(fy);
+    if (!Number.isInteger(num)) return String(fy || "");
+    if (num >= 2019) {
+      return "令和" + String(num - 2018) + "年度";
+    }
+    return String(num) + "年度";
+  }
+
+  function collectAvailableFiscalYears(bidItems, councilItems) {
+    const fySet = new Set();
+    (Array.isArray(bidItems) ? bidItems : []).forEach(function (b) {
+      const fy = getBidItemFiscalYear(b);
+      if (fy !== null) fySet.add(fy);
+    });
+    (Array.isArray(councilItems) ? councilItems : []).forEach(function (c) {
+      const fy = getCouncilItemFiscalYear(c);
+      if (fy !== null) fySet.add(fy);
+    });
+    return Array.from(fySet).sort(function (a, b) { return b - a; });
+  }
+
+  function groupCitiesByPrefectureAndRegion(cities) {
+    const list = Array.isArray(cities) ? cities : [];
+    const prefMap = new Map();
+    list.forEach(function (city) {
+      if (!city || typeof city !== "object") return;
+      const prefCode = typeof city.prefectureCode === "string" && city.prefectureCode.trim()
+        ? city.prefectureCode.trim()
+        : "99";
+      const prefName = typeof city.prefectureName === "string" && city.prefectureName.trim()
+        ? city.prefectureName.trim()
+        : "その他";
+      const regionName = typeof city.region === "string" && city.region.trim()
+        ? city.region.trim()
+        : "その他";
+      let prefGroup = prefMap.get(prefCode);
+      if (!prefGroup) {
+        prefGroup = {
+          prefectureCode: prefCode,
+          prefectureName: prefName,
+          cityCount: 0,
+          regionMap: new Map(),
+          regions: []
+        };
+        prefMap.set(prefCode, prefGroup);
+      }
+      let regGroup = prefGroup.regionMap.get(regionName);
+      if (!regGroup) {
+        regGroup = { region: regionName, cities: [] };
+        prefGroup.regionMap.set(regionName, regGroup);
+        prefGroup.regions.push(regGroup);
+      }
+      regGroup.cities.push(city);
+      prefGroup.cityCount += 1;
+    });
+    return Array.from(prefMap.values())
+      .sort(function (a, b) {
+        return a.prefectureCode.localeCompare(b.prefectureCode);
+      })
+      .map(function (pg) {
+        return {
+          prefectureCode: pg.prefectureCode,
+          prefectureName: pg.prefectureName,
+          cityCount: pg.cityCount,
+          regions: pg.regions
+        };
+      });
+  }
+
+  function aggregateCompaniesFromBids(bidItems, cityOrder) {
+    const list = Array.isArray(bidItems) ? bidItems : [];
+    const cityRank = new Map();
+    if (Array.isArray(cityOrder)) {
+      cityOrder.forEach(function (c, idx) {
+        const cid = typeof c === "string" ? c : (c && c.cityId);
+        if (cid && !cityRank.has(cid)) cityRank.set(cid, idx);
+      });
+    }
+    const map = new Map();
+    list.forEach(function (b) {
+      if (!b || typeof b !== "object") return;
+      const rawWinner = typeof b.winner === "string" ? b.winner.trim() : "";
+      const isUnknown = !rawWinner;
+      const key = isUnknown ? "__UNKNOWN_WINNER__" : rawWinner;
+      let entry = map.get(key);
+      if (!entry) {
+        entry = {
+          winner: isUnknown ? "（落札者未記載）" : rawWinner,
+          isUnknownWinner: isUnknown,
+          winCount: 0,
+          citySet: new Set(),
+          categorySet: new Set(),
+          latestOpenDate: "",
+          verifiedCount: 0,
+          unverifiedCount: 0,
+          otherStatusCount: 0
+        };
+        map.set(key, entry);
+      }
+      entry.winCount += 1;
+      if (b.cityId) entry.citySet.add(b.cityId);
+      if (b.category) entry.categorySet.add(b.category);
+      const dKey = parseOpenDateSortKey(b.openDate);
+      if (dKey && (!entry.latestOpenDate || dKey > entry.latestOpenDate)) {
+        entry.latestOpenDate = dKey;
+      }
+      const vs = b.verificationStatus;
+      if (vs === "VERIFIED" || vs === "VERIFIED_CORRECTED") {
+        entry.verifiedCount += 1;
+      } else if (vs === "UNVERIFIED") {
+        entry.unverifiedCount += 1;
+      } else {
+        entry.otherStatusCount += 1;
+      }
+    });
+
+    return Array.from(map.values()).map(function (entry) {
+      const cityIds = Array.from(entry.citySet).sort(function (a, b) {
+        const ra = cityRank.has(a) ? cityRank.get(a) : 9999;
+        const rb = cityRank.has(b) ? cityRank.get(b) : 9999;
+        if (ra !== rb) return ra - rb;
+        return a.localeCompare(b);
+      });
+      const categories = Array.from(entry.categorySet).sort();
+      return {
+        winner: entry.winner,
+        isUnknownWinner: entry.isUnknownWinner,
+        winCount: entry.winCount,
+        cityIds: cityIds,
+        categories: categories,
+        latestOpenDate: entry.latestOpenDate,
+        verifiedCount: entry.verifiedCount,
+        unverifiedCount: entry.unverifiedCount,
+        otherStatusCount: entry.otherStatusCount
+      };
+    }).sort(function (a, b) {
+      if (b.winCount !== a.winCount) return b.winCount - a.winCount;
+      if (a.latestOpenDate !== b.latestOpenDate) {
+        if (a.latestOpenDate && b.latestOpenDate) return b.latestOpenDate.localeCompare(a.latestOpenDate);
+        return a.latestOpenDate ? -1 : 1;
+      }
+      return a.winner.localeCompare(b.winner, "ja");
+    });
+  }
+
   global.PublicEyeShared = {
     safeHttpUrl: safeHttpUrl,
     lookupItemSpecificity: lookupItemSpecificity,
@@ -374,6 +545,13 @@
     formatAmountBasis: formatAmountBasis,
     formatExceptionStatus: formatExceptionStatus,
     normalizeCheckQuestions: normalizeCheckQuestions,
-    expandBidDetailItem: expandBidDetailItem
+    expandBidDetailItem: expandBidDetailItem,
+    getFiscalYearFromDate: getFiscalYearFromDate,
+    getCouncilItemFiscalYear: getCouncilItemFiscalYear,
+    getBidItemFiscalYear: getBidItemFiscalYear,
+    formatFiscalYearLabel: formatFiscalYearLabel,
+    collectAvailableFiscalYears: collectAvailableFiscalYears,
+    groupCitiesByPrefectureAndRegion: groupCitiesByPrefectureAndRegion,
+    aggregateCompaniesFromBids: aggregateCompaniesFromBids
   };
 })(typeof window !== "undefined" ? window : globalThis);

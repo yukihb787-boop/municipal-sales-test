@@ -58,13 +58,15 @@
         <p class="page-lead">公開情報ベースの自治体別サマリーです。自治体を選択して計画・予算・営業仮説・入札・議会を確認できます。</p>
       </div>
 
+      <div id="home-fy-bar" class="home-fy-bar" role="group" aria-label="対象年度で絞り込み"></div>
+
       <div id="home-summary" class="summary-grid" aria-label="全体サマリー"></div>
 
       <div class="section-subhead">
         <h2 class="section-title">対象自治体</h2>
         <span class="meta-pill" id="home-city-count"></span>
       </div>
-      <div id="home-city-grid" class="city-grid"></div>
+      <div id="home-city-grid" class="city-hierarchy"></div>
     </section>
 
     <!-- 2. 自治体詳細 -->
@@ -211,6 +213,10 @@
         <p class="notice-note">※ 金額はデータ記載値を表示し、税区分・単価/総額区分を併記しています。単位不明な金額の合算・換算は行いません。検索結果が0件であっても発注が無いことの証明にはなりません。</p>
       </div>
 
+      <div class="bids-companies-entry mb-12">
+        <a href="#companies" class="btn btn-secondary" id="btn-bids-to-companies">落札企業一覧を見る →</a>
+      </div>
+
       <form id="bid-filter-form" class="filter-panel" aria-label="入札検索条件">
         <div class="filter-row filter-row-search">
           <label for="bid-q" class="field-label">キーワード（案件名・落札者・法人番号・管理番号・発注部署）</label>
@@ -267,6 +273,7 @@
         <p class="muted-text mb-8">各自治体と原資料レイヤー（議会・入札・予算・計画・仮説）の最新確認日・経過日数・次回確認期限と期限アラートを一覧で確認できます。</p>
         <div class="btn-group">
           <a href="#activity" class="btn btn-primary" id="btn-maint-to-activity">更新アクティビティを開く →</a>
+          <a href="#companies" class="btn btn-secondary" id="btn-maint-to-companies">落札企業一覧を開く →</a>
         </div>
       </section>
 
@@ -421,6 +428,47 @@
       <div class="notice-card mt-12" id="activity-legend-note">
         <p class="notice-title">鮮度基準・アラート判定の目安</p>
         <p class="notice-note">基準日数：議会（収集台帳の基準・次回確認日）、入札14日、予算92日、計画183日、仮説31日。年末年始（12/29〜1/3）をまたぐ期限は5日後ろ倒しします。期限超過＝赤、接近（残り7日以内または基準の2割以下）＝黄、正常＝通常、日付未取得＝未確認として表示します。</p>
+      </div>
+    </section>
+
+    <!-- 8. 落札企業一覧（入札検索・点検タブから遷移・新規タブなし） -->
+    <section id="view-companies" class="view-section hidden" aria-labelledby="heading-companies">
+      <div class="back-bar">
+        <button type="button" class="btn btn-secondary" id="btn-companies-back" aria-label="前の画面へ戻る">← 入札検索へ</button>
+        <span class="back-bar-title">落札企業一覧</span>
+      </div>
+
+      <div class="section-header">
+        <h1 id="heading-companies" class="page-title">落札企業一覧</h1>
+        <p class="page-lead">収集済みの公開入札結果（落札者）から企業別に集約した軽量ビューです。企業をタップすると該当企業の入札検索へ遷移します。</p>
+      </div>
+
+      <div class="notice-card mb-12" id="companies-notice-card">
+        <p class="notice-note">※ 公開情報のみを集約しています。落札者（winner）のみを対象とし、応札者（参加者）は自治体別の詳細ファイルが必要なため対象外です。税区分・単価/総額区分が混在するため金額の合算は行っていません。原票未照合（UNVERIFIED）の記録を含みます。</p>
+      </div>
+
+      <form id="companies-filter-form" class="filter-panel" aria-label="落札企業検索条件">
+        <div class="filter-row filter-row-search">
+          <label for="companies-q" class="field-label">企業名検索（スペース区切りAND）</label>
+          <div class="search-input-wrap">
+            <input type="search" id="companies-q" class="text-input" placeholder="例: パスコ 建設" autocomplete="off" enterkeyhint="search">
+            <button type="submit" class="btn btn-primary" aria-label="企業を検索">検索</button>
+            <button type="button" class="btn btn-secondary" id="btn-companies-reset">クリア</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="results-bar">
+        <p id="companies-result-meta" class="results-meta" aria-live="polite"></p>
+        <div class="sort-toggle" id="companies-sort-group" role="group" aria-label="落札企業の並び順">
+          <button type="button" class="sort-btn" data-companies-sort="count" aria-pressed="true">落札件数順</button>
+          <button type="button" class="sort-btn" data-companies-sort="latest" aria-pressed="false">最新開札日順</button>
+        </div>
+      </div>
+
+      <div id="companies-list" class="card-stack"></div>
+      <div id="companies-more-wrap" class="more-wrap hidden">
+        <button type="button" class="btn btn-secondary btn-more" id="btn-companies-more"></button>
       </div>
     </section>
   </main>

@@ -67,6 +67,8 @@
 
   const COUNCIL_PAGE_SIZE = 50;
   const BID_PAGE_SIZE = 50;
+  const COMPANIES_PAGE_SIZE = 50;
+  const COMPANIES_SORT_DEFAULT = "count";
   const OFFLINE_SAVE_CONCURRENCY = 4;
   const APP_EXPORT_SCRIPT_PATH = "assets/app-export.js";
   const BID_VERIFICATION_STATUS_META = APP_META.bidVerificationStatusMeta || {};
@@ -178,7 +180,9 @@
       councilByCityNewest: new Map(),
       councilByCityConfirmedFirst: new Map(),
       councilById: new Map(),
-      councilSearchHay: new WeakMap()
+      councilSearchHay: new WeakMap(),
+      companiesSourceRef: null,
+      companiesList: []
     },
     generationBannerDismissed: false,
     loadErrors: {},
@@ -190,6 +194,7 @@
     productKeywordsQuery: "",
     productKeywordsPriority: "all",
     route: { view: "home", cityId: "", params: {} },
+    homeFy: "",
     councilFilter: { city: "", session: "", status: "", field: "", progress: "", q: "", sort: COUNCIL_SORT_DEFAULT },
     councilLimit: COUNCIL_PAGE_SIZE,
     councilFilterKey: "",
@@ -197,6 +202,9 @@
     bidFilter: { city: "", category: "", verification: "", q: "" },
     bidLimit: BID_PAGE_SIZE,
     bidFilterKey: "",
+    companiesFilter: { q: "", sort: COMPANIES_SORT_DEFAULT },
+    companiesLimit: COMPANIES_PAGE_SIZE,
+    companiesFilterKey: "",
     activityFilter: { city: "", sort: ACTIVITY_SORT_DEFAULT },
     notes: loadJsonStorage(STORAGE_KEYS.notes, {}),
     settings: loadJsonStorage(STORAGE_KEYS.settings, {}),
@@ -226,11 +234,13 @@
     ime: {
       council: false,
       bid: false,
+      companies: false,
       productKeywords: false
     },
     debounceTimers: {
       council: null,
       bid: null,
+      companies: null,
       memo: null,
       productKeywords: null
     },
@@ -2294,6 +2304,15 @@
     BLOCKED_BID_STATUS_SET: BLOCKED_BID_STATUS_SET,
     COUNCIL_PAGE_SIZE: COUNCIL_PAGE_SIZE,
     BID_PAGE_SIZE: BID_PAGE_SIZE,
+    COMPANIES_PAGE_SIZE: COMPANIES_PAGE_SIZE,
+    COMPANIES_SORT_DEFAULT: COMPANIES_SORT_DEFAULT,
+    getFiscalYearFromDate: SHARED.getFiscalYearFromDate,
+    getCouncilItemFiscalYear: SHARED.getCouncilItemFiscalYear,
+    getBidItemFiscalYear: SHARED.getBidItemFiscalYear,
+    formatFiscalYearLabel: SHARED.formatFiscalYearLabel,
+    collectAvailableFiscalYears: SHARED.collectAvailableFiscalYears,
+    groupCitiesByPrefectureAndRegion: SHARED.groupCitiesByPrefectureAndRegion,
+    aggregateCompaniesFromBids: SHARED.aggregateCompaniesFromBids,
     OFFLINE_SAVE_CONCURRENCY: OFFLINE_SAVE_CONCURRENCY,
     APP_EXPORT_SCRIPT_PATH: APP_EXPORT_SCRIPT_PATH,
     PRODUCT_PRIORITY_META: PRODUCT_PRIORITY_META,

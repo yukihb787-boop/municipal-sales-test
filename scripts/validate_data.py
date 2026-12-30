@@ -2446,6 +2446,31 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True, strict_worktree
                         continue
                     if "region" in c_entry and (not isinstance(c_entry["region"], str) or not c_entry["region"].strip()):
                         errors.append(f"app-meta.json cities[{c_idx}].region: must be a non-empty string")
+                    pref_code = c_entry.get("prefectureCode")
+                    if not isinstance(pref_code, str) or not re.fullmatch(r"\d{2}", pref_code):
+                        errors.append(
+                            f"app-meta.json cities[{c_idx}].prefectureCode: must be a 2-digit string, got {pref_code!r}"
+                        )
+                    pref_name = c_entry.get("prefectureName")
+                    if not isinstance(pref_name, str) or not pref_name.strip():
+                        errors.append(
+                            f"app-meta.json cities[{c_idx}].prefectureName: must be a non-empty string"
+                        )
+                    muni_code = c_entry.get("municipalityCode")
+                    if not isinstance(muni_code, str) or not re.fullmatch(r"\d{6}", muni_code):
+                        errors.append(
+                            f"app-meta.json cities[{c_idx}].municipalityCode: must be a 6-digit string, got {muni_code!r}"
+                        )
+                    elif isinstance(pref_code, str) and re.fullmatch(r"\d{2}", pref_code) and muni_code[:2] != pref_code:
+                        errors.append(
+                            f"app-meta.json cities[{c_idx}].municipalityCode: prefix {muni_code[:2]!r} does not match prefectureCode {pref_code!r}"
+                        )
+                    if "branchCode" not in c_entry or (
+                        c_entry["branchCode"] is not None and not isinstance(c_entry["branchCode"], str)
+                    ):
+                        errors.append(
+                            f"app-meta.json cities[{c_idx}].branchCode: must be null or string, got {c_entry.get('branchCode')!r}"
+                        )
                     if "tier" in c_entry and c_entry["tier"] not in VALID_CITY_TIERS:
                         errors.append(
                             f"app-meta.json cities[{c_idx}].tier: invalid value {c_entry['tier']!r}"

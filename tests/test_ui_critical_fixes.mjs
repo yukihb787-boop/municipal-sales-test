@@ -2873,6 +2873,181 @@ async function runUiTests() {
     console.log("PASS [Update Activity #activity]: routing, lazy ledger load, 9x5 rows, filter/sort, holiday shift, 20%/7d thresholds, unknown handling");
 
     // -----------------------------------------------------------------------
+    // Stage 2 & Stage 3: FY selector, Prefecture->Region hierarchy, #companies
+    // -----------------------------------------------------------------------
+    const win = app.win;
+    const shared = win.PublicEyeShared;
+    assert.ok(shared, "PublicEyeShared must be available");
+
+    // 1. Fiscal year boundary tests (April 1 boundary & sessionKey fallback)
+    assert.equal(shared.getFiscalYearFromDate("2026-03-31"), 2025, "2026-03-31 must belong to FY2025");
+    assert.equal(shared.getFiscalYearFromDate("2026-04-01"), 2026, "2026-04-01 must belong to FY2026");
+    assert.equal(shared.getFiscalYearFromDate("2026-01-15"), 2025, "2026-01-15 must belong to FY2025");
+    assert.equal(shared.getFiscalYearFromDate("2026/04/01"), 2026, "Slash date 2026/04/01 must belong to FY2026");
+    assert.equal(shared.getFiscalYearFromDate("2026-03"), 2025, "YYYY-MM 2026-03 must belong to FY2025");
+    assert.equal(shared.getFiscalYearFromDate("2026-04"), 2026, "YYYY-MM 2026-04 must belong to FY2026");
+    assert.equal(shared.getFiscalYearFromDate(""), null, "Empty date must return null");
+    assert.equal(shared.formatFiscalYearLabel(2026), "令和8年度", "FY2026 must format as 令和8年度");
+    assert.equal(shared.formatFiscalYearLabel(2020), "令和2年度", "FY2020 must format as 令和2年度");
+    assert.equal(
+      shared.getCouncilItemFiscalYear({ meetingDate: "", sessionKey: "2026-12" }),
+      2026,
+      "Council item without meetingDate must fall back to sessionKey"
+    );
+
+    // 2. Prefecture -> Region hierarchy grouping (including multi-prefecture ordering)
+    const multiPrefGroups = shared.groupCitiesByPrefectureAndRegion([
+      { cityId: "c_tokyo", name: "東京テスト市", prefectureCode: "13", prefectureName: "東京都", region: "多摩" },
+      { cityId: "c_saitama_a", name: "埼玉A市", prefectureCode: "11", prefectureName: "埼玉県", region: "西部" },
+      { cityId: "c_saitama_b", name: "埼玉B市", prefectureCode: "11", prefectureName: "埼玉県", region: "東部" },
+      { cityId: "c_saitama_c", name: "埼玉C市", prefectureCode: "11", prefectureName: "埼玉県", region: "西部" }
+    ]);
+    assert.equal(multiPrefGroups.length, 2, "Must group into 2 prefectures");
+    assert.equal(multiPrefGroups[0].prefectureCode, "11", "Prefecture groups must be ordered by prefectureCode asc");
+    assert.equal(multiPrefGroups[1].prefectureCode, "13");
+    assert.equal(multiPrefGroups[0].cityCount, 3);
+    assert.deepEqual(
+      Array.from(multiPrefGroups[0].regions, (r) => r.region),
+      ["西部", "東部"],
+      "Regions within prefecture must preserve existing city appearance order"
+    );
+    assert.deepEqual(
+      Array.from(multiPrefGroups[0].regions[0].cities, (c) => c.cityId),
+      ["c_saitama_a", "c_saitama_c"],
+      "Cities within region must preserve existing city order"
+    );
+
+    // 3. Home hierarchy DOM & FY selector + hash restoration
+    doc.querySelector('[data-tab="home"]').click();
+    await app.flushMicrotasks();
+    const prefSections = doc.querySelectorAll("#home-city-grid [data-pref-group]");
+    assert.equal(prefSections.length, 1, "Live data has 1 prefecture group (Saitama)");
+    assert.equal(prefSections[0].getAttribute("data-pref-group"), "11");
+    assert.ok(prefSections[0].textContent.includes("埼玉県"), "Prefecture heading must include 埼玉県");
+    assert.ok(prefSections[0].textContent.includes("9自治体"), "Prefecture heading must include 9自治体");
+    const regionSections = prefSections[0].querySelectorAll("[data-region-group]");
+    assert.deepEqual(
+      Array.from(regionSections).map((el) => el.getAttribute("data-region-group")),
+      ["東部", "県央", "西部", "川越比企"],
+      "Saitama regions must follow existing city order"
+    );
+    assert.equal(doc.querySelectorAll("#home-city-grid [data-city-card]").length, 9, "All 9 city cards must render");
+
+    // Default FY is 全年度 matching live counts (939 / 39 / 844)
+    const allFyBtn = doc.querySelector('#home-fy-bar [data-home-fy=""]');
+    assert.ok(allFyBtn && allFyBtn.getAttribute("aria-pressed") === "true", "Default FY chip must be 全年度");
+    const homeSumAllText = doc.getElementById("home-summary").textContent;
+    assert.ok(homeSumAllText.includes("議会 939件"), `Default home must show 議会 939件, got: ${homeSumAllText}`);
+    assert.ok(homeSumAllText.includes("仮説 39件"), `Default home must show 仮説 39件, got: ${homeSumAllText}`);
+    assert.ok(homeSumAllText.includes("入札 844件"), `Default home must show 入札 844件, got: ${homeSumAllText}`);
+
+    // Click FY2026 chip -> filters council & bids, keeps proposals with explicit 全期間/年度対象外 note, updates hash
+    const fy2026Btn = doc.querySelector('#home-fy-bar [data-home-fy="2026"]');
+    assert.ok(fy2026Btn && fy2026Btn.textContent.includes("令和8年度"), "FY2026 chip must display 令和8年度");
+    fy2026Btn.click();
+    await app.flushMicrotasks();
+    assert.equal(win.location.hash, "#home?fy=2026", "Selecting FY2026 must update hash to #home?fy=2026");
+    const homeSumFyText = doc.getElementById("home-summary").textContent;
+    assert.ok(homeSumFyText.includes("議会 736件"), `FY2026 home must show 議会 736件, got: ${homeSumFyText}`);
+    assert.ok(homeSumFyText.includes("入札 178件"), `FY2026 home must show 入札 178件, got: ${homeSumFyText}`);
+    assert.ok(homeSumFyText.includes("仮説 39件"), "FY2026 home must preserve all 39 proposals");
+    assert.ok(
+      doc.getElementById("home-fy-note").textContent.includes("年度対象外"),
+      "FY filtered home must explicitly note that proposals/plans/budgets are not FY-scoped"
+    );
+
+    // Direct load with #home?fy=2025 restores FY selection on reload/share
+    const fyReloadHarness = createAppHarness({
+      storageMap: new Map(),
+      initialHash: "#home?fy=2025"
+    });
+    try {
+      await fyReloadHarness.flushMicrotasks(15);
+      const fy2025Btn = fyReloadHarness.doc.querySelector('#home-fy-bar [data-home-fy="2025"]');
+      assert.ok(fy2025Btn && fy2025Btn.getAttribute("aria-pressed") === "true", "#home?fy=2025 must restore 令和7年度 selection");
+      const sum2025 = fyReloadHarness.doc.getElementById("home-summary").textContent;
+      assert.ok(sum2025.includes("議会 203件"), `FY2025 must show 議会 203件, got: ${sum2025}`);
+      assert.ok(sum2025.includes("入札 133件"), `FY2025 must show 入札 133件, got: ${sum2025}`);
+    } finally {
+      fyReloadHarness.cleanup();
+    }
+
+    // 4. Stage 3: Companies view (#companies) aggregation, routing, search, sort, pagination, drill-down
+    const liveBidsData = win.PublicEyeApp.state.data.bids;
+    const aggregatedLive = shared.aggregateCompaniesFromBids(liveBidsData.items);
+    const totalWins = aggregatedLive.reduce((acc, c) => acc + c.winCount, 0);
+    assert.equal(totalWins, 844, `Sum of aggregated company wins must equal 844, got ${totalWins}`);
+    assert.ok(aggregatedLive.length > 50, `Live data should have >50 unique winners for pagination test, got ${aggregatedLive.length}`);
+
+    // Verify unknown/blank winner handling explicitly preserves total count
+    const aggWithBlank = shared.aggregateCompaniesFromBids([
+      { winner: "株式会社テスト", cityId: "ageo", category: "物品", openDate: "2026-12-01", verificationStatus: "VERIFIED" },
+      { winner: "", cityId: "ageo", category: "工事", openDate: "2026-12-02", verificationStatus: "UNVERIFIED" }
+    ]);
+    assert.equal(aggWithBlank.reduce((acc, c) => acc + c.winCount, 0), 2, "Blank winner must be counted in total");
+    assert.ok(aggWithBlank.some((c) => c.isUnknownWinner && c.winner === "（落札者未記載）"), "Blank winner must be labeled （落札者未記載）");
+
+    // Navigate from #bids -> #companies without adding a new tab or extra fetch
+    const fetchedBeforeCompanies = app.fetchedUrls ? app.fetchedUrls.length : 0;
+    doc.querySelector('[data-tab="bids"]').click();
+    await app.flushMicrotasks();
+    const bidsToCompBtn = doc.getElementById("btn-bids-to-companies");
+    assert.ok(bidsToCompBtn, "Bids view must have link to #companies");
+    bidsToCompBtn.click();
+    await app.flushMicrotasks();
+    assert.equal(win.location.hash, "#companies", "Clicking bids->companies link must navigate to #companies");
+    assert.equal(doc.getElementById("view-companies").classList.contains("hidden"), false, "#view-companies must be visible");
+    assert.equal(doc.querySelectorAll('#desktop-nav [data-tab]').length, 5, "Desktop nav must remain 5 tabs (no new tab)");
+    assert.equal(doc.querySelectorAll('#mobile-nav [data-tab]').length, 5, "Mobile nav must remain 5 tabs (no new tab)");
+    if (app.fetchedUrls) {
+      assert.equal(app.fetchedUrls.length, fetchedBeforeCompanies, "#companies must not trigger additional network fetches");
+    }
+    const compNoticeText = doc.getElementById("companies-notice-card").textContent;
+    assert.ok(compNoticeText.includes("応札者") && compNoticeText.includes("対象外"), "Must state participants are excluded");
+    assert.ok(compNoticeText.includes("合算は行っていません"), "Must state amounts are not summed");
+    assert.ok(compNoticeText.includes("UNVERIFIED"), "Must state UNVERIFIED records are included");
+    assert.equal(doc.querySelector("#view-companies textarea"), null, "Companies view must not have internal memo field");
+
+    // Pagination: initial 50 cards, clicking more adds next 50
+    const initialCompCards = doc.querySelectorAll("#companies-list [data-company-card]");
+    assert.equal(initialCompCards.length, 50, "Companies view must paginate at 50 items");
+    const compMoreBtn = doc.getElementById("btn-companies-more");
+    assert.ok(compMoreBtn && !doc.getElementById("companies-more-wrap").classList.contains("hidden"), "More button must be visible");
+    compMoreBtn.click();
+    await app.flushMicrotasks();
+    assert.equal(doc.querySelectorAll("#companies-list [data-company-card]").length, 100, "Clicking more must show 100 companies");
+
+    // Sort by latest open date
+    doc.querySelector('[data-companies-sort="latest"]').click();
+    await app.flushMicrotasks();
+    assert.equal(win.location.hash, "#companies?sort=latest", "Sorting by latest must sync hash");
+
+    // Search company and click through to #bids?q=<company>
+    const topCompany = aggregatedLive[0].winner;
+    const compQ = doc.getElementById("companies-q");
+    compQ.value = topCompany;
+    doc.getElementById("companies-filter-form").dispatchEvent({ type: "submit", preventDefault() {} });
+    await app.flushMicrotasks();
+    const firstCompDrillBtn = doc.querySelector('#companies-list [data-nav-hash]');
+    assert.ok(firstCompDrillBtn, "Company card must have drill-down button to #bids");
+    firstCompDrillBtn.click();
+    await app.flushMicrotasks();
+    assert.ok(win.location.hash.startsWith("#bids?q="), `Tapping company must navigate to #bids?q=..., got: ${win.location.hash}`);
+    assert.equal(doc.getElementById("view-bids").classList.contains("hidden"), false, "Bids view must become visible after company tap");
+    assert.equal(doc.getElementById("bid-q").value, topCompany, "Bid search query must be populated with tapped company name");
+
+    // Maintenance entry point to #companies
+    doc.querySelector('[data-tab="maintenance"]').click();
+    await app.flushMicrotasks();
+    const maintToCompBtn = doc.getElementById("btn-maint-to-companies");
+    assert.ok(maintToCompBtn, "Maintenance tab must have link to #companies");
+    maintToCompBtn.click();
+    await app.flushMicrotasks();
+    assert.equal(win.location.hash, "#companies");
+    assert.ok(doc.getElementById("btn-companies-back").textContent.includes("点検タブ"), "Back button from maintenance must say 点検タブ");
+    console.log("PASS [Stage 2 & 3]: FY boundary, prefecture->region hierarchy, #home?fy=..., #companies aggregation/search/sort/paging/drill-down");
+
+    // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved
     // -----------------------------------------------------------------------
     assert.equal(doc.querySelector("[data-client-mode]"), null, "C-2 client mode must NOT be implemented");
