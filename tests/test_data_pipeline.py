@@ -4272,7 +4272,7 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertEqual(len(head_snap["council_details"]), 9)
 
     def test_a17_no_stale_seasonal_or_old_count_wording(self):
-        for rel in ("index.html", "assets/app.js", "assets/app-shared.js", "assets/app-export.js", "scripts/export_brief_md.mjs"):
+        for rel in ("index.html", "assets/app-data.js", "assets/app-notes.js", "assets/app.js", "assets/app-shared.js", "assets/app-export.js", "scripts/export_brief_md.mjs"):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertNotIn("12月会期", text, f"{rel} must not contain hardcoded '12月会期'")
 
@@ -4307,13 +4307,13 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertNotIn("table-scroll", act_section)
         self.assertNotIn("data-table", act_section)
 
-        # Verify sw.js VERSION is bumped to v3-34 and collection-ledger.json is not precached
+        # Verify sw.js VERSION is bumped to v3-35 and collection-ledger.json is not precached
         from check_pwa_cache import parse_sw
         sw_info = parse_sw(ROOT / "sw.js")
-        self.assertEqual(sw_info["version"], "v3-34")
+        self.assertEqual(sw_info["version"], "v3-35")
         self.assertNotIn("./state/collection-ledger.json", sw_info["data"])
 
-        # Verify plan section parity between assets/app.js ACTIVITY_PLAN_SECTIONS and scripts/check_freshness.py PLAN_CHECK_SECTIONS
+        # Verify plan section parity between assets/app-data.js ACTIVITY_PLAN_SECTIONS and scripts/check_freshness.py PLAN_CHECK_SECTIONS
         import re
         from check_freshness import (
             PLAN_CHECK_SECTIONS,
@@ -4321,9 +4321,9 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
             load_holiday_windows,
             shift_date_if_in_holiday_window,
         )
-        app_js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
-        m_plan_sec = re.search(r"const ACTIVITY_PLAN_SECTIONS\s*=\s*(\[[^\]]+\])", app_js)
-        self.assertIsNotNone(m_plan_sec, "ACTIVITY_PLAN_SECTIONS must be defined in assets/app.js")
+        app_data_js = (ROOT / "assets/app-data.js").read_text(encoding="utf-8")
+        m_plan_sec = re.search(r"const ACTIVITY_PLAN_SECTIONS\s*=\s*(\[[^\]]+\])", app_data_js)
+        self.assertIsNotNone(m_plan_sec, "ACTIVITY_PLAN_SECTIONS must be defined in assets/app-data.js")
         js_plan_sections = tuple(json.loads(m_plan_sec.group(1)))
         self.assertEqual(js_plan_sections, PLAN_CHECK_SECTIONS)
 

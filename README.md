@@ -11,8 +11,10 @@
 │   ├── app.css            # モバイル（340px〜）およびPC対応スタイル
 │   ├── app-meta.js        # config/app-meta.json から自動生成する共通定数・URL分類ロジック
 │   ├── app-shared.js      # ブラウザ・Node CLI共有の純粋関数（URL分類・整形・入札詳細展開）
+│   ├── app-data.js        # 定数・SafeStorage・state・ユーティリティ・データ取得・鮮度集計
+│   ├── app-notes.js       # 訪問メモ・設定・保守点検・メモ入出力・Copilot用MD出力UI連携
 │   ├── app-export.js      # Copilot用ブリーフMD生成（遅延読込・Node CLI単一正本）
-│   ├── app.js             # データ読込・検索・詳細遅延取得・訪問メモ・自己診断
+│   ├── app.js             # ハッシュルーティング・主要ビュー描画・モーダル基盤・イベント配線・初期化
 │   └── icon.svg           # アプリアイコン（SVGベクター）
 ├── data/                  # 公開データ層（読み取り専用）
 │   ├── manifest.json      # 各レイヤーの更新日・件数・集計・オフライン保存サイズ
@@ -90,7 +92,7 @@ python3 -m http.server 8000
 3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式（計画の公式URL/PDF URL含む）・営業仮説 `evidenceRefs`（入札は `recordKey`）および `planSources`（計画PDFページ参照）の整合性・個別原典鮮度警告をチェックします。
 
 ```bash
-node --check assets/app-meta.js && node --check assets/app-shared.js && node --check assets/app-export.js && node --check assets/app.js && node --check sw.js && node --check scripts/export_brief_md.mjs && node --check tests/test_ui_critical_fixes.mjs
+node --check assets/app-meta.js && node --check assets/app-shared.js && node --check assets/app-data.js && node --check assets/app-notes.js && node --check assets/app-export.js && node --check assets/app.js && node --check sw.js && node --check scripts/export_brief_md.mjs && node --check tests/test_ui_critical_fixes.mjs
 python3 scripts/build_app_meta.py --check
 python3 scripts/validate_data.py
 python3 scripts/build_ledger.py --check
