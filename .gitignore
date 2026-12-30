@@ -3,3 +3,5 @@ __pycache__/
 .cache/
 antigravity-*-report.txt
 antigravity-*-report.md
+antigravity-*-request.md
+antigravity-*-validate-yml.txt

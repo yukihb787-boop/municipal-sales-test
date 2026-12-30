@@ -2,7 +2,7 @@
 """Single-source-of-truth metadata loader and URL specificity classifier.
 
 Loads ``config/app-meta.json`` once and exposes canonical constants shared by
-all Python scripts (validate_data, build_council_data, export_brief_md,
+all Python scripts (validate_data, build_council_data,
 analyze_impact, diff_report, build_ledger) and the JS generator
 (build_app_meta.py).
 """

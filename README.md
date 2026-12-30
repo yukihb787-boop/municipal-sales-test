@@ -10,7 +10,8 @@
 ├── assets/
 │   ├── app.css            # モバイル（340px〜）およびPC対応スタイル
 │   ├── app-meta.js        # config/app-meta.json から自動生成する共通定数・URL分類ロジック
-│   ├── app-export.js      # Copilot用ブリーフMD生成（遅延読込）
+│   ├── app-shared.js      # ブラウザ・Node CLI共有の純粋関数（URL分類・整形・入札詳細展開）
+│   ├── app-export.js      # Copilot用ブリーフMD生成（遅延読込・Node CLI単一正本）
 │   ├── app.js             # データ読込・検索・詳細遅延取得・訪問メモ・自己診断
 │   └── icon.svg           # アプリアイコン（SVGベクター）
 ├── data/                  # 公開データ層（読み取り専用）
@@ -62,7 +63,7 @@
     ├── check_pwa_cache.py     # sw.js VERSIONとデータ世代の整合チェック
     ├── council_loader.py      # 議会index＋delta詳細の共通マージローダー
     ├── diff_report.py         # 更新前後の件数・状態遷移・新規/削除Markdownレポート
-    ├── export_brief_md.py     # 社内Copilot掛け合わせ用ブリーフMD出力・検査（公開情報のみ）
+    ├── export_brief_md.mjs    # 社内Copilot掛け合わせ用ブリーフMD出力・検査CLI（assets/app-export.js 単一正本・公開情報のみ）
     ├── patch_bids.py          # 入札公開正本の差分マージ・①②系統名寄せ・例外更新CLI
     ├── patch_council_session.py  # 議会公開正本の自治体×会期部分差分マージCLI
     ├── snapshot_io.py         # ディレクトリ／git参照スナップショット読込・正規化ハッシュ共通基盤
@@ -89,7 +90,7 @@ python3 -m http.server 8000
 3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式（計画の公式URL/PDF URL含む）・営業仮説 `evidenceRefs`（入札は `recordKey`）および `planSources`（計画PDFページ参照）の整合性・個別原典鮮度警告をチェックします。
 
 ```bash
-node --check assets/app-meta.js && node --check assets/app-export.js && node --check assets/app.js && node --check sw.js && node --check tests/test_ui_critical_fixes.mjs
+node --check assets/app-meta.js && node --check assets/app-shared.js && node --check assets/app-export.js && node --check assets/app.js && node --check sw.js && node --check scripts/export_brief_md.mjs && node --check tests/test_ui_critical_fixes.mjs
 python3 scripts/build_app_meta.py --check
 python3 scripts/validate_data.py
 python3 scripts/build_ledger.py --check
@@ -100,7 +101,7 @@ python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
-python3 scripts/export_brief_md.py --check
+node scripts/export_brief_md.mjs --check
 ```
 
 - **運用位置付けの補足**:
@@ -113,9 +114,9 @@ python3 scripts/export_brief_md.py --check
 - **CLI**: 定期更新時などに同じ構成のMDを再生成・検査できます。
 
 ```bash
-python3 scripts/export_brief_md.py --check
-python3 scripts/export_brief_md.py -o copilot_brief_all.md
-python3 scripts/export_brief_md.py --city ageo -o copilot_brief_ageo.md
+node scripts/export_brief_md.mjs --check
+node scripts/export_brief_md.mjs -o copilot_brief_all.md
+node scripts/export_brief_md.mjs --city ageo -o copilot_brief_ageo.md
 ```
 
 > 意図的な件数減少がある場合は、人の承認後に `python3 scripts/validate_data.py --update-baseline --reason "<理由>"` で `state/validation-baseline.json` を更新します。各層の更新手順は `docs/runbook-*.md` を参照してください。

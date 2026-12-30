@@ -85,7 +85,7 @@
 - **影響分析・仮説見直しキュー**: `python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue` で4原典レイヤー変更から影響仮説・既発注化要注意候補（`orderedRisk`）・本文埋め込み管理番号/金額ドリフトを抽出し、`state/proposal-review-queue.json`（およびフロント配信用軽量サマリー `state/proposal-review-summary.json`）へ冪等に起票する（`proposals.json` は自動変更しない）。
 - **仮説ソーススナップショット同期**: `scripts/sync_source_snapshots.py`（`--check` / `--write`）が `state/proposal-source-snapshots.json` を管理し、`validate_data.py` および `analyze_impact.py` での原典サイレント編集検知に利用する（仮説更新後に `--write` で同期、`--check` でドリフト0を検査）。
 - **計画PDFページ手動検証**: `scripts/verify_plan_pages.py`（`--pdf-dir` / `--pdf-map` / `--fetch --strict`）は、計画・予算更新時に固定 `pdfPage` / `quote` のズレをローカルまたは取得PDFで検査する手動CLI（外部PDF取得を伴うためCI対象外）。
-- **社内Copilot掛け合わせ用MD出力**: `python3 scripts/export_brief_md.py --check`（`--city <cityId>` / `-o <出力パス>` 指定可）で、公開情報のみ（訪問メモ・`internalNote` 除外）のブリーフMarkdownを生成・検査する。Webアプリの点検タブ（`#maintenance`）・営業仮説一覧（`#proposals`）からも同様にBlobダウンロード／クリップボードコピーが可能。
+- **社内Copilot掛け合わせ用MD出力**: `node scripts/export_brief_md.mjs --check`（`--city <cityId>` / `--region <エリア>` / `--digest` / `-o <出力パス>` 指定可、正本は `assets/app-export.js`）で、公開情報のみ（訪問メモ・`internalNote` 除外）のブリーフMarkdownを生成・検査する。Webアプリの点検タブ（`#maintenance`）・営業仮説一覧（`#proposals`）からも同様にBlobダウンロード／クリップボードコピーが可能。
 - **議会内部スキーマ・ID規則**: [council-data-schema.md](council-data-schema.md)（`undated` ID 20件一覧・再現手順を含む）
 - **運用ランブック（4本）**:
   - [runbook-council.md](runbook-council.md)（議会更新）

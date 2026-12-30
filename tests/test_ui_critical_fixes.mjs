@@ -417,6 +417,7 @@ function parseHtmlInto(html, root, doc) {
 function createAppHarness(opts = {}) {
   const html = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const appMetaJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-meta.js"), "utf8");
+  const appSharedJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-shared.js"), "utf8");
   const appExportJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app-export.js"), "utf8");
   const appJs = fs.readFileSync(path.join(REPO_ROOT, "assets/app.js"), "utf8");
 
@@ -679,6 +680,7 @@ function createAppHarness(opts = {}) {
   };
 
   vm.runInNewContext(appMetaJs, sandbox, { filename: "assets/app-meta.js" });
+  vm.runInNewContext(appSharedJs, sandbox, { filename: "assets/app-shared.js" });
   // assets/app-export.js is intentionally NOT executed at boot (lazy-loaded on MD export)
   vm.runInNewContext(appJs, sandbox, { filename: "assets/app.js" });
   doc.dispatchEvent({ type: "DOMContentLoaded" });
@@ -733,6 +735,7 @@ async function runServiceWorkerTests() {
   assert.ok(swCode.includes('url.pathname.includes("/state/")'), "sw.js fetch handler must treat /state/ as data");
   assert.ok(swCode.includes('url.pathname.endsWith("/config/product-keywords.json")'), "sw.js fetch handler must runtime-cache product-keywords.json");
   assert.ok(shellMatch[1].includes('"./assets/app-meta.js"'), "sw.js SHELL must cache ./assets/app-meta.js");
+  assert.ok(shellMatch[1].includes('"./assets/app-shared.js"'), "sw.js SHELL must cache ./assets/app-shared.js");
   assert.ok(shellMatch[1].includes('"./assets/app-export.js"'), "sw.js SHELL must keep ./assets/app-export.js for offline MD export");
   assert.ok(shellMatch[1].includes('"./assets/icon.svg"'), "sw.js SHELL must cache ./assets/icon.svg");
   for (const legacyPng of [
@@ -1765,8 +1768,8 @@ async function runUiTests() {
     assert.equal(doc.getElementById("view-proposals").classList.contains("hidden"), true, "#view-proposals must be hidden");
     assert.ok(doc.getElementById("maint-copilot-export"), "Maintenance tab must still contain #maint-copilot-export");
 
-    // Parity check between Python CLI output and JS output
-    const pyAllMd = execFileSync("python3", ["scripts/export_brief_md.py", "--generated-at", "FIXED"], {
+    // Parity check between Node CLI output and browser JS output (single source: assets/app-export.js)
+    const cliAllMd = execFileSync(process.execPath, ["scripts/export_brief_md.mjs", "--generated-at", "FIXED"], {
       cwd: REPO_ROOT,
       encoding: "utf8",
       maxBuffer: 4 * 1024 * 1024
@@ -1774,12 +1777,12 @@ async function runUiTests() {
     const extractIds = (s) => Array.from(s.matchAll(/^##### \[.*?\] .*?\(`([^`]+)`\)$/gm)).map((m) => m[1]).sort();
     const extractCities = (s) => Array.from(s.matchAll(/^## \d+\. ([^（]+)（([^）]+)）$/gm)).map((m) => `${m[1]}:${m[2]}`);
     const extractSpecTags = (s) => Array.from(s.matchAll(/（(直リンク|一覧|ポータルトップ|URLなし)）/g)).map((m) => m[1]);
-    const pyLinkCount = (pyAllMd.match(/\[([^\]]*)\]\(([^)]+)\)/g) || []).length;
-    assert.deepEqual(extractIds(allDl.content), extractIds(pyAllMd), "JS and Python exports must contain identical proposal IDs");
-    assert.deepEqual(extractCities(allDl.content), extractCities(pyAllMd), "JS and Python exports must contain identical city headings");
-    assert.equal(jsLinkCount, pyLinkCount, "JS and Python exports must emit identical Markdown link counts");
-    assert.deepEqual(extractSpecTags(allDl.content), extractSpecTags(pyAllMd), "JS and Python exports must emit identical URL specificity labels");
-    console.log(`PASS [Copilot MD Export]: ${propCount} proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, JS/Python parity`);
+    const cliLinkCount = (cliAllMd.match(/\[([^\]]*)\]\(([^)]+)\)/g) || []).length;
+    assert.deepEqual(extractIds(allDl.content), extractIds(cliAllMd), "Browser JS and Node CLI exports must contain identical proposal IDs");
+    assert.deepEqual(extractCities(allDl.content), extractCities(cliAllMd), "Browser JS and Node CLI exports must contain identical city headings");
+    assert.equal(jsLinkCount, cliLinkCount, "Browser JS and Node CLI exports must emit identical Markdown link counts");
+    assert.deepEqual(extractSpecTags(allDl.content), extractSpecTags(cliAllMd), "Browser JS and Node CLI exports must emit identical URL specificity labels");
+    console.log(`PASS [Copilot MD Export]: ${propCount} proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, Browser/CLI parity`);
 
     // Lazy-load failure & retry test for assets/app-export.js
     let failExportScript = true;
@@ -2355,18 +2358,18 @@ async function runUiTests() {
       assert.ok(["core", "standard", "watch"].includes(c.tier), `City ${c.cityId} must define valid tier`);
       assert.ok(["active", "onboarding"].includes(c.status), `City ${c.cityId} must define valid status`);
     }
-    const regionPyMd = execFileSync("python3", ["scripts/export_brief_md.py", "--region", "川越比企", "--generated-at", "FIXED"], {
+    const regionCliMd = execFileSync(process.execPath, ["scripts/export_brief_md.mjs", "--region", "川越比企", "--generated-at", "FIXED"], {
       cwd: REPO_ROOT,
       encoding: "utf8",
       maxBuffer: 4 * 1024 * 1024
     });
-    assert.ok(regionPyMd.includes("鶴ヶ島市") && regionPyMd.includes("川島町") && !regionPyMd.includes("## 1. 春日部市"), "MD --region must filter municipalities");
-    const digestPyMd = execFileSync("python3", ["scripts/export_brief_md.py", "--digest", "--generated-at", "FIXED"], {
+    assert.ok(regionCliMd.includes("鶴ヶ島市") && regionCliMd.includes("川島町") && !regionCliMd.includes("## 1. 春日部市"), "MD --region must filter municipalities");
+    const digestCliMd = execFileSync(process.execPath, ["scripts/export_brief_md.mjs", "--digest", "--generated-at", "FIXED"], {
       cwd: REPO_ROOT,
       encoding: "utf8",
       maxBuffer: 4 * 1024 * 1024
     });
-    assert.ok(digestPyMd.includes("急ぎ仮説ダイジェスト") && !digestPyMd.includes("### 直近の議会動向サマリ【事実】"), "MD --digest must emit urgent-only digest");
+    assert.ok(digestCliMd.includes("急ぎ仮説ダイジェスト") && !digestCliMd.includes("### 直近の議会動向サマリ【事実】"), "MD --digest must emit urgent-only digest");
     // A-12 concurrency limit check on saveAllCitiesOffline (direct fetch tracking)
     const appSrc = fs.readFileSync(path.join(REPO_ROOT, "assets/app.js"), "utf8");
     assert.ok(appSrc.includes("OFFLINE_SAVE_CONCURRENCY = 4"), "app.js must define OFFLINE_SAVE_CONCURRENCY = 4");
