@@ -45,6 +45,7 @@
   </div>
 
   <main id="main-content" class="main-content" tabindex="-1">
+    <div id="generation-mismatch-banner" class="alert-box alert-warn generation-banner hidden" role="alert" aria-live="polite"></div>
     <div id="load-error-banner" class="alert-box alert-error hidden" role="alert"></div>
     <div id="loading-indicator" class="loading-card" role="status" aria-live="polite">
       <p>公開データを読み込んでいます...</p>
@@ -283,7 +284,7 @@
         </div>
         <p class="muted-text mb-8" id="maint-offline-status">出発前に全自治体の議会詳細（答弁者・確認事実・出典URL）を端末キャッシュへ保存できます。</p>
         <div class="btn-group">
-          <button type="button" class="btn btn-primary" id="btn-maint-offline-save" data-offline-save-all="1">全自治体をオフライン保存（約2.5MB）</button>
+          <button type="button" class="btn btn-primary" id="btn-maint-offline-save" data-offline-save-all="1">全自治体をオフライン保存</button>
         </div>
       </section>
 

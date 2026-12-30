@@ -17,7 +17,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from atomic_io import atomic_write_json  # noqa: E402
-from bids_loader import load_bids_merged  # noqa: E402
+from bids_loader import build_bid_lookup, load_bids_merged, resolve_bid_ref  # noqa: E402
 from council_loader import merge_council_maps  # noqa: E402
 
 SNAPSHOT_LAYERS = ("plans", "budgets", "bids", "councils")
@@ -80,6 +80,7 @@ def build_source_lookups(snap):
             for it in (arch.get("items") or []):
                 if isinstance(it, dict) and it.get("id"):
                     budget_items_by_id[it["id"]] = (cid, arch.get("fiscalYear"), it, arch)
+    bids_by_rkey, bids_by_cno_list = build_bid_lookup((snap.get("bids") or {}).get("items") or [])
     bids_by_cno = {
         b.get("controlNo"): b
         for b in ((snap.get("bids") or {}).get("items") or [])
@@ -93,6 +94,8 @@ def build_source_lookups(snap):
         "plans_by_city": plans_by_city,
         "budgets_by_city": budgets_by_city,
         "budget_items_by_id": budget_items_by_id,
+        "bids_by_rkey": bids_by_rkey,
+        "bids_by_cno_list": bids_by_cno_list,
         "bids_by_cno": bids_by_cno,
         "council_by_id": council_by_id,
     }
@@ -157,11 +160,14 @@ def compute_proposal_source_snapshot(prop, snap, lookups=None):
             }
 
     bids_out = {}
-    for cno in sorted(set(x for x in (refs.get("bids") or []) if isinstance(x, str) and x)):
-        bid = lookups["bids_by_cno"].get(cno)
+    bids_by_rkey = lookups.get("bids_by_rkey") or {}
+    bids_by_cno_list = lookups.get("bids_by_cno_list") or {}
+    pcity = prop.get("cityId")
+    for bref in sorted(set(x for x in (refs.get("bids") or []) if isinstance(x, str) and x)):
+        bid = resolve_bid_ref(bref, bids_by_rkey, bids_by_cno_list, city_id=pcity)
         if not isinstance(bid, dict):
             continue
-        bids_out[cno] = {
+        bids_out[bref] = {
             "hash": canon_hash_8(bid),
             "openDate": bid.get("openDate"),
             "amount": bid.get("amount"),

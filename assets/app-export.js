@@ -220,7 +220,25 @@
       return lines;
     }
 
-    function renderProposalBlock(prop, planObj, budgetObj, bidByCno, councilIdxById) {
+    function resolveBidRef(ref, cityId) {
+      if (typeof ref !== "string" || !ref.trim()) return null;
+      const key = ref.trim();
+      if (bidByRecordKey.has(key)) return bidByRecordKey.get(key);
+      const list = bidByCnoList.get(key) || [];
+      if (list.length === 1) return list[0];
+      if (list.length > 1 && cityId) {
+        const hits = list.filter(function (b) { return b.cityId === cityId; });
+        if (hits.length === 1) return hits[0];
+      }
+      return null;
+    }
+
+    function formatChannelLabel(ch) {
+      const labels = meta.bidChannelLabels || {};
+      return (ch && Object.prototype.hasOwnProperty.call(labels, ch)) ? labels[ch] : (ch || "");
+    }
+
+    function renderProposalBlock(prop, planObj, budgetObj, councilIdxById) {
       const ordered = isOrderedProposal(prop);
       const stateBadge = ordered
         ? "既発注・フォロー（新規提案候補から除外）"
@@ -400,10 +418,10 @@
       if (!bidRefs.length) {
         lines.push("  - 紐付けなし");
       } else {
-        bidRefs.forEach(function (cno) {
-          const bid = bidByCno.get(cno);
+        bidRefs.forEach(function (bref) {
+          const bid = resolveBidRef(bref, prop.cityId);
           if (!bid) {
-            lines.push("  - 参照先未確認: 管理番号 `" + cno + "`");
+            lines.push("  - 参照先未確認: `" + bref + "`");
             return;
           }
           const spec = classifyUrlSpecificity(bid.officialUrl, "bids", bid);
@@ -522,7 +540,7 @@
       return lines;
     }
 
-    function renderCityBidSummary(cityBids, cityExceptions) {
+    function renderCityBidSummary(cityBids, cityExceptions, cityDeleted) {
       const validBids = sortBidsByOpenDateDesc(cityBids.filter(function (b) { return !isFlaggedBid(b); }));
       const verifiedCount = validBids.filter(function (b) {
         return b.verificationStatus === "VERIFIED" || b.verificationStatus === "VERIFIED_CORRECTED";
@@ -564,9 +582,26 @@
         lines.push("**取得例外・未確認区分（" + cityExceptions.length + "件）**:");
         lines.push("");
         cityExceptions.forEach(function (ex) {
+          const metaParts = ["状態: " + formatExceptionStatus(ex.status)];
+          if (ex.channel) metaParts.push("系統: " + formatChannelLabel(ex.channel));
+          if (ex.periodStart && ex.periodEnd) metaParts.push("期間: " + ex.periodStart + "〜" + ex.periodEnd);
+          if (ex.checkedAt) metaParts.push("確認日: " + ex.checkedAt);
           lines.push(
             "- [" + mdSingleLine(ex.category, "区分不明") + "] " + mdSingleLine(ex.reason) +
-            "（状態: " + formatExceptionStatus(ex.status) + "）"
+            "（" + metaParts.join("／") + "）"
+          );
+        });
+      }
+      const deletedList = Array.isArray(cityDeleted) ? cityDeleted : [];
+      if (deletedList.length > 0) {
+        lines.push("");
+        lines.push("**削除履歴（" + deletedList.length + "件）**:");
+        lines.push("");
+        deletedList.forEach(function (dr) {
+          lines.push(
+            "- [" + mdSingleLine(dr.category, "区分不明") + "] " + mdSingleLine(dr.title, dr.recordKey || "名称未記載") +
+            "（" + formatExceptionStatus(dr.status || "DELETED") +
+            (dr.deletedAt ? "／削除日: " + dr.deletedAt : "") + "）— " + mdSingleLine(dr.reason)
           );
         });
       }
@@ -596,14 +631,21 @@
       return b ? (getMergedBidRecord(b) || b) : b;
     });
     const bidsExceptions = (data.bids && data.bids.exceptions) || [];
+    const bidsDeleted = (data.bids && data.bids.deletedRecords) || [];
     const proposalsAll = (data.proposals && data.proposals.items) || [];
     const councilAll = (data.councilIndex && data.councilIndex.items) || [];
 
     const planByCity = new Map(plansItems.map(function (p) { return [p.cityId, p]; }));
     const budgetByCity = new Map(budgetsItems.map(function (b) { return [b.cityId, b]; }));
-    const bidByCno = new Map();
+    const bidByRecordKey = new Map();
+    const bidByCnoList = new Map();
     bidsAll.forEach(function (b) {
-      if (b && b.controlNo) bidByCno.set(b.controlNo, b);
+      if (!b) return;
+      if (b.recordKey) bidByRecordKey.set(b.recordKey, b);
+      if (b.controlNo) {
+        if (!bidByCnoList.has(b.controlNo)) bidByCnoList.set(b.controlNo, []);
+        bidByCnoList.get(b.controlNo).push(b);
+      }
     });
     const councilIdxById = new Map(councilAll.map(function (c) { return [c.id, c]; }));
 
@@ -736,7 +778,7 @@
         lines.push("");
       } else {
         cityNew.forEach(function (p) {
-          lines = lines.concat(renderProposalBlock(p, planObj, budgetObj, bidByCno, councilIdxById));
+          lines = lines.concat(renderProposalBlock(p, planObj, budgetObj, councilIdxById));
         });
       }
 
@@ -749,7 +791,7 @@
         lines.push("");
       } else {
         cityOrd.forEach(function (p) {
-          lines = lines.concat(renderProposalBlock(p, planObj, budgetObj, bidByCno, councilIdxById));
+          lines = lines.concat(renderProposalBlock(p, planObj, budgetObj, councilIdxById));
         });
       }
 
@@ -759,7 +801,8 @@
 
         const cityBids = bidsAll.filter(function (b) { return b.cityId === c.cityId; });
         const cityEx = bidsExceptions.filter(function (ex) { return ex.cityId === c.cityId; });
-        lines = lines.concat(renderCityBidSummary(cityBids, cityEx));
+        const cityDel = bidsDeleted.filter(function (dr) { return dr.cityId === c.cityId; });
+        lines = lines.concat(renderCityBidSummary(cityBids, cityEx, cityDel));
       }
     });
 

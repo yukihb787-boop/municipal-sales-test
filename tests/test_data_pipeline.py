@@ -845,10 +845,9 @@ class CommittedDataTest(unittest.TestCase):
                 self.assertRegex(str(cell["nextCheckAt"] or ""), r"^\d{4}-\d{2}-\d{2}$")
 
     def test_proposals_evidence_refs_and_invariants(self):
-        bids = {
-            b["controlNo"]: b
-            for b in load_bids_merged(ROOT)["items"]
-        }
+        from bids_loader import build_bid_lookup, get_bid_key, resolve_bid_ref
+
+        by_rkey, by_cno_list = build_bid_lookup(load_bids_merged(ROOT)["items"])
         proposals = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))
         bid_flags = collections.defaultdict(set)
         for prop in proposals["items"]:
@@ -857,14 +856,14 @@ class CommittedDataTest(unittest.TestCase):
             self.assertEqual(set(refs.keys()), {"bids", "councils", "plans", "budgets"})
             is_ordered = bool(prop.get("isAlreadyOrdered"))
             self.assertEqual(is_ordered, prop.get("aiState") == "ordered_follow", pid)
-            for cno in refs["bids"]:
-                b = bids.get(cno)
-                self.assertIsNotNone(b, f"{pid} references missing bid {cno}")
-                self.assertNotIn(b.get("verificationStatus"), BLOCKED_BID_VERIFICATION_STATUSES, cno)
-                self.assertFalse(b.get("deletionRecommended"), cno)
-                bid_flags[cno].add(is_ordered)
-        for cno, flags in bid_flags.items():
-            self.assertLessEqual(len(flags), 1, f"bid {cno} linked to both ordered and non-ordered proposals")
+            for bref in refs["bids"]:
+                b = resolve_bid_ref(bref, by_rkey, by_cno_list, city_id=prop["cityId"])
+                self.assertIsNotNone(b, f"{pid} references missing bid {bref}")
+                self.assertNotIn(b.get("verificationStatus"), BLOCKED_BID_VERIFICATION_STATUSES, bref)
+                self.assertFalse(b.get("deletionRecommended"), bref)
+                bid_flags[get_bid_key(b)].add(is_ordered)
+        for bkey, flags in bid_flags.items():
+            self.assertLessEqual(len(flags), 1, f"bid {bkey} linked to both ordered and non-ordered proposals")
 
     def test_council_files_formatted_and_no_http_urls(self):
         index = json.loads((ROOT / "data/council/index.json").read_text(encoding="utf-8"))
@@ -1090,7 +1089,7 @@ class SyntheticValidationLogicTest(unittest.TestCase):
 
         errors, _, _ = validate(tmp)
         joined = "\n".join(errors)
-        self.assertIn("missing controlNo '999999'", joined)
+        self.assertIn("missing recordKey/controlNo '999999'", joined)
         self.assertIn("missing id 'nonexistent_council_id'", joined)
         self.assertIn("missing plan key 'kasukabe:missingPlan'", joined)
         self.assertIn("missing city 'unknown_city'", joined)
@@ -1727,13 +1726,13 @@ class SyntheticValidationLogicTest(unittest.TestCase):
         report = analyze_impact(load_impact_snapshot(before_dir), load_impact_snapshot(after_dir), today="2026-12-29")
         cands = report["candidateImpacts"]
 
-        bid_pk = next((c for c in cands if c["sourceId"] == "900101"), None)
+        bid_pk = next((c for c in cands if c["sourceId"] == "設計・調査・測量|春日部市|900101"), None)
         self.assertIsNotNone(bid_pk, cands)
         self.assertEqual(bid_pk["kind"], "product_keyword_match")
         self.assertIsNone(bid_pk["proposalId"])
         self.assertFalse(bid_pk["orderedRisk"])
         self.assertEqual(bid_pk["priority"], "high")
-        self.assertTrue(bid_pk["queueId"].startswith("pk:kasukabe:bids:900101:bid_new:"))
+        self.assertTrue(bid_pk["queueId"].startswith("pk:kasukabe:bids:設計・調査・測量|春日部市|900101:bid_new:"))
         self.assertTrue(any(m["id"] == "pk_002" for m in bid_pk["productMatches"]))
 
         cou_pk = next((c for c in cands if c["sourceId"] == "kasukabe_20261220_eeeeeeeeee"), None)
@@ -1788,7 +1787,7 @@ class SyntheticValidationLogicTest(unittest.TestCase):
 
         report = analyze_impact(load_impact_snapshot(before_dir), load_impact_snapshot(after_dir), today="2026-12-29")
         hit = next(
-            (c for c in report["candidateImpacts"] if c["sourceId"] == "900201" and c["proposalId"] == "kasukabe_road_ordered"),
+            (c for c in report["candidateImpacts"] if c["sourceId"] == "設計・調査・測量|春日部市|900201" and c["proposalId"] == "kasukabe_road_ordered"),
             None,
         )
         self.assertIsNotNone(hit, report["candidateImpacts"])
@@ -3248,17 +3247,17 @@ class Stage1AutomationFixTests(unittest.TestCase):
         self.assertEqual(rep["filterStats"]["skippedOldBids"], 1)
         self.assertEqual(rep["filterStats"]["skippedUnverifiedBids"], 1)
         cand_sids = {c["sourceId"] for c in rep["candidateImpacts"]}
-        self.assertNotIn("910001", cand_sids)
-        self.assertNotIn("910002", cand_sids)
-        self.assertIn("910003", cand_sids)
-        pk_hit = next(c for c in rep["candidateImpacts"] if c["sourceId"] == "910003")
+        self.assertNotIn("設計・調査・測量|春日部市|910001", cand_sids)
+        self.assertNotIn("設計・調査・測量|春日部市|910002", cand_sids)
+        self.assertIn("設計・調査・測量|春日部市|910003", cand_sids)
+        pk_hit = next(c for c in rep["candidateImpacts"] if c["sourceId"] == "設計・調査・測量|春日部市|910003")
         self.assertEqual(pk_hit["kind"], "product_keyword_match")
         self.assertFalse(pk_hit["orderedRisk"])
         self.assertEqual(rep["summary"]["orderedRiskCount"], 0)
 
         # With include_unverified_bids=True: 910002 included as low priority with orderedRisk=False
         rep_unv = analyze_impact(before_snap, after_snap, today="2026-12-30", include_unverified_bids=True)
-        unv_hit = next((c for c in rep_unv["candidateImpacts"] if c["sourceId"] == "910002"), None)
+        unv_hit = next((c for c in rep_unv["candidateImpacts"] if c["sourceId"] == "設計・調査・測量|春日部市|910002"), None)
         self.assertIsNotNone(unv_hit)
         self.assertEqual(unv_hit["priority"], "low")
         self.assertFalse(unv_hit["orderedRisk"])
@@ -3269,7 +3268,7 @@ class Stage1AutomationFixTests(unittest.TestCase):
         self.assertEqual(summary_obj["schemaVersion"], 1)
         self.assertEqual(summary_obj["summary"], merged_q["summary"])
         self.assertTrue(all(it.get("proposalId") for it in summary_obj["items"]))
-        self.assertFalse(any(it.get("sourceId") == "910003" for it in summary_obj["items"]))
+        self.assertFalse(any(it.get("sourceId") == "設計・調査・測量|春日部市|910003" for it in summary_obj["items"]))
 
     def test_a02_committed_split_bids_structure_size_and_lossless_merge(self):
         idx_path = ROOT / "data/bids/index.json"
@@ -3829,6 +3828,352 @@ class TestStage2AutoIngestFixes(unittest.TestCase):
         dig_md = render_brief_markdown(data, generated_at="FIXED", digest=True)
         self.assertIn("急ぎ仮説ダイジェスト", dig_md)
         self.assertNotIn("### 直近の議会動向サマリ【事実】", dig_md)
+
+
+class TestStage3AutoIngestFixes(unittest.TestCase):
+    """Tests for Stage 3 Medium fixes: A-13, A-14, A-15, A-16."""
+
+    def _copy_repo(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        dst = pathlib.Path(td.name) / "repo"
+        shutil.copytree(
+            ROOT,
+            dst,
+            ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", ".cache"),
+        )
+        return dst
+
+    def test_a13_exceptions_schema_deleted_records_and_ledger_superseded(self):
+        from bids_loader import load_bids_merged
+        from build_ledger import build_ledger
+        from patch_bids import patch_bids
+
+        # Live repo must have 9 structured UNKNOWN exceptions and 1 separated deletedRecord
+        live_bids = load_bids_merged(ROOT)
+        self.assertEqual(len(live_bids["exceptions"]), 9)
+        self.assertEqual(len(live_bids["deletedRecords"]), 1)
+        for ex in live_bids["exceptions"]:
+            self.assertEqual(ex["status"], "UNKNOWN")
+            self.assertIn(ex["channel"], ("ebid", "city_hp"))
+            self.assertTrue(ex.get("checkedAt"))
+            self.assertTrue(ex.get("periodStart"))
+            self.assertTrue(ex.get("periodEnd"))
+        self.assertEqual(live_bids["deletedRecords"][0]["recordKey"], "設計・調査・測量|上尾市|384210")
+        self.assertEqual(live_bids["deletedRecords"][0]["status"], "DELETED")
+
+        tmp = self._copy_repo()
+        # Inject DELETED inside exceptions[] and reversed period -> validate must reject
+        idx_p = tmp / "data/bids/index.json"
+        idx_doc = json.loads(idx_p.read_text(encoding="utf-8"))
+        bad_doc = json.loads(json.dumps(idx_doc))
+        bad_doc["exceptions"].append({
+            "cityId": "ageo",
+            "category": "物品",
+            "status": "DELETED",
+            "reason": "誤混入",
+        })
+        bad_doc["exceptions"][0]["periodStart"] = "2026-12-30"
+        bad_doc["exceptions"][0]["periodEnd"] = "2026-12-01"
+        idx_p.write_text(json.dumps(bad_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        errs, _, _ = validate(root=tmp)
+        joined = "\n".join(errs)
+        self.assertIn("bids.deletedRecords[]", joined)
+        self.assertIn("periodStart", joined)
+
+        # Restore valid index and test patch_bids auto-resolving exception on new ebid item
+        idx_p.write_text(json.dumps(idx_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        res = patch_bids(
+            root=tmp,
+            patch_data={
+                "items": [{
+                    "recordKey": "物品|所沢市|999501",
+                    "controlNo": "999501",
+                    "cityId": "tokorozawa",
+                    "category": "物品",
+                    "openDate": "2027-01-12",
+                    "title": "テスト新規物品案件",
+                    "office": "契約課",
+                    "winner": "テスト商事株式会社",
+                    "winnerCorpNo": None,
+                    "amount": 500000,
+                    "amountBasis": "total",
+                    "priceBasis": "税抜",
+                    "contractStatus": "UNKNOWN",
+                    "directLinkStatus": "portal_only",
+                    "verificationStatus": "VERIFIED",
+                    "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+                    "participants": [{"name": "テスト商事株式会社", "amount": 500000, "isWinner": True}],
+                }]
+            },
+            updated_at="2027-01-12",
+            channel="ebid",
+        )
+        self.assertEqual(res["added"], 1)
+        self.assertTrue(
+            any(e["cityId"] == "tokorozawa" and e["category"] == "物品" for e in res["resolvedExceptions"]),
+            res,
+        )
+        after_idx = json.loads(idx_p.read_text(encoding="utf-8"))
+        self.assertFalse(
+            any(e["cityId"] == "tokorozawa" and e["category"] == "物品" for e in after_idx["exceptions"])
+        )
+
+        # Test ledger supersededExceptionCount when item with openDate > periodEnd exists even if exception retained
+        raw_doc = json.loads(json.dumps(idx_doc))
+        raw_doc["items"].append({
+            "recordKey": "物品|所沢市|999502",
+            "controlNo": "999502",
+            "cityId": "tokorozawa",
+            "category": "物品",
+            "openDate": "2027-01-15",
+            "title": "後続期間テスト",
+            "office": "契約課",
+            "winner": "テスト商事",
+            "winnerCorpNo": None,
+            "amount": 100000,
+            "amountBasis": "total",
+            "priceBasis": "税抜",
+            "contractStatus": "UNKNOWN",
+            "directLinkStatus": "portal_only",
+            "verificationStatus": "VERIFIED",
+            "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+        })
+        idx_p.write_text(json.dumps(raw_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        led = build_ledger(root=tmp)
+        tok = next(c for c in led["layers"]["bids"]["byCity"] if c["cityId"] == "tokorozawa")
+        self.assertEqual(tok["unknownExceptionCount"], 0)
+        self.assertEqual(tok["supersededExceptionCount"], 1)
+
+    def test_a14_record_key_unification_and_shared_control_no(self):
+        from bids_loader import build_bid_lookup, load_bids_merged, resolve_bid_ref
+        from build_ledger import build_ledger
+        from check_freshness import check_freshness
+        from export_brief_md import load_repo_data, render_brief_markdown
+        from patch_bids import patch_bids
+        from sync_manifest import sync_manifest
+        from sync_source_snapshots import load_snapshot_for_root, sync_source_snapshots
+
+        # Live proposals.json: all 52 evidenceRefs.bids must be exact recordKeys
+        live_bids = load_bids_merged(ROOT)
+        by_rkey, by_cno_list = build_bid_lookup(live_bids["items"])
+        props = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))
+        all_refs = [r for p in props["items"] for r in p["evidenceRefs"]["bids"]]
+        self.assertEqual(len(all_refs), 52)
+        for r in all_refs:
+            self.assertIn(r, by_rkey, f"non-recordKey ref remaining: {r}")
+
+        # Cross-city & cross-category identical controlNo must coexist cleanly across all scripts
+        tmp = self._copy_repo()
+        shared_cno = "777001"
+        r_add = patch_bids(
+            root=tmp,
+            patch_data={
+                "items": [
+                    {
+                        "recordKey": f"設計・調査・測量|上尾市|{shared_cno}",
+                        "controlNo": shared_cno,
+                        "cityId": "ageo",
+                        "category": "設計・調査・測量",
+                        "openDate": "2026-12-20",
+                        "title": "上尾市共有番号テスト案件A",
+                        "office": "道路課",
+                        "winner": "テストA株式会社",
+                        "winnerCorpNo": None,
+                        "amount": 1000000,
+                        "amountBasis": "total",
+                        "priceBasis": "税抜",
+                        "contractStatus": "UNKNOWN",
+                        "directLinkStatus": "portal_only",
+                        "verificationStatus": "VERIFIED",
+                        "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+                        "participants": [{"name": "テストA株式会社", "amount": 1000000, "isWinner": True}],
+                    },
+                    {
+                        "recordKey": f"物品|上尾市|{shared_cno}",
+                        "controlNo": shared_cno,
+                        "cityId": "ageo",
+                        "category": "物品",
+                        "openDate": "2026-12-21",
+                        "title": "上尾市共有番号テスト案件B",
+                        "office": "情報課",
+                        "winner": "テストB株式会社",
+                        "winnerCorpNo": None,
+                        "amount": 2000000,
+                        "amountBasis": "total",
+                        "priceBasis": "税抜",
+                        "contractStatus": "UNKNOWN",
+                        "directLinkStatus": "portal_only",
+                        "verificationStatus": "VERIFIED",
+                        "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+                        "participants": [{"name": "テストB株式会社", "amount": 2000000, "isWinner": True}],
+                    },
+                    {
+                        "recordKey": f"設計・調査・測量|春日部市|{shared_cno}",
+                        "controlNo": shared_cno,
+                        "cityId": "kasukabe",
+                        "category": "設計・調査・測量",
+                        "openDate": "2026-12-22",
+                        "title": "春日部市共有番号テスト案件C",
+                        "office": "道路課",
+                        "winner": "テストC株式会社",
+                        "winnerCorpNo": None,
+                        "amount": 3000000,
+                        "amountBasis": "total",
+                        "priceBasis": "税抜",
+                        "contractStatus": "UNKNOWN",
+                        "directLinkStatus": "portal_only",
+                        "verificationStatus": "VERIFIED",
+                        "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+                        "participants": [{"name": "テストC株式会社", "amount": 3000000, "isWinner": True}],
+                    },
+                ]
+            },
+            updated_at="2026-12-30",
+        )
+        self.assertEqual(r_add["added"], 3)
+
+        # Ambiguous controlNo in same city (ageo has 2 categories with 777001) must fail validate
+        p_path = tmp / "data/proposals.json"
+        p_doc = json.loads(p_path.read_text(encoding="utf-8"))
+        ageo_prop = next(p for p in p_doc["items"] if p["cityId"] == "ageo")
+        ageo_prop["evidenceRefs"]["bids"].append(shared_cno)
+        p_path.write_text(json.dumps(p_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        errs_amb, _, _ = validate(root=tmp)
+        self.assertTrue(any("matches multiple bids; use recordKey" in e for e in errs_amb), errs_amb)
+
+        # Using explicit recordKey validates cleanly across validate, snapshots, freshness, ledger, MD
+        ageo_prop["evidenceRefs"]["bids"][-1] = f"物品|上尾市|{shared_cno}"
+        p_path.write_text(json.dumps(p_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        sync_manifest(root=tmp)
+        sync_source_snapshots(root=tmp, write=True)
+        led = build_ledger(root=tmp)
+        (tmp / "state/collection-ledger.json").write_text(json.dumps(led, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        errs_ok, _, _ = validate(root=tmp)
+        self.assertEqual(errs_ok, [])
+        fr = check_freshness(root=tmp, today="2026-12-30")
+        self.assertTrue(fr["ok"])
+        md = render_brief_markdown(load_repo_data(tmp), city_id="ageo", generated_at="FIXED")
+        self.assertIn("上尾市共有番号テスト案件B", md)
+        self.assertNotIn("春日部市共有番号テスト案件C", md)
+
+        # analyze_impact keys modified bid by recordKey without colliding
+        snap_before = load_snapshot_for_root(tmp)
+        patch_bids(
+            root=tmp,
+            patch_data={
+                "items": [{
+                    "recordKey": f"物品|上尾市|{shared_cno}",
+                    "controlNo": shared_cno,
+                    "cityId": "ageo",
+                    "category": "物品",
+                    "title": "上尾市共有番号テスト案件B（訂正）",
+                }]
+            },
+            updated_at="2026-12-30",
+        )
+        snap_after = load_snapshot_for_root(tmp)
+        imp = analyze_impact(snap_before, snap_after, today="2026-12-30")
+        self.assertTrue(any(d["sourceId"] == f"物品|上尾市|{shared_cno}" for d in imp["directImpacts"]))
+
+        # Verify resolve_bid_ref handles city-disambiguated unique hit
+        t_rkey, t_cno = build_bid_lookup(load_bids_merged(tmp)["items"])
+        self.assertEqual(
+            resolve_bid_ref(shared_cno, t_rkey, t_cno, city_id="kasukabe")["title"],
+            "春日部市共有番号テスト案件C",
+        )
+
+    def test_a15_gitignore_and_stray_file_detection(self):
+        gi_text = (ROOT / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn("antigravity-*-report.txt", gi_text)
+        self.assertIn(".cache/", gi_text)
+
+        # Unignored stray report file fails validate()
+        tmp = self._copy_repo()
+        stray = tmp / "antigravity-temp.txt"
+        stray.write_text("stray", encoding="utf-8")
+        errs, _, _ = validate(root=tmp)
+        self.assertTrue(any("unignored stray work report" in e for e in errs), errs)
+
+        # --strict-worktree flags gitignored report file and .cache/
+        stray.unlink()
+        (tmp / "antigravity-dummy-report.txt").write_text("report", encoding="utf-8")
+        (tmp / ".cache").mkdir()
+        errs_strict, _, _ = validate(root=tmp, strict_worktree=True)
+        joined_strict = "\n".join(errs_strict)
+        self.assertIn("antigravity-dummy-report.txt", joined_strict)
+        self.assertIn(".cache/", joined_strict)
+
+        # Missing .gitignore rule fails validate()
+        (tmp / ".gitignore").write_text("__pycache__/\n*.pyc\n", encoding="utf-8")
+        errs_gi, _, _ = validate(root=tmp)
+        joined_gi = "\n".join(errs_gi)
+        self.assertIn("antigravity-*-report.txt", joined_gi)
+        self.assertIn(".cache/", joined_gi)
+
+        # Git-tracked stray file fails validate()
+        (tmp / ".gitignore").write_text("__pycache__/\n*.pyc\n.cache/\nantigravity-*-report.txt\n", encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=tmp, check=True)
+        subprocess.run(["git", "add", "-f", "antigravity-dummy-report.txt"], cwd=tmp, check=True)
+        errs_git, _, _ = validate(root=tmp)
+        self.assertTrue(any("git-tracked: antigravity-dummy-report.txt" in e for e in errs_git), errs_git)
+
+    def test_a16_manifest_offline_cache_sizes_and_staged_sync(self):
+        from patch_bids import patch_bids
+        from patch_council_session import patch_council_session
+        from sync_manifest import sync_manifest
+
+        man = json.loads((ROOT / "data/manifest.json").read_text(encoding="utf-8"))
+        oc = man.get("offlineCache")
+        self.assertIsInstance(oc, dict)
+        self.assertGreater(oc["initialDataBytes"], 0)
+        self.assertGreater(oc["offlineSaveBytes"], 0)
+        self.assertEqual(oc["totalDataBytes"], oc["initialDataBytes"] + oc["offlineSaveBytes"])
+
+        # After patch_bids and patch_council_session, manifest offlineCache stays in sync automatically
+        tmp = self._copy_repo()
+        patch_bids(
+            root=tmp,
+            patch_data={
+                "items": [{
+                    "recordKey": "物品|春日部市|999601",
+                    "controlNo": "999601",
+                    "cityId": "kasukabe",
+                    "category": "物品",
+                    "openDate": "2026-12-29",
+                    "title": "マニフェスト容量同期テスト",
+                    "office": "契約課",
+                    "winner": "テスト株式会社",
+                    "winnerCorpNo": None,
+                    "amount": 123000,
+                    "amountBasis": "total",
+                    "priceBasis": "税抜",
+                    "contractStatus": "UNKNOWN",
+                    "directLinkStatus": "portal_only",
+                    "verificationStatus": "VERIFIED",
+                    "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+                    "participants": [{"name": "テスト株式会社", "amount": 123000, "isWinner": True}],
+                }]
+            },
+            updated_at="2026-12-30",
+        )
+        self.assertFalse(sync_manifest(root=tmp, check_only=True)["changed"])
+
+        k_idx = json.loads((tmp / "data/council/index.json").read_text(encoding="utf-8"))
+        k_item = next(it for it in k_idx["items"] if it["cityId"] == "kasukabe")
+        patch_council_session(
+            root=tmp,
+            city_id="kasukabe",
+            session_key=k_item["sessionKey"],
+            patch_data={
+                "items": [{
+                    "id": k_item["id"],
+                    "answerSummary": "同期テスト用の更新答弁要約です。",
+                }]
+            },
+            updated_at="2026-12-30",
+        )
+        self.assertFalse(sync_manifest(root=tmp, check_only=True)["changed"])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,11 @@
 {
  "version": "3.0.0",
  "generatedAt": "2026-12-30",
+ "offlineCache": {
+  "initialDataBytes": 1695913,
+  "offlineSaveBytes": 2509167,
+  "totalDataBytes": 4205080
+ },
  "layers": {
   "plans": {
    "updatedAt": "2026-12-29",

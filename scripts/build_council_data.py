@@ -313,14 +313,24 @@ def main(argv=None):
     }
 
     with StagingBatch(root) as batch:
-        batch.stage_json("data/council/index.json", index, indent=1)
+        size_overrides = {}
+        idx_text = json.dumps(index, ensure_ascii=False, indent=1) + "\n"
+        batch.stage_text("data/council/index.json", idx_text)
+        size_overrides["data/council/index.json"] = len(idx_text.encode("utf-8"))
         for city, name in CITIES:
             city_items = [i for i in public if i["cityId"] == city]
             payload = build_delta_city_payload(
                 city, name, source_updated, counts(city_items), city_items
             )
-            batch.stage_json(f"data/council/{city}.json", payload, indent=1)
-        manifest = build_manifest(root=root, council_index=index)
+            city_text = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
+            city_rel = f"data/council/{city}.json"
+            batch.stage_text(city_rel, city_text)
+            size_overrides[city_rel] = len(city_text.encode("utf-8"))
+        manifest = build_manifest(
+            root=root,
+            council_index=index,
+            file_size_overrides=size_overrides,
+        )
         batch.stage_json("data/manifest.json", manifest, indent=1)
         batch.commit()
 

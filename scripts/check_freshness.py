@@ -19,7 +19,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from bids_loader import load_bids_index_only  # noqa: E402
+from bids_loader import build_bid_lookup, load_bids_index_only, resolve_bid_ref  # noqa: E402
 
 DEFAULT_PK_CADENCE_DAYS = 183
 PLAN_CHECK_SECTIONS = ("comprehensivePlan", "dxPlan", "mayorPolicy")
@@ -268,7 +268,8 @@ def check_freshness(root=ROOT, today=None, apply_holiday_shift=True):
     bids_cadence = (layers_cfg.get("bids") or {}).get("cadenceDays") or 14
     bids_reconciled = None
     bids_reconciled_overdue = False
-    bids_by_cno = {}
+    bids_by_rkey = {}
+    bids_by_cno_list = {}
     if isinstance(bids_data, dict):
         bids_reconciled = bids_data.get("reconciledAt")
         rc_date = _parse_date(bids_reconciled)
@@ -278,11 +279,7 @@ def check_freshness(root=ROOT, today=None, apply_holiday_shift=True):
             )
             if (today_date - rc_date).days > eff_bids_cadence:
                 bids_reconciled_overdue = True
-        bids_by_cno = {
-            b.get("controlNo"): b
-            for b in (bids_data.get("items") or [])
-            if isinstance(b, dict) and b.get("controlNo")
-        }
+        bids_by_rkey, bids_by_cno_list = build_bid_lookup(bids_data.get("items") or [])
 
     # 6. Proposals per-item lastVerifiedAt & source freshness + review queue
     props_data = _read_json_optional(root / "data" / "proposals.json")
@@ -341,11 +338,11 @@ def check_freshness(root=ROOT, today=None, apply_holiday_shift=True):
                     city_bu = _parse_date((b_city_obj or {}).get("updatedAt")) or budgets_upd_fallback
                     if city_bu and city_bu > lv_date:
                         reasons.append(f"budgets:{bref}({city_bu.isoformat()})")
-                for cno in refs.get("bids") or []:
-                    bo = bids_by_cno.get(cno)
+                for bref in refs.get("bids") or []:
+                    bo = resolve_bid_ref(bref, bids_by_rkey, bids_by_cno_list, city_id=pcity)
                     bd = _parse_date(bo.get("openDate")) if bo else None
                     if bd and bd > lv_date:
-                        reasons.append(f"bid:{cno}({bo.get('openDate')})")
+                        reasons.append(f"bid:{bref}({bo.get('openDate')})")
                 for cid_ref in refs.get("councils") or []:
                     cd = _parse_date(council_ret_by_id.get(cid_ref))
                     if cd and cd > lv_date:

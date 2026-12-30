@@ -31,7 +31,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import PLAN_KEYS  # noqa: E402
 from atomic_io import atomic_write_json, atomic_write_text  # noqa: E402
-from bids_loader import load_bids_from_git, load_bids_merged  # noqa: E402
+from bids_loader import (  # noqa: E402
+    build_bid_lookup,
+    get_bid_key,
+    load_bids_from_git,
+    load_bids_merged,
+    resolve_bid_ref,
+)
 from council_loader import merge_council_maps  # noqa: E402
 from sync_source_snapshots import (  # noqa: E402
     DEFAULT_SNAPSHOTS_REL,
@@ -315,16 +321,16 @@ def _extract_source_changes(before, after):
         "council": {"added": [], "removed": [], "promoted_confirmed": [], "modified": []},
     }
 
-    # Bids
-    b_bids = {b.get("controlNo"): b for b in (before.get("bids") or {}).get("items") or [] if b.get("controlNo")}
-    a_bids = {b.get("controlNo"): b for b in (after.get("bids") or {}).get("items") or [] if b.get("controlNo")}
-    for cno in sorted(set(a_bids) - set(b_bids)):
-        changes["bids"]["added"].append(a_bids[cno])
-    for cno in sorted(set(b_bids) - set(a_bids)):
-        changes["bids"]["removed"].append(b_bids[cno])
-    for cno in sorted(set(b_bids) & set(a_bids)):
-        if _canon_hash(_normalize_bid_for_hash(b_bids[cno])) != _canon_hash(_normalize_bid_for_hash(a_bids[cno])):
-            changes["bids"]["modified"].append({"before": b_bids[cno], "after": a_bids[cno]})
+    # Bids (keyed by canonical recordKey, fallback controlNo)
+    b_bids = {get_bid_key(b): b for b in (before.get("bids") or {}).get("items") or [] if get_bid_key(b)}
+    a_bids = {get_bid_key(b): b for b in (after.get("bids") or {}).get("items") or [] if get_bid_key(b)}
+    for rkey in sorted(set(a_bids) - set(b_bids)):
+        changes["bids"]["added"].append(a_bids[rkey])
+    for rkey in sorted(set(b_bids) - set(a_bids)):
+        changes["bids"]["removed"].append(b_bids[rkey])
+    for rkey in sorted(set(b_bids) & set(a_bids)):
+        if _canon_hash(_normalize_bid_for_hash(b_bids[rkey])) != _canon_hash(_normalize_bid_for_hash(a_bids[rkey])):
+            changes["bids"]["modified"].append({"before": b_bids[rkey], "after": a_bids[rkey]})
 
     # Budgets (current + archives[] items so archiving FY does not appear as item deletion)
     b_bud = {b.get("cityId"): b for b in (before.get("budgets") or {}).get("items") or [] if b.get("cityId")}
@@ -425,11 +431,7 @@ def _match_score(text, prop, extra_terms=None):
 
 def scan_embedded_references(after_snap):
     """Scan all proposals' visible text for embedded bid controlNos and amounts."""
-    bids_by_cno = {
-        b.get("controlNo"): b
-        for b in (after_snap.get("bids") or {}).get("items") or []
-        if b.get("controlNo")
-    }
+    bids_by_rkey, bids_by_cno_list = build_bid_lookup((after_snap.get("bids") or {}).get("items") or [])
     budgets_by_city = {
         b.get("cityId"): b
         for b in (after_snap.get("budgets") or {}).get("items") or []
@@ -454,14 +456,15 @@ def scan_embedded_references(after_snap):
         cnos = extract_bid_control_nos(visible)
         total_control_nos_scanned += len(cnos)
         for cno in cnos:
-            if cno not in bids_by_cno:
+            matched_bids = bids_by_cno_list.get(cno) or []
+            if not matched_bids:
                 control_issues.append({
                     "proposalId": pid,
                     "cityId": pcity,
                     "controlNo": cno,
                     "issue": "nonexistent_in_bids",
                 })
-            elif cno not in ev_bids:
+            elif cno not in ev_bids and not any(b.get("recordKey") in ev_bids for b in matched_bids):
                 control_issues.append({
                     "proposalId": pid,
                     "cityId": pcity,
@@ -472,8 +475,8 @@ def scan_embedded_references(after_snap):
         # Known reference amounts (bids + budgets for this proposal)
         ref_bid_amounts = set()
         ref_bid_exact = []
-        for cno in ev_bids:
-            b = bids_by_cno.get(cno)
+        for bref in ev_bids:
+            b = resolve_bid_ref(bref, bids_by_rkey, bids_by_cno_list, city_id=pcity)
             if b:
                 amt = b.get("amount")
                 if isinstance(amt, (int, float)) and not isinstance(amt, bool):
@@ -734,6 +737,7 @@ def analyze_impact(
 
     # 1. Bids changes
     for b in changes["bids"]["added"]:
+        rkey = get_bid_key(b)
         cno = b.get("controlNo")
         bc = b.get("cityId")
         bid_hash = _source_hash(_normalize_bid_for_hash(b))
@@ -746,9 +750,9 @@ def analyze_impact(
             ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
             visible = extract_proposal_visible_text(prop)
             is_ordered = bool(prop.get("isAlreadyOrdered") or prop.get("aiState") == "ordered_follow")
-            if cno in ev_bids or cno in extract_bid_control_nos(visible):
+            if rkey in ev_bids or cno in ev_bids or (cno and cno in extract_bid_control_nos(visible)):
                 add_direct(
-                    prop, "bids", cno, "bid_new",
+                    prop, "bids", rkey, "bid_new",
                     f"新規追加された入札 {cno}（{b.get('title')} / {b.get('winner')}）を参照しています。",
                     priority="high",
                     ordered_risk=(not is_ordered),
@@ -772,7 +776,7 @@ def analyze_impact(
             pid = prop.get("id")
             ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
             visible = extract_proposal_visible_text(prop)
-            if cno in ev_bids or cno in extract_bid_control_nos(visible):
+            if rkey in ev_bids or cno in ev_bids or (cno and cno in extract_bid_control_nos(visible)):
                 continue
             is_ordered = bool(prop.get("isAlreadyOrdered") or prop.get("aiState") == "ordered_follow")
             score, matched = _match_score(match_text, prop)
@@ -785,7 +789,7 @@ def analyze_impact(
                 pk_note = f" / 商材一致: {_format_pk_summary(shared_pk)}" if shared_pk else ""
                 unver_note = "（原票未照合・低優先）" if is_unverified else ""
                 add_candidate(
-                    prop, "bids", cno, "bid_new", score, matched,
+                    prop, "bids", rkey, "bid_new", score, matched,
                     f"同一自治体の新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')} / 一致語: {', '.join(matched)}{pk_note}）{unver_note}。"
                     + ("既発注化要注意。" if ordered_risk else "関連案件の確認候補。"),
                     ordered_risk=ordered_risk,
@@ -797,7 +801,7 @@ def analyze_impact(
         if not matched_any_proposal and pk_matches and bc:
             unver_note = "（原票未照合・低優先）" if is_unverified else ""
             add_product_keyword_match(
-                bc, "bids", cno, "bid_new", pk_matches,
+                bc, "bids", rkey, "bid_new", pk_matches,
                 f"既存仮説に未紐付けの新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')}）が商材台帳に一致（{_format_pk_summary(pk_matches)}）{unver_note}。新規仮説候補として確認。",
                 source_hash=bid_hash,
                 ordered_risk=False,
@@ -806,29 +810,31 @@ def analyze_impact(
 
     for pair in changes["bids"]["modified"]:
         b = pair["after"]
+        rkey = get_bid_key(b)
         cno = b.get("controlNo")
         bc = b.get("cityId")
         bid_hash = _source_hash(b)
         for prop in proposals_by_city.get(bc, []):
             ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
             visible = extract_proposal_visible_text(prop)
-            if cno in ev_bids or cno in extract_bid_control_nos(visible):
+            if rkey in ev_bids or cno in ev_bids or (cno and cno in extract_bid_control_nos(visible)):
                 add_direct(
-                    prop, "bids", cno, "bid_modified",
+                    prop, "bids", rkey, "bid_modified",
                     f"参照入札 {cno}（{b.get('title')}）の内容が変更されました。",
                     priority="medium",
                     source_hash=bid_hash,
                 )
 
     for b in changes["bids"]["removed"]:
+        rkey = get_bid_key(b)
         cno = b.get("controlNo")
         bc = b.get("cityId")
         bid_hash = _source_hash({"removed": True, "before": b})
         for prop in proposals_by_city.get(bc, []):
             ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
-            if cno in ev_bids:
+            if rkey in ev_bids or cno in ev_bids:
                 add_direct(
-                    prop, "bids", cno, "bid_removed",
+                    prop, "bids", rkey, "bid_removed",
                     f"参照入札 {cno}（{b.get('title')}）が削除されています。",
                     priority="high",
                     source_hash=bid_hash,

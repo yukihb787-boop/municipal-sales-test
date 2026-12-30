@@ -15,9 +15,11 @@ or behind a referenced bid's openDate.
 import argparse
 import collections
 import datetime
+import fnmatch
 import json
 import pathlib
 import re
+import subprocess
 import sys
 import unicodedata
 from urllib.parse import urlparse
@@ -25,6 +27,7 @@ from urllib.parse import urlparse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import (  # noqa: E402
+    BID_CHANNEL_LABELS,
     BLOCKED_BID_VERIFICATION_STATUSES,
     BUDGET_STATUS_LABELS,
     FORBIDDEN_LEGACY_NOTE_TOKENS,
@@ -34,8 +37,10 @@ from app_meta import (  # noqa: E402
     REQUIRED_SOURCE_LAYER_KEYS,
     VALID_BID_AMOUNT_BASES,
     VALID_BID_CATEGORIES,
+    VALID_BID_CHANNELS,
     VALID_BID_CONTRACT_STATUSES,
     VALID_BID_DIRECT_LINK_STATUSES,
+    VALID_BID_EXCEPTION_STATUSES,
     VALID_BID_TAX_TYPES,
     VALID_BID_VERIFICATION_STATUSES,
     VALID_CITY_IDS,
@@ -56,11 +61,15 @@ from bids_loader import (  # noqa: E402
     BIDS_INDEX_REL,
     DETAIL_STORAGE_FIELDS as BID_DETAIL_STORAGE_FIELDS,
     INDEX_FIELDS_SET as BID_INDEX_FIELDS_SET,
+    build_bid_lookup,
     compute_bids_counts,
+    get_bid_key,
     has_split_bids,
+    is_ambiguous_bid_ref,
     is_delta_bids_city_payload,
     is_split_bids_index,
     merge_bid_item,
+    resolve_bid_ref,
 )
 from build_app_meta import OUT_REL as APP_META_JS_REL, SRC_REL as APP_META_JSON_REL, build_app_meta  # noqa: E402
 from build_council_data import (  # noqa: E402
@@ -972,7 +981,89 @@ def _compare_baseline(current_metrics, baseline_data, errors):
             )
 
 
-def validate(root=ROOT, baseline_path=None, check_baseline=True):
+def _parse_gitignore_patterns(gitignore_path):
+    if not gitignore_path.exists():
+        return []
+    pats = []
+    for raw in gitignore_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("!"):
+            continue
+        pats.append(line)
+    return pats
+
+
+def _matches_gitignore_pattern(rel_posix, patterns):
+    name = pathlib.PurePosixPath(rel_posix).name
+    for pat in patterns:
+        norm = pat.rstrip("/")
+        if pat.endswith("/"):
+            if rel_posix == norm or rel_posix.startswith(norm + "/") or f"/{norm}/" in f"/{rel_posix}/":
+                return True
+        elif "/" in norm:
+            if fnmatch.fnmatch(rel_posix, norm.lstrip("/")):
+                return True
+        else:
+            if fnmatch.fnmatch(name, norm) or fnmatch.fnmatch(rel_posix, norm):
+                return True
+    return False
+
+
+def _validate_repo_hygiene(root, errors, strict_worktree=False):
+    """A-15: verify .gitignore guards, no tracked stray artifacts, and detect unignored stray root files."""
+    root = pathlib.Path(root)
+    gi_path = root / ".gitignore"
+    patterns = _parse_gitignore_patterns(gi_path)
+    if gi_path.exists() or root.resolve() == ROOT.resolve():
+        if not gi_path.exists():
+            errors.append("repo_hygiene: .gitignore is missing")
+        else:
+            if "antigravity-*-report.txt" not in patterns:
+                errors.append("repo_hygiene: .gitignore must include 'antigravity-*-report.txt'")
+            if ".cache/" not in patterns and ".cache" not in patterns:
+                errors.append("repo_hygiene: .gitignore must include '.cache/'")
+
+    if (root / ".git").exists():
+        res = subprocess.run(
+            ["git", "ls-files"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+        )
+        if res.returncode == 0:
+            for tracked in res.stdout.splitlines():
+                rel = tracked.strip()
+                if not rel:
+                    continue
+                is_stray_report = (
+                    fnmatch.fnmatch(rel, "antigravity-*.txt")
+                    or fnmatch.fnmatch(rel, "antigravity-*.md")
+                )
+                is_cache_or_pyc = (
+                    rel == ".cache"
+                    or rel.startswith(".cache/")
+                    or rel.endswith(".pyc")
+                    or "__pycache__/" in rel
+                )
+                if is_stray_report or is_cache_or_pyc:
+                    errors.append(f"repo_hygiene: forbidden file is git-tracked: {rel}")
+
+    if root.exists():
+        for entry in sorted(root.iterdir(), key=lambda p: p.name):
+            name = entry.name
+            if entry.is_file() and (
+                fnmatch.fnmatch(name, "antigravity-*.txt")
+                or fnmatch.fnmatch(name, "antigravity-*.md")
+            ):
+                if strict_worktree:
+                    errors.append(f"repo_hygiene: stray work report present in repo root: {name}")
+                elif not _matches_gitignore_pattern(name, patterns):
+                    errors.append(f"repo_hygiene: unignored stray work report in repo root: {name}")
+            elif strict_worktree and entry.is_dir() and name == ".cache":
+                errors.append("repo_hygiene: .cache/ directory present in repo root")
+
+
+def validate(root=ROOT, baseline_path=None, check_baseline=True, strict_worktree=False):
     root = pathlib.Path(root)
     errors = []
     warnings = []
@@ -1133,6 +1224,7 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             "updatedAt": bids_index.get("updatedAt"),
             "reconciledAt": bids_index.get("reconciledAt"),
             "exceptions": bids_index.get("exceptions") or [],
+            "deletedRecords": bids_index.get("deletedRecords"),
             "items": merged_bid_items,
         }
     else:
@@ -1534,19 +1626,18 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             if tok in b_note:
                 errors.append(f"budgets/{cid}: note contains legacy internal token {tok!r}")
 
-    bids_by_control = {}
+    bids_by_rkey, bids_by_cno_list = build_bid_lookup(layers["bids"].get("items", []))
     seen_bid_rkeys = set()
+    seen_city_cat_cno = set()
     for idx, b in enumerate(layers["bids"].get("items", [])):
         cno = b.get("controlNo")
-        ctx = f"bids/{cno}" if isinstance(cno, str) and cno.strip() else f"bids[{idx}]"
+        rkey = b.get("recordKey")
+        b_city = b.get("cityId")
+        cat = b.get("category")
+        ctx = f"bids/{rkey or cno}" if (isinstance(rkey, str) and rkey.strip()) or (isinstance(cno, str) and cno.strip()) else f"bids[{idx}]"
         if not isinstance(cno, str) or not cno.strip() or cno != cno.strip():
             errors.append(f"{ctx}: invalid or missing controlNo {cno!r}")
-        elif cno in bids_by_control:
-            errors.append(f"{ctx}: duplicate controlNo {cno!r}")
-        else:
-            bids_by_control[cno] = b
 
-        rkey = b.get("recordKey")
         if not isinstance(rkey, str) or not rkey.strip():
             errors.append(f"{ctx}: invalid or missing recordKey {rkey!r}")
         elif rkey in seen_bid_rkeys:
@@ -1554,9 +1645,16 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         else:
             seen_bid_rkeys.add(rkey)
 
-        b_city = b.get("cityId")
         if b_city not in VALID_CITY_IDS:
             errors.append(f"{ctx}: invalid or missing cityId {b_city!r}")
+
+        # A-14: controlNo uniqueness is scoped to (cityId, category, controlNo); recordKey is globally unique
+        if isinstance(cno, str) and cno.strip() and b_city in VALID_CITY_IDS and cat in VALID_BID_CATEGORIES:
+            scoped_key = (b_city, cat, cno)
+            if scoped_key in seen_city_cat_cno:
+                errors.append(f"{ctx}: duplicate controlNo {cno!r} in ({b_city}, {cat})")
+            else:
+                seen_city_cat_cno.add(scoped_key)
 
         a_basis = b.get("amountBasis")
         if a_basis not in VALID_BID_AMOUNT_BASES:
@@ -1669,9 +1767,84 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                         f"{ctx}: sources[] has direct link {s.get('url')!r} but directLinkStatus is 'portal_only'"
                     )
                     break
-    for idx, ex in enumerate(layers["bids"].get("exceptions", [])):
-        if isinstance(ex, dict) and ex.get("sourceUrl") and not is_valid_http_url(ex.get("sourceUrl")):
-            errors.append(f"bids.exceptions[{idx}]: invalid sourceUrl {ex.get('sourceUrl')!r}")
+    # A-13: strict validation for bids.exceptions[] and separated bids.deletedRecords[]
+    bid_exceptions = layers["bids"].get("exceptions", [])
+    if not isinstance(bid_exceptions, list):
+        errors.append("bids.exceptions: must be a list")
+    else:
+        for idx, ex in enumerate(bid_exceptions):
+            ctx = f"bids.exceptions[{idx}]"
+            if not isinstance(ex, dict):
+                errors.append(f"{ctx}: must be an object")
+                continue
+            st = ex.get("status")
+            if st == "DELETED":
+                errors.append(
+                    f"{ctx}: status='DELETED' must be stored in bids.deletedRecords[], not bids.exceptions[]"
+                )
+            elif st not in VALID_BID_EXCEPTION_STATUSES:
+                errors.append(
+                    f"{ctx}: invalid status {st!r} (expected one of {sorted(VALID_BID_EXCEPTION_STATUSES)})"
+                )
+            if ex.get("cityId") not in VALID_CITY_IDS:
+                errors.append(f"{ctx}: invalid cityId {ex.get('cityId')!r}")
+            if ex.get("category") not in VALID_BID_CATEGORIES:
+                errors.append(f"{ctx}: invalid category {ex.get('category')!r}")
+            if not isinstance(ex.get("reason"), str) or not ex.get("reason").strip():
+                errors.append(f"{ctx}: reason must be a non-empty string")
+            ch = ex.get("channel")
+            if ch not in VALID_BID_CHANNELS:
+                errors.append(f"{ctx}: invalid channel {ch!r} (expected one of {sorted(VALID_BID_CHANNELS)})")
+            chk_dt = parse_iso_date(ex.get("checkedAt"))
+            if not chk_dt:
+                errors.append(f"{ctx}: invalid or missing checkedAt {ex.get('checkedAt')!r}")
+            ps_dt = parse_iso_date(ex.get("periodStart"))
+            pe_dt = parse_iso_date(ex.get("periodEnd"))
+            if not ps_dt:
+                errors.append(f"{ctx}: invalid or missing periodStart {ex.get('periodStart')!r}")
+            if not pe_dt:
+                errors.append(f"{ctx}: invalid or missing periodEnd {ex.get('periodEnd')!r}")
+            if ps_dt and pe_dt and ps_dt > pe_dt:
+                errors.append(
+                    f"{ctx}: periodStart ({ex.get('periodStart')}) > periodEnd ({ex.get('periodEnd')})"
+                )
+            if ex.get("sourceUrl") and not is_valid_http_url(ex.get("sourceUrl")):
+                errors.append(f"{ctx}: invalid sourceUrl {ex.get('sourceUrl')!r}")
+
+    bid_deleted = layers["bids"].get("deletedRecords")
+    if bid_deleted is None:
+        if root.resolve() == ROOT.resolve():
+            errors.append("bids.deletedRecords: missing required list")
+    elif not isinstance(bid_deleted, list):
+        errors.append("bids.deletedRecords: must be a list")
+    else:
+        seen_del_rkeys = set()
+        for idx, dr in enumerate(bid_deleted):
+            ctx = f"bids.deletedRecords[{idx}]"
+            if not isinstance(dr, dict):
+                errors.append(f"{ctx}: must be an object")
+                continue
+            if dr.get("cityId") not in VALID_CITY_IDS:
+                errors.append(f"{ctx}: invalid cityId {dr.get('cityId')!r}")
+            if dr.get("category") not in VALID_BID_CATEGORIES:
+                errors.append(f"{ctx}: invalid category {dr.get('category')!r}")
+            rk = dr.get("recordKey")
+            if not isinstance(rk, str) or not rk.strip():
+                errors.append(f"{ctx}: invalid or missing recordKey {rk!r}")
+            elif rk in seen_del_rkeys:
+                errors.append(f"{ctx}: duplicate recordKey {rk!r}")
+            else:
+                seen_del_rkeys.add(rk)
+                if rk in seen_bid_rkeys:
+                    errors.append(f"{ctx}: deleted recordKey {rk!r} collides with active bids.items[]")
+            if not isinstance(dr.get("title"), str) or not dr.get("title").strip():
+                errors.append(f"{ctx}: title must be a non-empty string")
+            if not parse_iso_date(dr.get("deletedAt")):
+                errors.append(f"{ctx}: invalid or missing deletedAt {dr.get('deletedAt')!r}")
+            if not isinstance(dr.get("reason"), str) or not dr.get("reason").strip():
+                errors.append(f"{ctx}: reason must be a non-empty string")
+            if dr.get("status") is not None and dr.get("status") != "DELETED":
+                errors.append(f"{ctx}: status must be 'DELETED', got {dr.get('status')!r}")
 
     proposals_by_id = {}
     for idx, p in enumerate(layers["proposals"].get("items", [])):
@@ -1687,14 +1860,16 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     bid_to_order_flags = {}
     for prop in layers["proposals"].get("items", []):
         ordered_flag = bool(prop.get("isAlreadyOrdered") or prop.get("aiState") == "ordered_follow")
-        for cno in ((prop.get("evidenceRefs") or {}).get("bids") or []):
-            if isinstance(cno, str) and cno:
-                bid_to_order_flags.setdefault(cno, []).append((prop.get("id"), ordered_flag))
-    for cno, entries in sorted(bid_to_order_flags.items()):
+        for bref in ((prop.get("evidenceRefs") or {}).get("bids") or []):
+            if isinstance(bref, str) and bref:
+                resolved_b = resolve_bid_ref(bref, bids_by_rkey, bids_by_cno_list, city_id=prop.get("cityId"))
+                canon_key = get_bid_key(resolved_b) if resolved_b else bref
+                bid_to_order_flags.setdefault(canon_key, []).append((prop.get("id"), ordered_flag))
+    for bkey, entries in sorted(bid_to_order_flags.items()):
         flags = {flag for _, flag in entries}
         if True in flags and False in flags:
             pids_str = ", ".join(f"{pid}(ordered={flag})" for pid, flag in entries)
-            errors.append(f"bids/{cno}: linked to both ordered and non-ordered proposals: {pids_str}")
+            errors.append(f"bids/{bkey}: linked to both ordered and non-ordered proposals: {pids_str}")
 
     # Budget items validation across current items[] + archives[].items[]
     budget_item_cities_by_proposal = {}
@@ -1930,32 +2105,39 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                     errors.append(f"proposals/{pid}: duplicate entry {v!r} in evidenceRefs.{k}")
                 seen.add(v)
 
-        for cno in refs.get("bids", []):
-            if not isinstance(cno, str):
+        for bref in refs.get("bids", []):
+            if not isinstance(bref, str):
                 continue
-            bid = bids_by_control.get(cno)
+            bid = resolve_bid_ref(bref, bids_by_rkey, bids_by_cno_list, city_id=pcity)
             if not bid:
-                errors.append(f"proposals/{pid}: evidenceRefs.bids references missing controlNo {cno!r}")
+                if is_ambiguous_bid_ref(bref, bids_by_rkey, bids_by_cno_list, city_id=pcity):
+                    errors.append(
+                        f"proposals/{pid}: evidenceRefs.bids {bref!r} matches multiple bids; use recordKey"
+                    )
+                else:
+                    errors.append(
+                        f"proposals/{pid}: evidenceRefs.bids references missing recordKey/controlNo {bref!r}"
+                    )
                 continue
             if bid.get("cityId") != pcity:
                 errors.append(
-                    f"proposals/{pid}: evidenceRefs.bids {cno!r} cityId={bid.get('cityId')!r} != {pcity!r}"
+                    f"proposals/{pid}: evidenceRefs.bids {bref!r} cityId={bid.get('cityId')!r} != {pcity!r}"
                 )
             if is_bid_flagged_unverified(bid):
                 errors.append(
-                    f"proposals/{pid}: evidenceRefs.bids references flagged/unverified bid {cno!r} "
+                    f"proposals/{pid}: evidenceRefs.bids references flagged/unverified bid {bref!r} "
                     f"(verificationStatus={bid.get('verificationStatus')!r}, flag={bid.get('dataQualityFlag')!r})"
                 )
             elif bid.get("verificationStatus") == "UNVERIFIED":
                 errors.append(
-                    f"proposals/{pid}: evidenceRefs.bids references UNVERIFIED bid {cno!r} "
+                    f"proposals/{pid}: evidenceRefs.bids references UNVERIFIED bid {bref!r} "
                     "(原票照合済みの入札のみ根拠紐付け可)"
                 )
             bid_date = parse_iso_date(bid.get("openDate"))
             if proposals_updated and bid_date and proposals_updated < bid_date:
                 warnings.append(
                     f"proposals/{pid}: proposals.updatedAt ({proposals_updated_raw}) < "
-                    f"referenced bid {cno} openDate ({bid.get('openDate')})"
+                    f"referenced bid {bref} openDate ({bid.get('openDate')})"
                 )
 
         for cid in refs.get("councils", []):
@@ -2077,9 +2259,10 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         visible_text = extract_proposal_visible_text(prop)
         ev_bid_set = set(refs.get("bids", []))
         for cno in extract_bid_control_nos(visible_text):
-            if cno not in bids_by_control:
+            matched_bids = bids_by_cno_list.get(cno) or []
+            if not matched_bids:
                 errors.append(f"proposals/{pid}: text references nonexistent bid controlNo {cno!r}")
-            elif cno not in ev_bid_set:
+            elif cno not in ev_bid_set and not any(b.get("recordKey") in ev_bid_set for b in matched_bids):
                 errors.append(
                     f"proposals/{pid}: text references bid controlNo {cno!r} missing from evidenceRefs.bids"
                 )
@@ -2112,11 +2295,11 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 if b_date and b_date > lv_date:
                     stale_reasons.append(f"参照予算 budgets/{target_bcid} ({b_raw})")
             # 3. bids (referenced bid openDate only; no global bids.updatedAt indiscriminate WARN)
-            for cno in refs.get("bids", []):
-                bid = bids_by_control.get(cno)
+            for bref in refs.get("bids", []):
+                bid = resolve_bid_ref(bref, bids_by_rkey, bids_by_cno_list, city_id=pcity)
                 bd = parse_iso_date(bid.get("openDate")) if bid else None
                 if bd and bd > lv_date:
-                    stale_reasons.append(f"bid {cno} openDate ({bid.get('openDate')})")
+                    stale_reasons.append(f"bid {bref} openDate ({bid.get('openDate')})")
             # 4. council (referenced council retrievedAt only; no global council.updatedAt indiscriminate WARN)
             for cid in refs.get("councils", []):
                 ci = council_detail_by_id.get(cid) or council_by_id.get(cid)
@@ -2300,6 +2483,8 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         errors.extend(pwa_errors)
         warnings.extend(pwa_warnings)
 
+    _validate_repo_hygiene(root, errors, strict_worktree=strict_worktree)
+
     current_metrics = {
         "layers": {
             "plans": len(layers["plans"].get("items", [])),
@@ -2356,6 +2541,8 @@ def parse_args(argv):
     parser.add_argument("--update-baseline", action="store_true",
                         help="Update state/validation-baseline.json after passing non-baseline checks")
     parser.add_argument("--reason", default="", help="Reason required when using --update-baseline")
+    parser.add_argument("--strict-worktree", action="store_true",
+                        help="Fail if ignored stray report files or .cache/ exist in repo root")
     return parser.parse_args(argv)
 
 
@@ -2366,7 +2553,12 @@ def main(argv=None):
         if not args.reason.strip():
             print("FAIL: --update-baseline requires non-empty --reason", file=sys.stderr)
             return 2
-        errors, warnings, summary = validate(root, baseline_path=args.baseline, check_baseline=False)
+        errors, warnings, summary = validate(
+            root,
+            baseline_path=args.baseline,
+            check_baseline=False,
+            strict_worktree=args.strict_worktree,
+        )
         for warn in warnings:
             print("WARN:", warn)
         if errors:
@@ -2384,6 +2576,7 @@ def main(argv=None):
         root,
         baseline_path=args.baseline,
         check_baseline=not args.no_baseline,
+        strict_worktree=args.strict_worktree,
     )
     for warn in warnings:
         print("WARN:", warn)

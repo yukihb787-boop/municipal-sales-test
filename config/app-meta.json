@@ -105,6 +105,12 @@
     "unknown": "総額未確認（単価/月額・賃貸借等）"
   },
   "validBidTaxTypes": ["tax_excluded", "tax_included", "unknown"],
+  "validBidChannels": ["ebid", "city_hp"],
+  "bidChannelLabels": {
+    "ebid": "県電子入札",
+    "city_hp": "自治体公式HP"
+  },
+  "validBidExceptionStatuses": ["UNKNOWN"],
   "validPdfTextStatuses": ["text", "image_pdf", "split_unverified"],
   "bidVerificationStatusMeta": {
     "VERIFIED": { "label": "原票照合済", "cls": "badge-confirmed" },

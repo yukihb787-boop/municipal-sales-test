@@ -128,6 +128,21 @@
       bidToProposals: new Map(),
       councilToProposals: new Map()
     },
+    searchCache: {
+      bidsSorted: [],
+      bidsByCity: new Map(),
+      bidByRecordKey: new Map(),
+      bidByControlNo: new Map(),
+      bidSearchHay: new WeakMap(),
+      councilSortedNewest: [],
+      councilSortedConfirmedFirst: [],
+      councilByCity: new Map(),
+      councilByCityNewest: new Map(),
+      councilByCityConfirmedFirst: new Map(),
+      councilById: new Map(),
+      councilSearchHay: new WeakMap()
+    },
+    generationBannerDismissed: false,
     loadErrors: {},
     cityNameMap: new Map(CITY_ORDER.map(function (c) { return [c.cityId, c.name]; })),
     councilDetails: {}, // cityId -> { status, data, map, error }
@@ -386,6 +401,150 @@
     }
   }
 
+  function getBidKey(b) {
+    return (b && (b.recordKey || b.controlNo)) || "";
+  }
+
+  function rebuildSearchCaches() {
+    const bidsItems = (state.data.bids && Array.isArray(state.data.bids.items))
+      ? state.data.bids.items
+      : [];
+    const bidsSorted = sortBidsByOpenDateDesc(bidsItems);
+    const bidsByCity = new Map();
+    const bidByRecordKey = new Map();
+    const bidByControlNo = new Map();
+    const bidSearchHay = new WeakMap();
+
+    bidsSorted.forEach(function (b) {
+      if (!b || typeof b !== "object") return;
+      if (b.recordKey) bidByRecordKey.set(b.recordKey, b);
+      if (b.controlNo) {
+        if (!bidByControlNo.has(b.controlNo)) bidByControlNo.set(b.controlNo, []);
+        bidByControlNo.get(b.controlNo).push(b);
+      }
+      if (b.cityId) {
+        if (!bidsByCity.has(b.cityId)) bidsByCity.set(b.cityId, []);
+        bidsByCity.get(b.cityId).push(b);
+      }
+      bidSearchHay.set(
+        b,
+        normalizeText(
+          (b.title || "") + " " +
+          (b.winner || "") + " " +
+          (b.winnerCorpNo || "") + " " +
+          (b.controlNo || "") + " " +
+          (b.office || "") + " " +
+          getCityName(b.cityId)
+        )
+      );
+    });
+
+    const councilItems = (state.data.councilIndex && Array.isArray(state.data.councilIndex.items))
+      ? state.data.councilIndex.items
+      : [];
+    const councilSortedNewest = sortCouncilItems(councilItems, "newest");
+    const councilSortedConfirmedFirst = sortCouncilItems(councilItems, "confirmed_first");
+    const councilByCity = new Map();
+    const councilByCityNewest = new Map();
+    const councilByCityConfirmedFirst = new Map();
+    const councilById = new Map();
+    const councilSearchHay = new WeakMap();
+
+    councilSortedNewest.forEach(function (it) {
+      if (!it || typeof it !== "object") return;
+      if (it.id) councilById.set(it.id, it);
+      if (it.cityId) {
+        if (!councilByCity.has(it.cityId)) councilByCity.set(it.cityId, []);
+        councilByCity.get(it.cityId).push(it);
+        if (!councilByCityNewest.has(it.cityId)) councilByCityNewest.set(it.cityId, []);
+        councilByCityNewest.get(it.cityId).push(it);
+      }
+      councilSearchHay.set(
+        it,
+        normalizeText(
+          (it.theme || "") + " " +
+          (it.questionSummary || "") + " " +
+          (it.answerSummary || "")
+        )
+      );
+    });
+    councilSortedConfirmedFirst.forEach(function (it) {
+      if (!it || typeof it !== "object" || !it.cityId) return;
+      if (!councilByCityConfirmedFirst.has(it.cityId)) councilByCityConfirmedFirst.set(it.cityId, []);
+      councilByCityConfirmedFirst.get(it.cityId).push(it);
+    });
+
+    state.searchCache = {
+      bidsSorted: bidsSorted,
+      bidsByCity: bidsByCity,
+      bidByRecordKey: bidByRecordKey,
+      bidByControlNo: bidByControlNo,
+      bidSearchHay: bidSearchHay,
+      councilSortedNewest: councilSortedNewest,
+      councilSortedConfirmedFirst: councilSortedConfirmedFirst,
+      councilByCity: councilByCity,
+      councilByCityNewest: councilByCityNewest,
+      councilByCityConfirmedFirst: councilByCityConfirmedFirst,
+      councilById: councilById,
+      councilSearchHay: councilSearchHay
+    };
+  }
+
+  function getBidSearchHay(b) {
+    if (!b || typeof b !== "object") return "";
+    const cached = state.searchCache.bidSearchHay.get(b);
+    if (cached !== undefined) return cached;
+    const val = normalizeText(
+      (b.title || "") + " " +
+      (b.winner || "") + " " +
+      (b.winnerCorpNo || "") + " " +
+      (b.controlNo || "") + " " +
+      (b.office || "") + " " +
+      getCityName(b.cityId)
+    );
+    state.searchCache.bidSearchHay.set(b, val);
+    return val;
+  }
+
+  function getCouncilSearchHay(it) {
+    if (!it || typeof it !== "object") return "";
+    const cached = state.searchCache.councilSearchHay.get(it);
+    if (cached !== undefined) return cached;
+    const val = normalizeText(
+      (it.theme || "") + " " +
+      (it.questionSummary || "") + " " +
+      (it.answerSummary || "")
+    );
+    state.searchCache.councilSearchHay.set(it, val);
+    return val;
+  }
+
+  function findBidByRef(ref, cityId) {
+    if (typeof ref !== "string" || !ref.trim()) return null;
+    const key = ref.trim();
+    const sc = state.searchCache;
+    if (sc && sc.bidByRecordKey && sc.bidByRecordKey.size > 0) {
+      if (sc.bidByRecordKey.has(key)) return sc.bidByRecordKey.get(key);
+      const hits = sc.bidByControlNo.get(key) || [];
+      if (hits.length === 1) return hits[0];
+      if (hits.length > 1 && cityId) {
+        const cityHits = hits.filter(function (b) { return b.cityId === cityId; });
+        if (cityHits.length === 1) return cityHits[0];
+      }
+      return null;
+    }
+    const items = (state.data.bids && state.data.bids.items) || [];
+    const byRk = items.find(function (b) { return b && b.recordKey === key; });
+    if (byRk) return byRk;
+    const byCno = items.filter(function (b) { return b && b.controlNo === key; });
+    if (byCno.length === 1) return byCno[0];
+    if (byCno.length > 1 && cityId) {
+      const cityHits = byCno.filter(function (b) { return b.cityId === cityId; });
+      if (cityHits.length === 1) return cityHits[0];
+    }
+    return null;
+  }
+
   function buildEvidenceBacklinks() {
     const bidMap = new Map();
     const councilMap = new Map();
@@ -393,9 +552,11 @@
     proposals.forEach(function (p) {
       const refs = p && p.evidenceRefs;
       if (!refs || typeof refs !== "object") return;
-      (Array.isArray(refs.bids) ? refs.bids : []).forEach(function (cno) {
-        if (!bidMap.has(cno)) bidMap.set(cno, []);
-        bidMap.get(cno).push(p);
+      (Array.isArray(refs.bids) ? refs.bids : []).forEach(function (bref) {
+        const resolved = findBidByRef(bref, p.cityId);
+        const key = (resolved && getBidKey(resolved)) || bref;
+        if (!bidMap.has(key)) bidMap.set(key, []);
+        bidMap.get(key).push(p);
       });
       (Array.isArray(refs.councils) ? refs.councils : []).forEach(function (cid) {
         if (!councilMap.has(cid)) councilMap.set(cid, []);
@@ -421,12 +582,14 @@
     };
   }
 
-  function findBidByControlNo(controlNo) {
-    const items = (state.data.bids && state.data.bids.items) || [];
-    return items.find(function (b) { return b.controlNo === controlNo || b.recordKey === controlNo; }) || null;
+  function findBidByControlNo(controlNo, cityId) {
+    return findBidByRef(controlNo, cityId);
   }
 
   function findCouncilIndexById(councilId) {
+    if (state.searchCache && state.searchCache.councilById && state.searchCache.councilById.size > 0) {
+      return state.searchCache.councilById.get(councilId) || null;
+    }
     const items = (state.data.councilIndex && state.data.councilIndex.items) || [];
     return items.find(function (c) { return c.id === councilId; }) || null;
   }
@@ -577,11 +740,11 @@
 
     // 3. bids (per referenced bid openDate)
     const bidRefs = Array.isArray(refs.bids) ? refs.bids : [];
-    bidRefs.forEach(function (cno) {
-      const b = findBidByControlNo(cno);
+    bidRefs.forEach(function (bref) {
+      const b = findBidByRef(bref, p && p.cityId);
       if (b && b.openDate && baseDate && b.openDate > baseDate) {
-        newerBids.push({ controlNo: cno, openDate: b.openDate });
-        staleDetails.push("入札 " + cno + " (" + b.openDate + ")");
+        newerBids.push({ controlNo: b.controlNo || bref, recordKey: b.recordKey || bref, openDate: b.openDate });
+        staleDetails.push("入札 " + (b.controlNo || bref) + " (" + b.openDate + ")");
       }
     });
     if (newerBids.length > 0) staleLayers.push("入札");
@@ -830,6 +993,22 @@
     const key = status || "UNKNOWN";
     const labels = APP_META.exceptionStatusLabels || {};
     return Object.prototype.hasOwnProperty.call(labels, key) ? labels[key] : String(status);
+  }
+
+  function formatBidChannel(channel) {
+    const labels = APP_META.bidChannelLabels || {};
+    return (channel && Object.prototype.hasOwnProperty.call(labels, channel))
+      ? labels[channel]
+      : (channel || "");
+  }
+
+  function formatBidExceptionMetaText(ex) {
+    if (!ex || typeof ex !== "object") return "";
+    const parts = [formatExceptionStatus(ex.status)];
+    if (ex.channel) parts.push("系統: " + formatBidChannel(ex.channel));
+    if (ex.periodStart && ex.periodEnd) parts.push("期間: " + ex.periodStart + "〜" + ex.periodEnd);
+    if (ex.checkedAt) parts.push("確認日: " + ex.checkedAt);
+    return parts.join("／");
   }
 
   function buildBudgetItemPdfUrl(it) {
@@ -1091,8 +1270,9 @@
   /* ==========================================================================
      5. Data Fetching (Initial 6 Files + Lazy City Council Details)
      ========================================================================== */
-  async function fetchJsonStrict(path) {
-    const res = await fetch(path, { cache: "no-cache" });
+  async function fetchJsonStrict(path, opts) {
+    const fetchOpts = { cache: (opts && opts.forceReload) ? "reload" : "no-cache" };
+    const res = await fetch(path, fetchOpts);
     if (!res.ok) {
       throw new Error("HTTP " + res.status + " " + (res.statusText || ""));
     }
@@ -1195,8 +1375,9 @@
     return anyChanged;
   }
 
-  async function loadInitialLayers(onlyFailed) {
+  async function loadInitialLayers(onlyFailed, opts) {
     const loadingEl = document.getElementById("loading-indicator");
+    const forceReload = Boolean(opts && opts.forceReload);
     if (!state.initialLoaded && loadingEl) {
       loadingEl.classList.remove("hidden");
     }
@@ -1207,7 +1388,7 @@
 
     const results = await Promise.allSettled(
       targets.map(function (spec) {
-        return fetchJsonStrict(spec.path).then(function (json) {
+        return fetchJsonStrict(spec.path, { forceReload: forceReload }).then(function (json) {
           return { spec: spec, json: json };
         });
       })
@@ -1241,18 +1422,99 @@
     // Optional review queue JSON (used by Proposals freshness/orderedRisk badges; graceful degradation)
     if (!onlyFailed) {
       await Promise.allSettled([
-        fetchJsonStrict(REVIEW_QUEUE_PATH).then(function (json) {
+        fetchJsonStrict(REVIEW_QUEUE_PATH, { forceReload: forceReload }).then(function (json) {
           if (json && typeof json === "object") state.data.reviewQueue = json;
         })
       ]);
     }
 
     migrateAllNotesCheckedToStableIds();
+    rebuildSearchCaches();
     buildEvidenceBacklinks();
     populateStaticFilterOptions();
     renderHeaderMeta();
+    renderGenerationMismatchBanner();
     renderLoadErrorBanner();
     syncRouteFromHash({ scrollMode: "keep" });
+  }
+
+  function detectDataGenerationMismatches() {
+    const manifest = state.data.manifest;
+    const mLayers = manifest && typeof manifest === "object" && manifest.layers && typeof manifest.layers === "object"
+      ? manifest.layers
+      : null;
+    if (!mLayers) return [];
+
+    const mismatches = [];
+    LAYER_SPECS.forEach(function (spec) {
+      if (!spec.manifestKey) return;
+      const expected = mLayers[spec.manifestKey];
+      const actual = state.data[spec.key];
+      if (!expected || !actual || typeof actual !== "object") return;
+      if (expected.updatedAt && actual.updatedAt && actual.updatedAt !== expected.updatedAt) {
+        mismatches.push({
+          key: spec.key,
+          label: spec.label,
+          field: "updatedAt",
+          expected: expected.updatedAt,
+          actual: actual.updatedAt
+        });
+      }
+      const actualCount = Array.isArray(actual.items) ? actual.items.length : null;
+      if (typeof expected.count === "number" && actualCount !== null && actualCount !== expected.count) {
+        mismatches.push({
+          key: spec.key,
+          label: spec.label,
+          field: "count",
+          expected: expected.count,
+          actual: actualCount
+        });
+      }
+    });
+    return mismatches;
+  }
+
+  function renderGenerationMismatchBanner() {
+    const banner = document.getElementById("generation-mismatch-banner");
+    if (!banner) return;
+    const mismatches = detectDataGenerationMismatches();
+    if (mismatches.length === 0 || state.generationBannerDismissed) {
+      banner.classList.add("hidden");
+      banner.innerHTML = "";
+      return;
+    }
+
+    const listHtml = mismatches.map(function (m) {
+      const fLabel = m.field === "count" ? "件数" : "更新日";
+      return '<li><strong>' + escapeHtml(m.label) + '</strong>（' + fLabel + '）: manifest=' +
+        escapeHtml(String(m.expected)) + ' / 読込済=' + escapeHtml(String(m.actual)) + '</li>';
+    }).join("");
+
+    banner.innerHTML =
+      '<p class="alert-title">データ世代ズレを検知しました（古いキャッシュと新版が混在している可能性があります）</p>' +
+      '<ul class="alert-list">' + listHtml + '</ul>' +
+      '<div class="generation-banner-actions">' +
+        '<button type="button" class="btn btn-primary" id="btn-reload-generation">最新データを再読込</button>' +
+        '<button type="button" class="btn btn-secondary" id="btn-dismiss-generation">閉じる</button>' +
+      '</div>';
+    banner.classList.remove("hidden");
+
+    const reloadBtn = document.getElementById("btn-reload-generation");
+    if (reloadBtn) {
+      reloadBtn.addEventListener("click", function () {
+        state.councilDetails = {};
+        state.bidDetails = {};
+        state.generationBannerDismissed = false;
+        loadInitialLayers(false, { forceReload: true });
+      });
+    }
+    const dismissBtn = document.getElementById("btn-dismiss-generation");
+    if (dismissBtn) {
+      dismissBtn.addEventListener("click", function () {
+        state.generationBannerDismissed = true;
+        banner.classList.add("hidden");
+      });
+    }
   }
 
   function renderLoadErrorBanner() {
@@ -1329,15 +1591,35 @@
     updateHeaderHeightVar();
   }
 
+  function getOfflineSaveSizeInfo() {
+    const oc = state.data.manifest && state.data.manifest.offlineCache;
+    if (!oc || typeof oc !== "object") {
+      return { saveMbText: "", totalMbText: "" };
+    }
+    const saveBytes = Number(oc.offlineSaveBytes);
+    const totalBytes = Number(oc.totalDataBytes);
+    const fmt = function (bytes) {
+      if (!Number.isFinite(bytes) || bytes <= 0) return "";
+      return (bytes / 1048576).toFixed(1);
+    };
+    return {
+      saveMbText: fmt(saveBytes),
+      totalMbText: fmt(totalBytes)
+    };
+  }
+
   function renderOfflineSaveUi() {
     const total = CITY_ORDER.length;
     const meta = getOfflineCacheMeta();
     const savedCount = meta.cities.length;
     const isAllSaved = savedCount >= total && total > 0;
     const timeText = formatShortMonthDayTime(meta.savedAt);
+    const sizeInfo = getOfflineSaveSizeInfo();
+    const sizeSuffix = sizeInfo.saveMbText ? "（約" + sizeInfo.saveMbText + "MB）" : "";
+    const totalNote = sizeInfo.totalMbText ? "（全データ計 約" + sizeInfo.totalMbText + "MB）" : "";
     const btnLabel = state.offlineSaveInProgress
       ? "オフライン保存中..."
-      : "全" + total + "自治体をオフライン保存（約2.5MB）";
+      : "全" + total + "自治体をオフライン保存" + sizeSuffix;
 
     document.querySelectorAll("[data-offline-save-all]").forEach(function (btn) {
       btn.disabled = state.offlineSaveInProgress;
@@ -1354,11 +1636,11 @@
     }
     if (maintStatus) {
       if (isAllSaved) {
-        maintStatus.textContent = "全" + total + "自治体の議会詳細を保存済みです（最終保存: " + (timeText || "記録済") + "）。圏外でも答弁者・出典URLを確認できます。";
+        maintStatus.textContent = "全" + total + "自治体の議会詳細・入札詳細を保存済みです（最終保存: " + (timeText || "記録済") + "）" + totalNote + "。圏外でも答弁者・出典URLを確認できます。";
       } else if (savedCount > 0) {
-        maintStatus.textContent = savedCount + "/" + total + "自治体を保存済みです。下のボタンで全" + total + "自治体を端末キャッシュへ保存できます。";
+        maintStatus.textContent = savedCount + "/" + total + "自治体を保存済みです。下のボタンで全" + total + "自治体を端末キャッシュへ保存できます" + totalNote + "。";
       } else {
-        maintStatus.textContent = "出発前に全" + total + "自治体の議会詳細（答弁者・確認事実・出典URL）を端末キャッシュへ保存できます。";
+        maintStatus.textContent = "出発前に全" + total + "自治体の議会詳細・入札詳細（答弁者・応札者・出典URL）を端末キャッシュへ保存できます" + totalNote + "。";
       }
     }
   }
@@ -2218,13 +2500,12 @@
       return rank(a) - rank(b);
     });
     const orderedProposals = proposals.filter(function (p) { return isOrderedProposal(p); });
-    const bids = sortBidsByOpenDateDesc(
-      ((state.data.bids && state.data.bids.items) || []).filter(function (b) { return b.cityId === cityId; })
-    );
+    const bids = (state.searchCache.bidsByCity && state.searchCache.bidsByCity.get(cityId)) || [];
     const recentBids = bids.slice(0, 3);
     const moreBids = bids.slice(3);
     const bidExceptions = ((state.data.bids && state.data.bids.exceptions) || []).filter(function (ex) { return ex.cityId === cityId; });
-    const councilAll = ((state.data.councilIndex && state.data.councilIndex.items) || []).filter(function (c) { return c.cityId === cityId; });
+    const bidDeleted = ((state.data.bids && state.data.bids.deletedRecords) || []).filter(function (dr) { return dr.cityId === cityId; });
+    const councilAll = (state.searchCache.councilByCity && state.searchCache.councilByCity.get(cityId)) || [];
     const cStat = countCouncilStatuses(councilAll);
     const confirmedCouncil = sortCouncilByDateDesc(
       councilAll.filter(function (c) { return getEffectiveCouncilStatus(c) === "confirmed"; })
@@ -2341,9 +2622,20 @@
         '<p class="notice-title">入札取得例外（未確認区分あり）</p>' +
         '<ul class="bullet-list">' +
         bidExceptions.map(function (ex) {
-          return '<li>[' + escapeHtml(ex.category || "区分不明") + '] ' + escapeHtml(ex.reason || "未確認") + '（' + escapeHtml(formatExceptionStatus(ex.status)) + '）</li>';
+          return '<li>[' + escapeHtml(ex.category || "区分不明") + '] ' + escapeHtml(ex.reason || "未確認") + '（' + escapeHtml(formatBidExceptionMetaText(ex)) + '）</li>';
         }).join("") +
         '</ul></div>';
+    }
+    if (bidDeleted.length) {
+      html += '<details class="disclosure mb-12">' +
+        '<summary>削除履歴を見る（' + escapeHtml(String(bidDeleted.length)) + '件）</summary>' +
+        '<ul class="bullet-list">' +
+        bidDeleted.map(function (dr) {
+          return '<li>[' + escapeHtml(dr.category || "区分不明") + '] ' + escapeHtml(dr.title || dr.recordKey || "") +
+            '（' + escapeHtml(formatExceptionStatus(dr.status || "DELETED")) +
+            (dr.deletedAt ? '／削除日: ' + escapeHtml(dr.deletedAt) : '') + '）— ' + escapeHtml(dr.reason || "") + '</li>';
+        }).join("") +
+        '</ul></details>';
     }
     if (recentBids.length) {
       html += '<div class="card-stack" id="city-recent-bids-list">' + recentBids.map(renderBidCardHtml).join("") + '</div>';
@@ -2543,12 +2835,23 @@
   }
 
   function filterCouncilItems() {
-    const all = (state.data.councilIndex && state.data.councilIndex.items) || [];
     const f = state.councilFilter;
+    const sc = state.searchCache;
+    let source;
+    if (sc && sc.councilSortedNewest && sc.councilSortedNewest.length > 0) {
+      const isConfirmedFirst = f.sort !== "newest";
+      if (f.city) {
+        source = (isConfirmedFirst ? sc.councilByCityConfirmedFirst.get(f.city) : sc.councilByCityNewest.get(f.city)) || [];
+      } else {
+        source = isConfirmedFirst ? sc.councilSortedConfirmedFirst : sc.councilSortedNewest;
+      }
+    } else {
+      const all = (state.data.councilIndex && state.data.councilIndex.items) || [];
+      source = sortCouncilItems(f.city ? all.filter(function (it) { return it.cityId === f.city; }) : all, f.sort);
+    }
     const tokens = splitQueryTokens(f.q);
 
-    return all.filter(function (it) {
-      if (f.city && it.cityId !== f.city) return false;
+    return source.filter(function (it) {
       if (f.session && it.sessionKey !== f.session) return false;
       if (f.status) {
         if (f.status === "withdrawn") {
@@ -2563,9 +2866,7 @@
       }
       if (f.progress && it.progressBucket !== f.progress) return false;
       if (tokens.length > 0) {
-        const hay = normalizeText(
-          (it.theme || "") + " " + (it.questionSummary || "") + " " + (it.answerSummary || "")
-        );
+        const hay = getCouncilSearchHay(it);
         for (let i = 0; i < tokens.length; i++) {
           if (hay.indexOf(tokens[i]) === -1) return false;
         }
@@ -2619,7 +2920,7 @@
       state.councilLimit = COUNCIL_PAGE_SIZE;
     }
 
-    const filtered = sortCouncilItems(filterCouncilItems(), state.councilFilter.sort);
+    const filtered = filterCouncilItems();
     const visible = filtered.slice(0, state.councilLimit);
 
     if (metaEl) {
@@ -2850,7 +3151,7 @@
     const amountBasisLabel = formatAmountBasis(b.amountBasis);
     const isNonTotalAmount = b.amountBasis && b.amountBasis !== "total";
     const isUnverifiedBid = b.verificationStatus === "UNVERIFIED";
-    const linkedProps = (b.controlNo && state.backlinks.bidToProposals.get(b.controlNo)) || [];
+    const linkedProps = (getBidKey(b) && state.backlinks.bidToProposals.get(getBidKey(b))) || [];
     const isPortal = classifyUrlSpecificity(b.officialUrl, "bids", b) === "portal";
     const portalCopyBtn = isPortal ? renderBidPortalCopyButton(b, "管理番号コピー＋ポータルを開く") : "";
     const sourceFootHtml = isPortal && portalCopyBtn
@@ -2889,6 +3190,7 @@
     const moreBtn = document.getElementById("btn-bids-more");
     const all = (state.data.bids && state.data.bids.items) || [];
     const exceptions = (state.data.bids && state.data.bids.exceptions) || [];
+    const deletedRecords = (state.data.bids && state.data.bids.deletedRecords) || [];
     const f = state.bidFilter;
     const filterKey = JSON.stringify(f);
     if (filterKey !== state.bidFilterKey) {
@@ -2896,9 +3198,12 @@
       state.bidLimit = BID_PAGE_SIZE;
     }
     const tokens = splitQueryTokens(f.q);
+    const sc = state.searchCache;
+    const bidSource = (sc && sc.bidsSorted && sc.bidsSorted.length > 0)
+      ? (f.city ? (sc.bidsByCity.get(f.city) || []) : sc.bidsSorted)
+      : sortBidsByOpenDateDesc(f.city ? all.filter(function (b) { return b.cityId === f.city; }) : all);
 
-    const filtered = sortBidsByOpenDateDesc(all.filter(function (b) {
-      if (f.city && b.cityId !== f.city) return false;
+    const filtered = bidSource.filter(function (b) {
       if (f.category && b.category !== f.category) return false;
       if (f.verification === "verified") {
         if (b.verificationStatus !== "VERIFIED" && b.verificationStatus !== "VERIFIED_CORRECTED") return false;
@@ -2906,20 +3211,13 @@
         if (b.verificationStatus !== "UNVERIFIED") return false;
       }
       if (tokens.length > 0) {
-        const hay = normalizeText(
-          (b.title || "") + " " +
-          (b.winner || "") + " " +
-          (b.winnerCorpNo || "") + " " +
-          (b.controlNo || "") + " " +
-          (b.office || "") + " " +
-          getCityName(b.cityId)
-        );
+        const hay = getBidSearchHay(b);
         for (let i = 0; i < tokens.length; i++) {
           if (hay.indexOf(tokens[i]) === -1) return false;
         }
       }
       return true;
-    }));
+    });
     const unverifiedInFiltered = filtered.filter(function (b) {
       return b.verificationStatus === "UNVERIFIED";
     }).length;
@@ -2929,19 +3227,35 @@
       const relevantEx = f.city
         ? exceptions.filter(function (ex) { return ex.cityId === f.city; })
         : exceptions;
+      const relevantDel = f.city
+        ? deletedRecords.filter(function (dr) { return dr.cityId === f.city; })
+        : deletedRecords;
+      let exHtml = "";
       if (relevantEx.length > 0) {
-        exBox.innerHTML =
+        exHtml +=
           '<details class="disclosure">' +
             '<summary>取得例外・未確認区分を見る（' + escapeHtml(String(relevantEx.length)) + '件）</summary>' +
             '<ul class="bullet-list">' +
             relevantEx.map(function (ex) {
-              return '<li><strong>' + escapeHtml(getCityName(ex.cityId)) + '</strong> [' + escapeHtml(ex.category || "") + ']: ' + escapeHtml(ex.reason || "") + '（' + escapeHtml(formatExceptionStatus(ex.status)) + '）</li>';
+              return '<li><strong>' + escapeHtml(getCityName(ex.cityId)) + '</strong> [' + escapeHtml(ex.category || "") + ']: ' + escapeHtml(ex.reason || "") + '（' + escapeHtml(formatBidExceptionMetaText(ex)) + '）</li>';
             }).join("") +
             '</ul>' +
           '</details>';
-      } else {
-        exBox.innerHTML = "";
       }
+      if (relevantDel.length > 0) {
+        exHtml +=
+          '<details class="disclosure' + (exHtml ? ' mt-8' : '') + '">' +
+            '<summary>削除履歴を見る（' + escapeHtml(String(relevantDel.length)) + '件）</summary>' +
+            '<ul class="bullet-list">' +
+            relevantDel.map(function (dr) {
+              return '<li><strong>' + escapeHtml(getCityName(dr.cityId)) + '</strong> [' + escapeHtml(dr.category || "") + '] ' +
+                escapeHtml(dr.title || dr.recordKey || "") + '（' + escapeHtml(formatExceptionStatus(dr.status || "DELETED")) +
+                (dr.deletedAt ? '／削除日: ' + escapeHtml(dr.deletedAt) : '') + '）— ' + escapeHtml(dr.reason || "") + '</li>';
+            }).join("") +
+            '</ul>' +
+          '</details>';
+      }
+      exBox.innerHTML = exHtml;
     }
 
     if (metaEl) {
@@ -3841,7 +4155,6 @@
     const missingEvidence = [];
     const flaggedEvidence = [];
     let skewWarnings = 0;
-    const bidMap = new Map(((state.data.bids && state.data.bids.items) || []).map(function (b) { return [b.controlNo, b]; }));
     const councilIdSet = new Set(councilItems.map(function (c) { return c.id; }));
     const planMap = new Map(((state.data.plans && state.data.plans.items) || []).map(function (p) { return [p.cityId, p]; }));
     const budgetIdSet = new Set(((state.data.budgets && state.data.budgets.items) || []).map(function (b) { return b.cityId; }));
@@ -3863,11 +4176,11 @@
         missingEvidence.push(p.id + ":evidenceRefs欠落");
         return;
       }
-      (refs.bids || []).forEach(function (cno) {
-        const b = bidMap.get(cno);
-        if (!b) missingEvidence.push(p.id + ":bid=" + cno);
+      (refs.bids || []).forEach(function (bref) {
+        const b = findBidByRef(bref, p.cityId);
+        if (!b) missingEvidence.push(p.id + ":bid=" + bref);
         else if (b.deletionRecommended || b.dataQualityFlag || BLOCKED_BID_STATUS_SET.has(b.verificationStatus)) {
-          flaggedEvidence.push(p.id + ":bid=" + cno);
+          flaggedEvidence.push(p.id + ":bid=" + bref);
         }
       });
       (refs.councils || []).forEach(function (cid) {
@@ -5088,10 +5401,10 @@
       html += '<p class="muted-text">紐付けられた公開入札記録はありません。</p>';
     } else {
       html += '<div class="evidence-list">' +
-        bidRefs.map(function (cno) {
-          const b = findBidByControlNo(cno);
+        bidRefs.map(function (bref) {
+          const b = findBidByRef(bref, p.cityId);
           if (!b) {
-            return '<div class="evidence-item"><p class="evidence-item-meta">参照先未確認: 管理番号 ' + escapeHtml(cno) + '</p></div>';
+            return '<div class="evidence-item"><p class="evidence-item-meta">参照先未確認: ' + escapeHtml(bref) + '</p></div>';
           }
           const isPortal = classifyUrlSpecificity(b.officialUrl, "bids", b) === "portal";
           const portalBtn = isPortal ? renderBidPortalCopyButton(b, "管理番号コピー＋ポータルを開く") : "";
@@ -5505,7 +5818,7 @@
         '</div>'
       : "";
 
-    const relatedProps = (b.controlNo && state.backlinks.bidToProposals.get(b.controlNo)) || [];
+    const relatedProps = (getBidKey(b) && state.backlinks.bidToProposals.get(getBidKey(b))) || [];
     const shownCount = detailState === "loaded" ? participants.length : expectedCount;
 
     return (
@@ -5551,10 +5864,7 @@
       state.modal.stack = [];
     }
 
-    const items = (state.data.bids && state.data.bids.items) || [];
-    const baseBid = items.find(function (x) {
-      return x.recordKey === bidKey || x.controlNo === bidKey;
-    });
+    const baseBid = findBidByRef(bidKey);
     if (!baseBid) return;
 
     const modalItemId = baseBid.recordKey || baseBid.controlNo || bidKey;

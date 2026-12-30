@@ -51,7 +51,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import PLAN_KEYS, VALID_LEDGER_STATES  # noqa: E402
 from atomic_io import FileLock, atomic_write_json  # noqa: E402
-from bids_loader import load_bids_index_only  # noqa: E402
+from bids_loader import build_bid_lookup, load_bids_index_only, resolve_bid_ref  # noqa: E402
 from check_freshness import (  # noqa: E402
     holiday_shift_days_for_interval,
     load_holiday_windows,
@@ -351,18 +351,53 @@ def _build_all_layer_summaries(root, cities, index, cells):
             all_dates.append(b_updated)
         b_items = bids_data.get("items") or []
         b_ex = bids_data.get("exceptions") or []
+        b_deleted = bids_data.get("deletedRecords") or []
         b_next = _add_days_iso(b_updated, cadences["bids"])
         by_city = []
         total_verified = 0
         total_unverified = 0
+        total_active_ex = 0
         for c in cities:
             cid = c["cityId"]
             sub_items = [x for x in b_items if isinstance(x, dict) and x.get("cityId") == cid]
             open_dates = sorted(x["openDate"] for x in sub_items if x.get("openDate"))
-            unk_ex = sum(
-                1 for ex in b_ex
-                if isinstance(ex, dict) and ex.get("cityId") == cid and ex.get("status") == "UNKNOWN"
-            )
+
+            def _item_channel(it):
+                cno = str(it.get("controlNo") or "")
+                dls = it.get("directLinkStatus") or ""
+                url = str(it.get("officialUrl") or "")
+                if cno.startswith("市HP-") or cno.startswith("契第"):
+                    return "city_hp"
+                if dls in ("direct_pdf_verified", "direct_page_verified", "list_page_verified"):
+                    return "city_hp"
+                if url and "pref.saitama.lg.jp" not in url and "ebid2.pref.saitama.lg.jp" not in url:
+                    return "city_hp"
+                return "ebid"
+
+            unk_ex = 0
+            superseded_ex = 0
+            for ex in b_ex:
+                if not isinstance(ex, dict) or ex.get("cityId") != cid or ex.get("status") != "UNKNOWN":
+                    continue
+                ex_cat = ex.get("category")
+                ex_ch = ex.get("channel")
+                ex_end = ex.get("periodEnd")
+                is_superseded = False
+                if ex_end:
+                    for it in sub_items:
+                        if it.get("category") != ex_cat:
+                            continue
+                        if ex_ch is not None and _item_channel(it) != ex_ch:
+                            continue
+                        od = it.get("openDate") or ""
+                        if od and od > ex_end:
+                            is_superseded = True
+                            break
+                if is_superseded:
+                    superseded_ex += 1
+                else:
+                    unk_ex += 1
+            total_active_ex += unk_ex
             verified_cnt = sum(
                 1 for x in sub_items
                 if x.get("verificationStatus") in ("VERIFIED", "VERIFIED_CORRECTED")
@@ -388,6 +423,7 @@ def _build_all_layer_summaries(root, cities, index, cells):
                 "verificationRate": ver_rate,
                 "latestOpenDate": open_dates[-1] if open_dates else None,
                 "unknownExceptionCount": unk_ex,
+                "supersededExceptionCount": superseded_ex,
                 "state": c_state,
             })
         overall_ver_rate = round(total_verified / len(b_items), 4) if b_items else 0.0
@@ -401,6 +437,8 @@ def _build_all_layer_summaries(root, cities, index, cells):
             "unverifiedCount": total_unverified,
             "verificationRate": overall_ver_rate,
             "exceptionsCount": len(b_ex),
+            "activeExceptionsCount": total_active_ex,
+            "deletedRecordsCount": len(b_deleted),
             "byCity": by_city,
         }
 
@@ -529,7 +567,7 @@ def _build_all_layer_summaries(root, cities, index, cells):
 
         pl_by_cid = {x.get("cityId"): x for x in ((plans_data or {}).get("items") or []) if isinstance(x, dict)}
         bu_by_cid = {x.get("cityId"): x for x in ((budgets_data or {}).get("items") or []) if isinstance(x, dict)}
-        bi_by_cno = {x.get("controlNo"): x for x in ((bids_data or {}).get("items") or []) if isinstance(x, dict)}
+        bids_by_rkey, bids_by_cno_list = build_bid_lookup((bids_data or {}).get("items") or [])
         c_ret_by_id = {}
         for c in cities:
             det = _read_json_optional(root / "data" / "council" / f"{c['cityId']}.json")
@@ -561,8 +599,8 @@ def _build_all_layer_summaries(root, cities, index, cells):
                     bu_d = (b_city.get("updatedAt") if isinstance(b_city, dict) else None) or budgets_data.get("updatedAt")
                     if bu_d and bu_d > lv:
                         is_stale = True
-            for cno in refs.get("bids") or []:
-                bo = bi_by_cno.get(cno)
+            for bref in refs.get("bids") or []:
+                bo = resolve_bid_ref(bref, bids_by_rkey, bids_by_cno_list, city_id=p.get("cityId"))
                 if bo and bo.get("openDate") and bo["openDate"] > lv:
                     is_stale = True
             for cid_ref in refs.get("councils") or []:

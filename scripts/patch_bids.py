@@ -42,8 +42,10 @@ from app_meta import (  # noqa: E402
     FORBIDDEN_LEGACY_NOTE_TOKENS,
     VALID_BID_AMOUNT_BASES,
     VALID_BID_CATEGORIES,
+    VALID_BID_CHANNELS,
     VALID_BID_CONTRACT_STATUSES,
     VALID_BID_DIRECT_LINK_STATUSES,
+    VALID_BID_EXCEPTION_STATUSES,
     VALID_BID_VERIFICATION_STATUSES,
     VALID_CITY_IDS,
 )
@@ -183,16 +185,13 @@ def _canon_bid(item):
 
 
 def _validate_bids_items(items):
-    seen_cno = set()
+    seen_city_cat_cno = set()
     seen_rkey = set()
     for idx, b in enumerate(items):
-        ctx = f"bids[{idx}]({b.get('controlNo') or b.get('recordKey')})"
+        ctx = f"bids[{idx}]({b.get('recordKey') or b.get('controlNo')})"
         cno = b.get("controlNo")
         if not isinstance(cno, str) or not cno.strip() or cno != cno.strip():
             raise ValueError(f"{ctx}: invalid or missing controlNo {cno!r}")
-        if cno in seen_cno:
-            raise ValueError(f"{ctx}: duplicate controlNo {cno!r}")
-        seen_cno.add(cno)
 
         rkey = b.get("recordKey")
         if not isinstance(rkey, str) or not rkey.strip():
@@ -205,10 +204,17 @@ def _validate_bids_items(items):
         if cid not in VALID_CITY_IDS:
             raise ValueError(f"{ctx}: invalid cityId {cid!r}")
 
-        _validate_iso_date(b.get("openDate"), f"{ctx}.openDate")
+        cat = b.get("category")
+        if cat not in VALID_BID_CATEGORIES:
+            raise ValueError(f"{ctx}: invalid category {cat!r}")
 
-        if b.get("category") not in VALID_BID_CATEGORIES:
-            raise ValueError(f"{ctx}: invalid category {b.get('category')!r}")
+        # A-14: controlNo uniqueness is scoped to (cityId, category, controlNo); recordKey is globally unique
+        scoped_key = (cid, cat, cno)
+        if scoped_key in seen_city_cat_cno:
+            raise ValueError(f"{ctx}: duplicate controlNo {cno!r} in ({cid}, {cat})")
+        seen_city_cat_cno.add(scoped_key)
+
+        _validate_iso_date(b.get("openDate"), f"{ctx}.openDate")
         if b.get("amountBasis") not in VALID_BID_AMOUNT_BASES:
             raise ValueError(f"{ctx}: invalid amountBasis {b.get('amountBasis')!r}")
         amt = b.get("amount")
@@ -438,6 +444,104 @@ def _merge_bid_records(
     return merged
 
 
+def _validate_bids_exceptions_and_deleted(exceptions, deleted_records, final_items):
+    active_rkeys = {b.get("recordKey") for b in final_items if isinstance(b, dict) and b.get("recordKey")}
+    if not isinstance(exceptions, list):
+        raise ValueError("bids.exceptions must be a list")
+    for idx, ex in enumerate(exceptions):
+        ctx = f"bids.exceptions[{idx}]"
+        if not isinstance(ex, dict):
+            raise ValueError(f"{ctx}: must be an object")
+        st = ex.get("status")
+        if st == "DELETED":
+            raise ValueError(f"{ctx}: status='DELETED' must be stored in bids.deletedRecords[], not bids.exceptions[]")
+        if st not in VALID_BID_EXCEPTION_STATUSES:
+            raise ValueError(f"{ctx}: invalid status {st!r} (expected one of {sorted(VALID_BID_EXCEPTION_STATUSES)})")
+        if ex.get("cityId") not in VALID_CITY_IDS:
+            raise ValueError(f"{ctx}: invalid cityId {ex.get('cityId')!r}")
+        if ex.get("category") not in VALID_BID_CATEGORIES:
+            raise ValueError(f"{ctx}: invalid category {ex.get('category')!r}")
+        if not isinstance(ex.get("reason"), str) or not ex.get("reason").strip():
+            raise ValueError(f"{ctx}: reason must be a non-empty string")
+        ch = ex.get("channel")
+        if ch not in VALID_BID_CHANNELS:
+            raise ValueError(f"{ctx}: invalid channel {ch!r} (expected one of {sorted(VALID_BID_CHANNELS)})")
+        _validate_iso_date(ex.get("checkedAt"), f"{ctx}.checkedAt")
+        ps = _validate_iso_date(ex.get("periodStart"), f"{ctx}.periodStart")
+        pe = _validate_iso_date(ex.get("periodEnd"), f"{ctx}.periodEnd")
+        if ps > pe:
+            raise ValueError(f"{ctx}: periodStart ({ps}) > periodEnd ({pe})")
+        if ex.get("sourceUrl") and not _is_valid_http_url(ex.get("sourceUrl")):
+            raise ValueError(f"{ctx}: invalid sourceUrl {ex.get('sourceUrl')!r}")
+
+    if not isinstance(deleted_records, list):
+        raise ValueError("bids.deletedRecords must be a list")
+    seen_del_rkeys = set()
+    for idx, dr in enumerate(deleted_records):
+        ctx = f"bids.deletedRecords[{idx}]"
+        if not isinstance(dr, dict):
+            raise ValueError(f"{ctx}: must be an object")
+        if dr.get("cityId") not in VALID_CITY_IDS:
+            raise ValueError(f"{ctx}: invalid cityId {dr.get('cityId')!r}")
+        if dr.get("category") not in VALID_BID_CATEGORIES:
+            raise ValueError(f"{ctx}: invalid category {dr.get('category')!r}")
+        rk = dr.get("recordKey")
+        if not isinstance(rk, str) or not rk.strip():
+            raise ValueError(f"{ctx}: invalid or missing recordKey {rk!r}")
+        if rk in seen_del_rkeys:
+            raise ValueError(f"{ctx}: duplicate recordKey {rk!r}")
+        seen_del_rkeys.add(rk)
+        if rk in active_rkeys:
+            raise ValueError(f"{ctx}: deleted recordKey {rk!r} collides with active bids.items[]")
+        if not isinstance(dr.get("title"), str) or not dr.get("title").strip():
+            raise ValueError(f"{ctx}: title must be a non-empty string")
+        _validate_iso_date(dr.get("deletedAt"), f"{ctx}.deletedAt")
+        if not isinstance(dr.get("reason"), str) or not dr.get("reason").strip():
+            raise ValueError(f"{ctx}: reason must be a non-empty string")
+        if dr.get("status") is not None and dr.get("status") != "DELETED":
+            raise ValueError(f"{ctx}: status must be 'DELETED', got {dr.get('status')!r}")
+
+
+def _resolve_exception_matches(existing_exceptions, touched_items, channel_hint="auto"):
+    """Remove UNKNOWN exceptions satisfied by newly added/updated items in the same city/category/channel."""
+    if not existing_exceptions or not touched_items:
+        return list(existing_exceptions or []), []
+    remaining = []
+    resolved = []
+    for ex in existing_exceptions:
+        if not isinstance(ex, dict) or ex.get("status") != "UNKNOWN":
+            remaining.append(ex)
+            continue
+        ex_cid = ex.get("cityId")
+        ex_cat = ex.get("category")
+        ex_ch = ex.get("channel")
+        ex_start = ex.get("periodStart") or ""
+        matched_item = None
+        for it in touched_items:
+            if it.get("cityId") != ex_cid or it.get("category") != ex_cat:
+                continue
+            it_ch = _detect_channel(it, channel_hint)
+            if ex_ch is not None and it_ch != ex_ch:
+                continue
+            it_od = it.get("openDate") or ""
+            if it_od and (not ex_start or it_od >= ex_start):
+                matched_item = it
+                break
+        if matched_item is not None:
+            resolved.append({
+                "cityId": ex_cid,
+                "category": ex_cat,
+                "channel": ex_ch,
+                "periodStart": ex.get("periodStart"),
+                "periodEnd": ex.get("periodEnd"),
+                "resolvedByRecordKey": matched_item.get("recordKey"),
+                "resolvedByOpenDate": matched_item.get("openDate"),
+            })
+        else:
+            remaining.append(ex)
+    return remaining, resolved
+
+
 def _load_patch_payload(input_path):
     raw = json.loads(pathlib.Path(input_path).read_text(encoding="utf-8"))
     if isinstance(raw, list):
@@ -475,6 +579,7 @@ def patch_bids(
     cities = _resolve_cities(root, existing_bids)
     existing_items = list(existing_bids.get("items") or [])
     existing_exceptions = list(existing_bids.get("exceptions") or [])
+    existing_deleted = list(existing_bids.get("deletedRecords") or [])
 
     requested_updated_at = _validate_iso_date(updated_at, "updatedAt") if updated_at else (
         _validate_iso_date(patch_data["updatedAt"], "patch.updatedAt")
@@ -487,8 +592,14 @@ def patch_bids(
 
     added_keys = []
     updated_keys = []
+    added_rkeys = []
+    updated_rkeys = []
     cross_channel_merged = []
     unchanged_keys = []
+    resolved_exceptions = []
+    touched_items = []
+    exceptions_changed = False
+    deleted_changed = False
 
     if not rebuild_index_only:
         if not isinstance(patch_data, dict) or not isinstance(patch_data.get("items"), list):
@@ -496,7 +607,14 @@ def patch_bids(
 
         items_list = [dict(it) for it in existing_items]
         by_rkey = {it["recordKey"]: idx for idx, it in enumerate(items_list) if it.get("recordKey")}
-        by_cno = {it["controlNo"]: idx for idx, it in enumerate(items_list) if it.get("controlNo")}
+        by_city_cno = {}
+        for idx, it in enumerate(items_list):
+            if it.get("cityId") and it.get("controlNo"):
+                by_city_cno.setdefault((it["cityId"], it["controlNo"]), []).append(idx)
+
+        def _find_unique_city_cno_idx(target_cid, target_cno):
+            hits = by_city_cno.get((target_cid, target_cno)) or []
+            return hits[0] if len(hits) == 1 else None
 
         for p_idx, raw_item in enumerate(patch_data["items"]):
             if not isinstance(raw_item, dict):
@@ -515,11 +633,19 @@ def patch_bids(
             if not inc.get("recordKey"):
                 cat = inc.get("category") or "その他"
                 inc["recordKey"] = f"{cat}|{CITY_NAMES.get(cid, cid)}|{cno}"
+                has_explicit_rkey = False
+            else:
+                has_explicit_rkey = True
 
             rkey = inc["recordKey"]
             match_idx = by_rkey.get(rkey)
-            if match_idx is None:
-                match_idx = by_cno.get(cno)
+            if match_idx is None and not has_explicit_rkey:
+                match_idx = _find_unique_city_cno_idx(cid, cno)
+            elif match_idx is None and has_explicit_rkey:
+                # Backward-compat only when existing record has the exact same category
+                cand_idx = _find_unique_city_cno_idx(cid, cno)
+                if cand_idx is not None and items_list[cand_idx].get("category") == inc.get("category"):
+                    match_idx = cand_idx
 
             is_cross = False
             if match_idx is None:
@@ -527,7 +653,7 @@ def patch_bids(
                 if cross_hit is not None:
                     match_idx = by_rkey.get(cross_hit.get("recordKey"))
                     if match_idx is None:
-                        match_idx = by_cno.get(cross_hit.get("controlNo"))
+                        match_idx = _find_unique_city_cno_idx(cross_hit.get("cityId"), cross_hit.get("controlNo"))
                     is_cross = True
 
             if match_idx is not None:
@@ -543,15 +669,19 @@ def patch_bids(
                     unchanged_keys.append(prev.get("controlNo") or prev.get("recordKey"))
                     continue
                 items_list[match_idx] = merged
+                touched_items.append(merged)
                 if is_cross:
                     cross_channel_merged.append({
                         "incomingControlNo": cno,
+                        "incomingRecordKey": rkey,
                         "mergedIntoControlNo": prev.get("controlNo"),
+                        "mergedIntoRecordKey": prev.get("recordKey"),
                         "cityId": cid,
                         "channel": _detect_channel(inc, channel),
                     })
                 else:
                     updated_keys.append(merged.get("controlNo") or merged.get("recordKey"))
+                    updated_rkeys.append(merged.get("recordKey") or merged.get("controlNo"))
             else:
                 inc.setdefault("participants", [])
                 inc.setdefault("sources", [])
@@ -570,31 +700,72 @@ def patch_bids(
                 new_idx = len(items_list)
                 items_list.append(inc)
                 by_rkey[inc["recordKey"]] = new_idx
-                by_cno[inc["controlNo"]] = new_idx
+                by_city_cno.setdefault((cid, inc["controlNo"]), []).append(new_idx)
+                touched_items.append(inc)
                 added_keys.append(inc["controlNo"])
+                added_rkeys.append(inc["recordKey"])
 
-        # Optional exceptions merge (if explicitly provided in patch)
+        # A-13: Auto-resolve existing UNKNOWN exceptions matched by newly added/updated items
+        existing_exceptions, resolved_exceptions = _resolve_exception_matches(
+            existing_exceptions, touched_items, channel_hint=channel
+        )
+        if resolved_exceptions:
+            exceptions_changed = True
+
+        # A-13: Upsert/resolve exceptions explicitly provided in patch
         if isinstance(patch_data.get("exceptions"), list):
-            ex_seen = {
-                (e.get("cityId"), e.get("category"), e.get("status"), e.get("recordKey"))
-                for e in existing_exceptions
-                if isinstance(e, dict)
-            }
+            ex_map = {}
+            ex_order = []
+            for e in existing_exceptions:
+                if not isinstance(e, dict):
+                    continue
+                ek = (e.get("cityId"), e.get("category"), e.get("channel"))
+                ex_map[ek] = dict(e)
+                ex_order.append(ek)
             for ex in patch_data["exceptions"]:
                 if not isinstance(ex, dict):
+                    raise ValueError("patch.exceptions entries must be objects")
+                st = ex.get("status")
+                if st == "DELETED":
+                    raise ValueError("patch.exceptions: status='DELETED' must use patch.deletedRecords[]")
+                ek = (ex.get("cityId"), ex.get("category"), ex.get("channel"))
+                if st == "RESOLVED":
+                    if ek in ex_map:
+                        del ex_map[ek]
+                        ex_order = [k for k in ex_order if k != ek]
+                        exceptions_changed = True
                     continue
-                ek = (ex.get("cityId"), ex.get("category"), ex.get("status"), ex.get("recordKey"))
-                if ek not in ex_seen:
-                    existing_exceptions.append(ex)
-                    ex_seen.add(ek)
+                if ek not in ex_map:
+                    ex_map[ek] = dict(ex)
+                    ex_order.append(ek)
+                    exceptions_changed = True
+                elif ex_map[ek] != ex:
+                    ex_map[ek] = dict(ex)
+                    exceptions_changed = True
+            existing_exceptions = [ex_map[k] for k in ex_order if k in ex_map]
+
+        # A-13: Union-merge deletedRecords by recordKey
+        if isinstance(patch_data.get("deletedRecords"), list):
+            del_seen = {dr.get("recordKey") for dr in existing_deleted if isinstance(dr, dict) and dr.get("recordKey")}
+            for dr in patch_data["deletedRecords"]:
+                if not isinstance(dr, dict):
+                    raise ValueError("patch.deletedRecords entries must be objects")
+                rk = dr.get("recordKey")
+                if rk and rk not in del_seen:
+                    rec = dict(dr)
+                    rec.setdefault("status", "DELETED")
+                    existing_deleted.append(rec)
+                    del_seen.add(rk)
+                    deleted_changed = True
 
         final_items = _sort_bids_items(items_list)
     else:
         final_items = _sort_bids_items(existing_items)
 
     _validate_bids_items(final_items)
+    _validate_bids_exceptions_and_deleted(existing_exceptions, existing_deleted, final_items)
 
-    has_data_changes = bool(added_keys or updated_keys or cross_channel_merged)
+    has_data_changes = bool(added_keys or updated_keys or cross_channel_merged or exceptions_changed or deleted_changed)
     prev_updated = existing_bids.get("updatedAt")
     prev_reconciled = existing_bids.get("reconciledAt")
 
@@ -617,6 +788,7 @@ def patch_bids(
         "updatedAt": new_updated,
         "reconciledAt": new_reconciled,
         "exceptions": existing_exceptions,
+        "deletedRecords": existing_deleted,
         "items": final_items,
     }
 
@@ -646,7 +818,12 @@ def patch_bids(
             files_to_stage[BIDS_LEGACY_REL.as_posix()] = new_bids_text
         manifest_bids_index = final_payload
 
-    staged_manifest = build_manifest(root=root, bids_index=manifest_bids_index)
+    size_overrides = {rel: len(text.encode("utf-8")) for rel, text in files_to_stage.items()}
+    staged_manifest = build_manifest(
+        root=root,
+        bids_index=manifest_bids_index,
+        file_size_overrides=size_overrides,
+    )
     manifest_path = root / "data" / "manifest.json"
     old_manifest_text = manifest_path.read_text(encoding="utf-8") if manifest_path.exists() else None
     new_manifest_text = json.dumps(staged_manifest, ensure_ascii=False, indent=1) + "\n"
@@ -670,9 +847,12 @@ def patch_bids(
         "updated": len(updated_keys),
         "crossChannelMerged": len(cross_channel_merged),
         "unchanged": len(unchanged_keys),
+        "resolvedExceptions": resolved_exceptions,
         "total": len(final_items),
         "addedControlNos": added_keys,
         "updatedControlNos": updated_keys,
+        "addedRecordKeys": added_rkeys,
+        "updatedRecordKeys": updated_rkeys,
         "crossChannelMergedDetails": cross_channel_merged,
         "stagedFiles": staged_files,
         "writtenFiles": [] if dry_run else staged_files,

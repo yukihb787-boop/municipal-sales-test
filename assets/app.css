@@ -365,6 +365,13 @@ textarea {
   color: var(--warn-fg);
 }
 
+.generation-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 .alert-ordered {
   background: var(--ordered-bg);
   border-color: var(--ordered-bd);
