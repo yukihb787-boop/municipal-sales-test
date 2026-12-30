@@ -8,6 +8,10 @@
   if (!APP_META) {
     throw new Error("APP_META is not loaded. Ensure assets/app-meta.js loads before assets/app.js.");
   }
+  const SHARED = (typeof window !== "undefined" && window.PublicEyeShared) || null;
+  if (!SHARED) {
+    throw new Error("PublicEyeShared is not loaded. Ensure assets/app-shared.js loads before assets/app.js.");
+  }
 
   const CITY_ORDER = APP_META.cities;
   const CITY_ID_SET = new Set(CITY_ORDER.map(function (c) { return c.cityId; }));
@@ -244,146 +248,21 @@
       .replace(/'/g, "&#39;");
   }
 
-  function safeHttpUrl(url) {
-    if (typeof url !== "string") return "";
-    const trimmed = url.trim();
-    if (!trimmed) return "";
-    try {
-      const parsed = new URL(trimmed);
-      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-        return parsed.href;
-      }
-      return "";
-    } catch (e) {
-      return "";
-    }
-  }
+  const safeHttpUrl = SHARED.safeHttpUrl;
 
   const SPECIFICITY_META = APP_META.specificityMeta;
-  const VALID_SPECIFICITY_SET = new Set(["direct", "list", "portal"]);
-  const URL_SPEC_RULES = APP_META.urlSpecificity;
-  const DIRECT_PATH_REGEXES = (URL_SPEC_RULES.directPathRegexes || []).map(function (pat) {
-    return new RegExp(pat, "i");
-  });
-
-  function lookupItemSpecificity(item, safeUrl, layer, statusMap) {
-    if (!item || typeof item !== "object") return "";
-    const srcs = Array.isArray(item.sources) ? item.sources : [];
-    for (let si = 0; si < srcs.length; si += 1) {
-      const s = srcs[si];
-      if (s && safeHttpUrl(s.url) === safeUrl && VALID_SPECIFICITY_SET.has(s.specificity)) {
-        return s.specificity;
-      }
-    }
-    const dls = item.directLinkStatus;
-    if (typeof dls === "string" && Object.prototype.hasOwnProperty.call(statusMap, dls)) {
-      if (layer === "bids" || safeHttpUrl(item.officialUrl) === safeUrl) {
-        return statusMap[dls];
-      }
-    }
-    return "";
-  }
 
   function classifyUrlSpecificity(url, layer, item) {
-    const safe = safeHttpUrl(url);
-    if (!safe) return "none";
-
-    const statusMap = URL_SPEC_RULES.directLinkStatusMap || {};
-    // 1. Data-side metadata (highest priority)
-    const itemHit = lookupItemSpecificity(item, safe, layer, statusMap);
-    if (itemHit) return itemHit;
-
-    // 2. Layer-level data-side lookup when item is omitted
-    if (layer === "budgets") {
-      const budgetItems = (state.data && state.data.budgets && Array.isArray(state.data.budgets.items))
+    return SHARED.classifyUrlSpecificity(url, layer, item, {
+      meta: APP_META,
+      budgetItems: (state.data && state.data.budgets && Array.isArray(state.data.budgets.items))
         ? state.data.budgets.items
-        : [];
-      for (let bi = 0; bi < budgetItems.length; bi += 1) {
-        const bObj = budgetItems[bi];
-        const hit = lookupItemSpecificity(bObj, safe, layer, statusMap);
-        if (hit) return hit;
-        if (bObj && safeHttpUrl(bObj.officialUrl) === safe) return "list";
-      }
-    } else if (layer === "bids") {
-      const bidItems = (state.data && state.data.bids && Array.isArray(state.data.bids.items))
+        : [],
+      bidItems: (state.data && state.data.bids && Array.isArray(state.data.bids.items))
         ? state.data.bids.items
-        : [];
-      for (let bi = 0; bi < bidItems.length; bi += 1) {
-        const hit = lookupItemSpecificity(bidItems[bi], safe, layer, statusMap);
-        if (hit) return hit;
-      }
-    } else if (layer === "council" && state.councilDetails) {
-      const cKeys = Object.keys(state.councilDetails);
-      for (let ki = 0; ki < cKeys.length; ki += 1) {
-        const entry = state.councilDetails[cKeys[ki]];
-        if (!entry || entry.status !== "loaded" || !entry.data || !Array.isArray(entry.data.items)) continue;
-        const cItems = entry.data.items;
-        for (let ci = 0; ci < cItems.length; ci += 1) {
-          const hit = lookupItemSpecificity(cItems[ci], safe, layer, statusMap);
-          if (hit) return hit;
-        }
-      }
-    }
-
-    let parsed;
-    try {
-      parsed = new URL(safe);
-    } catch (e) {
-      return "none";
-    }
-    const path = (parsed.pathname || "/").toLowerCase();
-    const host = (parsed.hostname || "").toLowerCase();
-    const full = safe.toLowerCase();
-
-    // 3. Shared URL rules from config/app-meta.json (legacy dead actions removed)
-    if ((URL_SPEC_RULES.portalExactPaths || []).indexOf(path) !== -1) {
-      return "portal";
-    }
-    const containsRules = URL_SPEC_RULES.portalPathContainsAndEndsWith || [];
-    for (let i = 0; i < containsRules.length; i += 1) {
-      const r = containsRules[i];
-      if (r.contains && path.indexOf(r.contains) !== -1) {
-        const ends = r.endsWith || [];
-        if (ends.some(function (e) { return path.endsWith(e); })) return "portal";
-      }
-    }
-    if ((URL_SPEC_RULES.portalPathSuffixes || []).some(function (s) { return path.endsWith(s); })) {
-      return "portal";
-    }
-    if ((URL_SPEC_RULES.listFullContains || []).some(function (t) { return full.indexOf(t) !== -1; })) {
-      return "list";
-    }
-    if (DIRECT_PATH_REGEXES.some(function (rx) { return rx.test(path); })) {
-      return "direct";
-    }
-    if ((URL_SPEC_RULES.listPathContains || []).some(function (t) { return path.indexOf(t) !== -1; })) {
-      return "list";
-    }
-
-    // 4. Layer-specific rules & safe fallback (never defaults to "direct")
-    if (layer === "council") {
-      const cRules = URL_SPEC_RULES.council || {};
-      if ((cRules.portalExactPaths || []).indexOf(path) !== -1) return "portal";
-      if ((cRules.portalPathSuffixes || []).some(function (s) { return path.endsWith(s); })) return "portal";
-      const hRules = cRules.directHostAndPathContains || [];
-      for (let i = 0; i < hRules.length; i += 1) {
-        const hr = hRules[i];
-        const hs = (hr.hostSuffix || "").toLowerCase();
-        if (hs && (host === hs || host.endsWith("." + hs))) {
-          if ((hr.pathContains || []).some(function (pc) { return path.indexOf(pc) !== -1; })) {
-            return "direct";
-          }
-        }
-      }
-      if ((cRules.directFullContains || []).some(function (t) { return full.indexOf(t) !== -1; })) return "direct";
-      if ((cRules.directPathContains || []).some(function (t) { return path.indexOf(t) !== -1; })) return "direct";
-      return cRules.fallback || "list";
-    }
-
-    if ((URL_SPEC_RULES.directPathSuffixes || []).some(function (s) { return path.endsWith(s); })) {
-      return "direct";
-    }
-    return URL_SPEC_RULES.defaultFallback || "list";
+        : [],
+      councilDetails: state.councilDetails
+    });
   }
 
   function renderSpecificityBadge(url, layer, item) {
@@ -636,33 +515,9 @@
     return { cityId: cityId, key: key, planObj: planObj, section: planObj[key] };
   }
 
-  function findPlanSourceForRef(proposal, planRef) {
-    const list = proposal && Array.isArray(proposal.planSources) ? proposal.planSources : [];
-    return list.find(function (s) { return s && s.ref === planRef; }) || null;
-  }
-
-  function buildPdfPageUrl(pdfUrl, pdfPage) {
-    const safe = safeHttpUrl(pdfUrl);
-    if (!safe) return "";
-    if (typeof pdfPage === "number" && Number.isInteger(pdfPage) && pdfPage >= 1) {
-      return safe.replace(/#.*$/, "") + "#page=" + String(pdfPage);
-    }
-    return safe;
-  }
-
-  function formatPdfPageBadgeText(src) {
-    if (!src || typeof src.pdfPage !== "number" || !Number.isInteger(src.pdfPage) || src.pdfPage < 1) {
-      return "";
-    }
-    let text = "公式PDF p." + String(src.pdfPage);
-    if (src.printedPage !== null && src.printedPage !== undefined && String(src.printedPage).trim() !== "") {
-      const printed = String(src.printedPage).trim();
-      if (printed !== String(src.pdfPage)) {
-        text += "（印字p." + printed + "）";
-      }
-    }
-    return text;
-  }
+  const findPlanSourceForRef = SHARED.findPlanSourceForRef;
+  const buildPdfPageUrl = SHARED.buildPdfPageUrl;
+  const formatPdfPageBadgeText = SHARED.formatPdfPageBadgeText;
 
   function renderVerificationNoteDisclosure(note, summaryLabel) {
     const text = note ? String(note).trim() : "";
@@ -840,14 +695,7 @@
     return state.cityNameMap.get(cityId) || cityId;
   }
 
-  function formatSessionKey(sessionKey) {
-    if (!sessionKey) return "会期未確認";
-    const m = /^(\d{4})-(\d{2})$/.exec(String(sessionKey));
-    if (m) {
-      return m[1] + "年" + Number(m[2]) + "月定例会";
-    }
-    return String(sessionKey);
-  }
+  const formatSessionKey = SHARED.formatSessionKey;
 
   function formatMeetingDate(dateStr) {
     if (!dateStr) return "会議日未確認";
@@ -869,18 +717,9 @@
     return ((part / total) * 100).toFixed(1) + "%";
   }
 
-  function isOrderedProposal(p) {
-    return Boolean(p && (p.isAlreadyOrdered === true || p.aiState === "ordered_follow"));
-  }
-
-  function isWithdrawnCouncil(item) {
-    return Boolean(item && item.closed === "withdrawn");
-  }
-
-  function getEffectiveCouncilStatus(item) {
-    if (isWithdrawnCouncil(item)) return "withdrawn";
-    return item && item.status ? item.status : "unknown";
-  }
+  const isOrderedProposal = SHARED.isOrderedProposal;
+  const isWithdrawnCouncil = SHARED.isWithdrawnCouncil;
+  const getEffectiveCouncilStatus = SHARED.getEffectiveCouncilStatus;
 
   function getCouncilStatusPriority(item) {
     const eff = getEffectiveCouncilStatus(item);
@@ -891,25 +730,8 @@
     return 4;
   }
 
-  function compareCouncilByDateDesc(a, b) {
-    const ska = String((a && a.sessionKey) || "");
-    const skb = String((b && b.sessionKey) || "");
-    if (ska !== skb) {
-      if (ska && skb) return skb.localeCompare(ska);
-      return ska ? -1 : 1;
-    }
-    const da = String((a && a.meetingDate) || "");
-    const db = String((b && b.meetingDate) || "");
-    if (da !== db) {
-      if (da && db) return db.localeCompare(da);
-      return da ? -1 : 1;
-    }
-    return String((a && a.id) || "").localeCompare(String((b && b.id) || ""));
-  }
-
-  function sortCouncilByDateDesc(items) {
-    return items.slice().sort(compareCouncilByDateDesc);
-  }
+  const compareCouncilByDateDesc = SHARED.compareCouncilByDateDesc;
+  const sortCouncilByDateDesc = SHARED.sortCouncilByDateDesc;
 
   function sortCouncilItems(items, sortMode) {
     const mode = sortMode === "newest" ? "newest" : COUNCIL_SORT_DEFAULT;
@@ -941,29 +763,8 @@
     return best;
   }
 
-  function parseOpenDateSortKey(val) {
-    if (typeof val !== "string") return "";
-    const trimmed = val.trim();
-    const m = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(trimmed);
-    if (!m) return "";
-    return m[1] + "-" + m[2].padStart(2, "0") + "-" + m[3].padStart(2, "0");
-  }
-
-  function sortBidsByOpenDateDesc(items) {
-    return items.slice().sort(function (a, b) {
-      const da = parseOpenDateSortKey(a && a.openDate);
-      const db = parseOpenDateSortKey(b && b.openDate);
-      if (da && db) {
-        if (da !== db) return db.localeCompare(da);
-      } else if (da) {
-        return -1;
-      } else if (db) {
-        return 1;
-      }
-      return String((a && (a.recordKey || a.controlNo || a.title)) || "")
-        .localeCompare(String((b && (b.recordKey || b.controlNo || b.title)) || ""));
-    });
-  }
+  const parseOpenDateSortKey = SHARED.parseOpenDateSortKey;
+  const sortBidsByOpenDateDesc = SHARED.sortBidsByOpenDateDesc;
 
   function normalizeDecisionId(val) {
     if (!val) return "";
@@ -980,51 +781,19 @@
     return found ? found.label : "";
   }
 
-  function formatProgressDisplay(progressBucket, progress) {
-    const bucket = progressBucket || "";
-    const detail = progress || "";
-    if (bucket === "検討") {
-      const base = detail && detail !== bucket ? detail + "（検討：実施決定ではない）" : "検討（実施決定ではない）";
-      return base;
-    }
-    if (detail && bucket && detail !== bucket && detail.indexOf(bucket) === -1) {
-      return bucket + " / " + detail;
-    }
-    return detail || bucket || "未確認";
-  }
-
-  function formatBidAmount(amount) {
-    if (amount === null || amount === undefined || amount === "") {
-      return "金額未確認";
-    }
-    if (typeof amount === "string") {
-      return amount;
-    }
-    if (typeof amount === "number") {
-      if (Number.isNaN(amount)) return "金額未確認";
-      if (amount === 0) return "金額未確認（データ値: 0）";
-      return amount.toLocaleString("ja-JP");
-    }
-    return String(amount);
-  }
+  const formatProgressDisplay = SHARED.formatProgressDisplay;
+  const formatBidAmount = SHARED.formatBidAmount;
 
   function formatContractStatus(status) {
-    const key = status || "UNKNOWN";
-    const labels = APP_META.contractStatusLabels || {};
-    return Object.prototype.hasOwnProperty.call(labels, key) ? labels[key] : String(status);
+    return SHARED.formatContractStatus(status, APP_META);
   }
 
   function formatAmountBasis(basis) {
-    const labels = APP_META.amountBasisLabels || {};
-    return (basis && Object.prototype.hasOwnProperty.call(labels, basis))
-      ? labels[basis]
-      : (APP_META.amountBasisFallback || "金額形態未確認");
+    return SHARED.formatAmountBasis(basis, APP_META);
   }
 
   function formatExceptionStatus(status) {
-    const key = status || "UNKNOWN";
-    const labels = APP_META.exceptionStatusLabels || {};
-    return Object.prototype.hasOwnProperty.call(labels, key) ? labels[key] : String(status);
+    return SHARED.formatExceptionStatus(status, APP_META);
   }
 
   function formatBidChannel(channel) {
@@ -1311,24 +1080,7 @@
     return await res.json();
   }
 
-  function normalizeCheckQuestions(prop) {
-    const raw = prop && Array.isArray(prop.checkQuestions) ? prop.checkQuestions : [];
-    const pid = prop && typeof prop.id === "string" && prop.id ? prop.id : "proposal";
-    const out = [];
-    raw.forEach(function (q, idx) {
-      if (q && typeof q === "object") {
-        const text = typeof q.text === "string" ? q.text : "";
-        if (!text.trim()) return;
-        const id = typeof q.id === "string" && q.id.trim()
-          ? q.id.trim()
-          : pid + "_q" + String(idx + 1).padStart(2, "0");
-        out.push({ id: id, text: text });
-      } else if (typeof q === "string" && q.trim()) {
-        out.push({ id: pid + "_q" + String(idx + 1).padStart(2, "0"), text: q });
-      }
-    });
-    return out;
-  }
+  const normalizeCheckQuestions = SHARED.normalizeCheckQuestions;
 
   function migrateCheckedArrayForProposal(prop, checkedArr) {
     if (!Array.isArray(checkedArr)) {
@@ -1911,34 +1663,7 @@
     return entry.promise;
   }
 
-  function expandBidDetailItem(rawIt, templates) {
-    if (!rawIt || typeof rawIt !== "object") return {};
-    const tpl = (templates && typeof templates === "object") ? templates : {};
-    const vnMap = (tpl.verificationNotes && typeof tpl.verificationNotes === "object") ? tpl.verificationNotes : {};
-    const dlrMap = (tpl.directLinkReasons && typeof tpl.directLinkReasons === "object") ? tpl.directLinkReasons : {};
-    const srcMap = (tpl.sources && typeof tpl.sources === "object") ? tpl.sources : {};
-    const out = {};
-    Object.keys(rawIt).forEach(function (k) {
-      const v = rawIt[k];
-      if (k === "verificationNoteRef") {
-        if (Object.prototype.hasOwnProperty.call(vnMap, v)) out.verificationNote = vnMap[v];
-      } else if (k === "directLinkReasonRef") {
-        if (Object.prototype.hasOwnProperty.call(dlrMap, v)) out.directLinkReason = dlrMap[v];
-      } else if (k === "sourceRefs") {
-        if (Array.isArray(v)) {
-          out.sources = v.map(function (entry) {
-            if (typeof entry === "string" && Object.prototype.hasOwnProperty.call(srcMap, entry)) {
-              return Object.assign({}, srcMap[entry]);
-            }
-            return entry && typeof entry === "object" ? Object.assign({}, entry) : entry;
-          }).filter(Boolean);
-        }
-      } else {
-        out[k] = v;
-      }
-    });
-    return out;
-  }
+  const expandBidDetailItem = SHARED.expandBidDetailItem;
 
   function getMergedBidRecord(baseBid) {
     if (!baseBid || typeof baseBid !== "object") return baseBid;

@@ -45,7 +45,7 @@
 8. **社内Copilot用MDの再生成・検証**: 更新後に以下を実行し、必要に応じ `-o <出力パス>`（全自治体）または `--city <cityId> -o <出力パス>`（自治体別）で再生成する（公開情報のみ・`internalNote` 除外・既発注分離を自動検査）。
    ```bash
    python3 scripts/sync_source_snapshots.py --check
-   python3 scripts/export_brief_md.py --check
+   node scripts/export_brief_md.mjs --check
    # 計画・予算PDF差し替え時の手動ページズレ検証（CI対象外）
    # python3 scripts/verify_plan_pages.py --pdf-dir <dir> --include-budgets --strict
    ```
@@ -78,12 +78,12 @@ python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
 python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
 python3 scripts/sync_source_snapshots.py --check
-python3 scripts/export_brief_md.py --check
+node scripts/export_brief_md.mjs --check
 # 計画・予算PDF差し替え時の手動ページズレ検証（CI対象外）
 # python3 scripts/verify_plan_pages.py --pdf-dir <dir> --include-budgets --strict
 # 例: 全自治体または自治体別のCopilot用MDを再生成
-# python3 scripts/export_brief_md.py -o /path/to/copilot_brief_all.md
-# python3 scripts/export_brief_md.py --city ageo -o /path/to/copilot_brief_ageo.md
+# node scripts/export_brief_md.mjs -o /path/to/copilot_brief_all.md
+# node scripts/export_brief_md.mjs --city ageo -o /path/to/copilot_brief_ageo.md
 ```
 - **廃止・統合による意図的な件数減少がある場合**: 人の承認後に `exceptions[]` へ記録したうえで次を実行する。
   ```bash

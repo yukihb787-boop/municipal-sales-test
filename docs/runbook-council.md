@@ -86,8 +86,8 @@ node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
 python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
-python3 scripts/export_brief_md.py --check
-# 必要に応じて再生成: python3 scripts/export_brief_md.py -o /path/to/copilot_brief_all.md
+node scripts/export_brief_md.mjs --check
+# 必要に応じて再生成: node scripts/export_brief_md.mjs -o /path/to/copilot_brief_all.md
 ```
 - **意図的な件数減少がある場合**: 削除理由をPR本文に記載し、人の承認を得たうえで次を実行する。
   ```bash

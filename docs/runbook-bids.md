@@ -72,8 +72,8 @@ node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
 python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
-python3 scripts/export_brief_md.py --check
-# 必要に応じて再生成: python3 scripts/export_brief_md.py -o /path/to/copilot_brief_all.md
+node scripts/export_brief_md.mjs --check
+# 必要に応じて再生成: node scripts/export_brief_md.mjs -o /path/to/copilot_brief_all.md
 ```
 > 注意: `validate_data.py` は各仮説が実際に参照する個別原典（`evidenceRefs` 等）の日付や未処理の見直しキューに基づき鮮度ズレを検査する（ファイル全体 `bids.updatedAt` による無関係仮説への一律WARNは行わない）。
 - **意図的な件数減少がある場合**（例: 実在未確認案件を人の承認で削除）:

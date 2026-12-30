@@ -4,13 +4,14 @@
    Only caches responses with res.ok && JSON content-type;
    cache miss returns a 503 JSON Response (never undefined).
    Bump VERSION whenever the shell or SW logic changes. */
-const VERSION = "v3-33";
+const VERSION = "v3-34";
 const NETWORK_TIMEOUT_MS = 2500;
 
 const SHELL = [
   "./index.html",
   "./assets/app.css",
   "./assets/app-meta.js",
+  "./assets/app-shared.js",
   "./assets/app-export.js",
   "./assets/app.js",
   "./manifest.webmanifest",

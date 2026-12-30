@@ -31,6 +31,7 @@ from analyze_impact import (  # noqa: E402
 from app_meta import (  # noqa: E402
     APP_META,
     CITY_IDS,
+    CITY_NAMES as CITY_NAME_MAP,
     FORBIDDEN_DEBUG_TOKENS,
     FORBIDDEN_VISIBLE_TOKENS,
     classify_url_specificity,
@@ -68,14 +69,24 @@ from council_loader import (  # noqa: E402
 from diff_report import compute_diff, load_snapshot_from_dir, render_markdown  # noqa: E402
 from sync_source_snapshots import sync_source_snapshots  # noqa: E402
 from verify_plan_pages import verify_plan_pages  # noqa: E402
-from export_brief_md import (  # noqa: E402
-    CITY_IDS,
-    CITY_NAME_MAP,
-    MD_LINK_RE,
-    check_brief_markdown,
-    load_repo_data,
-    render_brief_markdown,
-)
+MD_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
+
+
+def run_brief_md_cli(root=ROOT, city=None, region=None, digest=False, generated_at=None, output=None, check=False):
+    cmd = ["node", str(ROOT / "scripts" / "export_brief_md.mjs"), "--root", str(root)]
+    if city:
+        cmd.extend(["--city", str(city)])
+    if region:
+        cmd.extend(["--region", str(region)])
+    if digest:
+        cmd.append("--digest")
+    if generated_at:
+        cmd.extend(["--generated-at", str(generated_at)])
+    if output:
+        cmd.extend(["--output", str(output)])
+    if check:
+        cmd.append("--check")
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
 from patch_bids import patch_bids  # noqa: E402
 from patch_council_session import patch_council_session  # noqa: E402
 from sync_manifest import build_manifest, sync_manifest  # noqa: E402
@@ -2525,16 +2536,18 @@ const DATA = [
 
 class CopilotBriefMdExportTest(unittest.TestCase):
     def test_full_export_covers_all_proposals_links_separation_and_no_leaks(self):
-        data = load_repo_data(ROOT)
+        proposals_doc = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))
         manifest = json.loads((ROOT / "data/manifest.json").read_text(encoding="utf-8"))
-        md = render_brief_markdown(data, generated_at="2026-12-29 14:00:00 +09:00")
-        errors = check_brief_markdown(md, data)
-        self.assertEqual(errors, [], f"check_brief_markdown failed: {errors}")
+        r_chk = run_brief_md_cli(root=ROOT, generated_at="2026-12-29 14:00:00 +09:00", check=True)
+        self.assertEqual(r_chk.returncode, 0, f"export_brief_md.mjs --check failed: {r_chk.stderr}\n{r_chk.stdout}")
+        r_md = run_brief_md_cli(root=ROOT, generated_at="2026-12-29 14:00:00 +09:00")
+        self.assertEqual(r_md.returncode, 0, r_md.stderr)
+        md = r_md.stdout
 
         for marker in ("生成日時", "2026-12-29 14:00:00 +09:00", "データ基準日", "使い方", "社内Copilot", "商材情報", "公開情報のみ"):
             self.assertIn(marker, md)
 
-        proposals = data["proposals"]["items"]
+        proposals = proposals_doc["items"]
         self.assertEqual(len(proposals), manifest["layers"]["proposals"]["count"])
         ordered_count = 0
         new_count = 0
@@ -2577,17 +2590,14 @@ class CopilotBriefMdExportTest(unittest.TestCase):
                 self.assertNotIn(inote, md, p["id"])
 
     def test_cli_city_output_and_invalid_city(self):
-        data = load_repo_data(ROOT)
+        proposals_items = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))["items"]
         target_city = CITY_IDS[0]
-        city_props = [p for p in data["proposals"]["items"] if p["cityId"] == target_city]
-        other_props = [p for p in data["proposals"]["items"] if p["cityId"] != target_city]
+        city_props = [p for p in proposals_items if p["cityId"] == target_city]
+        other_props = [p for p in proposals_items if p["cityId"] != target_city]
 
         with tempfile.TemporaryDirectory(prefix="brief_md_") as tmp:
             out_path = pathlib.Path(tmp) / "sub" / f"{target_city}.md"
-            r_ok = subprocess.run(
-                [sys.executable, "scripts/export_brief_md.py", "--city", target_city, "--output", str(out_path), "--check"],
-                cwd=ROOT, capture_output=True, text=True,
-            )
+            r_ok = run_brief_md_cli(root=ROOT, city=target_city, output=out_path, check=True)
             self.assertEqual(r_ok.returncode, 0, r_ok.stderr + r_ok.stdout)
             text = out_path.read_text(encoding="utf-8")
             self.assertIn(f"{CITY_NAME_MAP[target_city]}（{target_city}・{len(city_props)}仮説）", text)
@@ -2596,10 +2606,7 @@ class CopilotBriefMdExportTest(unittest.TestCase):
             for p in other_props:
                 self.assertNotIn(f"`{p['id']}`", text)
 
-            r_bad = subprocess.run(
-                [sys.executable, "scripts/export_brief_md.py", "--city", "unknown_city"],
-                cwd=ROOT, capture_output=True, text=True,
-            )
+            r_bad = run_brief_md_cli(root=ROOT, city="unknown_city")
             self.assertNotEqual(r_bad.returncode, 0)
 
 
@@ -3475,8 +3482,10 @@ class Stage1AutomationFixTests(unittest.TestCase):
         rep = analyze_impact(load_impact_snapshot(before_dir), load_impact_snapshot(tmp), today="2027-02-15")
         self.assertEqual(rep["sourceChanges"]["budgets"]["removed_items"], 0)
 
-        # 3. export_brief_md renders archive summary and archived linked item
-        md = render_brief_markdown(load_repo_data(tmp), generated_at="2027-02-15 10:00:00 +09:00")
+        # 3. export_brief_md.mjs renders archive summary and archived linked item
+        r_arch = run_brief_md_cli(root=tmp, generated_at="2027-02-15 10:00:00 +09:00")
+        self.assertEqual(r_arch.returncode, 0, r_arch.stderr)
+        md = r_arch.stdout
         self.assertIn("過年度予算アーカイブ（FY2026", md)
         self.assertIn("事業明細［FY2026アーカイブ］", md)
 
@@ -3808,7 +3817,6 @@ class TestStage2AutoIngestFixes(unittest.TestCase):
 
     def test_a12_app_meta_onboarding_and_md_region_digest(self):
         from build_app_meta import build_app_meta
-        from export_brief_md import load_repo_data, render_brief_markdown
 
         tmp = self._copy_repo()
         am_p = tmp / "config/app-meta.json"
@@ -3820,12 +3828,15 @@ class TestStage2AutoIngestFixes(unittest.TestCase):
         self.assertTrue(any(".tier" in e for e in errs), errs)
 
         # Region & digest exports work on live data
-        data = load_repo_data(ROOT)
-        reg_md = render_brief_markdown(data, generated_at="FIXED", region="川越比企")
+        r_reg = run_brief_md_cli(root=ROOT, generated_at="FIXED", region="川越比企")
+        self.assertEqual(r_reg.returncode, 0, r_reg.stderr)
+        reg_md = r_reg.stdout
         self.assertIn("鶴ヶ島市", reg_md)
         self.assertIn("川島町", reg_md)
         self.assertNotIn("## 1. 春日部市", reg_md)
-        dig_md = render_brief_markdown(data, generated_at="FIXED", digest=True)
+        r_dig = run_brief_md_cli(root=ROOT, generated_at="FIXED", digest=True)
+        self.assertEqual(r_dig.returncode, 0, r_dig.stderr)
+        dig_md = r_dig.stdout
         self.assertIn("急ぎ仮説ダイジェスト", dig_md)
         self.assertNotIn("### 直近の議会動向サマリ【事実】", dig_md)
 
@@ -3949,7 +3960,6 @@ class TestStage3AutoIngestFixes(unittest.TestCase):
         from bids_loader import build_bid_lookup, load_bids_merged, resolve_bid_ref
         from build_ledger import build_ledger
         from check_freshness import check_freshness
-        from export_brief_md import load_repo_data, render_brief_markdown
         from patch_bids import patch_bids
         from sync_manifest import sync_manifest
         from sync_source_snapshots import load_snapshot_for_root, sync_source_snapshots
@@ -4053,7 +4063,9 @@ class TestStage3AutoIngestFixes(unittest.TestCase):
         self.assertEqual(errs_ok, [])
         fr = check_freshness(root=tmp, today="2026-12-30")
         self.assertTrue(fr["ok"])
-        md = render_brief_markdown(load_repo_data(tmp), city_id="ageo", generated_at="FIXED")
+        r_ageo = run_brief_md_cli(root=tmp, city="ageo", generated_at="FIXED")
+        self.assertEqual(r_ageo.returncode, 0, r_ageo.stderr)
+        md = r_ageo.stdout
         self.assertIn("上尾市共有番号テスト案件B", md)
         self.assertNotIn("春日部市共有番号テスト案件C", md)
 
@@ -4260,7 +4272,7 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertEqual(len(head_snap["council_details"]), 9)
 
     def test_a17_no_stale_seasonal_or_old_count_wording(self):
-        for rel in ("index.html", "assets/app.js", "assets/app-export.js", "scripts/export_brief_md.py"):
+        for rel in ("index.html", "assets/app.js", "assets/app-shared.js", "assets/app-export.js", "scripts/export_brief_md.mjs"):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertNotIn("12月会期", text, f"{rel} must not contain hardcoded '12月会期'")
 
@@ -4295,10 +4307,10 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertNotIn("table-scroll", act_section)
         self.assertNotIn("data-table", act_section)
 
-        # Verify sw.js VERSION is bumped to v3-33 and collection-ledger.json is not precached
+        # Verify sw.js VERSION is bumped to v3-34 and collection-ledger.json is not precached
         from check_pwa_cache import parse_sw
         sw_info = parse_sw(ROOT / "sw.js")
-        self.assertEqual(sw_info["version"], "v3-33")
+        self.assertEqual(sw_info["version"], "v3-34")
         self.assertNotIn("./state/collection-ledger.json", sw_info["data"])
 
         # Verify plan section parity between assets/app.js ACTIVITY_PLAN_SECTIONS and scripts/check_freshness.py PLAN_CHECK_SECTIONS
