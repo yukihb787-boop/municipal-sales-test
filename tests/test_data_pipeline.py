@@ -4176,5 +4176,108 @@ class TestStage3AutoIngestFixes(unittest.TestCase):
         self.assertFalse(sync_manifest(root=tmp, check_only=True)["changed"])
 
 
+class TestStage4MinorDebtAndPermissions(unittest.TestCase):
+    """Stage 4 regression tests for A-18 (atomic_io permissions) and A-17 (snapshot_io + wording/docs)."""
+
+    def test_a18_atomic_write_permissions_new_and_existing(self):
+        import os
+        import stat
+        from atomic_io import DEFAULT_FILE_MODE, StagingBatch, atomic_write_json, atomic_write_text
+
+        self.assertEqual(DEFAULT_FILE_MODE, 0o644)
+        with tempfile.TemporaryDirectory(prefix="publiceye_a18_") as td:
+            tmp = pathlib.Path(td)
+
+            # 1. New text file gets 0o644 (not NamedTemporaryFile's 0o600)
+            new_txt = tmp / "new.txt"
+            atomic_write_text(new_txt, "hello\n")
+            self.assertEqual(stat.S_IMODE(new_txt.stat().st_mode), 0o644)
+            self.assertEqual(new_txt.read_text(encoding="utf-8"), "hello\n")
+
+            # 2. New JSON file gets 0o644
+            new_json = tmp / "new.json"
+            atomic_write_json(new_json, {"ok": True})
+            self.assertEqual(stat.S_IMODE(new_json.stat().st_mode), 0o644)
+
+            # 3. Existing file inherits its permission bits (0o640 and 0o755)
+            existing_640 = tmp / "keep640.txt"
+            existing_640.write_text("before\n", encoding="utf-8")
+            os.chmod(existing_640, 0o640)
+            atomic_write_text(existing_640, "after\n")
+            self.assertEqual(stat.S_IMODE(existing_640.stat().st_mode), 0o640)
+            self.assertEqual(existing_640.read_text(encoding="utf-8"), "after\n")
+
+            existing_755 = tmp / "keep755.sh"
+            existing_755.write_text("#!/bin/sh\n", encoding="utf-8")
+            os.chmod(existing_755, 0o755)
+            atomic_write_text(existing_755, "#!/bin/sh\necho ok\n")
+            self.assertEqual(stat.S_IMODE(existing_755.stat().st_mode), 0o755)
+
+            # 4. Explicit mode overrides inheritance
+            atomic_write_text(existing_640, "explicit\n", mode=0o600)
+            self.assertEqual(stat.S_IMODE(existing_640.stat().st_mode), 0o600)
+
+            # 5. StagingBatch.commit() sets 0o644 for new files and preserves existing mode
+            staged_existing = tmp / "staged_keep640.json"
+            staged_existing.write_text("{}\n", encoding="utf-8")
+            os.chmod(staged_existing, 0o640)
+            with StagingBatch(tmp) as batch:
+                batch.stage_json("staged_new.json", {"a": 1})
+                batch.stage_json("staged_keep640.json", {"a": 2})
+                batch.commit()
+            self.assertEqual(stat.S_IMODE((tmp / "staged_new.json").stat().st_mode), 0o644)
+            self.assertEqual(stat.S_IMODE(staged_existing.stat().st_mode), 0o640)
+            self.assertEqual(list(tmp.glob(".*.tmp")), [])
+
+    def test_a17_snapshot_io_shared_helpers_and_parity(self):
+        import analyze_impact
+        import diff_report
+        import snapshot_io
+        import sync_source_snapshots
+
+        sample = {"b": 2, "a": [1, "日本語"]}
+        self.assertEqual(len(snapshot_io.canon_hash(sample)), 12)
+        self.assertEqual(analyze_impact._canon_hash(sample), snapshot_io.canon_hash(sample, 12))
+        self.assertEqual(diff_report._canon_hash(sample), snapshot_io.canon_hash(sample, 12))
+        self.assertEqual(sync_source_snapshots.canon_hash_8(sample), snapshot_io.canon_hash(sample, 8))
+        self.assertIsNone(snapshot_io.read_json_if_exists(ROOT / "data" / "__nonexistent__.json"))
+
+        ai_snap = analyze_impact.load_snapshot_from_dir(ROOT)
+        dr_snap = diff_report.load_snapshot_from_dir(ROOT)
+        ss_snap = sync_source_snapshots.load_snapshot_for_root(ROOT)
+
+        self.assertEqual(len(ai_snap["bids"]["items"]), 844)
+        self.assertEqual(len(dr_snap["bids"]["items"]), 844)
+        self.assertEqual(len(ss_snap["bids"]["items"]), 844)
+        self.assertEqual(sorted(ai_snap["council_details"].keys()), sorted(dr_snap["council_details"].keys()))
+        self.assertEqual(sorted(ai_snap["council_details"].keys()), sorted(ss_snap["council_details"].keys()))
+        self.assertEqual(len(ai_snap["council_details"]), 9)
+
+        # Git ref loading via shared snapshot_io remains functional
+        head_snap = diff_report.load_snapshot_from_git("HEAD", ROOT)
+        self.assertIsInstance(head_snap.get("bids"), dict)
+        self.assertIsInstance(head_snap.get("council_details"), dict)
+        self.assertEqual(len(head_snap["council_details"]), 9)
+
+    def test_a17_no_stale_seasonal_or_old_count_wording(self):
+        for rel in ("index.html", "assets/app.js", "assets/app-export.js", "scripts/export_brief_md.py"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertNotIn("12月会期", text, f"{rel} must not contain hardcoded '12月会期'")
+
+        for rel in ("README.md", "docs/runbook-bids.md", "docs/runbook-council.md", "docs/runbook-proposals.md"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertNotIn("全18件", text, f"{rel} must not contain stale '全18件'")
+
+        readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("├── bids/", readme_text)
+        self.assertNotIn("bids.json", readme_text)
+        self.assertIn("patch_bids.py", readme_text)
+        self.assertIn("snapshot_io.py", readme_text)
+
+        bids_rb = (ROOT / "docs/runbook-bids.md").read_text(encoding="utf-8")
+        self.assertNotIn("data/bids.json", bids_rb)
+        self.assertIn("patch_bids.py", bids_rb)
+
+
 if __name__ == "__main__":
     unittest.main()

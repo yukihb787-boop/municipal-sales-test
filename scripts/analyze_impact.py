@@ -39,6 +39,13 @@ from bids_loader import (  # noqa: E402
     resolve_bid_ref,
 )
 from council_loader import merge_council_maps  # noqa: E402
+from snapshot_io import (  # noqa: E402
+    canon_hash as _canon_hash,
+    load_snapshot_from_dir as _load_snapshot_from_dir,
+    load_snapshot_from_git as _load_snapshot_from_git,
+    read_json_from_git as _read_json_from_git,
+    read_json_if_exists as _read_json_if_exists,
+)
 from sync_source_snapshots import (  # noqa: E402
     DEFAULT_SNAPSHOTS_REL,
     build_source_lookups,
@@ -127,11 +134,6 @@ CHECK_FIELDS_MATRIX = {
         "confidence.reason", "evidenceRefs.bids", "lastVerifiedAt",
     ],
 }
-
-
-def _canon_hash(obj):
-    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
 
 
 def _normalize_council_for_hash(item):
@@ -228,62 +230,12 @@ def extract_amounts(text):
     return results
 
 
-def _read_json_if_exists(path):
-    p = pathlib.Path(path)
-    if not p.exists():
-        return None
-    return json.loads(p.read_text(encoding="utf-8"))
-
-
-def _read_json_from_git(ref, rel_path, repo_root):
-    res = subprocess.run(
-        ["git", "show", f"{ref}:{rel_path}"],
-        cwd=repo_root,
-        capture_output=True,
-        text=True,
-    )
-    if res.returncode != 0:
-        return None
-    return json.loads(res.stdout)
-
-
 def load_snapshot_from_dir(root_dir):
-    root = pathlib.Path(root_dir)
-    snap = {}
-    for k, rel in SOURCE_FILES.items():
-        if k == "bids":
-            snap[k] = load_bids_merged(root)
-        else:
-            snap[k] = _read_json_if_exists(root / rel)
-    details = {}
-    ci = snap.get("council_index") or {}
-    for city in ci.get("cities") or []:
-        cid = city.get("cityId")
-        if cid:
-            d = _read_json_if_exists(root / f"data/council/{cid}.json")
-            if d:
-                details[cid] = d
-    snap["council_details"] = details
-    return snap
+    return _load_snapshot_from_dir(root_dir, SOURCE_FILES, council_index_key="council_index")
 
 
 def load_snapshot_from_git(ref, repo_root=ROOT):
-    snap = {}
-    for k, rel in SOURCE_FILES.items():
-        if k == "bids":
-            snap[k] = load_bids_from_git(ref, repo_root)
-        else:
-            snap[k] = _read_json_from_git(ref, rel, repo_root)
-    details = {}
-    ci = snap.get("council_index") or {}
-    for city in ci.get("cities") or []:
-        cid = city.get("cityId")
-        if cid:
-            d = _read_json_from_git(ref, f"data/council/{cid}.json", repo_root)
-            if d:
-                details[cid] = d
-    snap["council_details"] = details
-    return snap
+    return _load_snapshot_from_git(ref, SOURCE_FILES, repo_root=repo_root, council_index_key="council_index")
 
 
 def _build_council_map(snap):

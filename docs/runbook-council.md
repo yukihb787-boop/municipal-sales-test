@@ -12,7 +12,7 @@
 | フェーズ | 目安 | 備考 |
 |---|---:|---|
 | 対象セル抽出・母集団確認 | 10〜20分 | 9自治体全体 |
-| 会議録・通告確認（実ブラウザ） | 60〜150分 | 12月級254件の場合。系統別に分割 |
+| 会議録・通告確認（実ブラウザ） | 60〜150分 | 大規模会期（例: 250件規模）の場合。系統別に分割 |
 | 変換・台帳更新・検証・差分生成 | 10〜15分 | スクリプト実行含む |
 | PR作成・レビュー | 10〜15分 | 差分レポート貼付 |
 | **合計** | **約1.5〜3.5時間**（週次再確認は20〜45分） | 今後実測で校正 |
@@ -28,7 +28,7 @@
 1. **期限到来セルの確認**: `state/collection-ledger.json` から `nextCheckAt <= 本日` かつ `state != "complete"` のセルを抽出する（例: `ageo/2026-12` は年末年始停止 2026-12-29〜2027-01-04 を回避して `2027-01-05` 以降）。
 2. **母集団件数の確認**: `config/sources.json` の各自治体公式ページ・質問通告一覧を開き、母集団件数（`populationCount`）を確認する。
 3. **会議録本文の確認**: JS必須システム（`ssp.kaigiroku.net` 等、非ブラウザ503）は実ブラウザで確認する。到達できた `confirmed` 項目は `sources[]` に `kind: "minutes"` の本文URLを記録する。
-4. **自治体×会期の部分差分マージ（公開正本更新）**: `docs/council-data-schema.md` に従いパッチJSONを作成し、`patch_council_session.py` で対象セルのみ更新する（他自治体・他会期・手修正フィールドを消さない）。
+4. **自治体×会期の部分差分マージ（公開正本更新）**: `docs/council-data-schema.md` に従いパッチJSONを作成し、`patch_council_session.py` で対象セルのみ更新する（他自治体・他会期・手修正フィールドを消さない。`officialUrl` 更新時は旧通告URLを `sources[]` へ自動退避し、`sources[]` はURL単位で和集合マージされる。既存の `provisional`/`unknown` を `confirmed` へ昇格する際は `--require-id` での明示ID指定を推奨）。
    ```bash
    python3 scripts/patch_council_session.py \
      --city sayama --session 2026-09 --input patch.json --dry-run
@@ -77,7 +77,7 @@
 
 ## 6. 検証コマンド・ベースライン更新手順
 ```bash
-python3 scripts/build_ledger.py
+python3 scripts/build_ledger.py --check
 python3 scripts/sync_manifest.py --check
 python3 scripts/check_pwa_cache.py --base HEAD --target WORKTREE
 python3 scripts/validate_data.py
@@ -97,5 +97,5 @@ python3 scripts/export_brief_md.py --check
 ## 7. PR手順
 1. `.github/pull_request_template.md` に沿って変更種別・件数前後・不変条件・検証チェックリストを記入する。
 2. `python3 scripts/diff_report.py --base main --target HEAD`（または比較対象ブランチ）のMarkdown出力をPR本文へ貼付する。
-3. 削除候補・`fetch_error`・未検証URL・営業仮説への影響（12月答弁公開後の見直しキュー）を明記する。
+3. 削除候補・`fetch_error`・未検証URL・営業仮説への影響（答弁公開後の見直しキュー）を明記する。
 4. 自動push/マージは禁止。人のレビュー・承認後にマージする。

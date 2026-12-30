@@ -11,13 +11,28 @@ import json
 import os
 import pathlib
 import shutil
+import stat
 import tempfile
 
+DEFAULT_FILE_MODE = 0o644
 
-def atomic_write_text(path, content, encoding="utf-8"):
-    """Atomically write text to ``path`` via same-directory tmp + fsync + replace."""
+
+def atomic_write_text(path, content, encoding="utf-8", mode=None):
+    """Atomically write text to ``path`` via same-directory tmp + fsync + chmod + replace.
+
+    New files get ``DEFAULT_FILE_MODE`` (``0o644``) instead of ``NamedTemporaryFile``'s
+    default ``0o600``. Existing files inherit their current permission bits unless
+    ``mode`` is explicitly specified.
+    """
     target = pathlib.Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
+    if mode is None:
+        try:
+            target_mode = stat.S_IMODE(target.stat().st_mode)
+        except FileNotFoundError:
+            target_mode = DEFAULT_FILE_MODE
+    else:
+        target_mode = mode
     tmp_path = None
     try:
         with tempfile.NamedTemporaryFile(
@@ -32,6 +47,7 @@ def atomic_write_text(path, content, encoding="utf-8"):
             fh.write(content)
             fh.flush()
             os.fsync(fh.fileno())
+        os.chmod(tmp_path, target_mode)
         os.replace(tmp_path, target)
         tmp_path = None
     finally:
@@ -42,12 +58,12 @@ def atomic_write_text(path, content, encoding="utf-8"):
                 pass
 
 
-def atomic_write_json(path, payload, indent=1, ensure_ascii=False, trailing_newline=True):
+def atomic_write_json(path, payload, indent=1, ensure_ascii=False, trailing_newline=True, mode=None):
     """Serialize JSON and write atomically."""
     text = json.dumps(payload, ensure_ascii=ensure_ascii, indent=indent)
     if trailing_newline:
         text += "\n"
-    atomic_write_text(path, text, encoding="utf-8")
+    atomic_write_text(path, text, encoding="utf-8", mode=mode)
 
 
 class FileLock:

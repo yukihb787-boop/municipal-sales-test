@@ -75,11 +75,14 @@
 ## 運用ドキュメント・検証ツール（2026-12-29追加）
 
 - **議会データ正本一本化・delta形式・部分更新**: `data/council/index.json`（13項目）＋ `data/council/<cityId>.json`（delta形式 `schemaVersion: 2`, `format: "delta"`, 10項目）を公開正本とし、共通ローダー `scripts/council_loader.py`（フロントエンドは `assets/app.js` 読込時マージ）で22項目を完全復元する。`scripts/patch_council_session.py` で自治体×会期単位に差分マージする（手修正を消さない）。`scripts/build_council_data.py` は互換・一括変換用。
-- **原子的書き込み・ステージング**: `scripts/atomic_io.py`（`atomic_write_text` / `atomic_write_json` / `FileLock` / `StagingBatch`）により、全更新スクリプトがステージング検証→一時ファイル→`fsync`→`os.replace` で反映する。
-- **manifest統一同期 & PWAキャッシュ世代整合**: `scripts/sync_manifest.py` が全5レイヤーから `data/manifest.json`（`generatedAt = max()`）を決定論的に同期し、`scripts/check_pwa_cache.py` が `sw.js` `VERSION`・`manifest.version`・データ世代・シェル変更時の `VERSION` 更新漏れを検査する。
+- **入札データ分割・差分マージ**: `data/bids/index.json`（一覧・取得例外・削除履歴）＋ `data/bids/<cityId>.json`（自治体別詳細）へ分離し、共通ローダー `scripts/bids_loader.py` で復元・`recordKey` 解決を行う。更新は `scripts/patch_bids.py` で差分マージ（①②系統名寄せ・`VERIFIED` 降格防止・例外自動解消・`manifest.json` 連動同期）を実施する。
+- **原子的書き込み・ステージング**: `scripts/atomic_io.py`（`atomic_write_text` / `atomic_write_json` / `FileLock` / `StagingBatch`）により、全更新スクリプトがステージング検証→一時ファイル→`fsync`→`chmod`（新規 `0o644`／既存モード継承）→`os.replace` で反映する。
+- **スナップショット読込共通基盤**: `scripts/snapshot_io.py` がディレクトリ／git参照からのスナップショット読込および正規化ハッシュ算出を共通化し、`analyze_impact.py` / `diff_report.py` / `sync_source_snapshots.py` から利用する。
+- **manifest統一同期 & PWAキャッシュ世代整合**: `scripts/sync_manifest.py` が全5レイヤーから `data/manifest.json`（`generatedAt = max()`、`offlineCache` 実測バイト数）を決定論的に同期し、`scripts/check_pwa_cache.py` が `sw.js` `VERSION`・`manifest.version`・データ世代・シェル変更時の `VERSION` 更新漏れを検査する。
+- **台帳検証（読み取り専用）**: `python3 scripts/build_ledger.py --check` により、ファイルを書き換えずに `state/collection-ledger.json` の最新性を検証できる。
 - **ベースライン比較**: `state/validation-baseline.json` に前回検証済み件数（各レイヤー・`confirmed`・市別）を保持し、`scripts/validate_data.py` が減少をエラーとして検出する。意図的な減少は人の承認後に `python3 scripts/validate_data.py --update-baseline --reason "<理由>"` で更新する。
 - **差分レポート生成**: `python3 scripts/diff_report.py --base HEAD --target WORKTREE` で更新前後の件数・状態遷移・新規/削除・減少警告をMarkdown出力する（PR本文へ貼付）。
-- **影響分析・仮説見直しキュー**: `python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue` で4原典レイヤー変更から影響仮説・既発注化要注意候補（`orderedRisk`）・本文埋め込み管理番号/金額ドリフトを抽出し、`state/proposal-review-queue.json` へ冪等に起票する（`proposals.json` は自動変更しない）。
+- **影響分析・仮説見直しキュー**: `python3 scripts/analyze_impact.py --base HEAD --target WORKTREE --write-queue` で4原典レイヤー変更から影響仮説・既発注化要注意候補（`orderedRisk`）・本文埋め込み管理番号/金額ドリフトを抽出し、`state/proposal-review-queue.json`（およびフロント配信用軽量サマリー `state/proposal-review-summary.json`）へ冪等に起票する（`proposals.json` は自動変更しない）。
 - **仮説ソーススナップショット同期**: `scripts/sync_source_snapshots.py`（`--check` / `--write`）が `state/proposal-source-snapshots.json` を管理し、`validate_data.py` および `analyze_impact.py` での原典サイレント編集検知に利用する（仮説更新後に `--write` で同期、`--check` でドリフト0を検査）。
 - **計画PDFページ手動検証**: `scripts/verify_plan_pages.py`（`--pdf-dir` / `--pdf-map` / `--fetch --strict`）は、計画・予算更新時に固定 `pdfPage` / `quote` のズレをローカルまたは取得PDFで検査する手動CLI（外部PDF取得を伴うためCI対象外）。
 - **社内Copilot掛け合わせ用MD出力**: `python3 scripts/export_brief_md.py --check`（`--city <cityId>` / `-o <出力パス>` 指定可）で、公開情報のみ（訪問メモ・`internalNote` 除外）のブリーフMarkdownを生成・検査する。Webアプリの点検タブ（`#maintenance`）・営業仮説一覧（`#proposals`）からも同様にBlobダウンロード／クリップボードコピーが可能。

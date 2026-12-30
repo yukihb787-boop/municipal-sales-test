@@ -2,8 +2,8 @@
 
 ## 1. 目的・周期・対象
 - **目的**: 議会・入札・予算・計画の更新結果を踏まえ、営業仮説（`data/proposals.json`）の区分・`summary30`・`confidence`・`lastVerifiedAt`・`evidenceRefs` を人の判断で更新する。
-- **周期**: 月1回＋重要イベント時（大型入札落札・12月議会答弁公表など、`cadenceDays: 31`）
-- **対象ファイル**: `data/proposals.json`, `data/manifest.json`, `state/proposal-review-queue.json`, `state/proposal-source-snapshots.json`, `state/validation-baseline.json`（廃止・統合等で件数が減る場合のみ）
+- **周期**: 月1回＋重要イベント時（大型入札落札・定例会答弁公表など、`cadenceDays: 31`）
+- **対象ファイル**: `data/proposals.json`, `data/manifest.json`, `state/proposal-review-queue.json`, `state/proposal-review-summary.json`, `state/proposal-source-snapshots.json`, `state/validation-baseline.json`（廃止・統合等で件数が減る場合のみ）
 
 ## 2. 所要時間目安（実測前の概算）
 | フェーズ | 目安 | 備考 |
@@ -19,7 +19,7 @@
 - 既発注・落札済み案件は新規提案候補から分離する（`isAlreadyOrdered: true`, `aiState: "ordered_follow"`）。
 - 「検討」を実施決定と誤認させる表現を書かない。未確認事項は `unknowns` および `summary30` に明記する。
 - 内部修正履歴（「旧記載」「削除推奨」「既発注除外」等）は `internalNote` へ分離し、`summary30` / `confidence.reason` / `whyNow.budgetBid` 等の通常表示文に混入しない。
-- フラグ付き/実在未確認入札は `evidenceRefs.bids` に紐付けない。
+- `evidenceRefs.bids` には入札の `recordKey` を用い、`UNVERIFIED` や実在未確認フラグ付き入札を紐付けない。
 - **新規仮説IDの命名規約**: 新規追加する仮説の `id` には状態語（`_ordered`, `_urgent`, `_nurture`, `_follow` 等）を含めず、`<cityId>_<domain>` 形式とする（状態は `aiState` / `isAlreadyOrdered` で表現する）。既存の6件（`ageo_gis_ordered`, `iruma_road_ordered`, `sayama_road_ordered`, `iruma_hazard_ordered`, `ageo_hazard_ordered`, `kawajima_ordered_follow`）は端末 `localStorage`（`msl_v254_user_notes`）のキー互換維持のため、人の明示的な移行判断なしに変更しない。
 
 ### 確度（`confidence.level`）の保守判定基準（推測で上げない）
@@ -42,10 +42,13 @@
 5. **見直しキューのクローズ**: 反映・判断が完了した項目のみ `state/proposal-review-queue.json` で `status: "resolved"`（見送りは `"dismissed"`）へ変更し、`resolvedAt` と `resolutionNote` を記録する。
 6. **廃止候補の扱い**: 計画根拠が失われた・重複統合された仮説は、勝手に消さず人の承認を得たうえで `exceptions[]` に `id`, `title`, `abolishedAt`, `reason` を記録して移す。
 7. **`updatedAt` / `sourceSnapshot` / `manifest.json` 同期**: 全体再審査完了時のみ `proposals.json` の `updatedAt` を更新し、人の判断を経た根拠変更の反映後に `python3 scripts/sync_source_snapshots.py --write` で `state/proposal-source-snapshots.json` を同期し、`python3 scripts/sync_manifest.py` で `manifest.json` を統一同期する。
-8. **社内Copilot用MDの再生成・検証**: 更新後に `python3 scripts/sync_source_snapshots.py --check
-python3 scripts/export_brief_md.py --check
-# 計画PDF差し替え時の手動ページズレ検証（CI対象外）
-# python3 scripts/verify_plan_pages.py --pdf-dir <dir> --strict` を実行し、必要に応じ `-o <出力パス>`（全自治体）または `--city <cityId> -o <出力パス>`（自治体別）で再生成する（公開情報のみ・`internalNote` 除外・既発注分離を自動検査）。
+8. **社内Copilot用MDの再生成・検証**: 更新後に以下を実行し、必要に応じ `-o <出力パス>`（全自治体）または `--city <cityId> -o <出力パス>`（自治体別）で再生成する（公開情報のみ・`internalNote` 除外・既発注分離を自動検査）。
+   ```bash
+   python3 scripts/sync_source_snapshots.py --check
+   python3 scripts/export_brief_md.py --check
+   # 計画・予算PDF差し替え時の手動ページズレ検証（CI対象外）
+   # python3 scripts/verify_plan_pages.py --pdf-dir <dir> --include-budgets --strict
+   ```
 
 ## 5. Antigravity依頼文例
 - 推奨モデル: 仮説見直し案の作成・JSON反映は `gemini-pro-orchestrator-neon`、敵対的レビューは `claude-sonnet-5-5-high`
@@ -66,6 +69,9 @@ python3 scripts/export_brief_md.py --check
 ## 6. 検証コマンド・ベースライン更新手順
 ```bash
 python3 scripts/validate_data.py
+python3 scripts/build_ledger.py --check
+python3 scripts/sync_manifest.py --check
+python3 scripts/check_pwa_cache.py --base HEAD --target WORKTREE
 python3 -m unittest discover -s tests -v
 node tests/test_ui_critical_fixes.mjs
 python3 scripts/check_freshness.py
@@ -73,8 +79,8 @@ python3 scripts/diff_report.py --base HEAD --target WORKTREE
 python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
 python3 scripts/sync_source_snapshots.py --check
 python3 scripts/export_brief_md.py --check
-# 計画PDF差し替え時の手動ページズレ検証（CI対象外）
-# python3 scripts/verify_plan_pages.py --pdf-dir <dir> --strict
+# 計画・予算PDF差し替え時の手動ページズレ検証（CI対象外）
+# python3 scripts/verify_plan_pages.py --pdf-dir <dir> --include-budgets --strict
 # 例: 全自治体または自治体別のCopilot用MDを再生成
 # python3 scripts/export_brief_md.py -o /path/to/copilot_brief_all.md
 # python3 scripts/export_brief_md.py --city ageo -o /path/to/copilot_brief_ageo.md
