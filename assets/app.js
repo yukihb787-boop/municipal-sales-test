@@ -28,6 +28,7 @@
   const BLOCKED_BID_STATUS_SET = new Set(APP_META.blockedBidVerificationStatuses || []);
 
   const COUNCIL_PAGE_SIZE = 50;
+  const BID_PAGE_SIZE = 50;
   const APP_EXPORT_SCRIPT_PATH = "assets/app-export.js";
   const PRODUCT_KEYWORDS_PATH = "config/product-keywords.json";
   const COLLECTION_LEDGER_PATH = "state/collection-ledger.json";
@@ -138,6 +139,8 @@
     councilFilterKey: "",
     proposalFilter: { city: "", state: "" },
     bidFilter: { city: "", category: "", q: "" },
+    bidLimit: BID_PAGE_SIZE,
+    bidFilterKey: "",
     notes: loadJsonStorage(STORAGE_KEYS.notes, {}),
     settings: loadJsonStorage(STORAGE_KEYS.settings, {}),
     pendingImport: null,
@@ -2146,11 +2149,16 @@
     if (recentBids.length) {
       html += '<div class="card-stack" id="city-recent-bids-list">' + recentBids.map(renderBidCardHtml).join("") + '</div>';
       if (moreBids.length > 0) {
+        const morePreview = moreBids.slice(0, 20);
         html +=
           '<details class="disclosure mt-12" id="city-bids-more-accordion" data-bids-more="true">' +
             '<summary>全件を見る（残り' + escapeHtml(String(moreBids.length)) + '件／全' + escapeHtml(String(bids.length)) + '件）</summary>' +
             '<div class="disclosure-body">' +
-              '<div class="card-stack">' + moreBids.map(renderBidCardHtml).join("") + '</div>' +
+              '<div class="card-stack">' + morePreview.map(renderBidCardHtml).join("") + '</div>' +
+              (moreBids.length > morePreview.length
+                ? '<p class="muted-text mt-8">※ 直近' + escapeHtml(String(recentBids.length + morePreview.length)) + '件まで表示しています。残りは入札検索で確認できます。</p>' +
+                  '<div class="mt-8"><button type="button" class="btn btn-secondary" data-nav-hash="' + escapeHtml(buildHash("bids", { city: cityId })) + '">全' + escapeHtml(String(bids.length)) + '件を入札検索で見る</button></div>'
+                : "") +
             '</div>' +
           '</details>';
       }
@@ -2669,9 +2677,16 @@
     const metaEl = document.getElementById("bids-result-meta");
     const listEl = document.getElementById("bids-list");
     const exBox = document.getElementById("bids-exceptions-box");
+    const moreWrap = document.getElementById("bids-more-wrap");
+    const moreBtn = document.getElementById("btn-bids-more");
     const all = (state.data.bids && state.data.bids.items) || [];
     const exceptions = (state.data.bids && state.data.bids.exceptions) || [];
     const f = state.bidFilter;
+    const filterKey = JSON.stringify(f);
+    if (filterKey !== state.bidFilterKey) {
+      state.bidFilterKey = filterKey;
+      state.bidLimit = BID_PAGE_SIZE;
+    }
     const tokens = splitQueryTokens(f.q);
 
     const filtered = sortBidsByOpenDateDesc(all.filter(function (b) {
@@ -2692,6 +2707,7 @@
       }
       return true;
     }));
+    const visible = filtered.slice(0, state.bidLimit);
 
     if (exBox) {
       const relevantEx = f.city
@@ -2713,7 +2729,9 @@
     }
 
     if (metaEl) {
-      metaEl.textContent = "全" + all.length + "件中 " + filtered.length + "件表示";
+      metaEl.textContent = visible.length < filtered.length
+        ? "全" + all.length + "件中 " + filtered.length + "件ヒット（" + visible.length + "件表示中）"
+        : "全" + all.length + "件中 " + filtered.length + "件表示";
     }
 
     if (listEl) {
@@ -2724,7 +2742,18 @@
             '<p>取得対象外・未公表区分や表記ゆれにより表示されない場合があります。</p>' +
           '</div>';
       } else {
-        listEl.innerHTML = filtered.map(renderBidCardHtml).join("");
+        listEl.innerHTML = visible.map(renderBidCardHtml).join("");
+      }
+    }
+
+    if (moreWrap && moreBtn) {
+      const remaining = filtered.length - visible.length;
+      if (remaining > 0) {
+        const nextChunk = Math.min(BID_PAGE_SIZE, remaining);
+        moreBtn.textContent = "もっと見る（あと" + remaining + "件中 " + nextChunk + "件を表示）";
+        moreWrap.classList.remove("hidden");
+      } else {
+        moreWrap.classList.add("hidden");
       }
     }
   }
@@ -5459,6 +5488,13 @@
           if (el) el.value = "";
         });
         readBidControlsAndSyncUrl();
+      });
+    }
+    const bidsMore = document.getElementById("btn-bids-more");
+    if (bidsMore) {
+      bidsMore.addEventListener("click", function () {
+        state.bidLimit += BID_PAGE_SIZE;
+        renderBids();
       });
     }
 
