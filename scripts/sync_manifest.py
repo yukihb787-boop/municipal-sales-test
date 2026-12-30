@@ -67,11 +67,59 @@ def _compute_council_counts(index_data):
     }
 
 
-def build_manifest(root=ROOT, council_index=None, bids_index=None):
+def _compute_offline_cache_sizes(root, file_size_overrides=None):
+    """Compute deterministic byte sizes for initial data and offline-save payloads."""
+    root = pathlib.Path(root)
+    overrides = file_size_overrides or {}
+
+    def _size_of(rel_posix):
+        if rel_posix in overrides:
+            return int(overrides[rel_posix])
+        p = root / rel_posix
+        return p.stat().st_size if p.exists() else 0
+
+    split_bids = (root / "data" / "bids" / "index.json").exists()
+    bids_idx_rel = "data/bids/index.json" if split_bids else "data/bids.json"
+    initial_rels = [
+        "data/plans.json",
+        "data/budgets.json",
+        bids_idx_rel,
+        "data/proposals.json",
+        "data/council/index.json",
+    ]
+    initial_bytes = sum(_size_of(r) for r in initial_rels)
+
+    city_ids = []
+    ci_path = root / "data" / "council" / "index.json"
+    if ci_path.exists():
+        try:
+            ci_data = _load_json(ci_path)
+            city_ids = [
+                c["cityId"]
+                for c in (ci_data.get("cities") or [])
+                if isinstance(c, dict) and c.get("cityId")
+            ]
+        except (ValueError, OSError):
+            city_ids = []
+    offline_rels = [f"data/council/{cid}.json" for cid in city_ids]
+    if split_bids:
+        offline_rels.extend(f"data/bids/{cid}.json" for cid in city_ids)
+    offline_rels.append("config/product-keywords.json")
+    offline_save_bytes = sum(_size_of(r) for r in offline_rels)
+
+    return {
+        "initialDataBytes": initial_bytes,
+        "offlineSaveBytes": offline_save_bytes,
+        "totalDataBytes": initial_bytes + offline_save_bytes,
+    }
+
+
+def build_manifest(root=ROOT, council_index=None, bids_index=None, file_size_overrides=None):
     """Build deterministic manifest payload from layer JSON files under ``root``.
 
     ``council_index`` / ``bids_index`` may be passed directly when
     validating/staging an updated index before committing it to disk.
+    ``file_size_overrides`` maps POSIX relative paths to staged byte sizes.
     """
     root = pathlib.Path(root)
     manifest_path = root / "data" / "manifest.json"
@@ -121,6 +169,7 @@ def build_manifest(root=ROOT, council_index=None, bids_index=None):
     return {
         "version": version,
         "generatedAt": max(dates),
+        "offlineCache": _compute_offline_cache_sizes(root, file_size_overrides=file_size_overrides),
         "layers": layers,
     }
 
@@ -133,6 +182,11 @@ def _describe_manifest_diff(old_manifest, new_manifest):
         diffs.append(f"version: {old_manifest.get('version')!r} -> {new_manifest.get('version')!r}")
     if old_manifest.get("generatedAt") != new_manifest.get("generatedAt"):
         diffs.append(f"generatedAt: {old_manifest.get('generatedAt')!r} -> {new_manifest.get('generatedAt')!r}")
+    old_oc = old_manifest.get("offlineCache") if isinstance(old_manifest.get("offlineCache"), dict) else {}
+    new_oc = new_manifest.get("offlineCache") if isinstance(new_manifest.get("offlineCache"), dict) else {}
+    for key in ("initialDataBytes", "offlineSaveBytes", "totalDataBytes"):
+        if old_oc.get(key) != new_oc.get(key):
+            diffs.append(f"offlineCache.{key}: {old_oc.get(key)!r} -> {new_oc.get(key)!r}")
     old_layers = old_manifest.get("layers") if isinstance(old_manifest.get("layers"), dict) else {}
     for name, new_layer in new_manifest["layers"].items():
         old_layer = old_layers.get(name) if isinstance(old_layers.get(name), dict) else {}

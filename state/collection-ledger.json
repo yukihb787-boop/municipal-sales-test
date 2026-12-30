@@ -33,7 +33,9 @@
    "verifiedCount": 139,
    "unverifiedCount": 705,
    "verificationRate": 0.1647,
-   "exceptionsCount": 10,
+   "exceptionsCount": 9,
+   "activeExceptionsCount": 9,
+   "deletedRecordsCount": 1,
    "byCity": [
     {
      "cityId": "kasukabe",
@@ -44,6 +46,7 @@
      "verificationRate": 0.0792,
      "latestOpenDate": "2026-12-22",
      "unknownExceptionCount": 0,
+     "supersededExceptionCount": 0,
      "state": "partial"
     },
     {
@@ -55,6 +58,7 @@
      "verificationRate": 0.1314,
      "latestOpenDate": "2026-12-25",
      "unknownExceptionCount": 1,
+     "supersededExceptionCount": 0,
      "state": "partial"
     },
     {
@@ -66,6 +70,7 @@
      "verificationRate": 0.2143,
      "latestOpenDate": "2026-12-24",
      "unknownExceptionCount": 1,
+     "supersededExceptionCount": 0,
      "state": "partial"
     },
     {
@@ -77,6 +82,7 @@
      "verificationRate": 0.2955,
      "latestOpenDate": "2026-12-24",
      "unknownExceptionCount": 1,
+     "supersededExceptionCount": 0,
      "state": "partial"
     },
     {
@@ -88,6 +94,7 @@
      "verificationRate": 0.0485,
      "latestOpenDate": "2026-12-08",
      "unknownExceptionCount": 1,
+     "supersededExceptionCount": 0,
      "state": "partial"
     },
     {
@@ -99,6 +106,7 @@
      "verificationRate": 0.15,
      "latestOpenDate": "2026-12-16",
      "unknownExceptionCount": 0,
+     "supersededExceptionCount": 0,
      "state": "partial"
     },
     {
@@ -110,6 +118,7 @@
      "verificationRate": 1.0,
      "latestOpenDate": "2026-12-07",
      "unknownExceptionCount": 2,
+     "supersededExceptionCount": 0,
      "state": "partial"
     },
     {
@@ -121,6 +130,7 @@
      "verificationRate": 0.0714,
      "latestOpenDate": "2026-10-29",
      "unknownExceptionCount": 2,
+     "supersededExceptionCount": 0,
      "state": "partial"
     },
     {
@@ -132,6 +142,7 @@
      "verificationRate": 0.25,
      "latestOpenDate": "2026-12-07",
      "unknownExceptionCount": 1,
+     "supersededExceptionCount": 0,
      "state": "partial"
     }
    ]

@@ -85,6 +85,9 @@ BID_VERIFICATION_STATUS_LABELS = {
     k: v["label"] for k, v in (APP_META.get("bidVerificationStatusMeta") or {}).items()
 }
 VALID_BID_TAX_TYPES = set(APP_META.get("validBidTaxTypes") or ["tax_excluded", "tax_included", "unknown"])
+VALID_BID_CHANNELS = set(APP_META.get("validBidChannels") or ["ebid", "city_hp"])
+BID_CHANNEL_LABELS = dict(APP_META.get("bidChannelLabels") or {"ebid": "県電子入札", "city_hp": "自治体公式HP"})
+VALID_BID_EXCEPTION_STATUSES = set(APP_META.get("validBidExceptionStatuses") or ["UNKNOWN"])
 VALID_PDF_TEXT_STATUSES = set(APP_META.get("validPdfTextStatuses") or ["text", "image_pdf", "split_unverified"])
 VALID_COUNCIL_SOURCE_KINDS = set(APP_META["validCouncilSourceKinds"])
 VALID_LEDGER_STATES = tuple(APP_META["validLedgerStates"])

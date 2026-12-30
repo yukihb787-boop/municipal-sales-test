@@ -258,8 +258,13 @@ def patch_council_session(
         index_path = root / "data" / "council" / "index.json"
         old_index_text = index_path.read_text(encoding="utf-8") if index_path.exists() else None
         staged_index, summary = rebuild_index_from_public(root=root, updated_at=updated_at)
-        staged_manifest = build_manifest(root=root, council_index=staged_index)
         new_index_text = json.dumps(staged_index, ensure_ascii=False, indent=1) + "\n"
+        size_overrides = {"data/council/index.json": len(new_index_text.encode("utf-8"))}
+        staged_manifest = build_manifest(
+            root=root,
+            council_index=staged_index,
+            file_size_overrides=size_overrides,
+        )
         new_manifest_text = json.dumps(staged_manifest, ensure_ascii=False, indent=1) + "\n"
         old_manifest_path = root / "data" / "manifest.json"
         old_manifest_text = old_manifest_path.read_text(encoding="utf-8") if old_manifest_path.exists() else None
@@ -555,13 +560,21 @@ def patch_council_session(
         root=root,
         city_payload_overrides=index_overrides,
     )
-    staged_manifest = build_manifest(root=root, council_index=staged_index)
+    new_index_text = json.dumps(staged_index, ensure_ascii=False, indent=1) + "\n"
+    size_overrides = {
+        city_rel: len(new_city_text.encode("utf-8")),
+        "data/council/index.json": len(new_index_text.encode("utf-8")),
+    }
+    staged_manifest = build_manifest(
+        root=root,
+        council_index=staged_index,
+        file_size_overrides=size_overrides,
+    )
 
     index_path = root / "data" / "council" / "index.json"
     manifest_path = root / "data" / "manifest.json"
     old_index_text = index_path.read_text(encoding="utf-8") if index_path.exists() else None
     old_manifest_text = manifest_path.read_text(encoding="utf-8") if manifest_path.exists() else None
-    new_index_text = json.dumps(staged_index, ensure_ascii=False, indent=1) + "\n"
     new_manifest_text = json.dumps(staged_manifest, ensure_ascii=False, indent=1) + "\n"
 
     staged_files = []

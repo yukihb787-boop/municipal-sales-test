@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import (  # noqa: E402
     AMOUNT_BASIS_FALLBACK,
     AMOUNT_BASIS_LABELS,
+    BID_CHANNEL_LABELS,
     BLOCKED_BID_VERIFICATION_STATUSES as BLOCKED_BID_STATUSES,
     BUDGET_STATUS_LABELS,
     CITIES as CITY_ORDER,
@@ -39,7 +40,7 @@ from app_meta import (  # noqa: E402
     classify_url_specificity as _meta_classify_url_specificity,
 )
 from atomic_io import atomic_write_text  # noqa: E402
-from bids_loader import load_bids_merged  # noqa: E402
+from bids_loader import build_bid_lookup, load_bids_merged, resolve_bid_ref  # noqa: E402
 from council_loader import merge_council_maps  # noqa: E402
 
 MD_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
@@ -427,7 +428,16 @@ def _extract_question_text(q):
     return ""
 
 
-def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_cno, council_idx_by_id, council_detail_by_id):
+def _render_proposal_block(
+    prop,
+    plan_obj,
+    budget_obj,
+    budget_items_all,
+    bids_by_rkey,
+    bids_by_cno_list,
+    council_idx_by_id,
+    council_detail_by_id,
+):
     ordered = _is_ordered_proposal(prop)
     if ordered:
         state_badge = "既発注・フォロー（新規提案候補から除外）"
@@ -617,10 +627,10 @@ def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_
     if not bid_refs:
         lines.append("  - 紐付けなし")
     else:
-        for cno in bid_refs:
-            bid = bid_by_cno.get(cno)
+        for bref in bid_refs:
+            bid = resolve_bid_ref(bref, bids_by_rkey, bids_by_cno_list, city_id=prop.get("cityId"))
             if not bid:
-                lines.append(f"  - 参照先未確認: 管理番号 `{cno}`")
+                lines.append(f"  - 参照先未確認: `{bref}`")
                 continue
             spec = _classify_url_specificity(bid.get("officialUrl"), "bids", item=bid)
             spec_lbl = SPECIFICITY_LABELS.get(spec, "URLなし")
@@ -738,7 +748,7 @@ def _render_city_council_summary(city_council_items, council_detail_by_id):
     return lines
 
 
-def _render_city_bid_summary(city_bids, city_exceptions):
+def _render_city_bid_summary(city_bids, city_exceptions, city_deleted=None):
     valid_bids = _sort_bids_desc([b for b in city_bids if not _is_bid_flagged(b)])
     verified_cnt = sum(
         1 for b in valid_bids
@@ -784,9 +794,28 @@ def _render_city_bid_summary(city_bids, city_exceptions):
         lines.append(f"**取得例外・未確認区分（{len(city_exceptions)}件）**:")
         lines.append("")
         for ex in city_exceptions:
+            meta_parts = [f"状態: {_format_exception_status(ex.get('status'))}"]
+            ch = ex.get("channel")
+            if ch:
+                meta_parts.append(f"系統: {BID_CHANNEL_LABELS.get(ch, ch)}")
+            if ex.get("periodStart") and ex.get("periodEnd"):
+                meta_parts.append(f"期間: {ex['periodStart']}〜{ex['periodEnd']}")
+            if ex.get("checkedAt"):
+                meta_parts.append(f"確認日: {ex['checkedAt']}")
             lines.append(
                 f"- [{_single_line(ex.get('category'), '区分不明')}] {_single_line(ex.get('reason'))}"
-                f"（状態: {_format_exception_status(ex.get('status'))}）"
+                f"（{'／'.join(meta_parts)}）"
+            )
+    deleted_list = list(city_deleted or [])
+    if deleted_list:
+        lines.append("")
+        lines.append(f"**削除履歴（{len(deleted_list)}件）**:")
+        lines.append("")
+        for dr in deleted_list:
+            del_date = f"／削除日: {dr['deletedAt']}" if dr.get("deletedAt") else ""
+            lines.append(
+                f"- [{_single_line(dr.get('category'), '区分不明')}] {_single_line(dr.get('title'), dr.get('recordKey') or '名称未記載')}"
+                f"（{_format_exception_status(dr.get('status') or 'DELETED')}{del_date}）— {_single_line(dr.get('reason'))}"
             )
     lines.append("")
     return lines
@@ -821,13 +850,14 @@ def render_brief_markdown(data, city_id=None, generated_at=None, region=None, di
     budgets_items = (data.get("budgets") or {}).get("items") or []
     bids_all = (data.get("bids") or {}).get("items") or []
     bids_exceptions = (data.get("bids") or {}).get("exceptions") or []
+    bids_deleted = (data.get("bids") or {}).get("deletedRecords") or []
     proposals_all = (data.get("proposals") or {}).get("items") or []
     council_all = (data.get("councilIndex") or {}).get("items") or []
     council_details_map = data.get("councilDetails") or {}
 
     plan_by_city = {p["cityId"]: p for p in plans_items if isinstance(p, dict) and p.get("cityId")}
     budget_by_city = {b["cityId"]: b for b in budgets_items if isinstance(b, dict) and b.get("cityId")}
-    bid_by_cno = {b["controlNo"]: b for b in bids_all if isinstance(b, dict) and b.get("controlNo")}
+    bids_by_rkey, bids_by_cno_list = build_bid_lookup(bids_all)
     council_idx_by_id = {c["id"]: c for c in council_all if isinstance(c, dict) and c.get("id")}
     council_detail_by_id = merge_council_maps(
         data.get("councilIndex"),
@@ -976,7 +1006,7 @@ def render_brief_markdown(data, city_id=None, generated_at=None, region=None, di
             for prop in city_new:
                 lines.extend(
                     _render_proposal_block(
-                        prop, plan_obj, budget_obj, budgets_items, bid_by_cno, council_idx_by_id, council_detail_by_id
+                        prop, plan_obj, budget_obj, budgets_items, bids_by_rkey, bids_by_cno_list, council_idx_by_id, council_detail_by_id
                     )
                 )
 
@@ -993,7 +1023,7 @@ def render_brief_markdown(data, city_id=None, generated_at=None, region=None, di
             for prop in city_ord:
                 lines.extend(
                     _render_proposal_block(
-                        prop, plan_obj, budget_obj, budgets_items, bid_by_cno, council_idx_by_id, council_detail_by_id
+                        prop, plan_obj, budget_obj, budgets_items, bids_by_rkey, bids_by_cno_list, council_idx_by_id, council_detail_by_id
                     )
                 )
 
@@ -1003,7 +1033,8 @@ def render_brief_markdown(data, city_id=None, generated_at=None, region=None, di
 
             city_bids = [b for b in bids_all if b.get("cityId") == cid]
             city_exceptions = [ex for ex in bids_exceptions if ex.get("cityId") == cid]
-            lines.extend(_render_city_bid_summary(city_bids, city_exceptions))
+            city_deleted = [dr for dr in bids_deleted if dr.get("cityId") == cid]
+            lines.extend(_render_city_bid_summary(city_bids, city_exceptions, city_deleted))
 
     return "\n".join(lines).rstrip() + "\n"
 

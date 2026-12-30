@@ -353,7 +353,70 @@ def compute_bids_counts(items, city_ids=None):
     }
 
 
-def build_bids_index_payload(updated_at, reconciled_at, exceptions, cities, full_items):
+def get_bid_key(bid):
+    """Return canonical unique bid key (``recordKey`` preferred, fallback ``controlNo``)."""
+    if not isinstance(bid, dict):
+        return ""
+    rkey = bid.get("recordKey")
+    if isinstance(rkey, str) and rkey.strip():
+        return rkey.strip()
+    cno = bid.get("controlNo")
+    if isinstance(cno, str) and cno.strip():
+        return cno.strip()
+    return ""
+
+
+def build_bid_lookup(items):
+    """Build ``(by_rkey, by_cno_list)`` lookup structures for bid references."""
+    by_rkey = {}
+    by_cno_list = collections.defaultdict(list)
+    for b in items or []:
+        if not isinstance(b, dict):
+            continue
+        rkey = b.get("recordKey")
+        if isinstance(rkey, str) and rkey.strip():
+            by_rkey[rkey.strip()] = b
+        cno = b.get("controlNo")
+        if isinstance(cno, str) and cno.strip():
+            by_cno_list[cno.strip()].append(b)
+    return by_rkey, dict(by_cno_list)
+
+
+def resolve_bid_ref(ref, by_rkey, by_cno_list, city_id=None):
+    """Resolve a bid reference (``recordKey`` preferred, ``controlNo`` fallback).
+
+    Returns ``None`` if not found or if a ``controlNo`` matches multiple bids
+    even after filtering by ``city_id``.
+    """
+    if not isinstance(ref, str) or not ref.strip():
+        return None
+    key = ref.strip()
+    if key in by_rkey:
+        return by_rkey[key]
+    candidates = by_cno_list.get(key) or []
+    if len(candidates) == 1:
+        return candidates[0]
+    if len(candidates) > 1 and city_id:
+        city_hits = [b for b in candidates if b.get("cityId") == city_id]
+        if len(city_hits) == 1:
+            return city_hits[0]
+    return None
+
+
+def is_ambiguous_bid_ref(ref, by_rkey, by_cno_list, city_id=None):
+    """Return True if ``ref`` is a ``controlNo`` matching multiple bids unambiguously unresolved."""
+    if not isinstance(ref, str) or not ref.strip():
+        return False
+    key = ref.strip()
+    if key in by_rkey:
+        return False
+    candidates = by_cno_list.get(key) or []
+    if len(candidates) <= 1:
+        return False
+    return resolve_bid_ref(key, by_rkey, by_cno_list, city_id=city_id) is None
+
+
+def build_bids_index_payload(updated_at, reconciled_at, exceptions, cities, full_items, deleted_records=None):
     """Build ``data/bids/index.json`` payload from full bid items."""
     city_entries = [{"cityId": cid, "name": cname} for cid, cname in cities]
     city_ids = [cid for cid, _ in cities]
@@ -365,6 +428,7 @@ def build_bids_index_payload(updated_at, reconciled_at, exceptions, cities, full
         "counts": compute_bids_counts(full_items, city_ids=city_ids),
         "cities": city_entries,
         "exceptions": list(exceptions or []),
+        "deletedRecords": list(deleted_records or []),
         "items": [project_bid_index_item(it) for it in full_items],
     }
     return payload
@@ -375,6 +439,7 @@ def split_bids_payload(bids_payload, cities):
     updated_at = bids_payload.get("updatedAt")
     reconciled_at = bids_payload.get("reconciledAt")
     exceptions = bids_payload.get("exceptions") or []
+    deleted_records = bids_payload.get("deletedRecords") or []
     full_items = bids_payload.get("items") or []
 
     index_payload = build_bids_index_payload(
@@ -383,6 +448,7 @@ def split_bids_payload(bids_payload, cities):
         exceptions=exceptions,
         cities=cities,
         full_items=full_items,
+        deleted_records=deleted_records,
     )
 
     by_city = collections.defaultdict(list)
@@ -438,6 +504,7 @@ def _merge_split_bids(index_payload, detail_payloads_map):
         "updatedAt": index_payload.get("updatedAt"),
         "reconciledAt": index_payload.get("reconciledAt"),
         "exceptions": list(index_payload.get("exceptions") or []),
+        "deletedRecords": list(index_payload.get("deletedRecords") or []),
         "items": merged_items,
     }
     if index_payload.get("cities") is not None:

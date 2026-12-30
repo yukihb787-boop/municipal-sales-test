@@ -65,56 +65,94 @@
    "cityId": "hanno",
    "category": "物品",
    "reason": "埼玉県電子入札の物品区分に調達機関選択肢なし。飯能市公式HP(3297.html)確認済だが令和8年12月執行分未掲載（発注なしの証明ではない）",
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "channel": "ebid",
+   "checkedAt": "2026-12-28",
+   "periodStart": "2026-12-01",
+   "periodEnd": "2026-12-28"
   },
   {
    "cityId": "iruma",
    "category": "物品",
    "reason": "埼玉県電子入札の物品区分に調達機関選択肢なし。入間市公式HP(14881.html)で12/4・12/8分PDF確認済だが他日未公表の可能性あり",
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "channel": "ebid",
+   "checkedAt": "2026-12-28",
+   "periodStart": "2026-12-01",
+   "periodEnd": "2026-12-28"
   },
   {
    "cityId": "tokorozawa",
    "category": "物品",
    "reason": "埼玉県電子入札（物品区分）で2026-12-02〜12-28検索0件（2026年通年0件・発注なしの証明ではない）",
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "channel": "ebid",
+   "checkedAt": "2026-12-28",
+   "periodStart": "2026-12-02",
+   "periodEnd": "2026-12-28"
   },
   {
    "cityId": "tsurugashima",
    "category": "物品",
    "reason": "埼玉県電子入札（物品区分）で2026-12-02〜12-28検索0件。鶴ヶ島市公式HP(page012667.html)で12/7分確認済だが他日未公表の可能性あり",
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "channel": "ebid",
+   "checkedAt": "2026-12-28",
+   "periodStart": "2026-12-02",
+   "periodEnd": "2026-12-28"
   },
   {
    "cityId": "tsurugashima",
    "category": "設計・調査・測量",
    "reason": "埼玉県電子入札（設計・調査・測量区分）で2026-12-02〜12-28検索0件（発注なしの証明ではない）",
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "channel": "ebid",
+   "checkedAt": "2026-12-28",
+   "periodStart": "2026-12-02",
+   "periodEnd": "2026-12-28"
   },
   {
    "cityId": "ageo",
    "category": "設計・調査・測量",
    "reason": "埼玉県電子入札（設計・調査・測量区分）で2026-12-02〜12-28検索0件（発注なしの証明ではない）",
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "channel": "ebid",
+   "checkedAt": "2026-12-28",
+   "periodStart": "2026-12-02",
+   "periodEnd": "2026-12-28"
   },
   {
    "cityId": "hidaka",
    "category": "設計・調査・測量",
    "reason": "埼玉県電子入札（設計・調査・測量区分）で2026-12-02〜12-28検索0件（土木施設維持管理は2件確認・関連分野外／発注なしの証明ではない）",
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "channel": "ebid",
+   "checkedAt": "2026-12-28",
+   "periodStart": "2026-12-02",
+   "periodEnd": "2026-12-28"
   },
   {
    "cityId": "hidaka",
    "category": "物品",
    "reason": "埼玉県電子入札（物品区分）で2026-12-02〜12-28検索0件（発注なしの証明ではない）",
-   "status": "UNKNOWN"
+   "status": "UNKNOWN",
+   "channel": "ebid",
+   "checkedAt": "2026-12-28",
+   "periodStart": "2026-12-02",
+   "periodEnd": "2026-12-28"
   },
   {
    "cityId": "kawajima",
    "category": "物品",
    "reason": "埼玉県電子入札（物品区分）で2026-12-02〜12-28検索0件（発注なしの証明ではない）",
-   "status": "UNKNOWN"
-  },
+   "status": "UNKNOWN",
+   "channel": "ebid",
+   "checkedAt": "2026-12-28",
+   "periodStart": "2026-12-02",
+   "periodEnd": "2026-12-28"
+  }
+ ],
+ "deletedRecords": [
   {
    "cityId": "ageo",
    "category": "設計・調査・測量",

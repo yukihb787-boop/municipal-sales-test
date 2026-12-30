@@ -39,22 +39,22 @@
     }
    },
    "bids": {
-    "172335": {
+    "物品|春日部市|172335": {
      "hash": "349b5d64",
      "openDate": "2026-07-17",
      "amount": 21650000,
      "verificationStatus": "VERIFIED"
     },
-    "契第16176-0号": {
-     "hash": "1efaec1f",
-     "openDate": "2026-10-30",
-     "amount": 1900000,
-     "verificationStatus": "VERIFIED"
-    },
-    "契第16443-0号": {
+    "物品|春日部市|契第16443-0号": {
      "hash": "69e0dafc",
      "openDate": "2026-11-02",
      "amount": 893620,
+     "verificationStatus": "VERIFIED"
+    },
+    "設計・調査・測量|春日部市|契第16176-0号": {
+     "hash": "1efaec1f",
+     "openDate": "2026-10-30",
+     "amount": 1900000,
      "verificationStatus": "VERIFIED"
     }
    },
@@ -103,13 +103,13 @@
     }
    },
    "bids": {
-    "115847": {
+    "物品|上尾市|115847": {
      "hash": "3ef4e731",
      "openDate": "2025-04-25",
      "amount": 116000000,
      "verificationStatus": "VERIFIED_CORRECTED"
     },
-    "173946": {
+    "物品|上尾市|173946": {
      "hash": "1b676160",
      "openDate": "2026-10-30",
      "amount": 6103000,
@@ -150,7 +150,7 @@
     }
    },
    "bids": {
-    "173945": {
+    "物品|上尾市|173945": {
      "hash": "04df593c",
      "openDate": "2026-10-30",
      "amount": 4067560,
@@ -198,13 +198,13 @@
     }
    },
    "bids": {
-    "388857": {
+    "設計・調査・測量|入間市|388857": {
      "hash": "63d1c857",
      "openDate": "2026-12-24",
      "amount": 8551000,
      "verificationStatus": "VERIFIED"
     },
-    "388858": {
+    "設計・調査・測量|入間市|388858": {
      "hash": "2a98b8e4",
      "openDate": "2026-12-24",
      "amount": 1660000,
@@ -249,7 +249,7 @@
     }
    },
    "bids": {
-    "386663": {
+    "設計・調査・測量|入間市|386663": {
      "hash": "f7a5c237",
      "openDate": "2026-11-05",
      "amount": 1460000,
@@ -293,25 +293,25 @@
     }
    },
    "bids": {
-    "387224": {
+    "設計・調査・測量|所沢市|387224": {
      "hash": "af0e856b",
      "openDate": "2026-11-16",
      "amount": 5500000,
      "verificationStatus": "VERIFIED_CORRECTED"
     },
-    "388349": {
+    "設計・調査・測量|所沢市|388349": {
      "hash": "aa994c68",
      "openDate": "2026-12-14",
      "amount": 2380000,
      "verificationStatus": "VERIFIED"
     },
-    "388352": {
+    "設計・調査・測量|所沢市|388352": {
      "hash": "0a881f19",
      "openDate": "2026-12-14",
      "amount": 2300000,
      "verificationStatus": "VERIFIED"
     },
-    "388356": {
+    "設計・調査・測量|所沢市|388356": {
      "hash": "250adff0",
      "openDate": "2026-12-14",
      "amount": 2450000,
@@ -362,25 +362,25 @@
    },
    "budgets": {},
    "bids": {
-    "346996": {
+    "設計・調査・測量|飯能市|346996": {
      "hash": "2b7115f0",
      "openDate": "2024-08-20",
      "amount": 5396000,
      "verificationStatus": "VERIFIED"
     },
-    "371819": {
+    "設計・調査・測量|飯能市|371819": {
      "hash": "ff6fd55c",
      "openDate": "2026-01-13",
      "amount": 880000,
      "verificationStatus": "VERIFIED"
     },
-    "388124": {
+    "設計・調査・測量|飯能市|388124": {
      "hash": "5672cf41",
      "openDate": "2026-12-01",
      "amount": 2920000,
      "verificationStatus": "VERIFIED"
     },
-    "388278": {
+    "設計・調査・測量|飯能市|388278": {
      "hash": "585481fd",
      "openDate": "2026-12-08",
      "amount": 1390000,
@@ -423,37 +423,37 @@
    },
    "budgets": {},
    "bids": {
-    "386566": {
+    "設計・調査・測量|狭山市|386566": {
      "hash": "1b1ad218",
      "openDate": "2026-10-20",
      "amount": 7700000,
      "verificationStatus": "VERIFIED"
     },
-    "386636": {
+    "設計・調査・測量|狭山市|386636": {
      "hash": "9c221464",
      "openDate": "2026-10-16",
      "amount": 7500000,
      "verificationStatus": "VERIFIED"
     },
-    "387389": {
+    "設計・調査・測量|狭山市|387389": {
      "hash": "aaf5b829",
      "openDate": "2026-10-30",
      "amount": 11000000,
      "verificationStatus": "VERIFIED"
     },
-    "387432": {
+    "設計・調査・測量|狭山市|387432": {
      "hash": "f9d247d4",
      "openDate": "2026-11-18",
      "amount": 4200000,
      "verificationStatus": "VERIFIED"
     },
-    "388370": {
+    "設計・調査・測量|狭山市|388370": {
      "hash": "f2c877d7",
      "openDate": "2026-12-09",
      "amount": 1400000,
      "verificationStatus": "VERIFIED"
     },
-    "388941": {
+    "設計・調査・測量|狭山市|388941": {
      "hash": "640a1a88",
      "openDate": "2026-12-16",
      "amount": 9300000,
@@ -494,13 +494,13 @@
    },
    "budgets": {},
    "bids": {
-    "346751": {
+    "設計・調査・測量|狭山市|346751": {
      "hash": "a2ea801b",
      "openDate": "2024-08-02",
      "amount": 18800000,
      "verificationStatus": "VERIFIED_CORRECTED"
     },
-    "381920": {
+    "設計・調査・測量|狭山市|381920": {
      "hash": "04c2257e",
      "openDate": "2026-07-21",
      "amount": 23700000,
@@ -527,13 +527,13 @@
    },
    "budgets": {},
    "bids": {
-    "378609": {
+    "設計・調査・測量|鶴ヶ島市|378609": {
      "hash": "e968edae",
      "openDate": "2026-06-10",
      "amount": 5580000,
      "verificationStatus": "VERIFIED_CORRECTED"
     },
-    "380944": {
+    "設計・調査・測量|鶴ヶ島市|380944": {
      "hash": "b26ade89",
      "openDate": "2026-07-13",
      "amount": 3190000,
@@ -584,13 +584,13 @@
     }
    },
    "bids": {
-    "173811": {
+    "物品|日高市|173811": {
      "hash": "9b8ce67a",
      "openDate": "2026-10-29",
      "amount": 20650,
      "verificationStatus": "VERIFIED"
     },
-    "386639": {
+    "設計・調査・測量|日高市|386639": {
      "hash": "18219029",
      "openDate": "2026-10-29",
      "amount": 5450000,
@@ -638,7 +638,7 @@
     }
    },
    "bids": {
-    "386747": {
+    "設計・調査・測量|川島町|386747": {
      "hash": "b2d13496",
      "openDate": "2026-11-06",
      "amount": 1450000,
@@ -671,7 +671,7 @@
    },
    "budgets": {},
    "bids": {
-    "379169": {
+    "設計・調査・測量|入間市|379169": {
      "hash": "25dc1a92",
      "openDate": "2026-06-18",
      "amount": 12000000,
@@ -713,7 +713,7 @@
     }
    },
    "bids": {
-    "174153": {
+    "物品|上尾市|174153": {
      "hash": "5ce16636",
      "openDate": "2026-11-13",
      "amount": 1300000,
@@ -760,13 +760,13 @@
     }
    },
    "bids": {
-    "382173": {
+    "設計・調査・測量|川島町|382173": {
      "hash": "c70bb5ad",
      "openDate": "2026-07-29",
      "amount": 29500000,
      "verificationStatus": "VERIFIED_CORRECTED"
     },
-    "387217": {
+    "設計・調査・測量|川島町|387217": {
      "hash": "8bcf42d0",
      "openDate": "2026-11-06",
      "amount": 8600000,
@@ -805,19 +805,19 @@
    },
    "budgets": {},
    "bids": {
-    "172333": {
+    "物品|春日部市|172333": {
      "hash": "b18371b7",
      "openDate": "2026-07-17",
      "amount": 25422600,
      "verificationStatus": "VERIFIED"
     },
-    "387959": {
+    "設計・調査・測量|春日部市|387959": {
      "hash": "e13e0b11",
      "openDate": "2026-11-26",
      "amount": 35000000,
      "verificationStatus": "VERIFIED"
     },
-    "388071": {
+    "設計・調査・測量|春日部市|388071": {
      "hash": "ce92c198",
      "openDate": "2026-11-27",
      "amount": 27022800,
@@ -852,13 +852,13 @@
    },
    "budgets": {},
    "bids": {
-    "388598": {
+    "設計・調査・測量|入間市|388598": {
      "hash": "cb708ead",
      "openDate": "2026-12-18",
      "amount": 5250000,
      "verificationStatus": "VERIFIED"
     },
-    "388621": {
+    "設計・調査・測量|入間市|388621": {
      "hash": "e54db533",
      "openDate": "2026-12-18",
      "amount": 1105600,
@@ -884,19 +884,19 @@
    },
    "budgets": {},
    "bids": {
-    "174318": {
+    "物品|上尾市|174318": {
      "hash": "598e9717",
      "openDate": "2026-11-24",
      "amount": 4384000,
      "verificationStatus": "VERIFIED"
     },
-    "174857": {
+    "物品|上尾市|174857": {
      "hash": "612c485f",
      "openDate": "2026-12-18",
      "amount": 2480000,
      "verificationStatus": "VERIFIED"
     },
-    "174858": {
+    "物品|上尾市|174858": {
      "hash": "86bab80f",
      "openDate": "2026-12-18",
      "amount": 2980000,
@@ -1161,31 +1161,31 @@
     }
    },
    "bids": {
-    "338937": {
+    "設計・調査・測量|川島町|338937": {
      "hash": "6d2eb1eb",
      "openDate": "2024-04-25",
      "amount": 2740000,
      "verificationStatus": "VERIFIED"
     },
-    "357608": {
+    "設計・調査・測量|川島町|357608": {
      "hash": "f3145a77",
      "openDate": "2025-04-30",
      "amount": 3020000,
      "verificationStatus": "VERIFIED"
     },
-    "379293": {
+    "設計・調査・測量|川島町|379293": {
      "hash": "3136b5e2",
      "openDate": "2026-06-19",
      "amount": 3500000,
      "verificationStatus": "VERIFIED"
     },
-    "388086": {
+    "設計・調査・測量|川島町|388086": {
      "hash": "da3d8d95",
      "openDate": "2026-12-07",
      "amount": 2390000,
      "verificationStatus": "VERIFIED"
     },
-    "388087": {
+    "設計・調査・測量|川島町|388087": {
      "hash": "c07dc265",
      "openDate": "2026-12-07",
      "amount": 5500000,
@@ -1245,7 +1245,7 @@
    },
    "budgets": {},
    "bids": {
-    "387499": {
+    "設計・調査・測量|上尾市|387499": {
      "hash": "4c3169e5",
      "openDate": "2026-11-24",
      "amount": 969000,
@@ -1493,7 +1493,7 @@
    },
    "budgets": {},
    "bids": {
-    "375487": {
+    "設計・調査・測量|鶴ヶ島市|375487": {
      "hash": "ee1286ab",
      "openDate": "2026-04-27",
      "amount": 16150000,
@@ -1527,7 +1527,7 @@
    },
    "budgets": {},
    "bids": {
-    "172203": {
+    "物品|狭山市|172203": {
      "hash": "49ede627",
      "openDate": "2026-07-09",
      "amount": 14800000,
@@ -1561,7 +1561,7 @@
    },
    "budgets": {},
    "bids": {
-    "382170": {
+    "設計・調査・測量|狭山市|382170": {
      "hash": "17c3be5b",
      "openDate": "2026-07-22",
      "amount": 10949000,
@@ -1575,7 +1575,7 @@
    "plans": {},
    "budgets": {},
    "bids": {
-    "385369": {
+    "設計・調査・測量|日高市|385369": {
      "hash": "deda32a1",
      "openDate": "2026-09-25",
      "amount": 22320000,

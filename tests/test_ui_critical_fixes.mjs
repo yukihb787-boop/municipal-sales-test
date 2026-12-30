@@ -1265,7 +1265,7 @@ async function runUiTests() {
     const maintBadge = doc.getElementById("maint-offline-badge");
     assert.ok(maintBadge.textContent.includes(`保存済み (${metaCityCount}/${metaCityCount})`), `Maintenance badge should show all ${metaCityCount} cities saved`);
     assert.equal(maintBadge.classList.contains("meta-pill-ok"), true, "Maintenance badge should have meta-pill-ok class");
-    assert.ok(doc.getElementById("maint-offline-status").textContent.includes(`全${metaCityCount}自治体の議会詳細を保存済み`), `Maintenance status should show all ${metaCityCount} cities saved`);
+    assert.ok(doc.getElementById("maint-offline-status").textContent.includes(`全${metaCityCount}自治体の議会詳細・入札詳細を保存済み`), `Maintenance status should show all ${metaCityCount} cities saved`);
     const savedSettings = JSON.parse(sharedStorage.get("msl_v254_settings") || "{}");
     assert.equal(savedSettings.offlineCache.cities.length, metaCityCount, `Offline saved metadata should persist ${metaCityCount} cities in msl_v254_settings`);
     for (const c of councilIndexJson.cities) {
@@ -2372,6 +2372,169 @@ async function runUiTests() {
     assert.ok(appSrc.includes("OFFLINE_SAVE_CONCURRENCY = 4"), "app.js must define OFFLINE_SAVE_CONCURRENCY = 4");
     assert.ok(appSrc.includes("runWithConcurrency(taskFns, OFFLINE_SAVE_CONCURRENCY)"), "saveAllCitiesOffline must use runWithConcurrency");
     console.log("PASS [Stage2 A-05/A-06/A-11/A-12 UI]: UNVERIFIED badge/filter/notice, bid.sources[] modal/MD, onboarding metadata, MD --region/--digest, concurrency limit");
+
+    // -----------------------------------------------------------------------
+    // Stage 3: A-13 exceptions/deletedRecords, A-14 recordKey disambiguation,
+    //          A-16 generation mismatch banner, manifest size label, search cache
+    // -----------------------------------------------------------------------
+    // A-13: bids exceptions show channel/period/checkedAt & deletedRecords live in separate disclosure
+    doc.querySelector('[data-tab="bids"]').click();
+    await app.flushMicrotasks();
+    const exBoxHtml = doc.getElementById("bids-exceptions-box").innerHTML;
+    assert.ok(exBoxHtml.includes("県電子入札"), "A-13: exceptions box must display channel label");
+    assert.ok(exBoxHtml.includes("2026-12-02〜2026-12-28"), "A-13: exceptions box must display period");
+    assert.ok(exBoxHtml.includes("確認日: 2026-12-28"), "A-13: exceptions box must display checkedAt");
+    assert.ok(exBoxHtml.includes("削除履歴を見る（1件）"), "A-13: deletedRecords must appear in separate disclosure");
+    assert.ok(exBoxHtml.includes("削除済"), "A-13: deleted record must show Japanese status 削除済");
+    assert.ok(allDl.content.includes("削除履歴（1件）"), "A-13: exported MD must include separated deletedRecords section");
+    assert.ok(allDl.content.includes("系統: 県電子入札"), "A-13: exported MD must include exception channel metadata");
+
+    // A-14: cross-city identical controlNo resolves strictly by recordKey (no backlink bleed)
+    const stage3SharedHarness = createAppHarness({
+      storageMap: new Map(),
+      overrideJson: {
+        "data/bids/index.json": (d) => {
+          d.items.push(
+            {
+              recordKey: "設計・調査・測量|上尾市|777999",
+              controlNo: "777999",
+              cityId: "ageo",
+              category: "設計・調査・測量",
+              openDate: "2026-12-29",
+              title: "上尾共有番号テストA",
+              office: "道路課",
+              winner: "テストA社",
+              winnerCorpNo: null,
+              amount: 100000,
+              amountBasis: "total",
+              priceBasis: "税抜",
+              contractStatus: "UNKNOWN",
+              directLinkStatus: "portal_only",
+              verificationStatus: "VERIFIED",
+              officialUrl: "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+              participantsCount: 1
+            },
+            {
+              recordKey: "設計・調査・測量|春日部市|777999",
+              controlNo: "777999",
+              cityId: "kasukabe",
+              category: "設計・調査・測量",
+              openDate: "2026-12-29",
+              title: "春日部共有番号テストB",
+              office: "道路課",
+              winner: "テストB社",
+              winnerCorpNo: null,
+              amount: 200000,
+              amountBasis: "total",
+              priceBasis: "税抜",
+              contractStatus: "UNKNOWN",
+              directLinkStatus: "portal_only",
+              verificationStatus: "VERIFIED",
+              officialUrl: "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+              participantsCount: 1
+            }
+          );
+        },
+        "data/proposals.json": (d) => {
+          const ageoProp = d.items.find((p) => p.cityId === "ageo");
+          ageoProp.evidenceRefs.bids.push("設計・調査・測量|上尾市|777999");
+        }
+      }
+    });
+    try {
+      await stage3SharedHarness.flushMicrotasks();
+      stage3SharedHarness.doc.querySelector('[data-tab="bids"]').click();
+      await stage3SharedHarness.flushMicrotasks();
+      const qEl = stage3SharedHarness.doc.getElementById("bid-q");
+      qEl.value = "777999";
+      stage3SharedHarness.doc.getElementById("bid-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+      await stage3SharedHarness.flushMicrotasks();
+      const sharedCards = stage3SharedHarness.doc.querySelectorAll("#bids-list .item-card");
+      assert.equal(sharedCards.length, 2, "A-14: both bids sharing controlNo across cities must render");
+      const ageoCard = sharedCards.find((el) => el.textContent.includes("上尾共有番号テストA"));
+      const kasuCard = sharedCards.find((el) => el.textContent.includes("春日部共有番号テストB"));
+      assert.ok(ageoCard && ageoCard.textContent.includes("関連仮説 1件"), "A-14: Ageo bid must show 1 linked proposal");
+      assert.ok(kasuCard && !kasuCard.textContent.includes("関連仮説"), "A-14: Kasukabe bid with same controlNo must NOT receive Ageo backlink");
+    } finally {
+      stage3SharedHarness.cleanup();
+    }
+
+    // A-16: generation mismatch banner + reload button + dynamic offline size from manifest
+    let mismatchActive = true;
+    const genHarness = createAppHarness({
+      storageMap: new Map(),
+      overrideJson: {
+        "data/manifest.json": (d) => {
+          d.offlineCache = {
+            initialDataBytes: 1048576,
+            offlineSaveBytes: 3355443,
+            totalDataBytes: 4404019
+          };
+          if (mismatchActive) {
+            d.layers.bids.count = 999;
+            d.layers.bids.updatedAt = "2099-01-01";
+          }
+        }
+      }
+    });
+    try {
+      await genHarness.flushMicrotasks();
+      const genBanner = genHarness.doc.getElementById("generation-mismatch-banner");
+      assert.ok(genBanner && !genBanner.classList.contains("hidden"), "A-16: generation mismatch banner must be visible on mismatch");
+      assert.ok(genBanner.textContent.includes("データ世代ズレを検知"), "A-16: banner must warn about generation drift");
+      assert.ok(genBanner.textContent.includes("999"), "A-16: banner must display expected manifest count");
+
+      // Reload button fetches matching manifest and clears banner
+      mismatchActive = false;
+      genHarness.doc.getElementById("btn-reload-generation").click();
+      await genHarness.flushMicrotasks(20);
+      assert.equal(genBanner.classList.contains("hidden"), true, "A-16: banner must hide after reload resolves mismatch");
+
+      // Offline save button reflects manifest.offlineCache.offlineSaveBytes (3355443 / 1048576 = 3.2MB)
+      genHarness.doc.querySelector('[data-tab="maintenance"]').click();
+      await genHarness.flushMicrotasks();
+      assert.ok(
+        genHarness.doc.getElementById("btn-maint-offline-save").textContent.includes("約3.2MB"),
+        "A-16: offline save button must track manifest.offlineCache.offlineSaveBytes"
+      );
+    } finally {
+      genHarness.cleanup();
+    }
+
+    // A-16: pre-normalized search cache avoids calling String.prototype.normalize per record during filtering
+    const origNormalize = String.prototype.normalize;
+    let normCalls = 0;
+    String.prototype.normalize = function (...args) {
+      normCalls += 1;
+      return origNormalize.apply(this, args);
+    };
+    try {
+      doc.querySelector('[data-tab="bids"]').click();
+      await app.flushMicrotasks();
+      normCalls = 0;
+      const bq = doc.getElementById("bid-q");
+      bq.value = "道路台帳 パスコ";
+      doc.getElementById("bid-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+      await app.flushMicrotasks();
+      assert.ok(normCalls < 20, `A-16: bid search must use pre-normalized cache (normalize calls=${normCalls})`);
+      assert.ok(doc.getElementById("bids-list").textContent.includes("道路台帳"), "A-16: cached bid search must return matching records");
+      doc.getElementById("btn-bid-reset").click();
+      await app.flushMicrotasks();
+
+      doc.querySelector('[data-tab="council"]').click();
+      await app.flushMicrotasks();
+      normCalls = 0;
+      const cq = doc.getElementById("council-q");
+      cq.value = "道路 台帳";
+      doc.getElementById("council-filter-form").dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+      await app.flushMicrotasks();
+      assert.ok(normCalls < 20, `A-16: council search must use pre-normalized cache (normalize calls=${normCalls})`);
+      doc.getElementById("btn-council-reset").click();
+      await app.flushMicrotasks();
+    } finally {
+      String.prototype.normalize = origNormalize;
+    }
+    console.log("PASS [Stage3 A-13/A-14/A-16 UI]: exceptions/deletedRecords, recordKey disambiguation, generation banner, dynamic offline size, pre-normalized search cache");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved
