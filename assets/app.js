@@ -2041,6 +2041,11 @@
         const pkRetryBtn = ev.target.closest("#btn-maint-pk-retry");
         if (pkRetryBtn) {
           loadProductKeywords(true);
+          return;
+        }
+        const pkLoadBidsBtn = ev.target.closest("#btn-maint-pk-load-bids");
+        if (pkLoadBidsBtn) {
+          loadInitialLayers(true);
         }
       });
     }

@@ -2294,6 +2294,42 @@ textarea {
   overflow-wrap: anywhere;
 }
 
+.pk-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pk-action-btn {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  text-decoration: none;
+  white-space: normal;
+  text-align: left;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.pk-bid-unverified-note {
+  font-size: 0.76rem;
+  font-weight: 400;
+  opacity: 0.85;
+  margin-left: 2px;
+}
+
+.pk-bid-empty,
+.pk-bid-status {
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 /* ==========================================================================
    Update Activity View (#activity - Mobile-first 340px+, zero horizontal scroll)
    ========================================================================== */

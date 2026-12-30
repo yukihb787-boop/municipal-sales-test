@@ -30,7 +30,7 @@
 ├── config/
 │   ├── app-meta.json      # 共通定数・URL具体性分類ルールの正本
 │   ├── known-gaps.json    # 議会の既知ギャップ定義
-│   ├── product-keywords.json  # 商材キーワード台帳
+│   ├── product-keywords.json  # 商材キーワード台帳（公式URL・確認日付き、画面側で入札実績逆引き）
 │   ├── sessions.json      # 予定会期マスタ（build_ledger先行生成用）
 │   └── sources.json       # 公式情報源・巡回周期・停止窓の台帳
 ├── state/

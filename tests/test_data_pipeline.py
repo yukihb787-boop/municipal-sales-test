@@ -1814,9 +1814,16 @@ class SyntheticValidationLogicTest(unittest.TestCase):
         data["items"][3]["keywords"] = []
         data["items"][4]["keywords"].extend(["測量", "GIS", data["items"][4]["keywords"][0]])
         data["items"][0]["priority"] = "最優先"
+        data["items"][0]["officialUrl"] = "http://www.pasco.co.jp/insecure"
         data["items"][1]["officialListed"] = "有"
+        data["items"][1]["officialUrl"] = "not-a-url"
+        data["items"][1]["officialUrlCheckedAt"] = "2026-99-99"
         data["items"][2]["categories"] = ["未知分類", "参考"]
+        data["items"][2]["officialUrl"] = "https://www.pasco.co.jp/valid/"
+        data["items"][2]["officialUrlCheckedAt"] = "2026-12-30"
         data["items"][3]["sourceId"] = "unknown_src"
+        data["items"][3]["officialUrl"] = None
+        data["items"][3]["officialUrlCheckedAt"] = None
         data["items"][4]["source"] = {"origin": "x", "permission": "y", "retrievedAt": "2026-12-29"}
         data["sources"]["test_src"]["retrievedAt"] = "2026-99-99"
         data["sources"]["test_src"]["permission"] = ""
@@ -1833,6 +1840,9 @@ class SyntheticValidationLogicTest(unittest.TestCase):
             "overly generic keyword forbidden 'GIS'",
             "duplicate keyword",
             "priority must be one of",
+            "officialUrl must be null or a valid https URL, got 'http://www.pasco.co.jp/insecure'",
+            "officialUrl must be null or a valid https URL, got 'not-a-url'",
+            "officialUrlCheckedAt must be null or a valid ISO date, got '2026-99-99'",
             "officialListed must be boolean",
             "invalid category '未知分類'",
             "invalid category '参考'",
@@ -2920,10 +2930,11 @@ class Phase3MonitoringAndDiffTest(unittest.TestCase):
         cd["items"][0]["officialUrl"] = "https://example.lg.jp/minutes/updated"
         cd_p.write_text(json.dumps(cd, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-        # product keywords: priority + keywords add/remove
+        # product keywords: priority + keywords add/remove + officialUrl
         pk_p = after_dir / "config/product-keywords.json"
         pk = json.loads(pk_p.read_text(encoding="utf-8"))
         pk["items"][0]["priority"] = "通常"
+        pk["items"][0]["officialUrl"] = "https://www.pasco.co.jp/biz/sample/"
         pk["items"][0]["keywords"].append("新商材キーワード")
         pk_p.write_text(json.dumps(pk, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -2943,6 +2954,7 @@ class Phase3MonitoringAndDiffTest(unittest.TestCase):
         self.assertIn("修正後の公式答弁本文", md)
         self.assertIn("minutes/updated", md)
         self.assertIn("+新商材キーワード", md)
+        self.assertIn("https://www.pasco.co.jp/biz/sample/", md)
         self.assertIn("25,000千円", md)
         self.assertIn("重複キー", md)
         self.assertIn("product_keywords", md)
@@ -4307,10 +4319,10 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertNotIn("table-scroll", act_section)
         self.assertNotIn("data-table", act_section)
 
-        # Verify sw.js VERSION is bumped to v3-35 and collection-ledger.json is not precached
+        # Verify sw.js VERSION is bumped to v3-36 and collection-ledger.json is not precached
         from check_pwa_cache import parse_sw
         sw_info = parse_sw(ROOT / "sw.js")
-        self.assertEqual(sw_info["version"], "v3-35")
+        self.assertEqual(sw_info["version"], "v3-36")
         self.assertNotIn("./state/collection-ledger.json", sw_info["data"])
 
         # Verify plan section parity between assets/app-data.js ACTIVITY_PLAN_SECTIONS and scripts/check_freshness.py PLAN_CHECK_SECTIONS
