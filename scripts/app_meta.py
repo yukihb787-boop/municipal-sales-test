@@ -28,6 +28,20 @@ CITIES = [(c["cityId"], c["name"]) for c in APP_META["cities"]]
 CITY_NAMES = dict(CITIES)
 CITY_IDS = [cid for cid, _ in CITIES]
 VALID_CITY_IDS = set(CITY_IDS)
+CITY_REGIONS = {c["cityId"]: c.get("region") for c in APP_META["cities"] if c.get("region")}
+VALID_CITY_TIERS = set(APP_META.get("validCityTiers") or ["core", "standard", "watch"])
+VALID_CITY_STATUSES = set(APP_META.get("validCityStatuses") or ["active", "onboarding"])
+ACTIVE_CITIES = [
+    (c["cityId"], c["name"])
+    for c in APP_META["cities"]
+    if c.get("status", "active") == "active"
+]
+ACTIVE_CITY_IDS = {cid for cid, _ in ACTIVE_CITIES}
+ONBOARDING_CITY_IDS = {
+    c["cityId"]
+    for c in APP_META["cities"]
+    if c.get("status", "active") == "onboarding"
+}
 
 STORAGE_KEYS = dict(APP_META["storageKeys"])
 REQUIRED_SOURCE_LAYER_KEYS = tuple(APP_META["requiredSourceLayerKeys"])
@@ -67,6 +81,11 @@ VALID_BID_CATEGORIES = set(APP_META["validBidCategories"])
 VALID_BID_CONTRACT_STATUSES = set(APP_META["validBidContractStatuses"])
 VALID_BID_DIRECT_LINK_STATUSES = set(APP_META["validBidDirectLinkStatuses"])
 VALID_BID_VERIFICATION_STATUSES = set(APP_META["validBidVerificationStatuses"])
+BID_VERIFICATION_STATUS_LABELS = {
+    k: v["label"] for k, v in (APP_META.get("bidVerificationStatusMeta") or {}).items()
+}
+VALID_BID_TAX_TYPES = set(APP_META.get("validBidTaxTypes") or ["tax_excluded", "tax_included", "unknown"])
+VALID_PDF_TEXT_STATUSES = set(APP_META.get("validPdfTextStatuses") or ["text", "image_pdf", "split_unverified"])
 VALID_COUNCIL_SOURCE_KINDS = set(APP_META["validCouncilSourceKinds"])
 VALID_LEDGER_STATES = tuple(APP_META["validLedgerStates"])
 

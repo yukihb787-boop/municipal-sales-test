@@ -29,7 +29,9 @@
 
   const COUNCIL_PAGE_SIZE = 50;
   const BID_PAGE_SIZE = 50;
+  const OFFLINE_SAVE_CONCURRENCY = 4;
   const APP_EXPORT_SCRIPT_PATH = "assets/app-export.js";
+  const BID_VERIFICATION_STATUS_META = APP_META.bidVerificationStatusMeta || {};
   const PRODUCT_KEYWORDS_PATH = "config/product-keywords.json";
   const COLLECTION_LEDGER_PATH = "state/collection-ledger.json";
   const REVIEW_QUEUE_PATH = "state/proposal-review-summary.json";
@@ -139,7 +141,7 @@
     councilLimit: COUNCIL_PAGE_SIZE,
     councilFilterKey: "",
     proposalFilter: { city: "", state: "" },
-    bidFilter: { city: "", category: "", q: "" },
+    bidFilter: { city: "", category: "", verification: "", q: "" },
     bidLimit: BID_PAGE_SIZE,
     bidFilterKey: "",
     notes: loadJsonStorage(STORAGE_KEYS.notes, {}),
@@ -1361,6 +1363,38 @@
     }
   }
 
+  function runWithConcurrency(taskFns, limit) {
+    const maxPar = Math.max(1, Number(limit) || 1);
+    const results = new Array(taskFns.length);
+    let nextIdx = 0;
+
+    function worker() {
+      if (nextIdx >= taskFns.length) return Promise.resolve();
+      const current = nextIdx;
+      nextIdx += 1;
+      return Promise.resolve()
+        .then(function () { return taskFns[current](); })
+        .then(
+          function (val) { results[current] = val; },
+          function (err) { results[current] = { cityId: null, ok: false, error: err }; }
+        )
+        .then(worker);
+    }
+
+    const workers = [];
+    const workerCount = Math.min(maxPar, taskFns.length);
+    for (let i = 0; i < workerCount; i += 1) {
+      workers.push(worker());
+    }
+    return Promise.all(workers).then(function () { return results; });
+  }
+
+  function getBidVerificationMeta(status) {
+    const entry = status && BID_VERIFICATION_STATUS_META[status];
+    if (entry && entry.label) return entry;
+    return { label: status || "照合状況未確認", cls: "badge-unknown" };
+  }
+
   async function saveAllCitiesOffline() {
     if (state.offlineSaveInProgress) return;
     const total = CITY_ORDER.length;
@@ -1379,8 +1413,8 @@
         await loadInitialLayers(true);
       }
 
-      const results = await Promise.all(
-        CITY_ORDER.map(function (c) {
+      const taskFns = CITY_ORDER.map(function (c) {
+        return function () {
           return Promise.all([
             loadCityCouncilDetail(c.cityId, true),
             loadCityBidDetail(c.cityId, true)
@@ -1390,19 +1424,27 @@
               ok: Boolean(pair[0] && pair[0].status === "loaded" && pair[1] && pair[1].status === "loaded")
             };
           });
-        }).concat([
-          loadProductKeywords(true).then(function () {
+        };
+      }).concat([
+        function () {
+          return loadProductKeywords(true).then(function () {
             return { cityId: null, ok: false };
-          }),
-          loadCollectionLedger(true).then(function () {
+          });
+        },
+        function () {
+          return loadCollectionLedger(true).then(function () {
             return { cityId: null, ok: false };
-          }),
-          fetchJsonStrict(REVIEW_QUEUE_PATH).then(function (json) {
+          });
+        },
+        function () {
+          return fetchJsonStrict(REVIEW_QUEUE_PATH).then(function (json) {
             if (json && typeof json === "object") state.data.reviewQueue = json;
             return { cityId: null, ok: false };
-          }).catch(function () { return { cityId: null, ok: false }; })
-        ])
-      );
+          }).catch(function () { return { cityId: null, ok: false }; });
+        }
+      ]);
+
+      const results = await runWithConcurrency(taskFns, OFFLINE_SAVE_CONCURRENCY);
 
       const prevMeta = getOfflineCacheMeta();
       const savedSet = new Set(prevMeta.cities);
@@ -2768,13 +2810,16 @@
     state.bidFilter = {
       city: p.city || "",
       category: p.category || "",
+      verification: p.verification || "",
       q: p.q || ""
     };
     const citySel = document.getElementById("bid-city");
     const catSel = document.getElementById("bid-category");
+    const verSel = document.getElementById("bid-verification");
     const qEl = document.getElementById("bid-q");
     if (citySel) citySel.value = state.bidFilter.city;
     if (catSel) catSel.value = state.bidFilter.category;
+    if (verSel) verSel.value = state.bidFilter.verification;
     if (qEl && !state.ime.bid && qEl.value !== state.bidFilter.q) {
       qEl.value = state.bidFilter.q;
     }
@@ -2783,10 +2828,12 @@
   function readBidControlsAndSyncUrl() {
     const citySel = document.getElementById("bid-city");
     const catSel = document.getElementById("bid-category");
+    const verSel = document.getElementById("bid-verification");
     const qEl = document.getElementById("bid-q");
     state.bidFilter = {
       city: citySel ? citySel.value : "",
       category: catSel ? catSel.value : "",
+      verification: verSel ? verSel.value : "",
       q: qEl ? qEl.value.trim() : ""
     };
     const hash = buildHash("bids", state.bidFilter);
@@ -2802,6 +2849,7 @@
     const contractCls = !b.contractStatus || b.contractStatus === "UNKNOWN" ? "badge-unknown" : "badge-ok";
     const amountBasisLabel = formatAmountBasis(b.amountBasis);
     const isNonTotalAmount = b.amountBasis && b.amountBasis !== "total";
+    const isUnverifiedBid = b.verificationStatus === "UNVERIFIED";
     const linkedProps = (b.controlNo && state.backlinks.bidToProposals.get(b.controlNo)) || [];
     const isPortal = classifyUrlSpecificity(b.officialUrl, "bids", b) === "portal";
     const portalCopyBtn = isPortal ? renderBidPortalCopyButton(b, "管理番号コピー＋ポータルを開く") : "";
@@ -2809,12 +2857,13 @@
       ? '<div class="source-link-wrap">' + portalCopyBtn + renderSpecificityBadge(b.officialUrl, "bids", b) + '</div>'
       : renderExternalLink(b.officialUrl, "出典リンク", "", "bids", b);
 
-    return '<article class="item-card">' +
+    return '<article class="item-card" data-bid-verif="' + escapeHtml(b.verificationStatus || "") + '">' +
       '<div class="badge-row">' +
         '<span class="badge badge-info">' + escapeHtml(getCityName(b.cityId)) + '</span>' +
         '<span class="tag">' + escapeHtml(b.openDate || "開札日未確認") + '</span>' +
         '<span class="tag">' + escapeHtml(b.category || "区分未確認") + '</span>' +
         (b.controlNo ? '<span class="tag">管理番号: ' + escapeHtml(b.controlNo) + '</span>' : "") +
+        (isUnverifiedBid ? '<span class="badge badge-warn">原票未照合</span>' : "") +
         (isNonTotalAmount ? '<span class="badge badge-warn">' + escapeHtml(amountBasisLabel) + '</span>' : "") +
         (participantsCount > 0 ? '<span class="badge badge-confirmed">応札者情報あり (' + escapeHtml(String(participantsCount)) + '者' + (b.participantsIncomplete ? '・落札者のみ' : '') + ')</span>' : "") +
         (linkedProps.length > 0 ? '<span class="badge badge-info">関連仮説 ' + escapeHtml(String(linkedProps.length)) + '件</span>' : "") +
@@ -2851,6 +2900,11 @@
     const filtered = sortBidsByOpenDateDesc(all.filter(function (b) {
       if (f.city && b.cityId !== f.city) return false;
       if (f.category && b.category !== f.category) return false;
+      if (f.verification === "verified") {
+        if (b.verificationStatus !== "VERIFIED" && b.verificationStatus !== "VERIFIED_CORRECTED") return false;
+      } else if (f.verification === "unverified") {
+        if (b.verificationStatus !== "UNVERIFIED") return false;
+      }
       if (tokens.length > 0) {
         const hay = normalizeText(
           (b.title || "") + " " +
@@ -2866,6 +2920,9 @@
       }
       return true;
     }));
+    const unverifiedInFiltered = filtered.filter(function (b) {
+      return b.verificationStatus === "UNVERIFIED";
+    }).length;
     const visible = filtered.slice(0, state.bidLimit);
 
     if (exBox) {
@@ -2888,9 +2945,10 @@
     }
 
     if (metaEl) {
+      const unvNote = unverifiedInFiltered > 0 ? "（うち原票未照合 " + unverifiedInFiltered + "件）" : "";
       metaEl.textContent = visible.length < filtered.length
-        ? "全" + all.length + "件中 " + filtered.length + "件ヒット（" + visible.length + "件表示中）"
-        : "全" + all.length + "件中 " + filtered.length + "件表示";
+        ? "全" + all.length + "件中 " + filtered.length + "件ヒット" + unvNote + "（" + visible.length + "件表示中）"
+        : "全" + all.length + "件中 " + filtered.length + "件表示" + unvNote;
     }
 
     if (listEl) {
@@ -4034,14 +4092,39 @@
       return !state.councilDetails[cid] || state.councilDetails[cid].status !== "loaded";
     });
     if (missing.length === 0) return { loaded: targets.length, total: targets.length };
-    await Promise.allSettled(missing.map(function (cid) { return loadCityCouncilDetail(cid, false); }));
+    await runWithConcurrency(
+      missing.map(function (cid) {
+        return function () { return loadCityCouncilDetail(cid, false); };
+      }),
+      OFFLINE_SAVE_CONCURRENCY
+    );
     const loadedCount = targets.filter(function (cid) {
       return state.councilDetails[cid] && state.councilDetails[cid].status === "loaded";
     }).length;
     return { loaded: loadedCount, total: targets.length };
   }
 
-  function buildCopilotBriefMarkdown(targetCityId, generatedAtStr) {
+  async function ensureBidDetailsForExport(targetCityId) {
+    const targets = targetCityId && CITY_ID_SET.has(targetCityId)
+      ? [targetCityId]
+      : CITY_ORDER.map(function (c) { return c.cityId; });
+    const missing = targets.filter(function (cid) {
+      return !state.bidDetails[cid] || state.bidDetails[cid].status !== "loaded";
+    });
+    if (missing.length === 0) return { loaded: targets.length, total: targets.length };
+    await runWithConcurrency(
+      missing.map(function (cid) {
+        return function () { return loadCityBidDetail(cid, false); };
+      }),
+      OFFLINE_SAVE_CONCURRENCY
+    );
+    const loadedCount = targets.filter(function (cid) {
+      return state.bidDetails[cid] && state.bidDetails[cid].status === "loaded";
+    }).length;
+    return { loaded: loadedCount, total: targets.length };
+  }
+
+  function buildCopilotBriefMarkdown(targetCityId, generatedAtStr, opts) {
     if (!window.PublicEyeExport || typeof window.PublicEyeExport.buildCopilotBriefMarkdown !== "function") {
       throw new Error("PublicEyeExport is not loaded. Ensure assets/app-export.js loads before assets/app.js.");
     }
@@ -4056,6 +4139,7 @@
       isOrderedProposal: isOrderedProposal,
       getEffectiveCouncilStatus: getEffectiveCouncilStatus,
       getLoadedCouncilDetailById: getLoadedCouncilDetailById,
+      getMergedBidRecord: getMergedBidRecord,
       findPlanSourceForRef: findPlanSourceForRef,
       buildPdfPageUrl: buildPdfPageUrl,
       formatPdfPageBadgeText: formatPdfPageBadgeText,
@@ -4068,7 +4152,7 @@
       formatSessionKey: formatSessionKey,
       sortCouncilByDateDesc: sortCouncilByDateDesc,
       sortBidsByOpenDateDesc: sortBidsByOpenDateDesc
-    });
+    }, opts);
   }
 
   function setCopilotExportBusy(busy, statusText) {
@@ -4096,6 +4180,7 @@
     try {
       await ensureAppExportLoaded();
       const fetchInfo = await ensureCouncilDetailsForExport(resolvedCity);
+      await ensureBidDetailsForExport(resolvedCity);
       const now = new Date();
       const md = buildCopilotBriefMarkdown(resolvedCity, mdFormatLocalTimestamp(now));
       const fallbackNote = fetchInfo.loaded < fetchInfo.total
@@ -5398,15 +5483,39 @@
       ? renderVerificationNoteDisclosure(b.verificationNote)
       : "";
 
+    const verifMeta = getBidVerificationMeta(b.verificationStatus);
+    const unverifiedCalloutHtml = (b.verificationStatus === "UNVERIFIED" && !(b.deletionRecommended || b.dataQualityFlag))
+      ? '<div class="alert-box alert-warn">' +
+          '<p class="alert-title">原票未照合レコード</p>' +
+          '<p class="notice-note">このレコードは原票PDF・電子入札詳細との照合が未完了です。営業仮説の根拠には紐付けていません。確定事実として扱う前に公式出典を確認してください。</p>' +
+        '</div>'
+      : "";
+
+    const validSources = (detailState === "loaded" && Array.isArray(b.sources))
+      ? b.sources.filter(function (s) { return s && typeof s === "object" && safeHttpUrl(s.url); })
+      : [];
+    const sourcesListHtml = validSources.length > 0
+      ? '<div class="kv-item"><p class="kv-label">公式出典一覧（sources・' + escapeHtml(String(validSources.length)) + '件）</p>' +
+          '<ul class="bullet-list">' +
+            validSources.map(function (s) {
+              const sLabel = s.label || s.title || s.url;
+              return '<li>' + renderExternalLink(s.url, sLabel, "", "bids", { sources: [s] }) + '</li>';
+            }).join("") +
+          '</ul>' +
+        '</div>'
+      : "";
+
     const relatedProps = (b.controlNo && state.backlinks.bidToProposals.get(b.controlNo)) || [];
     const shownCount = detailState === "loaded" ? participants.length : expectedCount;
 
     return (
       qualityWarnHtml +
+      unverifiedCalloutHtml +
       '<div class="badge-row">' +
         '<span class="badge badge-info">' + escapeHtml(getCityName(b.cityId)) + '</span>' +
         '<span class="tag">' + escapeHtml(b.openDate || "開札日未確認") + '</span>' +
         '<span class="tag">' + escapeHtml(b.category || "区分未確認") + '</span>' +
+        '<span class="badge ' + escapeHtml(verifMeta.cls || "badge-unknown") + '">' + escapeHtml(verifMeta.label) + '</span>' +
         renderSpecificityBadge(b.officialUrl, "bids", b) +
       '</div>' +
       '<div class="modal-section">' +
@@ -5420,6 +5529,7 @@
           '<div class="kv-item"><p class="kv-label">税・価格区分</p><p class="kv-value">' + escapeHtml(b.priceBasis || "未確認") + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">契約状況</p><p class="kv-value">' + escapeHtml(formatContractStatus(b.contractStatus)) + '</p></div>' +
           '<div class="kv-item"><p class="kv-label">出典URL</p><p class="kv-value">' + renderExternalLink(b.officialUrl, b.officialUrl, "", "bids", b) + '</p>' + portalGuideHtml + '</div>' +
+          sourcesListHtml +
         '</div>' +
       '</div>' +
       '<div class="modal-section">' +
@@ -5696,14 +5806,14 @@
         state.debounceTimers.bid = window.setTimeout(readBidControlsAndSyncUrl, 120);
       });
     }
-    ["bid-city", "bid-category"].forEach(function (id) {
+    ["bid-city", "bid-category", "bid-verification"].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) el.addEventListener("change", readBidControlsAndSyncUrl);
     });
     const bidReset = document.getElementById("btn-bid-reset");
     if (bidReset) {
       bidReset.addEventListener("click", function () {
-        ["bid-city", "bid-category", "bid-q"].forEach(function (id) {
+        ["bid-city", "bid-category", "bid-verification", "bid-q"].forEach(function (id) {
           const el = document.getElementById(id);
           if (el) el.value = "";
         });

@@ -2250,6 +2250,7 @@ const DATA = [
             "items": [{
                 "id": "ageo_20261208_dddddddddd",
                 "answerSummary": "公式会議録で空洞調査を継続実施と答弁。",
+                "officialUrl": "https://www.city.ageo.lg.jp/site/shigikai/062116012107.pdf",
                 "status": "confirmed",
                 "inferences": ["非公開メモは除去される"],
             }],
@@ -3544,6 +3545,290 @@ class Stage1AutomationFixTests(unittest.TestCase):
         bp.write_text(json.dumps(bids, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         _, warns3, _ = validate(root=tmp2)
         self.assertTrue(any("reconciledAt" in w and "updatedAt" in w for w in warns3), warns3)
+
+
+class TestStage2AutoIngestFixes(unittest.TestCase):
+    """Tests for Stage 2 Major fixes: A-05, A-06, A-08, A-09, A-10, A-11, A-12."""
+
+    def _copy_repo(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        dst = pathlib.Path(td.name) / "repo"
+        shutil.copytree(
+            ROOT,
+            dst,
+            ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", ".cache"),
+        )
+        return dst
+
+    def test_a05_unverified_bid_ref_blocked_and_ledger_counts(self):
+        from bids_loader import load_bids_merged, split_bids_payload
+        from app_meta import CITIES
+        from build_ledger import build_ledger
+
+        tmp = self._copy_repo()
+        # Live ledger must accurately report unverified counts and not mark unverified cities complete
+        led = build_ledger(root=tmp)
+        bids_layer = led["layers"]["bids"]
+        self.assertEqual(bids_layer["totalItems"], 844)
+        self.assertEqual(bids_layer["verifiedCount"] + bids_layer["unverifiedCount"], 844)
+        by_cid = {c["cityId"]: c for c in bids_layer["byCity"]}
+        self.assertGreater(by_cid["kasukabe"]["unverifiedCount"], 0)
+        self.assertEqual(by_cid["kasukabe"]["state"], "partial")
+        self.assertGreater(by_cid["sayama"]["unverifiedCount"], 0)
+        self.assertEqual(by_cid["sayama"]["state"], "partial")
+
+        # Linking a proposal to an UNVERIFIED bid must be blocked by validate()
+        bids_doc = load_bids_merged(tmp)
+        unv_bid = next(b for b in bids_doc["items"] if b.get("verificationStatus") == "UNVERIFIED" and b.get("cityId") == "hidaka")
+        props_path = tmp / "data/proposals.json"
+        props = json.loads(props_path.read_text(encoding="utf-8"))
+        target_prop = next(p for p in props["items"] if p.get("cityId") == "hidaka")
+        target_prop["evidenceRefs"]["bids"].append(unv_bid["controlNo"])
+        props_path.write_text(json.dumps(props, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        errs, _, _ = validate(root=tmp)
+        self.assertTrue(any("UNVERIFIED" in e and unv_bid["controlNo"] in e for e in errs), errs)
+
+        # Also validate ledger rejects complete when unverifiedCount > 0
+        led_p = tmp / "state/collection-ledger.json"
+        bad_led = json.loads(led_p.read_text(encoding="utf-8"))
+        next(c for c in bad_led["layers"]["bids"]["byCity"] if c["cityId"] == "kasukabe")["state"] = "complete"
+        led_p.write_text(json.dumps(bad_led, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        errs2, _, _ = validate(root=tmp)
+        self.assertTrue(any("unverifiedCount" in e and "complete" in e for e in errs2), errs2)
+
+    def test_a06_direct_source_portal_only_mismatch_rejected(self):
+        from bids_loader import load_bids_merged, split_bids_payload
+        from app_meta import CITIES
+
+        tmp = self._copy_repo()
+        bids_doc = load_bids_merged(tmp)
+        # Live repo must have zero portal_only records with direct source
+        mismatches = [
+            b["controlNo"]
+            for b in bids_doc["items"]
+            if b.get("directLinkStatus") == "portal_only"
+            and any(isinstance(s, dict) and s.get("specificity") == "direct" and s.get("url") for s in (b.get("sources") or []))
+        ]
+        self.assertEqual(mismatches, [])
+
+        # Inject a mismatch and assert validate() catches it
+        target = next(b for b in bids_doc["items"] if b.get("controlNo") == "380943")
+        target["directLinkStatus"] = "portal_only"
+        idx_p, city_ps = split_bids_payload(bids_doc, CITIES)
+        (tmp / "data/bids/index.json").write_text(json.dumps(idx_p, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        for cid, cp in city_ps.items():
+            (tmp / f"data/bids/{cid}.json").write_text(json.dumps(cp, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        errs, _, _ = validate(root=tmp)
+        self.assertTrue(any("380943" in e and "portal_only" in e for e in errs), errs)
+
+    def test_a08_amount_basis_winner_corp_participants_validation(self):
+        from bids_loader import load_bids_merged, split_bids_payload
+        from app_meta import CITIES
+
+        tmp = self._copy_repo()
+        bids_doc = load_bids_merged(tmp)
+        b0 = bids_doc["items"][0]
+        b1 = bids_doc["items"][1]
+        b2 = bids_doc["items"][2]
+        b3 = bids_doc["items"][3]
+
+        b0["amountBasis"] = "total"
+        b0["priceBasis"] = "税抜（単価/月額混在注意・契約総額未確認）"
+        b1["winnerCorpNo"] = ""
+        b2["participants"] = [{"name": "テスト商事", "amount": 1000, "isWinner": False}]
+        b3["participantsIncomplete"] = "yes"
+
+        idx_p, city_ps = split_bids_payload(bids_doc, CITIES)
+        (tmp / "data/bids/index.json").write_text(json.dumps(idx_p, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        for cid, cp in city_ps.items():
+            (tmp / f"data/bids/{cid}.json").write_text(json.dumps(cp, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        errs, _, _ = validate(root=tmp)
+        joined = "\n".join(errs)
+        self.assertIn("amountBasis='total' contradicts priceBasis", joined)
+        self.assertIn("winnerCorpNo", joined)
+        self.assertIn("exactly 1 isWinner=true", joined)
+        self.assertIn("participantsIncomplete must be boolean", joined)
+
+    def test_a09_council_patch_url_archive_sources_merge_undated_and_wildcard(self):
+        from patch_council_session import patch_council_session
+        from build_ledger import build_ledger
+
+        tmp = self._copy_repo()
+        # Pick an existing 2026-12 provisional item with no sources
+        det = json.loads((tmp / "data/council/sayama.json").read_text(encoding="utf-8"))
+        idx_doc = json.loads((tmp / "data/council/index.json").read_text(encoding="utf-8"))
+        idx_by_id = {it["id"]: it for it in idx_doc["items"]}
+        prov_det = next(
+            it for it in det["items"]
+            if idx_by_id[it["id"]]["sessionKey"] == "2026-12" and idx_by_id[it["id"]]["status"] == "provisional"
+        )
+        pid = prov_det["id"]
+        old_url = prov_det["officialUrl"]
+        new_url = "https://sayama.gijiroku.com/voices/minuteview_test.html"
+
+        # 1. Updating officialUrl auto-archives old question_notice URL & merges sources[]
+        res = patch_council_session(
+            root=tmp,
+            city_id="sayama",
+            session_key="2026-12",
+            patch_data={
+                "items": [{
+                    "id": pid,
+                    "status": "confirmed",
+                    "answerSummary": "市として次年度以降の更新計画の中で検討を進める旨の答弁があった。",
+                    "answererRole": "市長",
+                    "officialUrl": new_url,
+                    "sources": [{"kind": "minutes", "label": "会議録本文", "url": new_url}],
+                }]
+            },
+            updated_at="2026-12-30",
+        )
+        self.assertTrue(res["changed"])
+        det_after = json.loads((tmp / "data/council/sayama.json").read_text(encoding="utf-8"))
+        upd = next(it for it in det_after["items"] if it["id"] == pid)
+        urls = [s["url"] for s in upd.get("sources") or []]
+        self.assertIn(new_url, urls)
+        self.assertIn(old_url, urls)
+        archived_old = next(s for s in upd["sources"] if s["url"] == old_url)
+        self.assertEqual(archived_old["kind"], "question_notice")
+
+        # 2. Wildcard priority order: sayama/2026-12 now has 1 confirmed + remaining unconfirmed -> partial!
+        led = build_ledger(root=tmp)
+        sayama_12 = next(c for c in led["cells"] if c["cityId"] == "sayama" and c["sessionKey"] == "2026-12")
+        self.assertEqual(sayama_12["state"], "partial")
+
+        # 3. Confirmed item with empty/'未確認' answerSummary is rejected
+        with self.assertRaises(ValueError):
+            patch_council_session(
+                root=tmp,
+                city_id="sayama",
+                session_key="2026-12",
+                patch_data={"items": [{"id": pid, "status": "confirmed", "answerSummary": "未確認"}]},
+            )
+
+        # 4. --require-id blocks omitting id
+        with self.assertRaises(ValueError):
+            patch_council_session(
+                root=tmp,
+                city_id="sayama",
+                session_key="2026-12",
+                require_id=True,
+                patch_data={"session": "令和8年12月定例会", "items": [{"theme": "テスト新規", "status": "unknown", "officialUrl": "https://example.lg.jp/q.html"}]},
+            )
+
+        # 5. Undated duplicate guard blocks creating a new item with same theme as an existing undated item
+        hk_det = json.loads((tmp / "data/council/hidaka.json").read_text(encoding="utf-8"))
+        hk_idx = {it["id"]: it for it in idx_doc["items"] if it["cityId"] == "hidaka"}
+        undated_id = next(it["id"] for it in hk_det["items"] if "_undated_" in it["id"])
+        undated_idx = hk_idx[undated_id]
+        with self.assertRaises(ValueError) as ctx:
+            patch_council_session(
+                root=tmp,
+                city_id="hidaka",
+                session_key=undated_idx["sessionKey"],
+                patch_data={
+                    "session": undated_idx["session"],
+                    "items": [{
+                        "meetingDate": "2026-12-10",
+                        "theme": undated_idx["theme"],
+                        "status": "provisional",
+                        "officialUrl": "https://www.city.hidaka.lg.jp/test.html",
+                    }],
+                },
+            )
+        self.assertIn(undated_id, str(ctx.exception))
+
+    def test_a10_budget_fallback_verification_and_pdf_text_status(self):
+        from unittest import mock
+        import verify_plan_pages as vpp
+
+        # Fallback token extraction & page match
+        nt, at = vpp._extract_budget_fallback_tokens(
+            "春日部駅西口環境整備事業（市道1-22号線道路整備工事）",
+            "+198,740千円（12月補正第6号）",
+        )
+        self.assertTrue(nt and "198740" in at)
+
+        fake_pages = {1: "目次ページ", 2: "別事業 10000千円", 3: "春日部駅西口環境整備事業 198,740千円"}
+        with mock.patch.object(vpp, "_get_pdf_page_count", return_value=3), \
+             mock.patch.object(vpp, "_extract_pdf_page_text", side_effect=lambda _p, pn: fake_pages[pn]):
+            target = {
+                "layer": "budgets",
+                "ownerId": "bud_test",
+                "ref": "kasukabe:test",
+                "pdfUrl": "https://example.lg.jp/b.pdf",
+                "pdfPage": 3,
+                "quote": None,
+                "itemName": "春日部駅西口環境整備事業（市道1-22号線道路整備工事）",
+                "itemAmount": "+198,740千円",
+                "pdfTextStatus": "text",
+            }
+            r_ok = vpp.verify_single_target(target, pathlib.Path("/fake.pdf"))
+            self.assertEqual(r_ok["status"], "ok_fallback_matched")
+
+            target_shift = dict(target, pdfPage=2)
+            r_shift = vpp.verify_single_target(target_shift, pathlib.Path("/fake.pdf"))
+            self.assertEqual(r_shift["status"], "page_shifted")
+            self.assertEqual(r_shift["foundOnPages"], [3])
+
+        with mock.patch.object(vpp, "_get_pdf_page_count", return_value=2), \
+             mock.patch.object(vpp, "_extract_pdf_page_text", return_value=""):
+            r_img = vpp.verify_single_target(
+                {**target, "pdfPage": 1, "pdfTextStatus": "image_pdf"},
+                pathlib.Path("/fake.pdf"),
+            )
+            self.assertEqual(r_img["status"], "unverifiable_image_pdf")
+            self.assertIn("image_pdf", r_img["detail"])
+
+        # validate_data rejects invalid pdfTextStatus
+        tmp = self._copy_repo()
+        bp = tmp / "data/budgets.json"
+        budgets = json.loads(bp.read_text(encoding="utf-8"))
+        budgets["items"][0]["sources"][0]["pdfTextStatus"] = "bogus_status"
+        bp.write_text(json.dumps(budgets, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        errs, _, _ = validate(root=tmp)
+        self.assertTrue(any("pdfTextStatus" in e for e in errs), errs)
+
+    def test_a11_build_ledger_check_flag(self):
+        from build_ledger import main as ledger_main
+
+        tmp = self._copy_repo()
+        self.assertEqual(ledger_main(["--root", str(tmp), "--check"]), 0)
+
+        led_p = tmp / "state/collection-ledger.json"
+        raw = led_p.read_text(encoding="utf-8")
+        led_p.write_text(raw + "\n", encoding="utf-8")
+        before = led_p.read_text(encoding="utf-8")
+        self.assertEqual(ledger_main(["--root", str(tmp), "--check"]), 1)
+        # --check must be read-only
+        self.assertEqual(led_p.read_text(encoding="utf-8"), before)
+
+    def test_a12_app_meta_onboarding_and_md_region_digest(self):
+        from build_app_meta import build_app_meta
+        from export_brief_md import load_repo_data, render_brief_markdown
+
+        tmp = self._copy_repo()
+        am_p = tmp / "config/app-meta.json"
+        am = json.loads(am_p.read_text(encoding="utf-8"))
+        am["cities"][0]["tier"] = "invalid_tier"
+        am_p.write_text(json.dumps(am, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        build_app_meta(root=tmp)
+        errs, _, _ = validate(root=tmp)
+        self.assertTrue(any(".tier" in e for e in errs), errs)
+
+        # Region & digest exports work on live data
+        data = load_repo_data(ROOT)
+        reg_md = render_brief_markdown(data, generated_at="FIXED", region="川越比企")
+        self.assertIn("鶴ヶ島市", reg_md)
+        self.assertIn("川島町", reg_md)
+        self.assertNotIn("## 1. 春日部市", reg_md)
+        dig_md = render_brief_markdown(data, generated_at="FIXED", digest=True)
+        self.assertIn("急ぎ仮説ダイジェスト", dig_md)
+        self.assertNotIn("### 直近の議会動向サマリ【事実】", dig_md)
 
 
 if __name__ == "__main__":

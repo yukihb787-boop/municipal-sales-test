@@ -27,14 +27,15 @@
 
 ### A. 予算更新（`data/budgets.json`）
 1. 対象自治体の公式財政ページから、当初予算・最新補正予算の公式URL（HTMLまたはPDF）を確認する。
-2. `sources[]` に公式URL・種別・ラベルを登録し、PDF本文から直接照合できた事業単位内訳を `items[]` に追加する。
+2. `sources[]` に公式URL・種別・ラベルおよびテキスト抽出可否 `pdfTextStatus`（`text` / `image_pdf` / `split_unverified`）を登録し、PDF本文から直接照合できた事業単位内訳を `items[]`（任意で `quote` 40文字以内）に追加する。
 3. 議決状況（原案可決／提出中／未確認）と金額単位を確認し、陳腐化した記述（例:「議決未確認」等）を更新する。
 4. `status`（`VERIFIED` / `NEEDS_REVALIDATION` / `UNVERIFIED_CANDIDATE` / `UNKNOWN`）と `updatedAt` を更新する。
 
 ### B. 計画・施政方針更新（`data/plans.json`）
 1. 新規・改訂された総合計画、DX推進計画、都市計画マスタープラン、令和X年度施政方針の公式ページ・PDFを確認する。
 2. `retrievedAt`（ISO日付）を更新し、PDFがない・HTMLのみの資料は `pdfUrl: null`＋`verificationNote` で明示する。
-3. 仮説が参照する計画PDFが差し替わった場合は、`proposals.json` の `planSources[].pdfPage` / `printedPage` / `quote`（40文字以内）を再照合する（自動変更は最小限にし、内容変更は `docs/runbook-proposals.md` で人の判断を経る）。必要に応じ手動CLI `scripts/verify_plan_pages.py`（`--pdf-dir` / `--pdf-map` / `--fetch --strict`、予算確認は `--include-budgets`）でページズレを検査する（外部PDF取得を伴うためGitHub Actions CIでは実行しない）。
+3. 仮説が参照する計画PDFが差し替わった場合は、`proposals.json` の `planSources[].pdfPage` / `printedPage` / `quote`（40文字以内）を再照合する（自動変更は最小限にし、内容変更は `docs/runbook-proposals.md` で人の判断を経る）。あわせて同一自治体の `budgets.json` と `proposals.json` の `planSources` を再照合チェックリストとして確認する。
+4. PDF差し替え・年度更新時は `python3 scripts/verify_plan_pages.py --pdf-dir <dir> --include-budgets --strict`（または `--pdf-map <map.json>` / `--fetch`）を実行し、計画および予算明細のページズレを検査する（`quote` 未指定の予算明細は事業名＋金額によるフォールバック照合、画像PDFは `unverifiable_image_pdf` として明示記録。外部PDF取得を伴うためGitHub Actions CIでは実行しない）。
 
 ### C. manifest同期・仮説波及キュー起票
 - `python3 scripts/sync_manifest.py` を実行して `data/manifest.json` の `layers.budgets` / `layers.plans` の `updatedAt`・`count` および `generatedAt` を統一同期する。
@@ -67,8 +68,8 @@ python3 scripts/check_freshness.py
 python3 scripts/diff_report.py --base HEAD --target WORKTREE
 python3 scripts/analyze_impact.py --base HEAD --target WORKTREE
 python3 scripts/export_brief_md.py --check
-# 手動PDFページ検証（CI対象外、ローカルPDFまたは --fetch 利用）
-# python3 scripts/verify_plan_pages.py --pdf-dir <dir> --strict
+# PDFページ検証（計画・予算フォールバック照合。CI対象外、ローカルPDFまたは --fetch 利用）
+# python3 scripts/verify_plan_pages.py --pdf-dir <dir> --include-budgets --strict
 # python3 scripts/verify_plan_pages.py --pdf-map <map.json> --include-budgets --strict
 # 必要に応じて再生成: python3 scripts/export_brief_md.py -o /path/to/copilot_brief_all.md
 ```

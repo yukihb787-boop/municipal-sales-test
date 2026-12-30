@@ -150,7 +150,8 @@ def load_existing_ledger(root=ROOT):
     return by_key
 
 
-def find_known_gap_state(known_gaps, city_id, session_key):
+def find_known_gap_entry(known_gaps, city_id, session_key):
+    """Return (state, is_wildcard) for a matching known-gaps entry, or (None, False)."""
     valid_states = set(STATES)
     exact = next(
         (g for g in known_gaps
@@ -158,15 +159,20 @@ def find_known_gap_state(known_gaps, city_id, session_key):
         None,
     )
     if exact and exact.get("state") in valid_states:
-        return exact["state"]
+        return exact["state"], False
     wildcard = next(
         (g for g in known_gaps
          if g.get("cityId") == "*" and g.get("sessionKey") == session_key),
         None,
     )
     if wildcard and wildcard.get("state") in valid_states:
-        return wildcard["state"]
-    return None
+        return wildcard["state"], True
+    return None, False
+
+
+def find_known_gap_state(known_gaps, city_id, session_key):
+    state, _ = find_known_gap_entry(known_gaps, city_id, session_key)
+    return state
 
 
 def _parse_month_day(md_str):
@@ -347,6 +353,8 @@ def _build_all_layer_summaries(root, cities, index, cells):
         b_ex = bids_data.get("exceptions") or []
         b_next = _add_days_iso(b_updated, cadences["bids"])
         by_city = []
+        total_verified = 0
+        total_unverified = 0
         for c in cities:
             cid = c["cityId"]
             sub_items = [x for x in b_items if isinstance(x, dict) and x.get("cityId") == cid]
@@ -355,20 +363,43 @@ def _build_all_layer_summaries(root, cities, index, cells):
                 1 for ex in b_ex
                 if isinstance(ex, dict) and ex.get("cityId") == cid and ex.get("status") == "UNKNOWN"
             )
+            verified_cnt = sum(
+                1 for x in sub_items
+                if x.get("verificationStatus") in ("VERIFIED", "VERIFIED_CORRECTED")
+            )
+            unverified_cnt = sum(
+                1 for x in sub_items
+                if x.get("verificationStatus") == "UNVERIFIED"
+            )
+            total_verified += verified_cnt
+            total_unverified += unverified_cnt
+            ver_rate = round(verified_cnt / len(sub_items), 4) if sub_items else 0.0
+            c_state = (
+                "complete"
+                if (sub_items and unk_ex == 0 and unverified_cnt == 0)
+                else ("partial" if sub_items else "not_attempted")
+            )
             by_city.append({
                 "cityId": cid,
                 "name": city_name_map.get(cid, cid),
                 "itemCount": len(sub_items),
+                "verifiedCount": verified_cnt,
+                "unverifiedCount": unverified_cnt,
+                "verificationRate": ver_rate,
                 "latestOpenDate": open_dates[-1] if open_dates else None,
                 "unknownExceptionCount": unk_ex,
-                "state": "complete" if (sub_items and unk_ex == 0) else ("partial" if sub_items else "not_attempted"),
+                "state": c_state,
             })
+        overall_ver_rate = round(total_verified / len(b_items), 4) if b_items else 0.0
         bids_summary = {
             "updatedAt": b_updated,
             "reconciledAt": bids_data.get("reconciledAt"),
             "cadenceDays": cadences["bids"],
             "nextCheckAt": b_next,
             "totalItems": len(b_items),
+            "verifiedCount": total_verified,
+            "unverifiedCount": total_unverified,
+            "verificationRate": overall_ver_rate,
             "exceptionsCount": len(b_ex),
             "byCity": by_city,
         }
@@ -629,7 +660,7 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
             by_status = dict(collections.Counter(i["status"] for i in sub))
             closed = sum(1 for i in sub if i.get("closed"))
             unconfirmed = len(sub) - by_status.get("confirmed", 0) - closed
-            gap_state = find_known_gap_state(known_gaps, city_id, session)
+            gap_state, gap_is_wildcard = find_known_gap_entry(known_gaps, city_id, session)
 
             # Preserve attempt-tracking fields when present.
             population_count = prev.get("populationCount")
@@ -763,7 +794,16 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
                     if not explicit_next_check:
                         next_check_at = None
             elif gap_state:
-                state = gap_state
+                # A-09: if only a wildcard pending_publication matched and cell has mixed confirmed+unconfirmed, prefer partial
+                if (
+                    gap_is_wildcard
+                    and gap_state == "pending_publication"
+                    and by_status.get("confirmed", 0) >= 1
+                    and unconfirmed >= 1
+                ):
+                    state = "partial"
+                else:
+                    state = gap_state
                 if not next_check_at:
                     next_check_at = default_next_check_at(
                         city_id,
@@ -867,6 +907,8 @@ def parse_args(argv):
     parser.add_argument("--merge-attempts-dir", help="Directory of per-city attempt JSON files")
     parser.add_argument("--no-holiday-shift", action="store_true",
                         help="Disable year-end/holiday window nextCheckAt shift")
+    parser.add_argument("--check", action="store_true",
+                        help="Verify state/collection-ledger.json is up to date without writing")
     return parser.parse_args(argv)
 
 
@@ -900,6 +942,28 @@ def main(argv=None):
         attempt_updates.extend(_load_attempt_entries_from_dir(args.merge_attempts_dir))
 
     out = root / "state" / "collection-ledger.json"
+    if args.check:
+        try:
+            ledger = build_ledger(
+                root=root,
+                attempt_updates=attempt_updates or None,
+                add_sessions=args.add_session or None,
+                apply_holiday_shift=not args.no_holiday_shift,
+            )
+        except (ValueError, json.JSONDecodeError, FileNotFoundError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+        expected = json.dumps(ledger, ensure_ascii=False, indent=1) + "\n"
+        current = out.read_text(encoding="utf-8") if out.exists() else None
+        if current != expected:
+            print(
+                "FAIL state/collection-ledger.json is out of date (run python3 scripts/build_ledger.py)",
+                file=sys.stderr,
+            )
+            return 1
+        print(f"OK collection-ledger.json is up to date (cells={len(ledger['cells'])})")
+        return 0
+
     try:
         with FileLock(out):
             ledger = build_ledger(

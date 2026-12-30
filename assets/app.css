@@ -359,6 +359,12 @@ textarea {
   color: var(--urgent-fg);
 }
 
+.alert-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-bd);
+  color: var(--warn-fg);
+}
+
 .alert-ordered {
   background: var(--ordered-bg);
   border-color: var(--ordered-bd);
@@ -1372,6 +1378,10 @@ textarea {
 
   .filter-grid-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filter-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .city-grid {

@@ -30,20 +30,29 @@
    "cadenceDays": 14,
    "nextCheckAt": "2027-01-13",
    "totalItems": 844,
+   "verifiedCount": 139,
+   "unverifiedCount": 705,
+   "verificationRate": 0.1647,
    "exceptionsCount": 10,
    "byCity": [
     {
      "cityId": "kasukabe",
      "name": "春日部市",
      "itemCount": 101,
+     "verifiedCount": 8,
+     "unverifiedCount": 93,
+     "verificationRate": 0.0792,
      "latestOpenDate": "2026-12-22",
      "unknownExceptionCount": 0,
-     "state": "complete"
+     "state": "partial"
     },
     {
      "cityId": "ageo",
      "name": "上尾市",
      "itemCount": 137,
+     "verifiedCount": 18,
+     "unverifiedCount": 119,
+     "verificationRate": 0.1314,
      "latestOpenDate": "2026-12-25",
      "unknownExceptionCount": 1,
      "state": "partial"
@@ -52,6 +61,9 @@
      "cityId": "iruma",
      "name": "入間市",
      "itemCount": 140,
+     "verifiedCount": 30,
+     "unverifiedCount": 110,
+     "verificationRate": 0.2143,
      "latestOpenDate": "2026-12-24",
      "unknownExceptionCount": 1,
      "state": "partial"
@@ -60,6 +72,9 @@
      "cityId": "tokorozawa",
      "name": "所沢市",
      "itemCount": 44,
+     "verifiedCount": 13,
+     "unverifiedCount": 31,
+     "verificationRate": 0.2955,
      "latestOpenDate": "2026-12-24",
      "unknownExceptionCount": 1,
      "state": "partial"
@@ -68,6 +83,9 @@
      "cityId": "hanno",
      "name": "飯能市",
      "itemCount": 165,
+     "verifiedCount": 8,
+     "unverifiedCount": 157,
+     "verificationRate": 0.0485,
      "latestOpenDate": "2026-12-08",
      "unknownExceptionCount": 1,
      "state": "partial"
@@ -76,14 +94,20 @@
      "cityId": "sayama",
      "name": "狭山市",
      "itemCount": 100,
+     "verifiedCount": 15,
+     "unverifiedCount": 85,
+     "verificationRate": 0.15,
      "latestOpenDate": "2026-12-16",
      "unknownExceptionCount": 0,
-     "state": "complete"
+     "state": "partial"
     },
     {
      "cityId": "tsurugashima",
      "name": "鶴ヶ島市",
      "itemCount": 27,
+     "verifiedCount": 27,
+     "unverifiedCount": 0,
+     "verificationRate": 1.0,
      "latestOpenDate": "2026-12-07",
      "unknownExceptionCount": 2,
      "state": "partial"
@@ -92,6 +116,9 @@
      "cityId": "hidaka",
      "name": "日高市",
      "itemCount": 70,
+     "verifiedCount": 5,
+     "unverifiedCount": 65,
+     "verificationRate": 0.0714,
      "latestOpenDate": "2026-10-29",
      "unknownExceptionCount": 2,
      "state": "partial"
@@ -100,6 +127,9 @@
      "cityId": "kawajima",
      "name": "川島町",
      "itemCount": 60,
+     "verifiedCount": 15,
+     "unverifiedCount": 45,
+     "verificationRate": 0.25,
      "latestOpenDate": "2026-12-07",
      "unknownExceptionCount": 1,
      "state": "partial"

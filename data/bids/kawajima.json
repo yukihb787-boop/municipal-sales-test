@@ -15,7 +15,8 @@
   },
   "directLinkReasons": {
    "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
-   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
+   "dlr_1": "自治体公式HP公開の入札結果PDF直リンクを昇格登録（県電子入札ポータルURLはsources[]に併記）。",
+   "dlr_2": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
   },
   "sources": {
    "src_0": {
@@ -87,7 +88,7 @@
     }
    ],
    "verificationNoteRef": "vn_2",
-   "directLinkReasonRef": "dlr_1",
+   "directLinkReasonRef": "dlr_2",
    "sourceRefs": [
     "src_0"
    ]
@@ -128,7 +129,7 @@
     }
    ],
    "verificationNoteRef": "vn_2",
-   "directLinkReasonRef": "dlr_1",
+   "directLinkReasonRef": "dlr_2",
    "sourceRefs": [
     "src_0"
    ]
@@ -162,7 +163,7 @@
      "isWinner": false
     }
    ],
-   "directLinkReasonRef": "dlr_1",
+   "directLinkReasonRef": "dlr_2",
    "sourceRefs": [
     "src_0"
    ]
@@ -407,7 +408,7 @@
     }
    ],
    "verificationNoteRef": "vn_1",
-   "directLinkReasonRef": "dlr_0",
+   "directLinkReasonRef": "dlr_1",
    "sourceRefs": [
     "src_0",
     {
@@ -797,7 +798,7 @@
     }
    ],
    "verificationNoteRef": "vn_1",
-   "directLinkReasonRef": "dlr_0",
+   "directLinkReasonRef": "dlr_1",
    "sourceRefs": [
     "src_0",
     "src_2"
@@ -846,7 +847,7 @@
     }
    ],
    "verificationNoteRef": "vn_1",
-   "directLinkReasonRef": "dlr_0",
+   "directLinkReasonRef": "dlr_1",
    "sourceRefs": [
     "src_0",
     "src_2"
@@ -1009,7 +1010,7 @@
     }
    ],
    "verificationNoteRef": "vn_1",
-   "directLinkReasonRef": "dlr_0",
+   "directLinkReasonRef": "dlr_1",
    "sourceRefs": [
     "src_0",
     "src_1"
@@ -1094,7 +1095,7 @@
     }
    ],
    "verificationNoteRef": "vn_1",
-   "directLinkReasonRef": "dlr_0",
+   "directLinkReasonRef": "dlr_1",
    "sourceRefs": [
     "src_0",
     "src_1"
@@ -1539,7 +1540,7 @@
     }
    ],
    "verificationNoteRef": "vn_1",
-   "directLinkReasonRef": "dlr_0",
+   "directLinkReasonRef": "dlr_1",
    "sourceRefs": [
     "src_0",
     {
@@ -1935,7 +1936,7 @@
     }
    ],
    "verificationNoteRef": "vn_1",
-   "directLinkReasonRef": "dlr_0",
+   "directLinkReasonRef": "dlr_1",
    "sourceRefs": [
     "src_0",
     {
@@ -2445,7 +2446,7 @@
     }
    ],
    "verificationNoteRef": "vn_1",
-   "directLinkReasonRef": "dlr_0",
+   "directLinkReasonRef": "dlr_1",
    "sourceRefs": [
     "src_0",
     "src_4"
@@ -2488,7 +2489,7 @@
     }
    ],
    "verificationNoteRef": "vn_1",
-   "directLinkReasonRef": "dlr_0",
+   "directLinkReasonRef": "dlr_1",
    "sourceRefs": [
     "src_0",
     "src_4"

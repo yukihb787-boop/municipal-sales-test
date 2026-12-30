@@ -28,6 +28,7 @@ from app_meta import (  # noqa: E402
     CITIES as CITY_ORDER,
     CITY_IDS,
     CITY_NAMES as CITY_NAME_MAP,
+    CITY_REGIONS,
     CONTRACT_STATUS_LABELS,
     COUNCIL_STATUS_LABELS,
     EXCEPTION_STATUS_LABELS,
@@ -106,6 +107,30 @@ def _classify_url_specificity(url, layer, item=None, budget_items=None, bid_item
 def _spec_label(url, layer, item=None, budget_items=None):
     code = _classify_url_specificity(url, layer, item=item, budget_items=budget_items)
     return SPECIFICITY_LABELS.get(code, "URLなし")
+
+
+def _extra_bid_sources_line(bid, indent):
+    main_url = _safe_http_url((bid or {}).get("officialUrl"))
+    srcs = (bid or {}).get("sources") or []
+    seen = {main_url} if main_url else set()
+    parts = []
+    for s in srcs:
+        if not isinstance(s, dict):
+            continue
+        u = _safe_http_url(s.get("url"))
+        if not u or u in seen:
+            continue
+        seen.add(u)
+        s_spec_code = s.get("specificity")
+        if s_spec_code in ("direct", "list", "portal"):
+            s_spec = SPECIFICITY_LABELS.get(s_spec_code, "URLなし")
+        else:
+            s_spec = _spec_label(u, "bids", item={"sources": [s]})
+        label = s.get("label") or s.get("title") or u
+        parts.append(f"{_md_link(u, label)}（{s_spec}）")
+    if not parts:
+        return ""
+    return f"{indent}- 関連出典: " + " / ".join(parts)
 
 
 def _build_pdf_page_url(pdf_url, pdf_page):
@@ -600,8 +625,9 @@ def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_
             spec = _classify_url_specificity(bid.get("officialUrl"), "bids", item=bid)
             spec_lbl = SPECIFICITY_LABELS.get(spec, "URLなし")
             portal_note = f" ※ポータルトップのため管理番号 `{bid.get('controlNo')}` で検索" if spec == "portal" else ""
+            ver_prefix = "[原票未照合] " if bid.get("verificationStatus") == "UNVERIFIED" else ""
             lines.append(
-                f"  - 管理番号 `{bid.get('controlNo')}`｜開札日: {_single_line(bid.get('openDate'), '未確認')}"
+                f"  - {ver_prefix}管理番号 `{bid.get('controlNo')}`｜開札日: {_single_line(bid.get('openDate'), '未確認')}"
                 f"｜区分: {_single_line(bid.get('category'), '未確認')}"
                 f"｜案件名: {_single_line(bid.get('title'))}"
                 f"｜落札者: {_single_line(bid.get('winner'), '未確認')}"
@@ -609,6 +635,9 @@ def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_
                 f"｜契約: {_format_contract_status(bid.get('contractStatus'))}"
                 f" — {_md_link(bid.get('officialUrl'), '入札出典')}（{spec_lbl}）{portal_note}"
             )
+            extra_src = _extra_bid_sources_line(bid, "    ")
+            if extra_src:
+                lines.append(extra_src)
 
     # Councils
     lines.append(f"- **議会答弁原典（{len(council_refs)}件）**:")
@@ -711,10 +740,21 @@ def _render_city_council_summary(city_council_items, council_detail_by_id):
 
 def _render_city_bid_summary(city_bids, city_exceptions):
     valid_bids = _sort_bids_desc([b for b in city_bids if not _is_bid_flagged(b)])
+    verified_cnt = sum(
+        1 for b in valid_bids
+        if b.get("verificationStatus") in ("VERIFIED", "VERIFIED_CORRECTED")
+    )
+    unverified_cnt = sum(
+        1 for b in valid_bids
+        if b.get("verificationStatus") == "UNVERIFIED"
+    )
     lines = [
         "### 直近の入札動向サマリ【事実】",
         "",
-        f"- **収録件数**: {len(valid_bids)}件（金額は原典記載値のまま・税区分/単位の合算換算なし・0件でも発注なしの証明ではありません）",
+        (
+            f"- **収録件数**: {len(valid_bids)}件（原票照合済 {verified_cnt}件 / 原票未照合 {unverified_cnt}件・"
+            "金額は原典記載値のまま・税区分/単位の合算換算なし・0件でも発注なしの証明ではありません）"
+        ),
         "",
     ]
     top5 = valid_bids[:5]
@@ -727,14 +767,18 @@ def _render_city_bid_summary(city_bids, city_exceptions):
             spec = _classify_url_specificity(b.get("officialUrl"), "bids", item=b)
             spec_lbl = SPECIFICITY_LABELS.get(spec, "URLなし")
             portal_note = f" ※管理番号 `{b.get('controlNo')}` で検索" if spec == "portal" else ""
+            ver_prefix = "[原票未照合] " if b.get("verificationStatus") == "UNVERIFIED" else ""
             lines.append(
-                f"- {_single_line(b.get('openDate'), '開札日未確認')}｜管理番号 `{b.get('controlNo')}`"
+                f"- {ver_prefix}{_single_line(b.get('openDate'), '開札日未確認')}｜管理番号 `{b.get('controlNo')}`"
                 f"｜{_single_line(b.get('category'), '区分未確認')}｜{_single_line(b.get('title'))}"
                 f"｜落札者: {_single_line(b.get('winner'), '未確認')}"
                 f"｜金額: {_format_bid_amount(b.get('amount'))}（{_format_amount_basis(b.get('amountBasis'))}／{_single_line(b.get('priceBasis'), '区分未確認')}）"
                 f"｜{_format_contract_status(b.get('contractStatus'))}"
                 f" — {_md_link(b.get('officialUrl'), '入札出典')}（{spec_lbl}）{portal_note}"
             )
+            extra_src = _extra_bid_sources_line(b, "  ")
+            if extra_src:
+                lines.append(extra_src)
     if city_exceptions:
         lines.append("")
         lines.append(f"**取得例外・未確認区分（{len(city_exceptions)}件）**:")
@@ -748,7 +792,7 @@ def _render_city_bid_summary(city_bids, city_exceptions):
     return lines
 
 
-def render_brief_markdown(data, city_id=None, generated_at=None):
+def render_brief_markdown(data, city_id=None, generated_at=None, region=None, digest=False):
     """Render public repository data into internal-Copilot-ready Markdown."""
     if city_id in ("", "all", None):
         selected_city = None
@@ -757,7 +801,18 @@ def render_brief_markdown(data, city_id=None, generated_at=None):
     else:
         raise ValueError(f"Unknown cityId: {city_id!r}")
 
-    target_cities = [(selected_city, CITY_NAME_MAP[selected_city])] if selected_city else list(CITY_ORDER)
+    target_region = (region or "").strip()
+    if selected_city:
+        target_cities = [(selected_city, CITY_NAME_MAP[selected_city])]
+    elif target_region:
+        target_cities = [
+            (cid, cname) for cid, cname in CITY_ORDER
+            if CITY_REGIONS.get(cid) == target_region
+        ]
+        if not target_cities:
+            raise ValueError(f"Unknown region: {target_region!r}")
+    else:
+        target_cities = list(CITY_ORDER)
     target_ids = {cid for cid, _ in target_cities}
 
     manifest = data.get("manifest") or {}
@@ -779,8 +834,21 @@ def render_brief_markdown(data, city_id=None, generated_at=None):
         council_details_map,
     )
 
-    target_proposals = [p for p in proposals_all if p.get("cityId") in target_ids]
+    target_proposals_all = [p for p in proposals_all if p.get("cityId") in target_ids]
+    target_proposals = (
+        [p for p in target_proposals_all if not _is_ordered_proposal(p) and p.get("aiState") == "urgent"]
+        if digest
+        else target_proposals_all
+    )
     target_bids = [b for b in bids_all if b.get("cityId") in target_ids and not _is_bid_flagged(b)]
+    target_bids_verified = sum(
+        1 for b in target_bids
+        if b.get("verificationStatus") in ("VERIFIED", "VERIFIED_CORRECTED")
+    )
+    target_bids_unverified = sum(
+        1 for b in target_bids
+        if b.get("verificationStatus") == "UNVERIFIED"
+    )
     target_councils = [c for c in council_all if c.get("cityId") in target_ids]
     c_stats = _council_status_counts(target_councils)
 
@@ -803,6 +871,11 @@ def render_brief_markdown(data, city_id=None, generated_at=None):
     )
     if selected_city:
         scope_text = f"{CITY_NAME_MAP[selected_city]}（{selected_city}・{len(target_proposals)}仮説）"
+    elif target_region:
+        suffix = "・急ぎダイジェスト" if digest else ""
+        scope_text = f"エリア: {target_region}（{len(target_cities)}自治体・{len(target_proposals)}仮説{suffix}）"
+    elif digest:
+        scope_text = f"急ぎ仮説ダイジェスト（{len(target_cities)}自治体・急ぎ{len(target_proposals)}仮説）"
     else:
         scope_text = f"全自治体（{len(target_cities)}自治体・全{len(target_proposals)}仮説）"
 
@@ -842,7 +915,7 @@ def render_brief_markdown(data, city_id=None, generated_at=None):
             f"（新規提案候補 {len(new_props)}件［急ぎ {len(urgent_props)} / 仕込み {len(nurture_props)}］"
             f" / 既発注・フォロー {len(ordered_props)}件）"
         ),
-        f"- 公開入札記録: {len(target_bids)}件（実在未確認フラグ除外）",
+        f"- 公開入札記録: {len(target_bids)}件（うち原票照合済 {target_bids_verified}件 / 原票未照合 {target_bids_unverified}件・実在未確認フラグ除外）",
         (
             f"- 公開議会記録: 計{c_stats['total']}件"
             f"（答弁確認済 {c_stats['confirmed']} / 質問まで確認 {c_stats['provisional']} / "
@@ -924,12 +997,13 @@ def render_brief_markdown(data, city_id=None, generated_at=None):
                     )
                 )
 
-        city_councils = [c for c in target_councils if c.get("cityId") == cid]
-        lines.extend(_render_city_council_summary(city_councils, council_detail_by_id))
+        if not digest:
+            city_councils = [c for c in target_councils if c.get("cityId") == cid]
+            lines.extend(_render_city_council_summary(city_councils, council_detail_by_id))
 
-        city_bids = [b for b in bids_all if b.get("cityId") == cid]
-        city_exceptions = [ex for ex in bids_exceptions if ex.get("cityId") == cid]
-        lines.extend(_render_city_bid_summary(city_bids, city_exceptions))
+            city_bids = [b for b in bids_all if b.get("cityId") == cid]
+            city_exceptions = [ex for ex in bids_exceptions if ex.get("cityId") == cid]
+            lines.extend(_render_city_bid_summary(city_bids, city_exceptions))
 
     return "\n".join(lines).rstrip() + "\n"
 
@@ -1032,7 +1106,17 @@ def main():
     parser.add_argument(
         "--city",
         default="all",
-        help="Target cityId (e.g. ageo) or 'all' for all 9 municipalities (default: all)",
+        help="Target cityId (e.g. ageo) or 'all' for all municipalities (default: all)",
+    )
+    parser.add_argument(
+        "--region",
+        default="",
+        help="Filter municipalities by region defined in config/app-meta.json (e.g. 西部)",
+    )
+    parser.add_argument(
+        "--digest",
+        action="store_true",
+        help="Export urgent-proposal digest only (omits non-urgent proposals and council/bid trend blocks)",
     )
     parser.add_argument(
         "-o",
@@ -1059,6 +1143,8 @@ def main():
             data,
             city_id=city_arg,
             generated_at=args.generated_at or None,
+            region=args.region or None,
+            digest=args.digest,
         )
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

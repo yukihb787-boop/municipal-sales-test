@@ -36,14 +36,19 @@ from app_meta import (  # noqa: E402
     VALID_BID_CATEGORIES,
     VALID_BID_CONTRACT_STATUSES,
     VALID_BID_DIRECT_LINK_STATUSES,
+    VALID_BID_TAX_TYPES,
     VALID_BID_VERIFICATION_STATUSES,
     VALID_CITY_IDS,
+    VALID_CITY_STATUSES,
+    VALID_CITY_TIERS,
     VALID_CONFIDENCE_LEVELS,
     VALID_COUNCIL_SOURCE_KINDS,
     VALID_LEDGER_STATES as _VALID_LEDGER_STATES_TUPLE,
     VALID_PASCO_FIELDS,
+    VALID_PDF_TEXT_STATUSES,
     VALID_PRODUCT_PRIORITIES,
     VALID_PROPOSAL_AI_STATES,
+    classify_url_specificity,
 )
 from atomic_io import atomic_write_json  # noqa: E402
 from bids_loader import (  # noqa: E402
@@ -313,6 +318,21 @@ def _validate_ledger(ledger_path, errors, council_index=None):
                 if layers_sec["council"]["totalCells"] != len(ledger["cells"]):
                     errors.append(
                         f"ledger.layers.council.totalCells ({layers_sec['council']['totalCells']!r}) != len(cells) ({len(ledger['cells'])})"
+                    )
+        # A-05: bids cities with unverifiedCount > 0 must not be marked complete
+        if isinstance(layers_sec.get("bids"), dict):
+            for bc in layers_sec["bids"].get("byCity") or []:
+                if not isinstance(bc, dict):
+                    continue
+                unv_cnt = bc.get("unverifiedCount")
+                if (
+                    isinstance(unv_cnt, int)
+                    and not isinstance(unv_cnt, bool)
+                    and unv_cnt > 0
+                    and bc.get("state") == "complete"
+                ):
+                    errors.append(
+                        f"ledger.layers.bids.byCity({bc.get('cityId')}): state='complete' with unverifiedCount={unv_cnt}"
                     )
     cells = ledger.get("cells")
     if not isinstance(cells, list):
@@ -1332,6 +1352,30 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                             errors.append(
                                 f"council/{city_id} {iid}.sources[{s_idx}]: invalid kind {src.get('kind')!r}"
                             )
+            # A-09: confirmed quality gate
+            if item.get("status") == "confirmed":
+                ans_sum = str(item.get("answerSummary") or "").strip()
+                if not ans_sum or ans_sum == "未確認":
+                    errors.append(
+                        f"council/{city_id} {iid}: confirmed item must have substantive answerSummary (got {ans_sum!r})"
+                    )
+                url_str = str(url or "")
+                url_spec = classify_url_specificity(url_str, "council", item=item) if is_valid_http_url(url_str) else "none"
+                if "g07_shitsumon.asp" in url_str.lower() or url_spec == "portal":
+                    errors.append(
+                        f"council/{city_id} {iid}: confirmed item must not use question-list/portal officialUrl ({url_str!r})"
+                    )
+                if (
+                    isinstance(sources, list)
+                    and len(sources) > 0
+                    and all(isinstance(s, dict) and s.get("kind") == "question_notice" for s in sources)
+                    and "g07_shitsumonview" not in url_str.lower()
+                    and not url_str.lower().endswith(".pdf")
+                    and url_spec != "direct"
+                ):
+                    errors.append(
+                        f"council/{city_id} {iid}: confirmed item has only question_notice sources without direct answer URL"
+                    )
         p_counts = payload.get("counts")
         if isinstance(p_counts, dict):
             if p_counts.get("total") != len(p_items):
@@ -1464,6 +1508,12 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                         errors.append(f"{actx}: sources must be a list")
                     else:
                         _check_sources_urls(arch.get("sources"), actx, errors)
+                        for s_idx, src in enumerate(arch.get("sources") or []):
+                            if isinstance(src, dict) and src.get("pdfTextStatus") is not None:
+                                if src.get("pdfTextStatus") not in VALID_PDF_TEXT_STATUSES:
+                                    errors.append(
+                                        f"{actx}.sources[{s_idx}]: invalid pdfTextStatus {src.get('pdfTextStatus')!r}"
+                                    )
                     if not isinstance(arch.get("items"), list):
                         errors.append(f"{actx}: items must be a list")
                     a_note = str(arch.get("note") or "")
@@ -1473,6 +1523,12 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         if b.get("officialUrl") and not is_valid_http_url(b.get("officialUrl")):
             errors.append(f"budgets/{cid}: invalid officialUrl {b.get('officialUrl')!r}")
         _check_sources_urls(b.get("sources"), f"budgets/{cid}", errors)
+        for s_idx, src in enumerate(b.get("sources") or []):
+            if isinstance(src, dict) and src.get("pdfTextStatus") is not None:
+                if src.get("pdfTextStatus") not in VALID_PDF_TEXT_STATUSES:
+                    errors.append(
+                        f"budgets/{cid}.sources[{s_idx}]: invalid pdfTextStatus {src.get('pdfTextStatus')!r}"
+                    )
         b_note = str(b.get("note") or "")
         for tok in FORBIDDEN_LEGACY_NOTE_TOKENS:
             if tok in b_note:
@@ -1514,6 +1570,65 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         elif isinstance(amt, bool) or not isinstance(amt, (int, float)) or amt < 0:
             errors.append(f"{ctx}: amount must be non-negative number, got {amt!r}")
 
+        # A-08: amountBasis <-> priceBasis contradiction check
+        pb_text = str(b.get("priceBasis") or "")
+        if a_basis == "total":
+            for bad_tok in ("総額ではない", "単価契約", "月額", "単価/月額混在注意"):
+                if bad_tok in pb_text:
+                    errors.append(
+                        f"{ctx}: amountBasis='total' contradicts priceBasis containing {bad_tok!r} ({pb_text!r})"
+                    )
+                    break
+        elif a_basis == "monthly" and "単価契約" in pb_text and "月額" not in pb_text:
+            errors.append(f"{ctx}: amountBasis='monthly' contradicts priceBasis {pb_text!r}")
+        elif a_basis == "unit" and "月額" in pb_text and "単価" not in pb_text:
+            errors.append(f"{ctx}: amountBasis='unit' contradicts priceBasis {pb_text!r}")
+
+        # A-08: winnerCorpNo must be null or non-empty string (empty string forbidden)
+        if "winnerCorpNo" in b and b["winnerCorpNo"] is not None:
+            wc = b["winnerCorpNo"]
+            if not isinstance(wc, str) or not wc.strip() or wc != wc.strip():
+                errors.append(f"{ctx}: winnerCorpNo must be null or non-empty trimmed string, got {wc!r}")
+
+        # A-08: participants & participantsIncomplete structural validation
+        pts = b.get("participants")
+        if pts is not None:
+            if not isinstance(pts, list):
+                errors.append(f"{ctx}: participants must be a list")
+            else:
+                winner_count = 0
+                has_is_winner = False
+                for p_idx, pt in enumerate(pts):
+                    pctx = f"{ctx}.participants[{p_idx}]"
+                    if not isinstance(pt, dict):
+                        errors.append(f"{pctx}: must be an object")
+                        continue
+                    pname = pt.get("name")
+                    if not isinstance(pname, str) or not pname.strip():
+                        errors.append(f"{pctx}: name must be a non-empty string, got {pname!r}")
+                    if "isWinner" in pt:
+                        has_is_winner = True
+                        if not isinstance(pt["isWinner"], bool):
+                            errors.append(f"{pctx}: isWinner must be boolean, got {pt['isWinner']!r}")
+                        elif pt["isWinner"] is True:
+                            winner_count += 1
+                    pamt = pt.get("amount")
+                    if pamt is not None and (isinstance(pamt, bool) or not isinstance(pamt, (int, float)) or pamt < 0):
+                        errors.append(f"{pctx}: amount must be null or non-negative number, got {pamt!r}")
+                if len(pts) > 0 and (has_is_winner or root.resolve() == ROOT.resolve()) and winner_count != 1:
+                    errors.append(f"{ctx}: participants must contain exactly 1 isWinner=true entry, got {winner_count}")
+        if "participantsIncomplete" in b and b["participantsIncomplete"] is not None:
+            if not isinstance(b["participantsIncomplete"], bool):
+                errors.append(f"{ctx}: participantsIncomplete must be boolean, got {b['participantsIncomplete']!r}")
+
+        # A-08: optional structured taxType and estimatedPrice
+        if "taxType" in b and b["taxType"] is not None and b["taxType"] not in VALID_BID_TAX_TYPES:
+            errors.append(f"{ctx}: invalid taxType {b['taxType']!r} (expected one of {sorted(VALID_BID_TAX_TYPES)})")
+        if "estimatedPrice" in b and b["estimatedPrice"] is not None:
+            ep = b["estimatedPrice"]
+            if isinstance(ep, bool) or not isinstance(ep, (int, float)) or ep < 0:
+                errors.append(f"{ctx}: estimatedPrice must be null or non-negative number, got {ep!r}")
+
         if not parse_iso_date(b.get("openDate")):
             errors.append(f"{ctx}: invalid or missing openDate {b.get('openDate')!r}")
 
@@ -1542,6 +1657,18 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             if tok in b_vn:
                 errors.append(f"{ctx}: verificationNote contains legacy internal token {tok!r}")
         _check_sources_urls(b.get("sources"), ctx, errors)
+        # A-06: sources[] direct link vs directLinkStatus='portal_only' consistency
+        if dl_status == "portal_only" and isinstance(b.get("sources"), list):
+            for s in b["sources"]:
+                if (
+                    isinstance(s, dict)
+                    and s.get("specificity") == "direct"
+                    and is_valid_http_url(s.get("url"))
+                ):
+                    errors.append(
+                        f"{ctx}: sources[] has direct link {s.get('url')!r} but directLinkStatus is 'portal_only'"
+                    )
+                    break
     for idx, ex in enumerate(layers["bids"].get("exceptions", [])):
         if isinstance(ex, dict) and ex.get("sourceUrl") and not is_valid_http_url(ex.get("sourceUrl")):
             errors.append(f"bids.exceptions[{idx}]: invalid sourceUrl {ex.get('sourceUrl')!r}")
@@ -1593,6 +1720,13 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 budget_items_by_id[bit_id] = (cid, bit)
             if bit.get("sourceUrl") and not is_valid_http_url(bit.get("sourceUrl")):
                 errors.append(f"{ctx}: invalid sourceUrl {bit.get('sourceUrl')!r}")
+            # A-10: optional quote on budget items (<=40 chars)
+            b_quote = bit.get("quote")
+            if b_quote is not None:
+                if not isinstance(b_quote, str):
+                    errors.append(f"{ctx}: quote must be a string, got {b_quote!r}")
+                elif len(b_quote) > 40:
+                    errors.append(f"{ctx}: quote exceeds 40 chars ({len(b_quote)})")
             pids = bit.get("proposalIds")
             if pids is None:
                 continue
@@ -1811,6 +1945,11 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 errors.append(
                     f"proposals/{pid}: evidenceRefs.bids references flagged/unverified bid {cno!r} "
                     f"(verificationStatus={bid.get('verificationStatus')!r}, flag={bid.get('dataQualityFlag')!r})"
+                )
+            elif bid.get("verificationStatus") == "UNVERIFIED":
+                errors.append(
+                    f"proposals/{pid}: evidenceRefs.bids references UNVERIFIED bid {cno!r} "
+                    "(原票照合済みの入札のみ根拠紐付け可)"
                 )
             bid_date = parse_iso_date(bid.get("openDate"))
             if proposals_updated and bid_date and proposals_updated < bid_date:
@@ -2093,9 +2232,54 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     elif root.resolve() == ROOT.resolve():
         errors.append(f"product-keywords file missing: {pk_path}")
 
+    active_expected_city_ids = list(city_keys)
+    app_meta_path = root / APP_META_JSON_REL
+    if app_meta_path.exists() or root.resolve() == ROOT.resolve():
+        if not app_meta_path.exists():
+            errors.append(f"app-meta config file missing: {app_meta_path}")
+        else:
+            try:
+                am_data = json.loads(app_meta_path.read_text(encoding="utf-8"))
+                for req_k in ("cities", "storageKeys", "planKeys", "urlSpecificity", "forbiddenVisibleTokens"):
+                    if req_k not in am_data:
+                        errors.append(f"app-meta.json missing required key: {req_k}")
+                # A-12: validate optional region / tier / status onboarding metadata
+                onboarding_ids = set()
+                for c_idx, c_entry in enumerate(am_data.get("cities") or []):
+                    if not isinstance(c_entry, dict):
+                        errors.append(f"app-meta.json cities[{c_idx}]: must be an object")
+                        continue
+                    if "region" in c_entry and (not isinstance(c_entry["region"], str) or not c_entry["region"].strip()):
+                        errors.append(f"app-meta.json cities[{c_idx}].region: must be a non-empty string")
+                    if "tier" in c_entry and c_entry["tier"] not in VALID_CITY_TIERS:
+                        errors.append(
+                            f"app-meta.json cities[{c_idx}].tier: invalid value {c_entry['tier']!r}"
+                        )
+                    if "status" in c_entry:
+                        if c_entry["status"] not in VALID_CITY_STATUSES:
+                            errors.append(
+                                f"app-meta.json cities[{c_idx}].status: invalid value {c_entry['status']!r}"
+                            )
+                        elif c_entry["status"] == "onboarding" and c_entry.get("cityId"):
+                            onboarding_ids.add(c_entry["cityId"])
+                if onboarding_ids:
+                    active_expected_city_ids = [cid for cid in city_keys if cid not in onboarding_ids]
+                url_spec = am_data.get("urlSpecificity") or {}
+                if url_spec.get("defaultFallback") == "direct":
+                    errors.append("app-meta.json urlSpecificity.defaultFallback must not be 'direct'")
+                am_js_path = root / APP_META_JS_REL
+                if not am_js_path.exists():
+                    errors.append(f"generated JS missing: {am_js_path} (run scripts/build_app_meta.py)")
+                else:
+                    res = build_app_meta(root=root, check_only=True)
+                    if res["changed"]:
+                        errors.append("assets/app-meta.js is out of sync with config/app-meta.json (run scripts/build_app_meta.py)")
+            except (json.JSONDecodeError, OSError) as exc:
+                errors.append(f"app-meta validation failed: {exc}")
+
     sources_path = root / DEFAULT_SOURCES_CONFIG_REL
     if sources_path.exists():
-        _validate_sources_config(sources_path, errors, expected_city_ids=city_keys)
+        _validate_sources_config(sources_path, errors, expected_city_ids=active_expected_city_ids)
     elif root.resolve() == ROOT.resolve():
         errors.append(f"sources config file missing: {sources_path}")
 
@@ -2110,29 +2294,6 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         _validate_sessions_config(sessions_path, errors)
     elif root.resolve() == ROOT.resolve():
         errors.append(f"sessions config file missing: {sessions_path}")
-
-    app_meta_path = root / APP_META_JSON_REL
-    if app_meta_path.exists() or root.resolve() == ROOT.resolve():
-        if not app_meta_path.exists():
-            errors.append(f"app-meta config file missing: {app_meta_path}")
-        else:
-            try:
-                am_data = json.loads(app_meta_path.read_text(encoding="utf-8"))
-                for req_k in ("cities", "storageKeys", "planKeys", "urlSpecificity", "forbiddenVisibleTokens"):
-                    if req_k not in am_data:
-                        errors.append(f"app-meta.json missing required key: {req_k}")
-                url_spec = am_data.get("urlSpecificity") or {}
-                if url_spec.get("defaultFallback") == "direct":
-                    errors.append("app-meta.json urlSpecificity.defaultFallback must not be 'direct'")
-                am_js_path = root / APP_META_JS_REL
-                if not am_js_path.exists():
-                    errors.append(f"generated JS missing: {am_js_path} (run scripts/build_app_meta.py)")
-                else:
-                    res = build_app_meta(root=root, check_only=True)
-                    if res["changed"]:
-                        errors.append("assets/app-meta.js is out of sync with config/app-meta.json (run scripts/build_app_meta.py)")
-            except (json.JSONDecodeError, OSError) as exc:
-                errors.append(f"app-meta validation failed: {exc}")
 
     if (root / "sw.js").exists():
         pwa_errors, pwa_warnings, _ = check_pwa_consistency(root)
