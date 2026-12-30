@@ -4279,12 +4279,15 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertIn("patch_bids.py", bids_rb)
 
     def test_activity_page_structure_holiday_parity_and_sw_version(self):
-        """Verify #activity markup, 5-tab invariant, no horizontal-scroll table, sw.js v3-32, and check_freshness holiday parity."""
+        """Verify #activity markup, 5-tab invariant, no horizontal-scroll table, sw.js v3-33, plan sections parity, and check_freshness holiday parity."""
         index_html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="view-activity"', index_html)
         self.assertIn('id="btn-maint-to-activity"', index_html)
         self.assertIn('href="#activity"', index_html)
         self.assertIn('id="btn-activity-back"', index_html)
+        self.assertIn('data-activity-sort="priority"', index_html)
+        self.assertIn('data-activity-sort="oldest"', index_html)
+        self.assertIn('data-activity-sort="city"', index_html)
         # Ensure #view-activity does not use horizontal-scroll data-table
         act_start = index_html.index('id="view-activity"')
         act_end = index_html.index("</section>", act_start)
@@ -4292,19 +4295,28 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertNotIn("table-scroll", act_section)
         self.assertNotIn("data-table", act_section)
 
-        # Verify sw.js VERSION is bumped to v3-32 and collection-ledger.json is not precached
+        # Verify sw.js VERSION is bumped to v3-33 and collection-ledger.json is not precached
         from check_pwa_cache import parse_sw
         sw_info = parse_sw(ROOT / "sw.js")
-        self.assertEqual(sw_info["version"], "v3-32")
+        self.assertEqual(sw_info["version"], "v3-33")
         self.assertNotIn("./state/collection-ledger.json", sw_info["data"])
 
-        # Verify holiday shift parity between scripts/check_freshness.py and assets/app.js
-        import datetime
+        # Verify plan section parity between assets/app.js ACTIVITY_PLAN_SECTIONS and scripts/check_freshness.py PLAN_CHECK_SECTIONS
+        import re
         from check_freshness import (
+            PLAN_CHECK_SECTIONS,
             holiday_shift_days_for_interval,
             load_holiday_windows,
             shift_date_if_in_holiday_window,
         )
+        app_js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        m_plan_sec = re.search(r"const ACTIVITY_PLAN_SECTIONS\s*=\s*(\[[^\]]+\])", app_js)
+        self.assertIsNotNone(m_plan_sec, "ACTIVITY_PLAN_SECTIONS must be defined in assets/app.js")
+        js_plan_sections = tuple(json.loads(m_plan_sec.group(1)))
+        self.assertEqual(js_plan_sections, PLAN_CHECK_SECTIONS)
+
+        # Verify holiday shift parity between scripts/check_freshness.py and assets/app.js
+        import datetime
         hw = load_holiday_windows(root=ROOT)
         self.assertEqual(
             holiday_shift_days_for_interval(

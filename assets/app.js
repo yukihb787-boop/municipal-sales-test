@@ -18,7 +18,7 @@
 
   const COUNCIL_STATUS_ORDER = APP_META.councilStatusOrder;
   const COUNCIL_SORT_DEFAULT = "confirmed_first";
-  const ACTIVITY_SORT_DEFAULT = "oldest";
+  const ACTIVITY_SORT_DEFAULT = "priority";
   const ACTIVITY_DAY_MS = 86400000;
   const ACTIVITY_DEFAULT_CADENCE_DAYS = {
     bids: 14,
@@ -42,12 +42,12 @@
     { key: "plans", label: "計画" },
     { key: "proposals", label: "仮説" }
   ];
-  const ACTIVITY_PLAN_SECTIONS = ["comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods"];
+  const ACTIVITY_PLAN_SECTIONS = ["comprehensivePlan", "dxPlan", "mayorPolicy"];
   const ACTIVITY_ALERT_META = {
     overdue: { label: "期限超過", cls: "badge-fail", rowCls: "activity-row-overdue", rank: 0 },
     approaching: { label: "期限接近", cls: "badge-warn", rowCls: "activity-row-approaching", rank: 1 },
-    ok: { label: "正常", cls: "badge-ok", rowCls: "activity-row-ok", rank: 2 },
-    unknown: { label: "未確認", cls: "badge-unknown", rowCls: "activity-row-unknown", rank: 3 }
+    unknown: { label: "未確認", cls: "badge-unknown", rowCls: "activity-row-unknown", rank: 2 },
+    ok: { label: "正常", cls: "badge-ok", rowCls: "activity-row-ok", rank: 3 }
   };
 
   const COUNCIL_STATUS_META = APP_META.councilStatusMeta;
@@ -3915,6 +3915,8 @@
     let holidayShiftDays = 0;
     let effectiveCadenceDays = null;
     let dueNoneLabel = "";
+    let bidsUnverifiedCount = null;
+    let bidsTotalCount = null;
     const notes = [];
 
     if (layerKey === "council") {
@@ -3975,6 +3977,10 @@
       lastCheckedAt = parsedCheck ? parsedCheck.iso : null;
       const cityBidLedger = ctx.bidsLedgerByCity.get(cityId) || null;
       const cityBids = ctx.bidsByCity.get(cityId) || [];
+      bidsTotalCount = cityBids.length;
+      bidsUnverifiedCount = cityBids.filter(function (b) {
+        return b && b.verificationStatus === "UNVERIFIED";
+      }).length;
       let latestOpen = cityBidLedger && cityBidLedger.latestOpenDate ? cityBidLedger.latestOpenDate : null;
       if (!latestOpen && cityBids.length > 0) {
         latestOpen = cityBids[0] && cityBids[0].openDate ? cityBids[0].openDate : null;
@@ -3987,6 +3993,15 @@
         effectiveDueDate = addDaysIso(lastCheckedAt, effectiveCadenceDays);
       }
       notes.push("全自治体共通照合日" + (latestOpen ? "／最新開札 " + latestOpen : ""));
+      if (bidsTotalCount > 0) {
+        if (bidsUnverifiedCount > 0) {
+          notes.push("未照合 " + bidsUnverifiedCount + "/" + bidsTotalCount + "件");
+        } else {
+          notes.push("未照合 0/" + bidsTotalCount + "件（全件照合済）");
+        }
+      } else {
+        notes.push("未照合 0/0件（対象案件なし）");
+      }
     } else if (layerKey === "budgets") {
       cadenceDays = (ledgerLayerObj && typeof ledgerLayerObj.cadenceDays === "number" && ledgerLayerObj.cadenceDays > 0)
         ? ledgerLayerObj.cadenceDays
@@ -4114,7 +4129,9 @@
       daysRemaining: daysRemaining,
       dueNoneLabel: dueNoneLabel,
       alert: alert,
-      note: notes.join("・")
+      note: notes.join("・"),
+      bidsUnverifiedCount: bidsUnverifiedCount,
+      bidsTotalCount: bidsTotalCount
     };
   }
 
@@ -4198,23 +4215,42 @@
     return { todayIso: today, rows: rows };
   }
 
+  function normalizeActivitySortMode(sortMode) {
+    if (sortMode === "oldest" || sortMode === "city" || sortMode === "priority") {
+      return sortMode;
+    }
+    return ACTIVITY_SORT_DEFAULT;
+  }
+
   function sortActivityRows(rows, sortMode) {
-    const mode = sortMode === "city" ? "city" : ACTIVITY_SORT_DEFAULT;
+    const mode = normalizeActivitySortMode(sortMode);
     return rows.slice().sort(function (a, b) {
       if (mode === "city") {
         if (a.cityIndex !== b.cityIndex) return a.cityIndex - b.cityIndex;
         return a.layerIndex - b.layerIndex;
       }
-      // Default "oldest": ageDays descending (unknown placed at bottom)
+      const aRank = (ACTIVITY_ALERT_META[a.alert] || ACTIVITY_ALERT_META.unknown).rank;
+      const bRank = (ACTIVITY_ALERT_META[b.alert] || ACTIVITY_ALERT_META.unknown).rank;
       const aHasAge = typeof a.ageDays === "number" && Number.isFinite(a.ageDays);
       const bHasAge = typeof b.ageDays === "number" && Number.isFinite(b.ageDays);
+      if (mode === "priority") {
+        // Default "priority" (要対応順): overdue -> approaching -> unknown -> ok,
+        // within same alert: ageDays descending (unknown age at bottom of bucket)
+        if (aRank !== bRank) return aRank - bRank;
+        if (aHasAge && !bHasAge) return -1;
+        if (!aHasAge && bHasAge) return 1;
+        if (aHasAge && bHasAge && a.ageDays !== b.ageDays) {
+          return b.ageDays - a.ageDays;
+        }
+        if (a.cityIndex !== b.cityIndex) return a.cityIndex - b.cityIndex;
+        return a.layerIndex - b.layerIndex;
+      }
+      // "oldest": ageDays descending (unknown placed at bottom)
       if (aHasAge && !bHasAge) return -1;
       if (!aHasAge && bHasAge) return 1;
       if (aHasAge && bHasAge && a.ageDays !== b.ageDays) {
         return b.ageDays - a.ageDays;
       }
-      const aRank = (ACTIVITY_ALERT_META[a.alert] || ACTIVITY_ALERT_META.unknown).rank;
-      const bRank = (ACTIVITY_ALERT_META[b.alert] || ACTIVITY_ALERT_META.unknown).rank;
       if (aRank !== bRank) return aRank - bRank;
       if (a.cityIndex !== b.cityIndex) return a.cityIndex - b.cityIndex;
       return a.layerIndex - b.layerIndex;
@@ -4226,15 +4262,28 @@
     let approachingCount = 0;
     let okCount = 0;
     let unknownCount = 0;
-    let oldest = null;
-    let oldestTieCount = 0;
 
     rows.forEach(function (r) {
       if (r.alert === "overdue") overdueCount += 1;
       else if (r.alert === "approaching") approachingCount += 1;
       else if (r.alert === "ok") okCount += 1;
       else unknownCount += 1;
+    });
 
+    const focusScope = overdueCount > 0
+      ? "overdue"
+      : (approachingCount > 0 ? "approaching" : "all");
+    const focusLabel = focusScope === "overdue"
+      ? "最も古い超過項目"
+      : (focusScope === "approaching" ? "最も古い接近項目" : "最も古い項目");
+
+    const focusRows = focusScope === "all"
+      ? rows
+      : rows.filter(function (r) { return r.alert === focusScope; });
+
+    let oldest = null;
+    let oldestTieCount = 0;
+    focusRows.forEach(function (r) {
       if (typeof r.ageDays === "number" && Number.isFinite(r.ageDays)) {
         if (!oldest || r.ageDays > oldest.ageDays) {
           oldest = r;
@@ -4244,6 +4293,10 @@
         }
       }
     });
+    if (!oldest && focusRows.length > 0) {
+      oldest = focusRows[0];
+      oldestTieCount = focusRows.length;
+    }
 
     return {
       total: rows.length,
@@ -4251,6 +4304,8 @@
       approachingCount: approachingCount,
       okCount: okCount,
       unknownCount: unknownCount,
+      focusScope: focusScope,
+      focusLabel: focusLabel,
       oldest: oldest,
       oldestTieCount: oldestTieCount
     };
@@ -4259,7 +4314,7 @@
   function applyActivityParamsToControls(params) {
     const p = params || {};
     const cityVal = p.city && CITY_ID_SET.has(p.city) ? p.city : "";
-    const sortVal = p.sort === "city" ? "city" : ACTIVITY_SORT_DEFAULT;
+    const sortVal = normalizeActivitySortMode(p.sort);
     state.activityFilter = { city: cityVal, sort: sortVal };
     const citySel = document.getElementById("activity-city");
     if (citySel) citySel.value = cityVal;
@@ -4267,7 +4322,7 @@
   }
 
   function syncActivitySortButtons() {
-    const mode = state.activityFilter.sort === "city" ? "city" : ACTIVITY_SORT_DEFAULT;
+    const mode = normalizeActivitySortMode(state.activityFilter.sort);
     document.querySelectorAll("[data-activity-sort]").forEach(function (btn) {
       const isAct = btn.getAttribute("data-activity-sort") === mode;
       btn.setAttribute("aria-pressed", isAct ? "true" : "false");
@@ -4356,7 +4411,7 @@
             escapeHtml(summary.oldest.cityName + "・" + summary.oldest.layerLabel) +
           '</p>' +
           '<p class="activity-summary-sub">' +
-            escapeHtml(summary.oldest.lastCheckedAt + "（" + formatActivityAgeText(summary.oldest.ageDays) + "）" +
+            escapeHtml((summary.oldest.lastCheckedAt || "未確認") + "（" + formatActivityAgeText(summary.oldest.ageDays) + "）" +
               (summary.oldestTieCount > 1 ? " ほか" + (summary.oldestTieCount - 1) + "件同日" : "")) +
           '</p>'
         : '<p class="activity-summary-oldest-main">未確認</p>' +
@@ -4376,7 +4431,7 @@
           '</span>' +
         '</div>' +
         '<div class="activity-summary-card activity-summary-card-oldest" data-activity-summary="oldest">' +
-          '<span class="activity-summary-label">最も古い項目</span>' +
+          '<span class="activity-summary-label">' + escapeHtml(summary.focusLabel) + '</span>' +
           oldestHtml +
         '</div>';
     }
@@ -4384,7 +4439,10 @@
     const metaEl = document.getElementById("activity-result-meta");
     if (metaEl) {
       const scopeLabel = filterCity ? getCityName(filterCity) : "全" + CITY_ORDER.length + "自治体";
-      const sortLabel = state.activityFilter.sort === "city" ? "自治体順" : "古い順（経過日数降順）";
+      const sortMode = normalizeActivitySortMode(state.activityFilter.sort);
+      const sortLabel = sortMode === "city"
+        ? "自治体順"
+        : (sortMode === "oldest" ? "古い順（経過日数降順）" : "要対応順（超過→接近→未確認→正常）");
       const unkPart = summary.unknownCount > 0 ? "／未確認 " + summary.unknownCount + "件" : "";
       metaEl.textContent = scopeLabel + "：" + sorted.length + "項目（基準日 " + built.todayIso + "・" + sortLabel + unkPart + "）";
     }
@@ -6703,7 +6761,7 @@
         const btn = ev.target.closest("[data-activity-sort]");
         if (!btn) return;
         const mode = btn.getAttribute("data-activity-sort");
-        state.activityFilter.sort = mode === "city" ? "city" : ACTIVITY_SORT_DEFAULT;
+        state.activityFilter.sort = normalizeActivitySortMode(mode);
         readActivityControlsAndSyncUrl();
       });
     }
