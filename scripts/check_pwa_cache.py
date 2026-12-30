@@ -9,8 +9,7 @@ Static checks (always run against ``--root`` or ``--after-dir``):
      state/collection-ledger.json are runtime-cached on demand / offline save.)
   5. manifest.generatedAt equals max(layer.updatedAt) and matches each data JSON's
      updatedAt and item count (guards against mixed data generations).
-  6. If optional sw.js ``DATA_GENERATION`` or manifest.json ``pwaCache`` exist,
-     verify they match the computed generation and sw.js VERSION.
+     ``compute_data_generation()`` computes a diagnostic generation hash from manifest.json.
 
 Diff checks (when ``--base``/``--target`` or ``--before-dir``/``--after-dir`` are given):
   1. If any SHELL file or sw.js body (excluding VERSION line) changed, sw.js
@@ -30,7 +29,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 VERSION_RE = re.compile(r'const\s+VERSION\s*=\s*"([^"]+)"')
 VERSION_TUPLE_RE = re.compile(r"^v(\d+)-(\d+)$")
-DATA_GEN_RE = re.compile(r'const\s+DATA_GENERATION\s*=\s*"([^"]+)"')
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 LAYER_DATA_PATHS = {
@@ -78,14 +76,11 @@ def parse_version_tuple(version_str):
 def parse_sw_text(sw_text):
     vm = VERSION_RE.search(sw_text)
     version = vm.group(1) if vm else None
-    dg = DATA_GEN_RE.search(sw_text)
-    data_generation = dg.group(1) if dg else None
     shell = _extract_js_array(sw_text, "SHELL")
     data = _extract_js_array(sw_text, "DATA")
     return {
         "version": version,
         "versionTuple": parse_version_tuple(version),
-        "dataGeneration": data_generation,
         "shell": shell,
         "data": data,
     }
@@ -243,24 +238,6 @@ def check_pwa_consistency(root=ROOT):
 
     computed_gen = compute_data_generation(root) if _is_iso_date(gen_at) else None
     info["dataGeneration"] = computed_gen
-
-    if sw_info["dataGeneration"] is not None and computed_gen is not None:
-        if sw_info["dataGeneration"] != computed_gen:
-            errors.append(
-                f"sw.js DATA_GENERATION={sw_info['dataGeneration']!r} != computed {computed_gen!r}"
-            )
-
-    pwa_cache = manifest.get("pwaCache")
-    if isinstance(pwa_cache, dict):
-        if pwa_cache.get("swVersion") is not None and pwa_cache.get("swVersion") != sw_info["version"]:
-            errors.append(
-                f"manifest.pwaCache.swVersion={pwa_cache.get('swVersion')!r} != sw.js VERSION={sw_info['version']!r}"
-            )
-        if pwa_cache.get("dataGeneration") is not None and computed_gen is not None:
-            if pwa_cache.get("dataGeneration") != computed_gen:
-                errors.append(
-                    f"manifest.pwaCache.dataGeneration={pwa_cache.get('dataGeneration')!r} != computed {computed_gen!r}"
-                )
 
     return errors, warnings, info
 

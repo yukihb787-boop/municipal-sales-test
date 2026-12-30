@@ -3025,5 +3025,125 @@ class TestAppMetaAndPhase4(unittest.TestCase):
             self.assertIn(token, wf_text, f"validate.yml missing {token!r}")
 
 
+class CliScriptsExitCodeTest(unittest.TestCase):
+    """Verify CLI exit codes and error handling for previously untested scripts."""
+
+    def _run(self, script_name, *args):
+        return subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / script_name), *args],
+            capture_output=True,
+            text=True,
+        )
+
+    def test_sync_source_snapshots_cli_check_drift_write_and_error(self):
+        r_ok = self._run("sync_source_snapshots.py", "--root", str(ROOT), "--check", "--format", "json")
+        self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
+        payload = json.loads(r_ok.stdout)
+        self.assertEqual(payload["driftCount"], 0)
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            for d in ("data", "state", "config"):
+                shutil.copytree(ROOT / d, tmp / d)
+            snap_path = tmp / "state" / "proposal-source-snapshots.json"
+            snaps = json.loads(snap_path.read_text(encoding="utf-8"))
+            first_key = next(iter(snaps["snapshots"]))
+            first_entry = snaps["snapshots"][first_key]
+            # Tamper with the first layer hash map to force a drift.
+            tampered = False
+            for k, v in first_entry.items():
+                if isinstance(v, dict) and v:
+                    sub_k = next(iter(v))
+                    if isinstance(v[sub_k], str):
+                        v[sub_k] = "00000000"
+                        tampered = True
+                        break
+            if not tampered:
+                snaps["snapshots"][first_key] = {"tampered": "00000000"}
+            snap_path.write_text(json.dumps(snaps, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+            r_drift = self._run("sync_source_snapshots.py", "--root", str(tmp), "--check", "--format", "json")
+            self.assertEqual(r_drift.returncode, 1, r_drift.stdout)
+            self.assertGreater(json.loads(r_drift.stdout)["driftCount"], 0)
+
+            r_write = self._run("sync_source_snapshots.py", "--root", str(tmp), "--write", "--format", "json")
+            self.assertEqual(r_write.returncode, 0, r_write.stderr)
+
+            r_clean = self._run("sync_source_snapshots.py", "--root", str(tmp), "--check", "--format", "json")
+            self.assertEqual(r_clean.returncode, 0, r_clean.stderr)
+            self.assertEqual(json.loads(r_clean.stdout)["driftCount"], 0)
+
+            r_missing = self._run("sync_source_snapshots.py", "--root", str(tmp / "nonexistent"), "--check")
+            self.assertEqual(r_missing.returncode, 1)
+
+    def test_verify_plan_pages_cli_ok_and_bad_pdf_map(self):
+        r_ok = self._run("verify_plan_pages.py", "--root", str(ROOT), "--format", "json")
+        self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
+        report = json.loads(r_ok.stdout)
+        self.assertGreater(report["totalTargets"], 0)
+        self.assertEqual(report["failCount"], 0)
+
+        with tempfile.TemporaryDirectory() as td:
+            bad_map = pathlib.Path(td) / "bad_map.json"
+            bad_map.write_text('["not", "an", "object"]\n', encoding="utf-8")
+            r_bad = self._run("verify_plan_pages.py", "--root", str(ROOT), "--pdf-map", str(bad_map))
+            self.assertEqual(r_bad.returncode, 2)
+
+    def test_analyze_impact_cli_ok_and_missing_pair_arg(self):
+        r_ok = self._run("analyze_impact.py", "--before-dir", str(ROOT), "--after-dir", str(ROOT), "--format", "json")
+        self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
+        payload = json.loads(r_ok.stdout)
+        self.assertIn("directImpacts", payload)
+        self.assertIn("candidateImpacts", payload)
+        self.assertIn("summary", payload)
+
+        r_bad = self._run("analyze_impact.py", "--before-dir", str(ROOT))
+        self.assertEqual(r_bad.returncode, 2)
+
+    def test_diff_report_cli_ok_and_missing_pair_arg(self):
+        r_ok = self._run("diff_report.py", "--before-dir", str(ROOT), "--after-dir", str(ROOT), "--format", "json")
+        self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
+        payload = json.loads(r_ok.stdout)
+        self.assertIn("layers", payload)
+
+        r_bad = self._run("diff_report.py", "--before-dir", str(ROOT))
+        self.assertEqual(r_bad.returncode, 2)
+
+    def test_patch_council_session_cli_dry_run_and_errors(self):
+        r_ok = self._run(
+            "patch_council_session.py",
+            "--root", str(ROOT),
+            "--rebuild-index-only",
+            "--dry-run",
+            "--format", "json",
+        )
+        self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
+        payload = json.loads(r_ok.stdout)
+        self.assertIs(payload["dryRun"], True)
+        self.assertIs(payload["changed"], False)
+
+        r_no_args = self._run("patch_council_session.py", "--root", str(ROOT))
+        self.assertEqual(r_no_args.returncode, 2)
+
+        with tempfile.TemporaryDirectory() as td:
+            missing_input = pathlib.Path(td) / "missing_patch.json"
+            r_missing = self._run(
+                "patch_council_session.py",
+                "--root", str(ROOT),
+                "--city", "ageo",
+                "--session", "2026-12",
+                "--input", str(missing_input),
+            )
+            self.assertEqual(r_missing.returncode, 1)
+
+    def test_build_council_data_cli_errors(self):
+        r_no_args = self._run("build_council_data.py")
+        self.assertEqual(r_no_args.returncode, 2)
+
+        with tempfile.TemporaryDirectory() as td:
+            r_missing = self._run("build_council_data.py", str(pathlib.Path(td) / "missing_source.json"))
+            self.assertNotEqual(r_missing.returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

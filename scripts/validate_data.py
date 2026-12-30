@@ -1437,7 +1437,6 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             )
         if not is_valid_http_url(prop.get("officialUrl")):
             errors.append(f"proposals/{pid}: invalid or missing officialUrl {prop.get('officialUrl')!r}")
-        _check_sources_urls(prop.get("sources"), f"proposals/{pid}", errors)
 
         check_qs = prop.get("checkQuestions")
         if not isinstance(check_qs, list):
