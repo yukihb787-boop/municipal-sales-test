@@ -2934,19 +2934,27 @@ async function runUiTests() {
     assert.equal(doc.querySelectorAll("#home-city-grid [data-city-card]").length, 9, "All 9 city cards must render");
 
     // Default FY is 全年度 matching live counts (939 / 39 / 844)
-    const allFyBtn = doc.querySelector('#home-fy-bar [data-home-fy=""]');
-    assert.ok(allFyBtn && allFyBtn.getAttribute("aria-pressed") === "true", "Default FY chip must be 全年度");
+    assert.equal(doc.querySelector("#home-fy-bar [data-home-fy]"), null, "Home FY chips must be replaced by select dropdown");
+    const fyLabel = doc.querySelector('#home-fy-bar label[for="home-fy-select"]');
+    const fySelect = doc.getElementById("home-fy-select");
+    assert.ok(fyLabel && fySelect && fySelect.tagName === "SELECT", "Home FY bar must render associated label and select");
+    assert.equal(fySelect.value, "", "Default FY select value must be empty (全年度)");
+    const allFyOpt = fySelect.querySelector('option[value=""]');
+    assert.ok(allFyOpt && allFyOpt.textContent === "全年度" && allFyOpt.hasAttribute("selected"), "Default FY option must be 全年度");
     const homeSumAllText = doc.getElementById("home-summary").textContent;
     assert.ok(homeSumAllText.includes("議会 939件"), `Default home must show 議会 939件, got: ${homeSumAllText}`);
     assert.ok(homeSumAllText.includes("仮説 39件"), `Default home must show 仮説 39件, got: ${homeSumAllText}`);
     assert.ok(homeSumAllText.includes("入札 844件"), `Default home must show 入札 844件, got: ${homeSumAllText}`);
 
-    // Click FY2026 chip -> filters council & bids, keeps proposals with explicit 全期間/年度対象外 note, updates hash
-    const fy2026Btn = doc.querySelector('#home-fy-bar [data-home-fy="2026"]');
-    assert.ok(fy2026Btn && fy2026Btn.textContent.includes("令和8年度"), "FY2026 chip must display 令和8年度");
-    fy2026Btn.click();
+    // Select FY2026 option -> filters council & bids, keeps proposals with explicit 全期間/年度対象外 note, updates hash
+    const fy2026Opt = fySelect.querySelector('option[value="2026"]');
+    assert.ok(fy2026Opt && fy2026Opt.textContent.includes("令和8年度"), "FY2026 option must display 令和8年度");
+    fySelect.value = "2026";
+    fySelect.dispatchEvent({ type: "change", bubbles: true });
     await app.flushMicrotasks();
     assert.equal(win.location.hash, "#home?fy=2026", "Selecting FY2026 must update hash to #home?fy=2026");
+    const fySelectAfter2026 = doc.getElementById("home-fy-select");
+    assert.equal(fySelectAfter2026.value, "2026", "Re-rendered FY select must keep 2026 selected");
     const homeSumFyText = doc.getElementById("home-summary").textContent;
     assert.ok(homeSumFyText.includes("議会 736件"), `FY2026 home must show 議会 736件, got: ${homeSumFyText}`);
     assert.ok(homeSumFyText.includes("入札 178件"), `FY2026 home must show 入札 178件, got: ${homeSumFyText}`);
@@ -2963,8 +2971,10 @@ async function runUiTests() {
     });
     try {
       await fyReloadHarness.flushMicrotasks(15);
-      const fy2025Btn = fyReloadHarness.doc.querySelector('#home-fy-bar [data-home-fy="2025"]');
-      assert.ok(fy2025Btn && fy2025Btn.getAttribute("aria-pressed") === "true", "#home?fy=2025 must restore 令和7年度 selection");
+      const fy2025Select = fyReloadHarness.doc.getElementById("home-fy-select");
+      assert.ok(fy2025Select && fy2025Select.value === "2025", "#home?fy=2025 must restore 2025 select value");
+      const fy2025Opt = fy2025Select.querySelector('option[value="2025"]');
+      assert.ok(fy2025Opt && fy2025Opt.hasAttribute("selected") && fy2025Opt.textContent.includes("令和7年度"), "#home?fy=2025 must restore 令和7年度 selection");
       const sum2025 = fyReloadHarness.doc.getElementById("home-summary").textContent;
       assert.ok(sum2025.includes("議会 203件"), `FY2025 must show 議会 203件, got: ${sum2025}`);
       assert.ok(sum2025.includes("入札 133件"), `FY2025 must show 入札 133件, got: ${sum2025}`);
