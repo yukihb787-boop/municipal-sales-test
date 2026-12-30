@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "snapshots": {
   "kasukabe_2027_infra": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "kasukabe:comprehensivePlan": {
      "hash": "9ae6e579",
@@ -82,7 +82,7 @@
    }
   },
   "ageo_gis_ordered": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "ageo:mayorPolicy": {
      "hash": "4150f0d9",
@@ -128,7 +128,7 @@
    }
   },
   "ageo_sewer_tablet_link": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "ageo:mayorPolicy": {
      "hash": "4150f0d9",
@@ -165,7 +165,7 @@
    }
   },
   "iruma_master_plan": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "iruma:comprehensivePlan": {
      "hash": "1565247c",
@@ -227,7 +227,7 @@
    }
   },
   "iruma_road_ordered": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "iruma:mayorPolicy": {
      "hash": "af8f9000",
@@ -259,7 +259,7 @@
    "councils": {}
   },
   "tokorozawa_core_city_gis": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "tokorozawa:comprehensivePlan": {
      "hash": "7e70def3",
@@ -338,7 +338,7 @@
    }
   },
   "hanno_gis_3d_forest": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "hanno:comprehensivePlan": {
      "hash": "8d3af201",
@@ -399,7 +399,7 @@
    }
   },
   "sayama_sewer_handover": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "sayama:comprehensivePlan": {
      "hash": "b397eaab",
@@ -476,7 +476,7 @@
    }
   },
   "sayama_road_ordered": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "sayama:dxPlan": {
      "hash": "b035e765",
@@ -510,7 +510,7 @@
    "councils": {}
   },
   "tsurugashima_next_dx": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "tsurugashima:comprehensivePlan": {
      "hash": "fc12d972",
@@ -548,7 +548,7 @@
    }
   },
   "hidaka_komasho_gis": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "hidaka:comprehensivePlan": {
      "hash": "8a014cd6",
@@ -605,7 +605,7 @@
    }
   },
   "kawajima_flood_base_ppp": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "kawajima:comprehensivePlan": {
      "hash": "58299477",
@@ -653,7 +653,7 @@
    }
   },
   "iruma_hazard_ordered": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "iruma:dxPlan": {
      "hash": "c6ca5ec9",
@@ -686,7 +686,7 @@
    }
   },
   "ageo_hazard_ordered": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "ageo:comprehensivePlan": {
      "hash": "9abf0791",
@@ -732,7 +732,7 @@
    }
   },
   "kawajima_ordered_follow": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "kawajima:comprehensivePlan": {
      "hash": "58299477",
@@ -781,7 +781,7 @@
    }
   },
   "kasukabe_sewer_water_gis": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "kasukabe:comprehensivePlan": {
      "hash": "9ae6e579",
@@ -840,7 +840,7 @@
    }
   },
   "iruma_sewer_tv_gis": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "iruma:mayorPolicy": {
      "hash": "af8f9000",
@@ -873,7 +873,7 @@
    }
   },
   "ageo_it_rpa_gis_link": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "ageo:dxPlan": {
      "hash": "b2f8d4e1",
@@ -919,7 +919,7 @@
    }
   },
   "kasukabe_public_transport_plan": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "kasukabe:comprehensivePlan": {
      "hash": "9ae6e579",
@@ -954,7 +954,7 @@
    }
   },
   "ageo_public_transport_plan": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "ageo:mayorPolicy": {
      "hash": "4150f0d9",
@@ -982,7 +982,7 @@
    }
   },
   "ageo_tree_park_ledger_gis": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "ageo:mayorPolicy": {
      "hash": "4150f0d9",
@@ -1022,7 +1022,7 @@
    }
   },
   "hanno_public_facility_plan": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "hanno:dxPlan": {
      "hash": "68c34cc8",
@@ -1072,7 +1072,7 @@
    }
   },
   "hanno_forest_boundary_ledger": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "hanno:comprehensivePlan": {
      "hash": "8d3af201",
@@ -1110,7 +1110,7 @@
    }
   },
   "hanno_water_tax_gis": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "hanno:dxPlan": {
      "hash": "68c34cc8",
@@ -1140,7 +1140,7 @@
    }
   },
   "kawajima_water_ledger_gis": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "kawajima:mayorPolicy": {
      "hash": "63271901",
@@ -1161,6 +1161,24 @@
     }
    },
    "bids": {
+    "338937": {
+     "hash": "e7755894",
+     "openDate": "2024-04-25",
+     "amount": 2740000,
+     "verificationStatus": "VERIFIED"
+    },
+    "357608": {
+     "hash": "3ad84670",
+     "openDate": "2025-04-30",
+     "amount": 3020000,
+     "verificationStatus": "VERIFIED"
+    },
+    "379293": {
+     "hash": "533d92c1",
+     "openDate": "2026-06-19",
+     "amount": 3500000,
+     "verificationStatus": "VERIFIED"
+    },
     "388086": {
      "hash": "da3d8d95",
      "openDate": "2026-12-07",
@@ -1177,7 +1195,7 @@
    "councils": {}
   },
   "kawajima_ic_land_readjustment": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "kawajima:comprehensivePlan": {
      "hash": "58299477",
@@ -1209,7 +1227,7 @@
    }
   },
   "ageo_ppp_public_facilities": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "ageo:comprehensivePlan": {
      "hash": "9abf0791",
@@ -1246,7 +1264,7 @@
    }
   },
   "kasukabe_hazard_disaster_plan": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "kasukabe:comprehensivePlan": {
      "hash": "9ae6e579",
@@ -1280,7 +1298,7 @@
    }
   },
   "tokorozawa_public_transport_plan": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {},
    "budgets": {},
    "bids": {},
@@ -1316,7 +1334,7 @@
    }
   },
   "tokorozawa_ic_land_readjustment": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "tokorozawa:comprehensivePlan": {
      "hash": "7e70def3",
@@ -1367,7 +1385,7 @@
    }
   },
   "iruma_street_tree_ledger": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {},
    "budgets": {},
    "bids": {},
@@ -1391,7 +1409,7 @@
    }
   },
   "tokorozawa_waste_fleet_dispatch": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "tokorozawa:dxPlan": {
      "hash": "d162e58f",
@@ -1410,7 +1428,7 @@
    }
   },
   "tokorozawa_vacant_house_ledger": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {},
    "budgets": {},
    "bids": {},
@@ -1438,7 +1456,7 @@
    }
   },
   "tsurugashima_public_transport_plan": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {},
    "budgets": {},
    "bids": {},
@@ -1458,7 +1476,7 @@
    }
   },
   "tsurugashima_park_ledger": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "tsurugashima:comprehensivePlan": {
      "hash": "fc12d972",
@@ -1485,7 +1503,7 @@
    "councils": {}
   },
   "sayama_public_facility_ledger": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "sayama:comprehensivePlan": {
      "hash": "b397eaab",
@@ -1532,7 +1550,7 @@
    }
   },
   "sayama_urban_plan_gis": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "sayama:dxPlan": {
      "hash": "b035e765",
@@ -1553,10 +1571,17 @@
    "councils": {}
   },
   "hidaka_road_pavement_ledger": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {},
    "budgets": {},
-   "bids": {},
+   "bids": {
+    "385369": {
+     "hash": "e19f901e",
+     "openDate": "2026-09-25",
+     "amount": 22320000,
+     "verificationStatus": "VERIFIED"
+    }
+   },
    "councils": {
     "hidaka_undated_5e6ff22347": {
      "hash": "e9d80aa8",
@@ -1565,7 +1590,7 @@
    }
   },
   "kasukabe_uchimaki_park_pfi": {
-   "capturedAt": "2026-12-29",
+   "capturedAt": "2026-12-30",
    "plans": {
     "kasukabe:mayorPolicy": {
      "hash": "eb872c49",

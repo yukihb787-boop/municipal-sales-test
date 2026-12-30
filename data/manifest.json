@@ -1,6 +1,6 @@
 {
  "version": "3.0.0",
- "generatedAt": "2026-12-29",
+ "generatedAt": "2026-12-30",
  "layers": {
   "plans": {
    "updatedAt": "2026-12-29",
@@ -18,7 +18,7 @@
    "count": 844
   },
   "proposals": {
-   "updatedAt": "2026-12-29",
+   "updatedAt": "2026-12-30",
    "frequency": "月1回・随時",
    "count": 39
   },

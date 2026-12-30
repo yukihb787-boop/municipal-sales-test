@@ -720,7 +720,7 @@ async function runServiceWorkerTests() {
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
   assert.match(versionMatch[1], /^v\d+-\d+$/, `sw.js VERSION must match v<major>-<minor>, got ${versionMatch[1]}`);
-  assert.equal(versionMatch[1], "v3-26", `sw.js VERSION must be bumped to v3-26, got ${versionMatch[1]}`);
+  assert.equal(versionMatch[1], "v3-27", `sw.js VERSION must be bumped to v3-27, got ${versionMatch[1]}`);
   const shellMatch = /const\s+SHELL\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   const dataMatch = /const\s+DATA\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   assert.ok(shellMatch && dataMatch, "sw.js must define SHELL and DATA");
@@ -881,7 +881,7 @@ async function runServiceWorkerTests() {
   assert.ok(await fakeCaches.match(ledgerUrl), "collection-ledger.json 200 JSON must be runtime-cached");
 
   // 4d. Navigation fallback: './' serves cached './index.html' offline
-  const idxBucket = await fakeCaches.open("v3-26");
+  const idxBucket = await fakeCaches.open("v3-27");
   await idxBucket.put("./index.html", new Response("<!doctype html><title>cached</title>", {
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" }
