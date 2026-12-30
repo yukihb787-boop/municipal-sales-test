@@ -4319,10 +4319,10 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertNotIn("table-scroll", act_section)
         self.assertNotIn("data-table", act_section)
 
-        # Verify sw.js VERSION is bumped to v3-36 and collection-ledger.json is not precached
+        # Verify sw.js VERSION is bumped to v3-37 and collection-ledger.json is not precached
         from check_pwa_cache import parse_sw
         sw_info = parse_sw(ROOT / "sw.js")
-        self.assertEqual(sw_info["version"], "v3-36")
+        self.assertEqual(sw_info["version"], "v3-37")
         self.assertNotIn("./state/collection-ledger.json", sw_info["data"])
 
         # Verify plan section parity between assets/app-data.js ACTIVITY_PLAN_SECTIONS and scripts/check_freshness.py PLAN_CHECK_SECTIONS
@@ -4358,6 +4358,69 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
             shift_date_if_in_holiday_window(datetime.date(2027, 1, 3), hw),
             datetime.date(2027, 1, 8),
         )
+
+    def test_stage2_app_meta_prefecture_municipality_branch_validation(self):
+        """Stage 2: validate prefectureCode (2 digits), municipalityCode (6 digits & prefix match), branchCode (null|str)."""
+        from build_app_meta import build_app_meta
+
+        # Live config/app-meta.json has all 9 cities with valid Saitama codes and branchCode=None
+        live_meta = json.loads((ROOT / "config/app-meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(live_meta["cities"]), 9)
+        expected_codes = {
+            "kasukabe": "112143",
+            "ageo": "112194",
+            "iruma": "112259",
+            "tokorozawa": "112089",
+            "hanno": "112097",
+            "sayama": "112151",
+            "tsurugashima": "112411",
+            "hidaka": "112429",
+            "kawajima": "113468",
+        }
+        for c in live_meta["cities"]:
+            self.assertEqual(c["prefectureCode"], "11")
+            self.assertEqual(c["prefectureName"], "埼玉県")
+            self.assertEqual(c["municipalityCode"], expected_codes[c["cityId"]])
+            self.assertIsNone(c["branchCode"])
+
+        # Negative validation checks on isolated copy
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        tmp = pathlib.Path(td.name) / "repo"
+        shutil.copytree(ROOT, tmp, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", ".cache"))
+        am_p = tmp / "config/app-meta.json"
+
+        # 1) invalid prefectureCode
+        am = json.loads(am_p.read_text(encoding="utf-8"))
+        am["cities"][0]["prefectureCode"] = "111"
+        am_p.write_text(json.dumps(am, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        build_app_meta(root=tmp)
+        errs, _, _ = validate(root=tmp)
+        self.assertTrue(any(".prefectureCode" in e for e in errs), errs)
+
+        # 2) municipalityCode prefix mismatch
+        am = json.loads((ROOT / "config/app-meta.json").read_text(encoding="utf-8"))
+        am["cities"][0]["municipalityCode"] = "132143"
+        am_p.write_text(json.dumps(am, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        build_app_meta(root=tmp)
+        errs, _, _ = validate(root=tmp)
+        self.assertTrue(any(".municipalityCode" in e and "prefix" in e for e in errs), errs)
+
+        # 3) invalid branchCode (non-null non-string)
+        am = json.loads((ROOT / "config/app-meta.json").read_text(encoding="utf-8"))
+        am["cities"][0]["branchCode"] = 123
+        am_p.write_text(json.dumps(am, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        build_app_meta(root=tmp)
+        errs, _, _ = validate(root=tmp)
+        self.assertTrue(any(".branchCode" in e for e in errs), errs)
+
+        # 4) valid string branchCode is accepted
+        am = json.loads((ROOT / "config/app-meta.json").read_text(encoding="utf-8"))
+        am["cities"][0]["branchCode"] = "BRANCH-01"
+        am_p.write_text(json.dumps(am, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        build_app_meta(root=tmp)
+        errs, _, _ = validate(root=tmp)
+        self.assertFalse(any(".branchCode" in e for e in errs), errs)
 
 
 if __name__ == "__main__":

@@ -9,15 +9,19 @@
 
   const {
     ACTIVITY_SORT_DEFAULT, BID_PAGE_SIZE, CITY_ID_SET, CITY_ORDER,
+    COMPANIES_PAGE_SIZE, COMPANIES_SORT_DEFAULT,
     COUNCIL_PAGE_SIZE, COUNCIL_SORT_DEFAULT, COUNCIL_STATUS_META,
+    aggregateCompaniesFromBids,
     buildActivityRows, classifyActivityAlert, classifyUrlSpecificity,
+    collectAvailableFiscalYears,
     escapeHtml, findBidByRef, formatAmountBasis, formatBidAmount,
     formatBidExceptionMetaText, formatCompactDate, formatContractStatus,
-    formatExceptionStatus, formatMeetingDate, formatPercent,
-    formatProgressDisplay, formatSessionKey, getBidKey, getBidSearchHay,
-    getBidVerificationMeta, getCityName, getCouncilSearchHay,
+    formatExceptionStatus, formatFiscalYearLabel, formatMeetingDate, formatPercent,
+    formatProgressDisplay, formatSessionKey, getBidItemFiscalYear, getBidKey, getBidSearchHay,
+    getBidVerificationMeta, getCityName, getCouncilItemFiscalYear, getCouncilSearchHay,
     getDecisionLabel, getEffectiveCouncilStatus, getLatestConfirmedSessionKey,
-    getMergedBidRecord, getProposalEvidenceCounts, handleCopyAndOpenBidPortal,
+    getMergedBidRecord, getProposalEvidenceCounts, groupCitiesByPrefectureAndRegion,
+    handleCopyAndOpenBidPortal,
     holidayShiftDaysForInterval, isOrderedProposal, isWithdrawnCouncil,
     loadCityBidDetail, loadCityCouncilDetail, loadInitialLayers,
     loadProductKeywords, migrateCheckedArrayForProposal,
@@ -234,6 +238,7 @@
     if (pathPart === "council") return { view: "council", cityId: "", params: params };
     if (pathPart === "proposals") return { view: "proposals", cityId: "", params: params };
     if (pathPart === "bids") return { view: "bids", cityId: "", params: params };
+    if (pathPart === "companies") return { view: "companies", cityId: "", params: params };
     if (pathPart === "maintenance") return { view: "maintenance", cityId: "", params: params };
     if (pathPart === "activity") return { view: "activity", cityId: "", params: params };
     if (pathPart.indexOf("city/") === 0) {
@@ -252,7 +257,9 @@
     const sp = new URLSearchParams();
     Object.keys(params).forEach(function (k) {
       if (k === "sort") {
-        const defaultSort = view === "activity" ? ACTIVITY_SORT_DEFAULT : COUNCIL_SORT_DEFAULT;
+        const defaultSort = view === "activity"
+          ? ACTIVITY_SORT_DEFAULT
+          : (view === "companies" ? COMPANIES_SORT_DEFAULT : COUNCIL_SORT_DEFAULT);
         if (!params[k] || params[k] === defaultSort) return;
       }
       if (params[k]) sp.set(k, params[k]);
@@ -318,7 +325,7 @@
     state.nav.isRestoringScroll = true;
 
     // Sync view visibility & active tabs
-    const viewIds = ["home", "city", "council", "proposals", "bids", "maintenance", "activity"];
+    const viewIds = ["home", "city", "council", "proposals", "bids", "companies", "maintenance", "activity"];
     viewIds.forEach(function (v) {
       const el = document.getElementById("view-" + v);
       if (el) el.classList.toggle("hidden", parsed.view !== v);
@@ -326,13 +333,18 @@
 
     const activeTab = parsed.view === "city"
       ? "home"
-      : (parsed.view === "activity" ? "maintenance" : parsed.view);
+      : (parsed.view === "activity"
+        ? "maintenance"
+        : (parsed.view === "companies"
+          ? (state.nav.prevView === "maintenance" ? "maintenance" : "bids")
+          : parsed.view));
     document.querySelectorAll("[data-tab]").forEach(function (btn) {
       const isAct = btn.getAttribute("data-tab") === activeTab;
       btn.setAttribute("aria-selected", isAct ? "true" : "false");
     });
 
     if (parsed.view === "home") {
+      applyHomeParams(parsed.params);
       renderHome();
     } else if (parsed.view === "city") {
       renderCityDetail(parsed.cityId);
@@ -345,6 +357,9 @@
     } else if (parsed.view === "bids") {
       applyBidParamsToControls(parsed.params);
       renderBids();
+    } else if (parsed.view === "companies") {
+      applyCompaniesParamsToControls(parsed.params);
+      renderCompanies();
     } else if (parsed.view === "maintenance") {
       renderMaintenance();
     } else if (parsed.view === "activity") {
@@ -409,17 +424,54 @@
     return counts;
   }
 
+  function applyHomeParams(params) {
+    const p = params || {};
+    const rawFy = typeof p.fy === "string" ? p.fy.trim() : "";
+    state.homeFy = /^\d{4}$/.test(rawFy) ? rawFy : "";
+  }
+
   function renderHome() {
+    const fyBarEl = document.getElementById("home-fy-bar");
     const summaryEl = document.getElementById("home-summary");
     const gridEl = document.getElementById("home-city-grid");
     const cityCountEl = document.getElementById("home-city-count");
 
-    const councilItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
+    const allCouncilItems = (state.data.councilIndex && state.data.councilIndex.items) || [];
     const proposalItems = (state.data.proposals && state.data.proposals.items) || [];
-    const bidItems = (state.data.bids && state.data.bids.items) || [];
+    const allBidItems = (state.data.bids && state.data.bids.items) || [];
     const planItems = (state.data.plans && state.data.plans.items) || [];
     const budgetItems = (state.data.budgets && state.data.budgets.items) || [];
     const manifest = state.data.manifest;
+
+    const availableFys = collectAvailableFiscalYears(allBidItems, allCouncilItems);
+    const selectedFyNum = state.homeFy && availableFys.indexOf(Number(state.homeFy)) !== -1
+      ? Number(state.homeFy)
+      : null;
+    const isFyFiltered = selectedFyNum !== null;
+
+    if (fyBarEl) {
+      const fyChips = [
+        '<button type="button" class="chip chip-fy" data-home-fy="" aria-pressed="' + (!isFyFiltered ? "true" : "false") + '">全年度</button>'
+      ].concat(availableFys.map(function (fy) {
+        const isSel = selectedFyNum === fy;
+        return '<button type="button" class="chip chip-fy" data-home-fy="' + escapeHtml(String(fy)) + '" aria-pressed="' + (isSel ? "true" : "false") + '">' +
+          escapeHtml(formatFiscalYearLabel(fy)) + '</button>';
+      }));
+      fyBarEl.innerHTML =
+        '<div class="chip-row home-fy-chips">' + fyChips.join("") + '</div>' +
+        (isFyFiltered
+          ? '<p class="home-fy-note" id="home-fy-note">表示中: <strong>' + escapeHtml(formatFiscalYearLabel(selectedFyNum)) +
+            '</strong>（' + escapeHtml(String(selectedFyNum)) + '年4月〜' + escapeHtml(String(selectedFyNum + 1)) +
+            '年3月）の議会・入札件数　※営業仮説・計画・予算は年度対象外（全期間）</p>'
+          : "");
+    }
+
+    const councilItems = isFyFiltered
+      ? allCouncilItems.filter(function (it) { return getCouncilItemFiscalYear(it) === selectedFyNum; })
+      : allCouncilItems;
+    const bidItems = isFyFiltered
+      ? allBidItems.filter(function (b) { return getBidItemFiscalYear(b) === selectedFyNum; })
+      : allBidItems;
 
     const cStat = countCouncilStatuses(councilItems);
     const newProposals = proposalItems.filter(function (p) { return !isOrderedProposal(p); });
@@ -441,11 +493,15 @@
         const info = mLayers0[kv[0]] || {};
         return kv[1] + formatCompactDate(info.updatedAt, baseYear);
       }).join("・");
+      const fyBadgeHtml = isFyFiltered
+        ? '<span class="badge badge-info">' + escapeHtml(formatFiscalYearLabel(selectedFyNum)) + '</span> '
+        : "";
+      const propScopeNote = isFyFiltered ? '・全期間' : '';
       summaryEl.innerHTML =
         '<div class="compact-status">' +
           '<div class="compact-status-main">' +
-            '<span><strong>議会 ' + escapeHtml(String(cStat.total)) + '件</strong></span>' +
-            '<span><strong>仮説 ' + escapeHtml(String(proposalItems.length)) + '件</strong><span class="compact-status-paren">（新規' + escapeHtml(String(newProposals.length)) + '・既発注' + escapeHtml(String(orderedProposals.length)) + '）</span></span>' +
+            '<span>' + fyBadgeHtml + '<strong>議会 ' + escapeHtml(String(cStat.total)) + '件</strong></span>' +
+            '<span><strong>仮説 ' + escapeHtml(String(proposalItems.length)) + '件</strong><span class="compact-status-paren">（新規' + escapeHtml(String(newProposals.length)) + '・既発注' + escapeHtml(String(orderedProposals.length)) + propScopeNote + '）</span></span>' +
             '<span><strong>入札 ' + escapeHtml(String(bidItems.length)) + '件</strong></span>' +
           '</div>' +
           '<div class="status-bar status-bar-thin" aria-label="議会確認状況の割合">' +
@@ -472,8 +528,9 @@
     if (gridEl) {
       const planMap = new Map(planItems.map(function (p) { return [p.cityId, p]; }));
       const budgetMap = new Map(budgetItems.map(function (b) { return [b.cityId, b]; }));
+      const prefGroups = groupCitiesByPrefectureAndRegion(CITY_ORDER);
 
-      gridEl.innerHTML = CITY_ORDER.map(function (city) {
+      const renderCityCardHtml = function (city) {
         const cid = city.cityId;
         const cItems = councilItems.filter(function (x) { return x.cityId === cid; });
         const cityCStat = countCouncilStatuses(cItems);
@@ -508,7 +565,8 @@
           (cityCStat.withdrawn > 0 ? "・取下" + cityCStat.withdrawn : "");
 
         const propSubText =
-          "新規" + pNew + (pUrgent > 0 ? "（急ぎ" + pUrgent + "）" : "") + " / 既発注" + pOrd;
+          "新規" + pNew + (pUrgent > 0 ? "（急ぎ" + pUrgent + "）" : "") + " / 既発注" + pOrd +
+          (isFyFiltered ? "（年度対象外）" : "");
 
         const highlightBadges = [];
         if (pUrgent > 0) {
@@ -525,13 +583,13 @@
 
         return '<article class="city-card" data-city-card="' + escapeHtml(cid) + '">' +
           '<div class="city-card-head">' +
-            '<h3 class="city-card-name">' + escapeHtml(getCityName(cid)) + '</h3>' +
+            '<h4 class="city-card-name">' + escapeHtml(getCityName(cid)) + '</h4>' +
             '<div class="badge-row">' + policyBadge + budgetBadge + '</div>' +
           '</div>' +
           (highlightBadges.length ? '<div class="badge-row city-card-highlights">' + highlightBadges.join("") + '</div>' : "") +
           '<div class="city-metrics">' +
             '<div class="metric-box">' +
-              '<span class="metric-box-label">営業仮説</span>' +
+              '<span class="metric-box-label">営業仮説' + (isFyFiltered ? '（全期間）' : '') + '</span>' +
               '<span class="metric-box-val">' + escapeHtml(String(pItems.length)) + '件</span>' +
               '<span class="metric-box-sub">' + escapeHtml(propSubText) + '</span>' +
             '</div>' +
@@ -543,13 +601,33 @@
             '<div class="metric-box">' +
               '<span class="metric-box-label">入札</span>' +
               '<span class="metric-box-val">' + escapeHtml(String(bItems.length)) + '件</span>' +
-              '<span class="metric-box-sub">落札記録</span>' +
+              '<span class="metric-box-sub">' + (isFyFiltered ? escapeHtml(formatFiscalYearLabel(selectedFyNum)) : '落札記録') + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="city-card-foot">' +
             '<button type="button" class="btn btn-primary btn-block" data-open-city="' + escapeHtml(cid) + '">' + escapeHtml(getCityName(cid)) + 'の詳細を見る</button>' +
           '</div>' +
         '</article>';
+      };
+
+      gridEl.innerHTML = prefGroups.map(function (pg) {
+        const regionsHtml = pg.regions.map(function (rg) {
+          return '<div class="region-group" data-region-group="' + escapeHtml(rg.region) + '">' +
+            '<div class="region-group-head">' +
+              '<h3 class="region-group-title">' + escapeHtml(rg.region) + '</h3>' +
+              '<span class="region-group-count">' + escapeHtml(String(rg.cities.length)) + '自治体</span>' +
+            '</div>' +
+            '<div class="city-grid">' + rg.cities.map(renderCityCardHtml).join("") + '</div>' +
+          '</div>';
+        }).join("");
+
+        return '<section class="pref-group" data-pref-group="' + escapeHtml(pg.prefectureCode) + '" aria-label="' + escapeHtml(pg.prefectureName) + '">' +
+          '<div class="pref-group-head">' +
+            '<h3 class="pref-group-title">' + escapeHtml(pg.prefectureName) + '</h3>' +
+            '<span class="meta-pill">' + escapeHtml(String(pg.cityCount)) + '自治体</span>' +
+          '</div>' +
+          regionsHtml +
+        '</section>';
       }).join("");
     }
   }
@@ -1372,6 +1450,165 @@
     }
   }
 
+  /* ==========================================================================
+     12b. View 8: Companies (落札企業一覧・入札indexから遅延集約)
+     ========================================================================== */
+  function getAggregatedCompanies() {
+    const bidItems = (state.data.bids && state.data.bids.items) || [];
+    const sc = state.searchCache;
+    if (sc && sc.companiesSourceRef === bidItems) {
+      return sc.companiesList;
+    }
+    const aggregated = aggregateCompaniesFromBids(bidItems, CITY_ORDER);
+    if (sc) {
+      sc.companiesSourceRef = bidItems;
+      sc.companiesList = aggregated;
+    }
+    return aggregated;
+  }
+
+  function applyCompaniesParamsToControls(params) {
+    const p = params || {};
+    state.companiesFilter = {
+      q: p.q || "",
+      sort: p.sort === "latest" ? "latest" : COMPANIES_SORT_DEFAULT
+    };
+    const qEl = document.getElementById("companies-q");
+    if (qEl && !state.ime.companies && qEl.value !== state.companiesFilter.q) {
+      qEl.value = state.companiesFilter.q;
+    }
+    syncCompaniesSortUi();
+  }
+
+  function syncCompaniesSortUi() {
+    document.querySelectorAll("[data-companies-sort]").forEach(function (btn) {
+      const isAct = btn.getAttribute("data-companies-sort") === state.companiesFilter.sort;
+      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+    });
+    const backBtn = document.getElementById("btn-companies-back");
+    if (backBtn) {
+      backBtn.textContent = state.nav.prevView === "maintenance" ? "← 点検タブへ" : "← 入札検索へ";
+    }
+  }
+
+  function readCompaniesControlsAndSyncUrl() {
+    const qEl = document.getElementById("companies-q");
+    state.companiesFilter = {
+      q: qEl ? qEl.value.trim() : "",
+      sort: state.companiesFilter.sort === "latest" ? "latest" : COMPANIES_SORT_DEFAULT
+    };
+    syncCompaniesSortUi();
+    const hash = buildHash("companies", state.companiesFilter);
+    replaceCurrentHashState(hash);
+    renderCompanies();
+  }
+
+  function renderCompanyCardHtml(c) {
+    const cityTags = (c.cityIds || []).map(function (cid) {
+      return '<span class="badge badge-info">' + escapeHtml(getCityName(cid)) + '</span>';
+    }).join("");
+    const catTags = (c.categories || []).map(function (cat) {
+      return '<span class="tag">' + escapeHtml(cat) + '</span>';
+    }).join("");
+    const verifBadges = [];
+    if (c.verifiedCount > 0) {
+      verifBadges.push('<span class="badge badge-confirmed">照合済 ' + escapeHtml(String(c.verifiedCount)) + '件</span>');
+    }
+    if (c.unverifiedCount > 0) {
+      verifBadges.push('<span class="badge badge-warn">原票未照合 ' + escapeHtml(String(c.unverifiedCount)) + '件</span>');
+    }
+    if (c.otherStatusCount > 0) {
+      verifBadges.push('<span class="badge badge-unknown">その他 ' + escapeHtml(String(c.otherStatusCount)) + '件</span>');
+    }
+    const targetHash = c.isUnknownWinner ? "#bids" : buildHash("bids", { q: c.winner });
+    return '<article class="company-card" data-company-card="' + escapeHtml(c.winner) + '">' +
+      '<div class="company-card-head">' +
+        '<h3 class="company-card-name">' + escapeHtml(c.winner) + '</h3>' +
+        '<div class="badge-row">' +
+          '<span class="badge badge-ok">落札 ' + escapeHtml(String(c.winCount)) + '件</span>' +
+          '<span class="tag">最新開札: ' + escapeHtml(c.latestOpenDate || "未確認") + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="company-card-meta">' + verifBadges.join("") + '</div>' +
+      '<div class="company-card-meta">' + cityTags + catTags + '</div>' +
+      '<div class="company-card-foot">' +
+        '<button type="button" class="btn btn-secondary" data-nav-hash="' + escapeHtml(targetHash) + '">この企業の入札を見る →</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderCompanies() {
+    const metaEl = document.getElementById("companies-result-meta");
+    const listEl = document.getElementById("companies-list");
+    const moreWrap = document.getElementById("companies-more-wrap");
+    const moreBtn = document.getElementById("btn-companies-more");
+
+    syncCompaniesSortUi();
+
+    const allCompanies = getAggregatedCompanies();
+    const totalBidCount = ((state.data.bids && state.data.bids.items) || []).length;
+    const f = state.companiesFilter;
+    const filterKey = JSON.stringify(f);
+    if (filterKey !== state.companiesFilterKey) {
+      state.companiesFilterKey = filterKey;
+      state.companiesLimit = COMPANIES_PAGE_SIZE;
+    }
+
+    const tokens = splitQueryTokens(f.q);
+    let filtered = tokens.length > 0
+      ? allCompanies.filter(function (c) {
+          const hay = c.winner.toLowerCase();
+          for (let i = 0; i < tokens.length; i += 1) {
+            if (hay.indexOf(tokens[i]) === -1) return false;
+          }
+          return true;
+        })
+      : allCompanies.slice();
+
+    if (f.sort === "latest") {
+      filtered = filtered.slice().sort(function (a, b) {
+        if (a.latestOpenDate !== b.latestOpenDate) {
+          if (a.latestOpenDate && b.latestOpenDate) return b.latestOpenDate.localeCompare(a.latestOpenDate);
+          return a.latestOpenDate ? -1 : 1;
+        }
+        if (b.winCount !== a.winCount) return b.winCount - a.winCount;
+        return a.winner.localeCompare(b.winner, "ja");
+      });
+    }
+
+    const visible = filtered.slice(0, state.companiesLimit);
+
+    if (metaEl) {
+      const shownText = visible.length < filtered.length
+        ? "全" + allCompanies.length + "社中 " + filtered.length + "社ヒット（" + visible.length + "社表示中・入札計" + totalBidCount + "件）"
+        : "全" + allCompanies.length + "社中 " + filtered.length + "社表示（入札計" + totalBidCount + "件）";
+      metaEl.textContent = shownText;
+    }
+
+    if (listEl) {
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<div class="empty-state">' +
+            '<p><strong>条件に合う企業が見つかりません。</strong></p>' +
+            '<p>表記ゆれ（株式会社／（株）等）や対象外区分により表示されない場合があります。</p>' +
+          '</div>';
+      } else {
+        listEl.innerHTML = visible.map(renderCompanyCardHtml).join("");
+      }
+    }
+
+    if (moreWrap && moreBtn) {
+      const remaining = filtered.length - visible.length;
+      if (remaining > 0) {
+        const nextChunk = Math.min(COMPANIES_PAGE_SIZE, remaining);
+        moreBtn.textContent = "もっと見る（あと" + remaining + "社中 " + nextChunk + "社を表示）";
+        moreWrap.classList.remove("hidden");
+      } else {
+        moreWrap.classList.add("hidden");
+      }
+    }
+  }
+
 
   function getModalBackLabel() {
     if (state.modal.stack.length === 0) return "";
@@ -1940,6 +2177,98 @@
       });
     }
 
+    // Home fiscal year chips
+    const homeFyBar = document.getElementById("home-fy-bar");
+    if (homeFyBar) {
+      homeFyBar.addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-home-fy]");
+        if (!btn) return;
+        const fy = btn.getAttribute("data-home-fy") || "";
+        state.homeFy = /^\d{4}$/.test(fy) ? fy : "";
+        const hash = buildHash("home", state.homeFy ? { fy: state.homeFy } : null);
+        replaceCurrentHashState(hash);
+        renderHome();
+      });
+    }
+
+    // Companies navigation & controls (#bids / #maintenance <-> #companies)
+    const bidsToCompanies = document.getElementById("btn-bids-to-companies");
+    if (bidsToCompanies) {
+      bidsToCompanies.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        navigateToHash("#companies", false);
+      });
+    }
+    const maintToCompanies = document.getElementById("btn-maint-to-companies");
+    if (maintToCompanies) {
+      maintToCompanies.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        navigateToHash("#companies", false);
+      });
+    }
+    const companiesBack = document.getElementById("btn-companies-back");
+    if (companiesBack) {
+      companiesBack.addEventListener("click", function () {
+        const fallbackHash = state.nav.prevView === "maintenance" ? "#maintenance" : "#bids";
+        if (
+          (state.nav.prevView === "bids" || state.nav.prevView === "maintenance") &&
+          state.nav.currentId > 1 &&
+          window.history &&
+          window.history.length > 1
+        ) {
+          window.history.back();
+        } else {
+          const savedY = state.nav.scrollByRoute[fallbackHash] || 0;
+          navigateToHash(fallbackHash, false, { scrollMode: "restore", scrollY: savedY });
+        }
+      });
+    }
+    const companiesForm = document.getElementById("companies-filter-form");
+    if (companiesForm) {
+      companiesForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        readCompaniesControlsAndSyncUrl();
+      });
+    }
+    const companiesQ = document.getElementById("companies-q");
+    if (companiesQ) {
+      companiesQ.addEventListener("compositionstart", function () { state.ime.companies = true; });
+      companiesQ.addEventListener("compositionend", function () {
+        state.ime.companies = false;
+        readCompaniesControlsAndSyncUrl();
+      });
+      companiesQ.addEventListener("input", function () {
+        if (state.ime.companies) return;
+        if (state.debounceTimers.companies) window.clearTimeout(state.debounceTimers.companies);
+        state.debounceTimers.companies = window.setTimeout(readCompaniesControlsAndSyncUrl, 120);
+      });
+    }
+    const companiesReset = document.getElementById("btn-companies-reset");
+    if (companiesReset) {
+      companiesReset.addEventListener("click", function () {
+        if (companiesQ) companiesQ.value = "";
+        state.companiesFilter.sort = COMPANIES_SORT_DEFAULT;
+        readCompaniesControlsAndSyncUrl();
+      });
+    }
+    const companiesSortGroup = document.getElementById("companies-sort-group");
+    if (companiesSortGroup) {
+      companiesSortGroup.addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-companies-sort]");
+        if (!btn) return;
+        const mode = btn.getAttribute("data-companies-sort");
+        state.companiesFilter.sort = mode === "latest" ? "latest" : COMPANIES_SORT_DEFAULT;
+        readCompaniesControlsAndSyncUrl();
+      });
+    }
+    const companiesMore = document.getElementById("btn-companies-more");
+    if (companiesMore) {
+      companiesMore.addEventListener("click", function () {
+        state.companiesLimit += COMPANIES_PAGE_SIZE;
+        renderCompanies();
+      });
+    }
+
     // Activity navigation & controls (点検タブ <-> 更新アクティビティ)
     const maintToActivity = document.getElementById("btn-maint-to-activity");
     if (maintToActivity) {
@@ -2403,10 +2732,12 @@
     buildHash: buildHash,
     closeModal: closeModal,
     countCouncilStatuses: countCouncilStatuses,
+    getAggregatedCompanies: getAggregatedCompanies,
     openModal: openModal,
     populateStaticFilterOptions: populateStaticFilterOptions,
     pushCurrentModalToStack: pushCurrentModalToStack,
     renderCityDetail: renderCityDetail,
+    renderCompanies: renderCompanies,
     renderHeaderMeta: renderHeaderMeta,
     renderHome: renderHome,
     renderProposals: renderProposals,

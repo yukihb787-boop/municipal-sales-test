@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "cities": [
-    { "cityId": "kasukabe", "name": "春日部市", "region": "東部", "tier": "core", "status": "active" },
-    { "cityId": "ageo", "name": "上尾市", "region": "県央", "tier": "core", "status": "active" },
-    { "cityId": "iruma", "name": "入間市", "region": "西部", "tier": "core", "status": "active" },
-    { "cityId": "tokorozawa", "name": "所沢市", "region": "西部", "tier": "core", "status": "active" },
-    { "cityId": "hanno", "name": "飯能市", "region": "西部", "tier": "core", "status": "active" },
-    { "cityId": "sayama", "name": "狭山市", "region": "西部", "tier": "core", "status": "active" },
-    { "cityId": "tsurugashima", "name": "鶴ヶ島市", "region": "川越比企", "tier": "core", "status": "active" },
-    { "cityId": "hidaka", "name": "日高市", "region": "西部", "tier": "core", "status": "active" },
-    { "cityId": "kawajima", "name": "川島町", "region": "川越比企", "tier": "core", "status": "active" }
+    { "cityId": "kasukabe", "name": "春日部市", "prefectureCode": "11", "prefectureName": "埼玉県", "municipalityCode": "112143", "branchCode": null, "region": "東部", "tier": "core", "status": "active" },
+    { "cityId": "ageo", "name": "上尾市", "prefectureCode": "11", "prefectureName": "埼玉県", "municipalityCode": "112194", "branchCode": null, "region": "県央", "tier": "core", "status": "active" },
+    { "cityId": "iruma", "name": "入間市", "prefectureCode": "11", "prefectureName": "埼玉県", "municipalityCode": "112259", "branchCode": null, "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "tokorozawa", "name": "所沢市", "prefectureCode": "11", "prefectureName": "埼玉県", "municipalityCode": "112089", "branchCode": null, "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "hanno", "name": "飯能市", "prefectureCode": "11", "prefectureName": "埼玉県", "municipalityCode": "112097", "branchCode": null, "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "sayama", "name": "狭山市", "prefectureCode": "11", "prefectureName": "埼玉県", "municipalityCode": "112151", "branchCode": null, "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "tsurugashima", "name": "鶴ヶ島市", "prefectureCode": "11", "prefectureName": "埼玉県", "municipalityCode": "112411", "branchCode": null, "region": "川越比企", "tier": "core", "status": "active" },
+    { "cityId": "hidaka", "name": "日高市", "prefectureCode": "11", "prefectureName": "埼玉県", "municipalityCode": "112429", "branchCode": null, "region": "西部", "tier": "core", "status": "active" },
+    { "cityId": "kawajima", "name": "川島町", "prefectureCode": "11", "prefectureName": "埼玉県", "municipalityCode": "113468", "branchCode": null, "region": "川越比企", "tier": "core", "status": "active" }
   ],
   "validCityTiers": ["core", "standard", "watch"],
   "validCityStatuses": ["active", "onboarding"],
