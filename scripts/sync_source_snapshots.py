@@ -17,44 +17,32 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from atomic_io import atomic_write_json  # noqa: E402
-from bids_loader import build_bid_lookup, load_bids_merged, resolve_bid_ref  # noqa: E402
+from bids_loader import build_bid_lookup, resolve_bid_ref  # noqa: E402
 from council_loader import merge_council_maps  # noqa: E402
+from snapshot_io import (  # noqa: E402
+    canon_hash,
+    load_snapshot_from_dir as _load_snapshot_from_dir,
+    read_json_if_exists as _read_json_if_exists,
+)
 
 SNAPSHOT_LAYERS = ("plans", "budgets", "bids", "councils")
 DEFAULT_SNAPSHOTS_REL = pathlib.Path("state") / "proposal-source-snapshots.json"
+SNAPSHOT_SOURCE_FILES = {
+    "plans": "data/plans.json",
+    "budgets": "data/budgets.json",
+    "bids": "data/bids/index.json",
+    "proposals": "data/proposals.json",
+    "council_index": "data/council/index.json",
+    "proposal_source_snapshots": str(DEFAULT_SNAPSHOTS_REL.as_posix()),
+}
 
 
 def canon_hash_8(obj):
-    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:8]
-
-
-def _read_json_if_exists(path):
-    p = pathlib.Path(path)
-    if not p.exists():
-        return None
-    return json.loads(p.read_text(encoding="utf-8"))
+    return canon_hash(obj, length=8)
 
 
 def load_snapshot_for_root(root_dir):
-    root = pathlib.Path(root_dir)
-    snap = {
-        "plans": _read_json_if_exists(root / "data" / "plans.json"),
-        "budgets": _read_json_if_exists(root / "data" / "budgets.json"),
-        "bids": load_bids_merged(root),
-        "proposals": _read_json_if_exists(root / "data" / "proposals.json"),
-        "council_index": _read_json_if_exists(root / "data" / "council" / "index.json"),
-        "council_details": {},
-        "proposal_source_snapshots": _read_json_if_exists(root / DEFAULT_SNAPSHOTS_REL),
-    }
-    ci = snap.get("council_index") or {}
-    for city in ci.get("cities") or []:
-        cid = city.get("cityId")
-        if cid:
-            det = _read_json_if_exists(root / "data" / "council" / f"{cid}.json")
-            if det:
-                snap["council_details"][cid] = det
-    return snap
+    return _load_snapshot_from_dir(root_dir, SNAPSHOT_SOURCE_FILES, council_index_key="council_index")
 
 
 def build_source_lookups(snap):

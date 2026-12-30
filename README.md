@@ -14,10 +14,12 @@
 │   ├── app.js             # データ読込・検索・詳細遅延取得・訪問メモ・自己診断
 │   └── icon.svg           # アプリアイコン（SVGベクター）
 ├── data/                  # 公開データ層（読み取り専用）
-│   ├── manifest.json      # 各レイヤーの更新日・件数・集計
+│   ├── manifest.json      # 各レイヤーの更新日・件数・集計・オフライン保存サイズ
 │   ├── plans.json         # 総合計画・DX計画・施政方針
-│   ├── budgets.json       # 予算
-│   ├── bids.json          # 入札（落札結果・取得例外）
+│   ├── budgets.json       # 予算（現行年度＋archives[]）
+│   ├── bids/
+│   │   ├── index.json     # 入札一覧・取得例外・削除履歴（初期読込対象）
+│   │   └── <cityId>.json  # 自治体別の入札詳細（参加者・照合メモ・出典、遅延取得）
 │   ├── proposals.json     # 営業仮説（新規候補と既発注・フォローを分離）
 │   └── council/
 │       ├── index.json     # 議会一覧（初期読込対象）
@@ -30,7 +32,8 @@
 │   └── sources.json       # 公式情報源・巡回周期・停止窓の台帳
 ├── state/
 │   ├── collection-ledger.json       # 自治体×会期の収集・試行記録台帳（schemaVersion 2）
-│   ├── proposal-review-queue.json   # 影響分析で起票された営業仮説見直しキュー
+│   ├── proposal-review-queue.json   # 影響分析で起票された営業仮説見直しキュー（バックエンド詳細）
+│   ├── proposal-review-summary.json # 見直しキューのフロント配信用軽量サマリー
 │   ├── proposal-source-snapshots.json  # 営業仮説根拠ソースの鮮度検知スナップショット
 │   └── validation-baseline.json     # 検証ベースライン（件数・confirmed減少検知）
 ├── docs/
@@ -49,20 +52,23 @@
 ├── manifest.webmanifest / sw.js  # PWA（オフラインでも最後のデータを表示）
 └── scripts/
     ├── app_meta.py            # config/app-meta.json 読込・URL具体性分類共通モジュール
-    ├── atomic_io.py           # 原子的書き込み・排他ロック・ステージング基盤
+    ├── atomic_io.py           # 原子的書き込み（0644/既存モード継承）・排他ロック・ステージング基盤
     ├── analyze_impact.py      # 原典変更の影響分析・見直しキュー起票
+    ├── bids_loader.py         # 入札index＋自治体別詳細の共通マージローダー・recordKey解決
     ├── build_app_meta.py      # assets/app-meta.js の決定論的生成・同期検査
     ├── build_council_data.py  # 外部一括議会JSON→公開変換（互換・ラウンドトリップ用）
-    ├── build_ledger.py        # 収集台帳の生成・試行記録更新（排他ロック・冪等）
+    ├── build_ledger.py        # 収集台帳の生成・試行記録更新・--check検証（排他ロック・冪等）
     ├── check_freshness.py     # レイヤー鮮度（巡回周期超過）チェック
     ├── check_pwa_cache.py     # sw.js VERSIONとデータ世代の整合チェック
     ├── council_loader.py      # 議会index＋delta詳細の共通マージローダー
     ├── diff_report.py         # 更新前後の件数・状態遷移・新規/削除Markdownレポート
     ├── export_brief_md.py     # 社内Copilot掛け合わせ用ブリーフMD出力・検査（公開情報のみ）
+    ├── patch_bids.py          # 入札公開正本の差分マージ・①②系統名寄せ・例外更新CLI
     ├── patch_council_session.py  # 議会公開正本の自治体×会期部分差分マージCLI
-    ├── sync_manifest.py       # data/manifest.json の決定論的統一同期
+    ├── snapshot_io.py         # ディレクトリ／git参照スナップショット読込・正規化ハッシュ共通基盤
+    ├── sync_manifest.py       # data/manifest.json の決定論的統一同期（offlineCache含む）
     ├── sync_source_snapshots.py  # state/proposal-source-snapshots.json の同期・ドリフト検査
-    ├── validate_data.py       # manifest・新スキーマ・ベースライン減少検知の検証
+    ├── validate_data.py       # manifest・新スキーマ・ベースライン減少検知・作業ツリー衛生検証
     └── verify_plan_pages.py   # 計画・予算PDFページ番号/引用の手動検証CLI（CI対象外）
 ```
 
@@ -78,15 +84,15 @@ python3 -m http.server 8000
 
 ## データ更新・検証手順
 
-1. 公開情報に基づき `data/` 配下のJSON（議会は `scripts/patch_council_session.py` で自治体×会期単位に部分更新）を更新し、`python3 scripts/sync_manifest.py` で `data/manifest.json` の件数・更新日を統一同期します。
+1. 公開情報に基づき `data/` 配下のJSON（議会は `scripts/patch_council_session.py` で自治体×会期単位に部分更新、入札は `scripts/patch_bids.py` で差分マージ）を更新し、`python3 scripts/sync_manifest.py` で `data/manifest.json` の件数・更新日・オフライン保存サイズを統一同期します。
 2. 定期更新の考え方・取得漏れ防止の仕組みは `docs/update-pipeline.md` を参照してください。更新はPR経由で、検証を通らないデータは公開しません。
-3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式（計画の公式URL/PDF URL含む）・営業仮説 `evidenceRefs` および `planSources`（計画PDFページ参照）の整合性・仮説と参照入札の更新日ズレ警告をチェックします。
+3. 以下の検証スクリプトで件数一致・status値・全レイヤー出典URL形式（計画の公式URL/PDF URL含む）・営業仮説 `evidenceRefs`（入札は `recordKey`）および `planSources`（計画PDFページ参照）の整合性・個別原典鮮度警告をチェックします。
 
 ```bash
 node --check assets/app-meta.js && node --check assets/app-export.js && node --check assets/app.js && node --check sw.js && node --check tests/test_ui_critical_fixes.mjs
 python3 scripts/build_app_meta.py --check
 python3 scripts/validate_data.py
-python3 scripts/build_ledger.py
+python3 scripts/build_ledger.py --check
 python3 scripts/sync_manifest.py --check
 python3 scripts/sync_source_snapshots.py --check
 python3 scripts/check_pwa_cache.py --base HEAD --target WORKTREE
@@ -99,7 +105,7 @@ python3 scripts/export_brief_md.py --check
 
 - **運用位置付けの補足**:
   - `scripts/sync_source_snapshots.py`: 営業仮説の根拠ソース鮮度検知スナップショット（`state/proposal-source-snapshots.json`）を管理します。人の判断で `data/proposals.json` を更新した後に `--write` で同期し、`--check` でドリフト0を確認します。
-  - `scripts/verify_plan_pages.py`: 計画・予算PDFの更新時に、固定された `pdfPage` / `quote` のページズレを手動検証するCLIです（`--pdf-dir` / `--pdf-map` / `--fetch --strict`）。外部PDF取得を伴うためGitHub Actions CIでは実行しません。
+  - `scripts/verify_plan_pages.py`: 計画・予算PDFの更新時に、固定された `pdfPage` / `quote`（予算明細は事業名＋金額のフォールバック照合）のページズレを手動検証するCLIです（`--pdf-dir` / `--pdf-map` / `--include-budgets` / `--fetch --strict`）。外部PDF取得を伴うためGitHub Actions CIでは実行しません。
 
 ### 社内Copilot掛け合わせ用MD出力
 

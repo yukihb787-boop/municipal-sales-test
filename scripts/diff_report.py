@@ -30,7 +30,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import PLAN_KEYS as PLAN_SECTIONS  # noqa: E402
 from atomic_io import atomic_write_text  # noqa: E402
-from bids_loader import load_bids_from_git, load_bids_merged  # noqa: E402
+from snapshot_io import (  # noqa: E402
+    canon_hash as _canon_hash,
+    load_snapshot_from_dir as _load_snapshot_from_dir,
+    load_snapshot_from_git as _load_snapshot_from_git,
+    read_json_from_git as _read_json_from_git,
+    read_json_if_exists as _read_json_if_exists,
+)
 
 TARGET_FILES = {
     "plans": "data/plans.json",
@@ -75,11 +81,6 @@ PK_TRACK_FIELDS = ("name", "priority", "officialListed", "categories", "keywords
 RQ_TRACK_FIELDS = ("status", "priority", "orderedRisk", "reason", "resolutionNote")
 
 
-def _canon_hash(obj):
-    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
-
-
 def _fmt_val(val, limit=60):
     if val is None:
         return "(未設定)"
@@ -93,64 +94,12 @@ def _fmt_val(val, limit=60):
     return text
 
 
-def _read_json_if_exists(path):
-    p = pathlib.Path(path)
-    if not p.exists():
-        return None
-    return json.loads(p.read_text(encoding="utf-8"))
-
-
-def _read_json_from_git(ref, rel_path, repo_root):
-    res = subprocess.run(
-        ["git", "show", f"{ref}:{rel_path}"],
-        cwd=repo_root,
-        capture_output=True,
-        text=True,
-    )
-    if res.returncode != 0:
-        return None
-    return json.loads(res.stdout)
-
-
 def load_snapshot_from_dir(root_dir):
-    root = pathlib.Path(root_dir)
-    snap = {}
-    for key, rel in TARGET_FILES.items():
-        if key == "bids":
-            snap[key] = load_bids_merged(root)
-        else:
-            snap[key] = _read_json_if_exists(root / rel)
-    details = {}
-    ci = snap.get("council")
-    if isinstance(ci, dict):
-        for city in ci.get("cities") or []:
-            cid = city.get("cityId") if isinstance(city, dict) else None
-            if cid:
-                det = _read_json_if_exists(root / f"data/council/{cid}.json")
-                if isinstance(det, dict):
-                    details[cid] = det
-    snap["council_details"] = details
-    return snap
+    return _load_snapshot_from_dir(root_dir, TARGET_FILES, council_index_key="council")
 
 
 def load_snapshot_from_git(ref, repo_root=ROOT):
-    snap = {}
-    for key, rel in TARGET_FILES.items():
-        if key == "bids":
-            snap[key] = load_bids_from_git(ref, repo_root)
-        else:
-            snap[key] = _read_json_from_git(ref, rel, repo_root)
-    details = {}
-    ci = snap.get("council")
-    if isinstance(ci, dict):
-        for city in ci.get("cities") or []:
-            cid = city.get("cityId") if isinstance(city, dict) else None
-            if cid:
-                det = _read_json_from_git(ref, f"data/council/{cid}.json", repo_root)
-                if isinstance(det, dict):
-                    details[cid] = det
-    snap["council_details"] = details
-    return snap
+    return _load_snapshot_from_git(ref, TARGET_FILES, repo_root=repo_root, council_index_key="council")
 
 
 def _item_key(layer, item):
