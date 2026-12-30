@@ -122,7 +122,7 @@
   }
  },
  "note": "公式情報源の台帳。minutesまたはquestionListがnullの自治体は次回巡回で入口URLを確認して埋める（推測でURLを作らない）。会議録システムはJS必須のため公式画面で確認する。",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "version": 2,
  "bidSources": {
   "portal": {
@@ -141,7 +141,7 @@
     "cityId": "ageo",
     "name": "上尾市",
     "cityResultPage": null,
-    "note": "市公式の個別入札結果一覧URLは未確認（推測URLは未登録）。基本は埼玉県電子入札システムで確認"
+    "note": "競争入札結果一覧の公式ページなし（2026-12-30確認）。基本は埼玉県電子入札システムで確認。参考: 随意契約の公表 https://www.city.ageo.lg.jp/page/019119092501.html / プロポーザル方式選定結果の公表 https://www.city.ageo.lg.jp/page/349199.html"
    },
    {
     "cityId": "iruma",
@@ -152,14 +152,14 @@
    {
     "cityId": "tokorozawa",
     "name": "所沢市",
-    "cityResultPage": null,
-    "note": "市公式の個別入札結果一覧URLは未確認（推測URLは未登録）。基本は埼玉県電子入札システムで確認"
+    "cityResultPage": "https://www.city.tokorozawa.saitama.jp/shiseijoho/jigyo/nyusatu/kouji/hattyukekka/keiyak20160511134316062.html",
+    "note": "埼玉県電子入札と併用して市公式HPの入札結果ページを確認。ただし建設工事のみで業務委託（設計・調査・測量）は含まれない（2026-12-30確認）"
    },
    {
     "cityId": "hanno",
     "name": "飯能市",
-    "cityResultPage": null,
-    "note": "市公式の個別入札結果一覧URLは未確認（推測URLは未登録）。基本は埼玉県電子入札システムで確認"
+    "cityResultPage": "https://www.city.hanno.lg.jp/sangyo_jigyoshamuke/nyusatsu_keiyaku_saikenshatoroku/nyusatsukekka_hatchumitooshi/3296.html",
+    "note": "埼玉県電子入札と併用して市公式HPの業務委託入札結果ページを確認（電子入札以外の業務委託結果PDF一覧。工事・物品は別ページ）"
    },
    {
     "cityId": "sayama",
@@ -177,13 +177,13 @@
     "cityId": "hidaka",
     "name": "日高市",
     "cityResultPage": null,
-    "note": "市公式の個別入札結果一覧URLは未確認（推測URLは未登録）。基本は埼玉県電子入札システムで確認"
+    "note": "令和7年度以降は全区分を埼玉県電子入札共同システムへ誘導し、市公式の入札結果一覧ページなし（2026-12-30確認）。基本は埼玉県電子入札システムで確認"
    },
    {
     "cityId": "kawajima",
     "name": "川島町",
-    "cityResultPage": null,
-    "note": "市公式の個別入札結果一覧URLは未確認（推測URLは未登録）。基本は埼玉県電子入札システムで確認"
+    "cityResultPage": "https://www.town.kawajima.saitama.jp/2195.htm",
+    "note": "埼玉県電子入札と併用して町公式HPの入札結果親一覧を確認（年度別ページへ遷移。建設工事・設計調査業務委託を含む）"
    }
   ]
  },
