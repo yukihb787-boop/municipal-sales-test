@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "source": {
   "name": "パスコDB業務一覧（同僚サイト）",
   "permission": "キーワード台帳としての使用許諾取得済み",
@@ -54,7 +54,9 @@
     "都市モデルデータ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/pickup/plateau/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_002",
@@ -71,7 +73,9 @@
     "都市デジタルツイン"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_003",
@@ -88,7 +92,9 @@
     "空間情報API"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/geograpi/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_004",
@@ -103,7 +109,9 @@
     "商圏分析"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_005",
@@ -118,7 +126,9 @@
     "エリアマーケティング"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_006",
@@ -134,7 +144,9 @@
     "開発登録簿"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/kaihatsu/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_007",
@@ -149,7 +161,9 @@
     "都市計画決定情報"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/toshi/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_008",
@@ -165,7 +179,9 @@
     "アドバイザリー"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_009",
@@ -182,7 +198,9 @@
     "自治体マップ"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/wagamachiguide",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_010",
@@ -198,7 +216,9 @@
     "観光戦略"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_011",
@@ -213,7 +233,9 @@
     "景観形成"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_012",
@@ -228,7 +250,9 @@
     "土地利用方針"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_013",
@@ -244,7 +268,9 @@
     "特定生産緑地"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_014",
@@ -261,7 +287,9 @@
     "庁舎建替"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_015",
@@ -277,7 +305,9 @@
     "市街地開発"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_016",
@@ -292,7 +322,9 @@
     "都市計画MP"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_017",
@@ -307,7 +339,9 @@
     "都市計画現況調査"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_018",
@@ -323,7 +357,9 @@
     "都市計画GIS"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_019",
@@ -339,7 +375,9 @@
     "都市計画白図"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_020",
@@ -354,7 +392,9 @@
     "都市公園PPP"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_021",
@@ -371,7 +411,9 @@
     "建物・物件調査"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_022",
@@ -386,7 +428,9 @@
     "換地図電子化"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_023",
@@ -402,7 +446,9 @@
     "公共施設複合化"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_024",
@@ -418,7 +464,9 @@
     "容積率見直し"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_025",
@@ -434,7 +482,9 @@
     "都市機能誘導区域"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_026",
@@ -450,7 +500,9 @@
     "道路異常検知"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_027",
@@ -465,7 +517,9 @@
     "配車配送GIS"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_028",
@@ -480,7 +534,9 @@
     "NATM計測"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_029",
@@ -495,7 +551,9 @@
     "斜面監視ネットワーク"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_030",
@@ -510,7 +568,9 @@
     "計測監視システム"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_031",
@@ -526,7 +586,9 @@
     "道路台帳システム"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/douro/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_032",
@@ -543,7 +605,9 @@
     "道路包括管理"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_033",
@@ -558,7 +622,9 @@
     "国際道路GIS"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_034",
@@ -574,7 +640,9 @@
     "公園樹木台帳"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_035",
@@ -591,7 +659,9 @@
     "橋梁長寿命化"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_036",
@@ -606,7 +676,9 @@
     "移動等円滑化"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_037",
@@ -622,7 +694,9 @@
     "都市公園台帳"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_038",
@@ -639,7 +713,9 @@
     "移動計測車両"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_039",
@@ -654,7 +730,9 @@
     "デマンド交通計画"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_040",
@@ -669,7 +747,9 @@
     "通学路対策台帳"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_041",
@@ -688,7 +768,9 @@
     "統合型・公開型GIS"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_042",
@@ -703,7 +785,9 @@
     "フリート管理"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_043",
@@ -718,7 +802,9 @@
     "3D点群アーカイブ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_044",
@@ -735,7 +821,9 @@
     "舗装点検"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_045",
@@ -750,7 +838,9 @@
     "道路境界電子化"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_046",
@@ -765,7 +855,9 @@
     "認定路線図公開"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_047",
@@ -780,7 +872,9 @@
     "道路占用許可"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_048",
@@ -797,7 +891,9 @@
     "認定路線網図"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_049",
@@ -813,7 +909,9 @@
     "門型標識点検"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_050",
@@ -828,7 +926,9 @@
     "ルート最適化"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_051",
@@ -843,7 +943,9 @@
     "配送網分析"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_052",
@@ -859,7 +961,9 @@
     "バリアフリー経路"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_053",
@@ -875,7 +979,9 @@
     "下水道GIS"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/gesui/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_054",
@@ -891,7 +997,9 @@
     "水道施設台帳システム"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/jousui-pbw/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_055",
@@ -906,7 +1014,9 @@
     "総合雨水計画"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_056",
@@ -921,7 +1031,9 @@
     "下水道長寿命化"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_057",
@@ -936,7 +1048,9 @@
     "浸入水調査"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_058",
@@ -951,7 +1065,9 @@
     "地方公営企業法"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_059",
@@ -968,7 +1084,9 @@
     "管布設替"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_060",
@@ -985,7 +1103,9 @@
     "汚水台帳"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_061",
@@ -1000,7 +1120,9 @@
     "下水熱利用"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_062",
@@ -1017,7 +1139,9 @@
     "配水管洗管"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_063",
@@ -1032,7 +1156,9 @@
     "法定外公共物水路"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_064",
@@ -1049,7 +1175,9 @@
     "流域治水プロジェクト"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_065",
@@ -1064,7 +1192,9 @@
     "不動産管理GIS"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_066",
@@ -1079,7 +1209,9 @@
     "家屋課税評価"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/kaoku/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_067",
@@ -1094,7 +1226,9 @@
     "固定資産管理システム"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/kotei/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_068",
@@ -1112,7 +1246,9 @@
     "境界標埋設"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_069",
@@ -1128,7 +1264,9 @@
     "建物異動判読"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_070",
@@ -1144,7 +1282,9 @@
     "画地計測"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_071",
@@ -1161,7 +1301,9 @@
     "路線価付設"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_072",
@@ -1176,7 +1318,9 @@
     "街区符号図"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_073",
@@ -1193,7 +1337,9 @@
     "既存台帳移行"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_074",
@@ -1210,7 +1356,9 @@
     "保安林台帳"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_075",
@@ -1225,7 +1373,9 @@
     "森林情報管理"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/shinrin/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_076",
@@ -1240,7 +1390,9 @@
     "市町村森林整備計画"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_077",
@@ -1255,7 +1407,9 @@
     "林相判読"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_078",
@@ -1270,7 +1424,9 @@
     "森林変化検知"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_079",
@@ -1285,7 +1441,9 @@
     "森林境界明確化"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_080",
@@ -1300,7 +1458,9 @@
     "森林所有者意向"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_081",
@@ -1315,7 +1475,9 @@
     "森林経営管理制度"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_082",
@@ -1330,7 +1492,9 @@
     "施業計画3D"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_083",
@@ -1346,7 +1510,9 @@
     "林分調査"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_084",
@@ -1363,7 +1529,9 @@
     "森林簿"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_085",
@@ -1378,7 +1546,9 @@
     "林地水質"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_086",
@@ -1394,7 +1564,9 @@
     "山地災害調査"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_087",
@@ -1409,7 +1581,9 @@
     "耕地地図"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_088",
@@ -1425,7 +1599,9 @@
     "農用地区域"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_089",
@@ -1440,7 +1616,9 @@
     "土地改良施設台帳"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_090",
@@ -1455,7 +1633,9 @@
     "農業地域ビジョン"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_091",
@@ -1471,7 +1651,9 @@
     "ため池ハザード"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_092",
@@ -1486,7 +1668,9 @@
     "荒廃農地調査"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_093",
@@ -1501,7 +1685,9 @@
     "農地情報整備"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_094",
@@ -1517,7 +1703,9 @@
     "再エネ地域説明"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_095",
@@ -1532,7 +1720,9 @@
     "林地台帳更新"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_096",
@@ -1549,7 +1739,9 @@
     "地形現況測量"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_097",
@@ -1566,7 +1758,9 @@
     "車載レーザ"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/tech/mms/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_098",
@@ -1582,7 +1776,9 @@
     "定期横断測量"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_099",
@@ -1600,7 +1796,9 @@
     "水防拠点"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_100",
@@ -1615,7 +1813,9 @@
     "水質浄化検討"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_101",
@@ -1631,7 +1831,9 @@
     "河床変動"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_102",
@@ -1647,7 +1849,9 @@
     "基礎調査再調査"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_103",
@@ -1663,7 +1867,9 @@
     "河川台帳"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_104",
@@ -1679,7 +1885,9 @@
     "微地形判読"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_105",
@@ -1696,7 +1904,9 @@
     "内水氾濫解析"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_106",
@@ -1713,7 +1923,9 @@
     "宅地造成及び特定盛土"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_107",
@@ -1730,7 +1942,9 @@
     "洪水ハザードマップ"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_108",
@@ -1746,7 +1960,9 @@
     "被害リスク分析"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_109",
@@ -1761,7 +1977,9 @@
     "リモートセンシング解析"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_110",
@@ -1777,7 +1995,9 @@
     "火山ハザード"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_111",
@@ -1793,7 +2013,9 @@
     "盛り土調査"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_112",
@@ -1808,7 +2030,9 @@
     "耐震診断計画"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_113",
@@ -1823,7 +2047,9 @@
     "高潮浸水"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_114",
@@ -1838,7 +2064,9 @@
     "緊急レーザ計測"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_115",
@@ -1854,7 +2082,9 @@
     "緊急空中写真"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_116",
@@ -1869,7 +2099,9 @@
     "災害港湾点検"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_117",
@@ -1885,7 +2117,9 @@
     "BCP策定"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_118",
@@ -1900,7 +2134,9 @@
     "緊急道路点検"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_119",
@@ -1916,7 +2152,9 @@
     "盛り土監視"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_120",
@@ -1932,7 +2170,9 @@
     "斜面危険度"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_121",
@@ -1947,7 +2187,9 @@
     "災害対策計画"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_122",
@@ -1962,7 +2204,9 @@
     "自主防災計画"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_123",
@@ -1978,7 +2222,9 @@
     "防災行動計画"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_124",
@@ -1993,7 +2239,9 @@
     "避難行動要支援者"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_125",
@@ -2008,7 +2256,9 @@
     "指定避難所調査"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_126",
@@ -2023,7 +2273,9 @@
     "史跡被災"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_127",
@@ -2039,7 +2291,9 @@
     "水害被害想定"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_128",
@@ -2054,7 +2308,9 @@
     "防災計画支援"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_129",
@@ -2069,7 +2325,9 @@
     "画像配信サーバ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_130",
@@ -2084,7 +2342,9 @@
     "リモートセンシングソフト"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_131",
@@ -2099,7 +2359,9 @@
     "共有空間データ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_132",
@@ -2114,7 +2376,9 @@
     "ステレオ図化"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_133",
@@ -2130,7 +2394,9 @@
     "現地投稿GIS"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/service/mappindrop/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_134",
@@ -2145,7 +2411,9 @@
     "統合GIS基盤"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_135",
@@ -2160,7 +2428,9 @@
     "3D空間ビューア"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_136",
@@ -2176,7 +2446,9 @@
     "衛星写真"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_137",
@@ -2191,7 +2463,9 @@
     "途上国GIS"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_138",
@@ -2206,7 +2480,9 @@
     "NSDI整備"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_139",
@@ -2221,7 +2497,9 @@
     "環境アセスGIS"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_140",
@@ -2236,7 +2514,9 @@
     "環境マップ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_141",
@@ -2251,7 +2531,9 @@
     "屋外広告物台帳"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_142",
@@ -2266,7 +2548,9 @@
     "事業評価システム"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_143",
@@ -2281,7 +2565,9 @@
     "地図データ仕様"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_144",
@@ -2296,7 +2582,9 @@
     "地理空間オープンデータ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_145",
@@ -2311,7 +2599,9 @@
     "植生図整備"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_146",
@@ -2327,7 +2617,9 @@
     "2500分の1地形図"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_147",
@@ -2342,7 +2634,9 @@
     "ステレオ図化"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_148",
@@ -2358,7 +2652,9 @@
     "道路網データ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_149",
@@ -2373,7 +2669,9 @@
     "公共施設契約管理"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_150",
@@ -2388,7 +2686,9 @@
     "ファシリティマネジメント"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/shisetsu/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_151",
@@ -2403,7 +2703,9 @@
     "固定資産台帳システム"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/shisan/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_152",
@@ -2418,7 +2720,9 @@
     "地域要望システム"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/youbou/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_153",
@@ -2433,7 +2737,9 @@
     "小中学校統合計画"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_154",
@@ -2448,7 +2754,9 @@
     "学校施設保全"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_155",
@@ -2463,7 +2771,9 @@
     "教育施設台帳"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_156",
@@ -2478,7 +2788,9 @@
     "学校劣化診断"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_157",
@@ -2494,7 +2806,9 @@
     "空家台帳"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_158",
@@ -2509,7 +2823,9 @@
     "空家対策"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_159",
@@ -2525,7 +2841,9 @@
     "遊具点検"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_160",
@@ -2541,7 +2859,9 @@
     "特定建築物定期調査"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_161",
@@ -2556,7 +2876,9 @@
     "修繕履歴システム"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_162",
@@ -2573,7 +2895,9 @@
     "個別施設計画"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_163",
@@ -2588,7 +2912,9 @@
     "公共施設白書"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_164",
@@ -2603,7 +2929,9 @@
     "官民対話"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_165",
@@ -2618,7 +2946,9 @@
     "パスコ衛星画像"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_166",
@@ -2633,7 +2963,9 @@
     "住民通報システム"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/pfl/pcl-voice/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_167",
@@ -2648,7 +2980,9 @@
     "3D点群ビューア"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_168",
@@ -2663,7 +2997,9 @@
     "走行型道路計測"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_169",
@@ -2679,7 +3015,9 @@
     "TerraSAR-X"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_170",
@@ -2694,7 +3032,9 @@
     "GNSSポール"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_171",
@@ -2709,7 +3049,9 @@
     "海底面音響調査"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_172",
@@ -2724,7 +3066,9 @@
     "運動公園構想"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_173",
@@ -2740,7 +3084,9 @@
     "UAV写真測量"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_174",
@@ -2755,7 +3101,9 @@
     "ドローン緑色レーザ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_175",
@@ -2770,7 +3118,9 @@
     "音響測深"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_176",
@@ -2785,7 +3135,9 @@
     "事業効果検証"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_177",
@@ -2801,7 +3153,9 @@
     "ALOS DEM"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_178",
@@ -2817,7 +3171,9 @@
     "干渉SAR"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_179",
@@ -2832,7 +3188,9 @@
     "衛星管制"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_180",
@@ -2847,7 +3205,9 @@
     "電子基準点整備"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_181",
@@ -2862,7 +3222,9 @@
     "JICA地図"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_182",
@@ -2877,7 +3239,9 @@
     "漂着ごみ調査"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_183",
@@ -2892,7 +3256,9 @@
     "漁港機能保全"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_184",
@@ -2907,7 +3273,9 @@
     "エプロン点検"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_185",
@@ -2922,7 +3290,9 @@
     "商業統計地図"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_186",
@@ -2938,7 +3308,9 @@
     "定期調査報告概要書"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_187",
@@ -2953,7 +3325,9 @@
     "用途別建物"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_188",
@@ -2968,7 +3342,9 @@
     "地球観測衛星"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_189",
@@ -2983,7 +3359,9 @@
     "海底地形測量"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_190",
@@ -2999,7 +3377,9 @@
     "防波堤点検"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_191",
@@ -3014,7 +3394,9 @@
     "海域環境評価"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_192",
@@ -3029,7 +3411,9 @@
     "岸壁点検技術"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_193",
@@ -3046,7 +3430,9 @@
     "数値地形データ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_194",
@@ -3061,7 +3447,9 @@
     "空中写真アーカイブ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_195",
@@ -3077,7 +3465,9 @@
     "正射投影"
    ],
    "priority": "重点",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_196",
@@ -3093,7 +3483,9 @@
     "図化測量"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_197",
@@ -3108,7 +3500,9 @@
     "JICA案件"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_198",
@@ -3123,7 +3517,9 @@
     "統計調査区"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_199",
@@ -3138,7 +3534,9 @@
     "太陽光ポテンシャル"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_200",
@@ -3153,7 +3551,9 @@
     "総合戦略策定"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_201",
@@ -3169,7 +3569,9 @@
     "変位計測"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_202",
@@ -3184,7 +3586,9 @@
     "ブルーカーボン"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_203",
@@ -3199,7 +3603,9 @@
     "海草藻場"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_204",
@@ -3214,7 +3620,9 @@
     "支障木調査"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_205",
@@ -3229,7 +3637,9 @@
     "残余容量測量"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_206",
@@ -3244,7 +3654,9 @@
     "LED防犯灯"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_207",
@@ -3259,7 +3671,9 @@
     "発掘調査記録"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_208",
@@ -3275,7 +3689,9 @@
     "準備書"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_209",
@@ -3290,7 +3706,9 @@
     "Web予約システム"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": "https://www.pasco.co.jp/biz/app-soft/facility-reservation/",
+   "officialUrlCheckedAt": "2026-12-30"
   },
   {
    "id": "pk_210",
@@ -3305,7 +3723,9 @@
     "予約システム更新"
    ],
    "priority": "対象外",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_211",
@@ -3320,7 +3740,9 @@
     "デジタルアーカイブ"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_212",
@@ -3335,7 +3757,9 @@
     "史跡整備"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_213",
@@ -3350,7 +3774,9 @@
     "地域計画文化財"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_214",
@@ -3365,7 +3791,9 @@
     "出土品整理"
    ],
    "priority": "通常",
-   "sourceId": "pasco_db"
+   "sourceId": "pasco_db",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_215",
@@ -3382,7 +3810,9 @@
     "地中レーダ探査"
    ],
    "priority": "重点",
-   "sourceId": "own_bids"
+   "sourceId": "own_bids",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_216",
@@ -3398,7 +3828,9 @@
     "背面空洞調査"
    ],
    "priority": "重点",
-   "sourceId": "own_bids"
+   "sourceId": "own_bids",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_217",
@@ -3415,7 +3847,9 @@
     "下水道管渠調査"
    ],
    "priority": "重点",
-   "sourceId": "own_bids"
+   "sourceId": "own_bids",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_218",
@@ -3433,7 +3867,9 @@
     "一筆地調査"
    ],
    "priority": "重点",
-   "sourceId": "own_bids"
+   "sourceId": "own_bids",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_219",
@@ -3450,7 +3886,9 @@
     "用地幅杭"
    ],
    "priority": "重点",
-   "sourceId": "own_bids"
+   "sourceId": "own_bids",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_220",
@@ -3467,7 +3905,9 @@
     "下水道耐震化計画"
    ],
    "priority": "重点",
-   "sourceId": "own_bids"
+   "sourceId": "own_bids",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   },
   {
    "id": "pk_221",
@@ -3484,7 +3924,9 @@
     "人孔蓋"
    ],
    "priority": "重点",
-   "sourceId": "own_bids"
+   "sourceId": "own_bids",
+   "officialUrl": null,
+   "officialUrlCheckedAt": null
   }
  ]
 }

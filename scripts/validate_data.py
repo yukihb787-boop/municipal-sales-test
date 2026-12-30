@@ -910,6 +910,18 @@ def _validate_product_keywords(pk_path, errors):
         if not isinstance(official, bool):
             errors.append(f"{ctx}: officialListed must be boolean, got {official!r}")
 
+        if "officialUrl" in item and item.get("officialUrl") is not None:
+            o_url = item.get("officialUrl")
+            if not is_valid_http_url(o_url) or urlparse(o_url).scheme != "https":
+                errors.append(f"{ctx}: officialUrl must be null or a valid https URL, got {o_url!r}")
+
+        if "officialUrlCheckedAt" in item and item.get("officialUrlCheckedAt") is not None:
+            checked_at = item.get("officialUrlCheckedAt")
+            if not parse_iso_date(checked_at):
+                errors.append(
+                    f"{ctx}: officialUrlCheckedAt must be null or a valid ISO date, got {checked_at!r}"
+                )
+
         kws = item.get("keywords")
         if not isinstance(kws, list) or not kws:
             errors.append(f"{ctx}: keywords must be a non-empty list")

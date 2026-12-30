@@ -77,7 +77,7 @@ PROPOSAL_TRACK_FIELDS = (
     "planSources", "evidenceRefs", "whyNow", "policyBasis", "checkQuestions",
     "lastVerifiedAt",
 )
-PK_TRACK_FIELDS = ("name", "priority", "officialListed", "categories", "keywords", "sourceId", "source")
+PK_TRACK_FIELDS = ("name", "priority", "officialListed", "officialUrl", "officialUrlCheckedAt", "categories", "keywords", "sourceId", "source")
 RQ_TRACK_FIELDS = ("status", "priority", "orderedRisk", "reason", "resolutionNote")
 
 

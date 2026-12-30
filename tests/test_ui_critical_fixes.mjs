@@ -1896,6 +1896,60 @@ async function runUiTests() {
     assert.equal(sampleFocusEl.querySelector("[data-pk-official]").getAttribute("data-pk-official"), "false");
     assert.equal(sampleFocusEl.querySelector("[data-pk-priority]").textContent.trim(), "重点");
     assert.ok(sampleFocusEl.classList.contains("pk-item-focus"), "Focus item must have .pk-item-focus class");
+    assert.equal(
+      sampleFocusEl.querySelector("[data-pk-official-unconfirmed]"),
+      null,
+      "officialListed=false item must NOT display 公式URL未確認"
+    );
+
+    // Official URL link & unconfirmed label checks
+    const sampleWithUrl = pkJson.items.find((it) => it.officialListed && typeof it.officialUrl === "string" && it.officialUrl.startsWith("https://"));
+    assert.ok(sampleWithUrl, "Expected at least one officialListed=true item with verified officialUrl");
+    const sampleWithUrlEl = doc.querySelector(`#maint-pk-body li.pk-item[data-pk-id="${sampleWithUrl.id}"]`);
+    assert.ok(sampleWithUrlEl, `Should render ${sampleWithUrl.id}`);
+    const officialLinkEl = sampleWithUrlEl.querySelector("[data-pk-official-link]");
+    assert.ok(officialLinkEl, "Item with officialUrl must render 公式ページ link");
+    assert.equal(officialLinkEl.getAttribute("href"), sampleWithUrl.officialUrl);
+    assert.equal(officialLinkEl.getAttribute("target"), "_blank");
+    assert.ok((officialLinkEl.getAttribute("rel") || "").includes("noopener"), "Official link must include rel=noopener");
+
+    const sampleOfficialUnconfirmed = pkJson.items.find((it) => it.officialListed && !it.officialUrl);
+    assert.ok(sampleOfficialUnconfirmed, "Expected at least one officialListed=true item without officialUrl");
+    const sampleUnconfirmedEl = doc.querySelector(`#maint-pk-body li.pk-item[data-pk-id="${sampleOfficialUnconfirmed.id}"]`);
+    assert.ok(sampleUnconfirmedEl, `Should render ${sampleOfficialUnconfirmed.id}`);
+    const unconfirmedBadge = sampleUnconfirmedEl.querySelector("[data-pk-official-unconfirmed]");
+    assert.ok(unconfirmedBadge, "officialListed=true without officialUrl must render 公式URL未確認");
+    assert.equal(unconfirmedBadge.textContent.trim(), "公式URL未確認");
+
+    // Bid reverse-lookup checks (client-side calculation against data/bids/index.json)
+    const pkBidButtons = doc.querySelectorAll("#maint-pk-body button.pk-bid-link[data-pk-bid-count]");
+    const pkBidEmpties = doc.querySelectorAll("#maint-pk-body .pk-bid-empty[data-pk-bid-count='0']");
+    assert.ok(pkBidButtons.length > 0, "At least one product-keyword item must match collected bids");
+    assert.ok(pkBidEmpties.length > 0, "Unmatched product-keyword items must display 収集範囲内の実績なし");
+    assert.equal(pkBidEmpties[0].textContent.trim(), "収集範囲内の実績なし");
+    const firstBidBtn = pkBidButtons[0];
+    const firstBidHash = firstBidBtn.getAttribute("data-nav-hash") || "";
+    assert.ok(firstBidHash.startsWith("#bids?q="), `Bid reverse-lookup link must target #bids?q=..., got ${firstBidHash}`);
+    assert.ok(Number(firstBidBtn.getAttribute("data-pk-bid-count")) > 0);
+
+    // Tapping bid reverse-lookup button navigates to #bids?q=... and returns cleanly to #maintenance
+    firstBidBtn.click();
+    assert.ok(app.win.location.hash.startsWith("#bids?q="), "Clicking pk bid button must navigate to #bids?q=...");
+    assert.equal(doc.getElementById("view-bids").classList.contains("hidden"), false, "Bids view must become visible");
+    // Reset bids filter so subsequent tests in this shared harness start with clean bidFilter
+    const bidQReset = doc.getElementById("bid-q");
+    if (bidQReset) bidQReset.value = "";
+    const bidFormReset = doc.getElementById("bid-filter-form");
+    if (bidFormReset) bidFormReset.dispatchEvent({ type: "submit", bubbles: true, preventDefault() {} });
+    assert.equal(app.win.location.hash, "#bids", "Resetting bid-q must clear ?q from #bids hash");
+    doc.querySelector('[data-tab="maintenance"]').click();
+    assert.equal(doc.getElementById("view-maintenance").classList.contains("hidden"), false);
+
+    // Verify 44px tap target CSS for .pk-action-btn
+    assert.ok(
+      /\.pk-action-btn\s*\{[^}]*min-height:\s*44px/s.test(appCssText),
+      ".pk-action-btn must enforce >=44px min-height"
+    );
 
     // Priority filter chips
     const prioFocusBtn = doc.querySelector('#maint-pk-priority-filters [data-pk-priority-filter="重点"]');

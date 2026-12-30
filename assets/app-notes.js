@@ -101,6 +101,66 @@
     return countNonEmptyNotesInMap(state.notes);
   }
 
+  function isSafeHttpsUrl(url) {
+    return typeof url === "string" && /^https:\/\/[^\s]+$/i.test(url.trim());
+  }
+
+  function buildProductBidIndex() {
+    const bidsPayload = state.data && state.data.bids;
+    if (!bidsPayload || !Array.isArray(bidsPayload.items)) {
+      return { loaded: false, items: [] };
+    }
+    const items = bidsPayload.items.map(function (b) {
+      return {
+        normTitle: normalizeText(b && b.title),
+        unverified: !!(b && b.verificationStatus === "UNVERIFIED")
+      };
+    });
+    return { loaded: true, items: items };
+  }
+
+  function matchProductItemBids(item, bidIndex) {
+    if (!bidIndex || !bidIndex.loaded) {
+      return { loaded: false, count: 0, hasUnverified: false, representativeKeyword: "" };
+    }
+    const kws = Array.isArray(item && item.keywords) ? item.keywords : [];
+    const matchedIndices = new Set();
+    let bestKw = "";
+    let bestKwCount = -1;
+
+    for (let k = 0; k < kws.length; k++) {
+      const rawKw = kws[k];
+      if (typeof rawKw !== "string") continue;
+      const nkw = normalizeText(rawKw);
+      if (nkw.length < 2) continue;
+      let kwHits = 0;
+      for (let i = 0; i < bidIndex.items.length; i++) {
+        if (bidIndex.items[i].normTitle.indexOf(nkw) !== -1) {
+          matchedIndices.add(i);
+          kwHits += 1;
+        }
+      }
+      if (kwHits > 0 && kwHits > bestKwCount) {
+        bestKwCount = kwHits;
+        bestKw = rawKw.trim();
+      }
+    }
+
+    let hasUnverified = false;
+    matchedIndices.forEach(function (idx) {
+      if (bidIndex.items[idx] && bidIndex.items[idx].unverified) {
+        hasUnverified = true;
+      }
+    });
+
+    return {
+      loaded: true,
+      count: matchedIndices.size,
+      hasUnverified: hasUnverified,
+      representativeKeyword: bestKw
+    };
+  }
+
   function applyProductKeywordsSearch() {
     const input = document.getElementById("maint-pk-search");
     state.productKeywordsQuery = input ? input.value : "";
@@ -275,7 +335,16 @@
       return;
     }
 
+    const bidIndex = buildProductBidIndex();
+    const bidsUnloadedNoticeHtml = !bidIndex.loaded
+      ? '<div class="alert-box mb-8" id="maint-pk-bids-unloaded">' +
+          '<p class="muted-text mb-8">入札データが未読込のため、収集範囲内入札実績の逆引き件数を表示できません。</p>' +
+          '<button type="button" class="btn btn-secondary" id="btn-maint-pk-load-bids">入札データを読み込む</button>' +
+        '</div>'
+      : "";
+
     bodyEl.innerHTML =
+      bidsUnloadedNoticeHtml +
       '<div class="pk-category-stack">' +
       visibleCategories.map(function (cat) {
         const catItems = grouped[cat];
@@ -303,12 +372,38 @@
                 return '<span class="tag pk-keyword-tag">' + escapeHtml(kw) + '</span>';
               }).join("")
             : '<span class="muted-text">キーワード未登録</span>';
+
+          let officialUrlHtml = "";
+          if (isSafeHttpsUrl(item && item.officialUrl)) {
+            officialUrlHtml = '<a class="btn btn-secondary pk-action-btn pk-official-link" href="' + escapeHtml(item.officialUrl.trim()) + '" target="_blank" rel="noopener noreferrer" data-pk-official-link="true">公式ページ</a>';
+          } else if (isOfficial) {
+            officialUrlHtml = '<span class="badge badge-unknown pk-official-unconfirmed" data-pk-official-unconfirmed="true">公式URL未確認</span>';
+          }
+
+          const bidMatch = matchProductItemBids(item, bidIndex);
+          let bidActionHtml = "";
+          if (!bidMatch.loaded) {
+            bidActionHtml = '<span class="pk-bid-status muted-text" data-pk-bid-status="unloaded">入札データ未読込</span>';
+          } else if (bidMatch.count > 0) {
+            const bidHash = typeof APP.buildHash === "function"
+              ? APP.buildHash("bids", { q: bidMatch.representativeKeyword })
+              : ("#bids?q=" + encodeURIComponent(bidMatch.representativeKeyword));
+            bidActionHtml =
+              '<button type="button" class="btn btn-secondary pk-action-btn pk-bid-link" data-nav-hash="' + escapeHtml(bidHash) + '" data-pk-bid-count="' + escapeHtml(String(bidMatch.count)) + '" data-pk-bid-q="' + escapeHtml(bidMatch.representativeKeyword) + '">' +
+                '収集範囲内実績 ' + escapeHtml(String(bidMatch.count)) + '件' +
+                (bidMatch.hasUnverified ? '<span class="pk-bid-unverified-note">（未照合含む）</span>' : '') +
+              '</button>';
+          } else {
+            bidActionHtml = '<span class="pk-bid-empty muted-text" data-pk-bid-count="0">収集範囲内の実績なし</span>';
+          }
+
           return '<li class="' + itemCls + '" data-pk-id="' + escapeHtml((item && item.id) || "") + '" data-pk-item-priority="' + escapeHtml(prioKey) + '">' +
             '<div class="pk-item-head">' +
               '<span class="pk-item-name">' + escapeHtml((item && item.name) || "業務名未記載") + '</span>' +
               '<div class="badge-row pk-item-badges">' + officialBadge + prioBadge + '</div>' +
             '</div>' +
             '<div class="pk-keywords-row">' + kwHtml + '</div>' +
+            '<div class="pk-item-actions">' + officialUrlHtml + bidActionHtml + '</div>' +
           '</li>';
         }).join("");
 
