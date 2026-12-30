@@ -4319,10 +4319,10 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertNotIn("table-scroll", act_section)
         self.assertNotIn("data-table", act_section)
 
-        # Verify sw.js VERSION is bumped to v3-37 and collection-ledger.json is not precached
+        # Verify sw.js VERSION is bumped to v3-38 and collection-ledger.json is not precached
         from check_pwa_cache import parse_sw
         sw_info = parse_sw(ROOT / "sw.js")
-        self.assertEqual(sw_info["version"], "v3-37")
+        self.assertEqual(sw_info["version"], "v3-38")
         self.assertNotIn("./state/collection-ledger.json", sw_info["data"])
 
         # Verify plan section parity between assets/app-data.js ACTIVITY_PLAN_SECTIONS and scripts/check_freshness.py PLAN_CHECK_SECTIONS

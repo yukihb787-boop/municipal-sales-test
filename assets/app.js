@@ -450,20 +450,31 @@
     const isFyFiltered = selectedFyNum !== null;
 
     if (fyBarEl) {
-      const fyChips = [
-        '<button type="button" class="chip chip-fy" data-home-fy="" aria-pressed="' + (!isFyFiltered ? "true" : "false") + '">全年度</button>'
+      const selectedValue = isFyFiltered ? String(selectedFyNum) : "";
+      const fyOptions = [
+        '<option value=""' + (!isFyFiltered ? ' selected' : '') + '>全年度</option>'
       ].concat(availableFys.map(function (fy) {
+        const fyStr = String(fy);
         const isSel = selectedFyNum === fy;
-        return '<button type="button" class="chip chip-fy" data-home-fy="' + escapeHtml(String(fy)) + '" aria-pressed="' + (isSel ? "true" : "false") + '">' +
-          escapeHtml(formatFiscalYearLabel(fy)) + '</button>';
+        return '<option value="' + escapeHtml(fyStr) + '"' + (isSel ? ' selected' : '') + '>' +
+          escapeHtml(formatFiscalYearLabel(fy)) + '</option>';
       }));
       fyBarEl.innerHTML =
-        '<div class="chip-row home-fy-chips">' + fyChips.join("") + '</div>' +
+        '<div class="home-fy-control">' +
+          '<label class="home-fy-label" for="home-fy-select">年度</label>' +
+          '<select id="home-fy-select" class="home-fy-select" name="home-fy">' +
+            fyOptions.join("") +
+          '</select>' +
+        '</div>' +
         (isFyFiltered
           ? '<p class="home-fy-note" id="home-fy-note">表示中: <strong>' + escapeHtml(formatFiscalYearLabel(selectedFyNum)) +
             '</strong>（' + escapeHtml(String(selectedFyNum)) + '年4月〜' + escapeHtml(String(selectedFyNum + 1)) +
             '年3月）の議会・入札件数　※営業仮説・計画・予算は年度対象外（全期間）</p>'
           : "");
+      const fySelectEl = document.getElementById("home-fy-select");
+      if (fySelectEl) {
+        fySelectEl.value = selectedValue;
+      }
     }
 
     const councilItems = isFyFiltered
@@ -2177,13 +2188,13 @@
       });
     }
 
-    // Home fiscal year chips
+    // Home fiscal year dropdown
     const homeFyBar = document.getElementById("home-fy-bar");
     if (homeFyBar) {
-      homeFyBar.addEventListener("click", function (ev) {
-        const btn = ev.target.closest("[data-home-fy]");
-        if (!btn) return;
-        const fy = btn.getAttribute("data-home-fy") || "";
+      homeFyBar.addEventListener("change", function (ev) {
+        const selectEl = ev.target && ev.target.closest ? ev.target.closest("#home-fy-select") : null;
+        if (!selectEl) return;
+        const fy = selectEl.value || "";
         state.homeFy = /^\d{4}$/.test(fy) ? fy : "";
         const hash = buildHash("home", state.homeFy ? { fy: state.homeFy } : null);
         replaceCurrentHashState(hash);
