@@ -2293,3 +2293,247 @@ textarea {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* ==========================================================================
+   Update Activity View (#activity - Mobile-first 340px+, zero horizontal scroll)
+   ========================================================================== */
+.activity-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.activity-summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.activity-summary-card-overdue {
+  border-left: 4px solid #b91c1c;
+  background: #fffafa;
+}
+
+.activity-summary-card-approaching {
+  border-left: 4px solid #b45309;
+  background: #fffdf5;
+}
+
+.activity-summary-card-oldest {
+  grid-column: 1 / -1;
+  border-left: 4px solid var(--navy);
+}
+
+.activity-summary-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 2px;
+}
+
+.activity-summary-value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+  line-height: 1.25;
+}
+
+.activity-summary-card-overdue .activity-summary-value.has-alert {
+  color: var(--urgent-fg);
+}
+
+.activity-summary-card-approaching .activity-summary-value.has-alert {
+  color: var(--warn-fg);
+}
+
+.activity-summary-oldest-main {
+  margin: 2px 0 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  line-height: 1.35;
+}
+
+.activity-summary-sub {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  line-height: 1.35;
+}
+
+.activity-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.activity-control-field,
+.activity-control-sort {
+  min-width: 0;
+}
+
+.activity-sort-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+.activity-sort-toggle .sort-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.activity-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.activity-row-overdue {
+  border-left: 4px solid #b91c1c;
+  background: #fffafa;
+}
+
+.activity-row-approaching {
+  border-left: 4px solid #b45309;
+  background: #fffdf5;
+}
+
+.activity-row-ok {
+  border-left: 4px solid #16a34a;
+}
+
+.activity-row-unknown {
+  border-left: 4px solid #64748b;
+  background: var(--surface-subtle);
+}
+
+.activity-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  flex-wrap: wrap;
+}
+
+.activity-row-id {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.activity-city-name {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+}
+
+.activity-layer-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eef2f7;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.activity-row-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+.activity-metric {
+  min-width: 0;
+}
+
+.activity-metric-due {
+  grid-column: 1 / -1;
+}
+
+.activity-metric-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.activity-metric-val {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.activity-row-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  line-height: 1.4;
+}
+
+.activity-ledger-notice {
+  margin-bottom: 12px;
+}
+
+@media (min-width: 640px) {
+  .activity-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .activity-summary-card-oldest {
+    grid-column: auto;
+  }
+
+  .activity-controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .activity-sort-toggle {
+    display: inline-flex;
+    width: auto;
+  }
+
+  .activity-sort-toggle .sort-btn {
+    width: auto;
+    padding: 8px 16px;
+  }
+
+  .activity-row-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .activity-metric-due {
+    grid-column: auto;
+  }
+}

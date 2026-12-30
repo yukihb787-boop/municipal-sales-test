@@ -2537,6 +2537,191 @@ async function runUiTests() {
     console.log("PASS [Stage3 A-13/A-14/A-16 UI]: exceptions/deletedRecords, recordKey disambiguation, generation banner, dynamic offline size, pre-normalized search cache");
 
     // -----------------------------------------------------------------------
+    // Update Activity Page (#activity): routing, lazy ledger load, filter, sort,
+    // alert thresholds, year-end holiday shift, unknown handling, back nav
+    // -----------------------------------------------------------------------
+    // 1. Fresh harness: verify collection-ledger.json is NOT fetched on initial #home load
+    const actHarness = createAppHarness({ storageMap: new Map() });
+    try {
+      await actHarness.flushMicrotasks();
+      assert.equal(
+        actHarness.fetchCalls.some((u) => u.includes("collection-ledger.json")),
+        false,
+        "Activity: state/collection-ledger.json must NOT be fetched during initial #home load"
+      );
+
+      // Verify no new top/mobile nav tabs were added (strictly 5 tabs each)
+      assert.equal(actHarness.doc.querySelectorAll("#desktop-nav [data-tab]").length, 5, "Desktop nav must remain 5 tabs");
+      assert.equal(actHarness.doc.querySelectorAll("#mobile-nav [data-tab]").length, 5, "Mobile nav must remain 5 tabs");
+
+      // Navigate to #maintenance -> verify transition link/button exists
+      actHarness.doc.querySelector('[data-tab="maintenance"]').click();
+      await actHarness.flushMicrotasks(12);
+      const toActLink = actHarness.doc.getElementById("btn-maint-to-activity");
+      assert.ok(toActLink, "Maintenance view must include #btn-maint-to-activity link");
+      assert.equal(toActLink.getAttribute("href"), "#activity", "Transition link must point to #activity");
+
+      // Fix deterministic date 2026-12-30 for current repo snapshot assertions
+      actHarness.win.__ACTIVITY_TODAY_OVERRIDE__ = "2026-12-30";
+
+      // Click transition link -> navigates to #activity
+      toActLink.click();
+      await actHarness.flushMicrotasks(12);
+      assert.equal(actHarness.win.location.hash, "#activity", "Clicking transition link must navigate to #activity");
+      assert.equal(actHarness.doc.getElementById("view-activity").classList.contains("hidden"), false, "#view-activity must be visible");
+      assert.equal(actHarness.doc.getElementById("view-maintenance").classList.contains("hidden"), true, "#view-maintenance must be hidden");
+      assert.equal(
+        actHarness.doc.querySelector('#mobile-nav [data-tab="maintenance"]').getAttribute("aria-selected"),
+        "true",
+        "Maintenance tab should remain active while viewing #activity"
+      );
+
+      // Verify 9 cities x 5 layers = 45 rows rendered
+      const allRows = actHarness.doc.querySelectorAll("#activity-list [data-activity-row]");
+      assert.equal(allRows.length, 45, `Activity page must render 9x5=45 rows (got ${allRows.length})`);
+
+      // Verify summary values on 2026-12-30:
+      // overdue = 0, approaching = 1 (ageo council nextCheckAt=2027-01-05 -> 6d left <= 7d), oldest = 2026-12-27 (3d)
+      const ovText = actHarness.doc.querySelector('[data-activity-summary="overdue"]').textContent;
+      const apText = actHarness.doc.querySelector('[data-activity-summary="approaching"]').textContent;
+      const oldText = actHarness.doc.querySelector('[data-activity-summary="oldest"]').textContent;
+      assert.ok(ovText.includes("0件"), `Expected 0 overdue on 2026-12-30, got: ${ovText}`);
+      assert.ok(apText.includes("1件"), `Expected 1 approaching (Ageo council 6d left) on 2026-12-30, got: ${apText}`);
+      assert.ok(oldText.includes("2026-12-27") && oldText.includes("3日経過"), `Expected oldest 2026-12-27 (3日経過), got: ${oldText}`);
+
+      // Verify default sort is oldest first (ageDays descending: 3d council rows before 0d bids/proposals rows)
+      const firstAge = Number(allRows[0].getAttribute("data-age-days"));
+      const lastAge = Number(allRows[allRows.length - 1].getAttribute("data-age-days"));
+      assert.ok(firstAge >= lastAge && firstAge === 3 && lastAge === 0, `Default sort must be oldest-first (first=${firstAge}, last=${lastAge})`);
+
+      // Verify Ageo council row has approaching badge with text label (not color-only)
+      const ageoCouncilRow = allRows.find(
+        (el) => el.getAttribute("data-city-id") === "ageo" && el.getAttribute("data-layer") === "council"
+      );
+      assert.ok(ageoCouncilRow, "Ageo council row must exist");
+      assert.equal(ageoCouncilRow.getAttribute("data-alert"), "approaching");
+      assert.ok(ageoCouncilRow.textContent.includes("期限接近"), "Approaching row must include text label '期限接近'");
+      assert.ok(ageoCouncilRow.textContent.includes("2027-01-05"), "Ageo council row must display nextCheckAt 2027-01-05");
+
+      // Switch sort to city order
+      actHarness.doc.querySelector('[data-activity-sort="city"]').click();
+      await actHarness.flushMicrotasks();
+      assert.equal(actHarness.win.location.hash, "#activity?sort=city", "City sort must sync hash");
+      const citySortedRows = actHarness.doc.querySelectorAll("#activity-list [data-activity-row]");
+      assert.equal(citySortedRows[0].getAttribute("data-city-id"), "kasukabe", "City sort must start with kasukabe");
+      assert.equal(citySortedRows[0].getAttribute("data-layer"), "council", "City sort must start with council layer");
+      assert.equal(citySortedRows[4].getAttribute("data-city-id"), "kasukabe", "First 5 rows must belong to kasukabe");
+      assert.equal(citySortedRows[5].getAttribute("data-city-id"), "ageo", "6th row must start ageo");
+
+      // Filter by single municipality (ageo)
+      const actCitySel = actHarness.doc.getElementById("activity-city");
+      actCitySel.value = "ageo";
+      actCitySel.dispatchEvent({ type: "change", bubbles: true });
+      await actHarness.flushMicrotasks();
+      assert.equal(actHarness.win.location.hash, "#activity?city=ageo&sort=city", "City filter must sync hash");
+      const ageoRows = actHarness.doc.querySelectorAll("#activity-list [data-activity-row]");
+      assert.equal(ageoRows.length, 5, "Single-city filter must show 5 layer rows");
+      assert.ok(ageoRows.every((el) => el.getAttribute("data-city-id") === "ageo"), "All filtered rows must be ageo");
+
+      // Back button returns to #maintenance
+      actHarness.doc.getElementById("btn-activity-back").click();
+      await actHarness.flushMicrotasks();
+      assert.equal(actHarness.win.location.hash, "#maintenance", "Back button must return to #maintenance");
+      assert.equal(actHarness.doc.getElementById("view-maintenance").classList.contains("hidden"), false, "#view-maintenance must be visible after back");
+    } finally {
+      actHarness.cleanup();
+    }
+
+    // 2. Direct cold boot to #activity -> lazy-loads ledger, tests holiday shift, overdue, 20% rule, and missing data
+    const actDirectHarness = createAppHarness({
+      storageMap: new Map(),
+      initialHash: "#activity"
+    });
+    try {
+      await actDirectHarness.flushMicrotasks(15);
+      assert.equal(
+        actDirectHarness.fetchCalls.some((u) => u.includes("collection-ledger.json")),
+        true,
+        "Direct #activity load must lazy-fetch state/collection-ledger.json"
+      );
+      const helper = actDirectHarness.win.PublicEyeActivity;
+      assert.ok(helper, "PublicEyeActivity helper must be available");
+
+      // Holiday shift parity with scripts/check_freshness.py:
+      // 2026-12-30 + 14d = 2027-01-13 overlaps 12/29..01/03 -> +5d shift -> effective due 2027-01-18
+      assert.equal(helper.holidayShiftDaysForInterval("2026-12-30", "2027-01-13"), 5, "Year-end overlap must shift by 5 days");
+      assert.equal(helper.holidayShiftDaysForInterval("2026-06-01", "2026-06-15"), 0, "Non-holiday interval must shift by 0 days");
+      assert.equal(helper.shiftDateIfInHolidayWindow("2027-01-03"), "2027-01-08", "2027-01-03 in holiday window must shift +5d to 2027-01-08");
+      assert.equal(helper.shiftDateIfInHolidayWindow("2027-01-05"), "2027-01-05", "2027-01-05 outside holiday window must stay unchanged");
+
+      // Verify bids on 2027-01-15 (16d elapsed since 2026-12-30):
+      // Without holiday shift -> overdue (>14d); WITH +5d holiday shift -> effective due 2027-01-18 (3d left -> approaching, NOT overdue!)
+      const builtJan15 = helper.buildActivityRows("2027-01-15");
+      const bidJan15 = builtJan15.rows.find((r) => r.cityId === "kasukabe" && r.layerKey === "bids");
+      assert.equal(bidJan15.holidayShiftDays, 5);
+      assert.equal(bidJan15.effectiveDueDate, "2027-01-18");
+      assert.equal(bidJan15.ageDays, 16);
+      assert.equal(bidJan15.daysRemaining, 3);
+      assert.equal(bidJan15.alert, "approaching", "Bids on 2027-01-15 must be approaching (not overdue) due to +5d year-end shift");
+
+      // Verify bids on 2027-01-19 (20d elapsed > 19d effective cadence -> overdue!)
+      const builtJan19 = helper.buildActivityRows("2027-01-19");
+      const bidJan19 = builtJan19.rows.find((r) => r.cityId === "kasukabe" && r.layerKey === "bids");
+      assert.equal(bidJan19.daysRemaining, -1);
+      assert.equal(bidJan19.alert, "overdue", "Bids on 2027-01-19 must be overdue");
+
+      // Verify 20% threshold rule for plans (183d cadence -> 20% = 36.6d; 30d left > 7d but <= 36.6d -> approaching!)
+      // Kasukabe plans oldestRetrievedAt=2026-12-28 -> +183+5=188d -> effectiveDueDate=2027-07-04.
+      // On 2027-06-04: daysRemaining=30 -> approaching; on 2027-05-20: daysRemaining=45 -> ok
+      const builtJun04 = helper.buildActivityRows("2027-06-04");
+      const planJun04 = builtJun04.rows.find((r) => r.cityId === "kasukabe" && r.layerKey === "plans");
+      assert.equal(planJun04.effectiveDueDate, "2027-07-04");
+      assert.equal(planJun04.daysRemaining, 30);
+      assert.equal(planJun04.alert, "approaching", "Plans with 30d remaining (<=20% of 183d) must be approaching");
+
+      const builtMay20 = helper.buildActivityRows("2027-05-20");
+      const planMay20 = builtMay20.rows.find((r) => r.cityId === "kasukabe" && r.layerKey === "plans");
+      assert.equal(planMay20.daysRemaining, 45);
+      assert.equal(planMay20.alert, "ok", "Plans with 45d remaining (>20% of 183d) must be ok");
+    } finally {
+      actDirectHarness.cleanup();
+    }
+
+    // 3. Ledger fetch failure -> council rows show 未確認 (never fabricated date) + retry button recovers
+    let failLedger = true;
+    const actErrHarness = createAppHarness({
+      storageMap: new Map(),
+      initialHash: "#activity",
+      shouldFailFetch: (p) => failLedger && p === "state/collection-ledger.json"
+    });
+    try {
+      await actErrHarness.flushMicrotasks(15);
+      const statusBox = actErrHarness.doc.getElementById("activity-ledger-status");
+      assert.ok(statusBox && !statusBox.classList.contains("hidden"), "Ledger error notice must be shown when ledger fails");
+      const retryBtn = actErrHarness.doc.getElementById("btn-activity-ledger-retry");
+      assert.ok(retryBtn, "Retry button must be rendered on ledger error");
+      const councilRowsErr = actErrHarness.doc.querySelectorAll('#activity-list [data-activity-row][data-layer="council"]');
+      assert.equal(councilRowsErr.length, 9, "All 9 council rows must still render on ledger failure");
+      assert.ok(
+        councilRowsErr.every((el) => el.getAttribute("data-alert") === "unknown" && el.textContent.includes("未確認")),
+        "Council rows must show 未確認 (unknown) when ledger is unavailable"
+      );
+      // Recover on retry click
+      failLedger = false;
+      retryBtn.click();
+      await actErrHarness.flushMicrotasks(15);
+      assert.equal(statusBox.classList.contains("hidden"), true, "Ledger error notice must hide after successful retry");
+      const councilRowsOk = actErrHarness.doc.querySelectorAll('#activity-list [data-activity-row][data-layer="council"]');
+      assert.ok(
+        councilRowsOk.every((el) => el.getAttribute("data-alert") !== "unknown" && el.textContent.includes("2026-12-27")),
+        "Council rows must populate dates after retry succeeds"
+      );
+    } finally {
+      actErrHarness.cleanup();
+    }
+    console.log("PASS [Update Activity #activity]: routing, lazy ledger load, 9x5 rows, filter/sort, holiday shift, 20%/7d thresholds, unknown handling");
+
+    // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved
     // -----------------------------------------------------------------------
     assert.equal(doc.querySelector("[data-client-mode]"), null, "C-2 client mode must NOT be implemented");
