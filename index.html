@@ -259,6 +259,17 @@
         <p class="page-lead">レイヤー別更新状況、議会カバレッジ、自己診断、訪問メモのバックアップ・復元を行えます。</p>
       </div>
 
+      <section class="panel-block" id="maint-activity-entry" aria-labelledby="maint-activity-title">
+        <div class="panel-head-row">
+          <h2 id="maint-activity-title" class="section-title">更新アクティビティ（自治体×レイヤー鮮度）</h2>
+          <span class="meta-pill" id="maint-activity-badge">9自治体 × 5レイヤー</span>
+        </div>
+        <p class="muted-text mb-8">各自治体と原資料レイヤー（議会・入札・予算・計画・仮説）の最新確認日・経過日数・次回確認期限と期限アラートを一覧で確認できます。</p>
+        <div class="btn-group">
+          <a href="#activity" class="btn btn-primary" id="btn-maint-to-activity">更新アクティビティを開く →</a>
+        </div>
+      </section>
+
       <section class="panel-block copilot-export-compact" id="maint-copilot-export" aria-labelledby="maint-copilot-title">
         <div class="copilot-export-head">
           <h2 id="maint-copilot-title" class="section-title">Copilot用MD出力</h2>
@@ -368,6 +379,48 @@
           <div id="notes-import-undo-box" class="import-undo-box hidden mt-12"></div>
         </div>
       </section>
+    </section>
+
+    <!-- 7. 更新アクティビティ（点検タブから遷移・新規タブなし） -->
+    <section id="view-activity" class="view-section hidden" aria-labelledby="heading-activity">
+      <div class="back-bar">
+        <button type="button" class="btn btn-secondary" id="btn-activity-back" aria-label="メンテナンス・データ診断へ戻る">← 点検タブへ</button>
+        <span class="back-bar-title">更新アクティビティ</span>
+      </div>
+
+      <div class="section-header">
+        <h1 id="heading-activity" class="page-title">更新アクティビティ</h1>
+        <p class="page-lead" id="activity-lead">各自治体×原資料レイヤー（議会・入札・予算・計画・仮説）の最新確認日・経過日数・次回確認期限を確認できます（年末年始12/29〜1/3の5日後ろ倒しを反映）。</p>
+      </div>
+
+      <div id="activity-ledger-status" class="hidden" aria-live="polite"></div>
+
+      <div id="activity-summary" class="activity-summary-grid" aria-label="更新アクティビティサマリー"></div>
+
+      <div class="filter-panel activity-controls" aria-label="更新アクティビティ絞り込み・並び順">
+        <div class="activity-control-field">
+          <label for="activity-city" class="field-label">自治体で絞り込み</label>
+          <select id="activity-city" class="select-input"></select>
+        </div>
+        <div class="activity-control-sort">
+          <span class="field-label">並び順</span>
+          <div class="sort-toggle activity-sort-toggle" id="activity-sort-group" role="group" aria-label="更新アクティビティの並び順">
+            <button type="button" class="sort-btn" data-activity-sort="oldest" aria-pressed="true">古い順</button>
+            <button type="button" class="sort-btn" data-activity-sort="city" aria-pressed="false">自治体順</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <p id="activity-result-meta" class="results-meta" aria-live="polite"></p>
+      </div>
+
+      <div id="activity-list" class="activity-list" role="list"></div>
+
+      <div class="notice-card mt-12" id="activity-legend-note">
+        <p class="notice-title">鮮度基準・アラート判定の目安</p>
+        <p class="notice-note">基準日数：議会（収集台帳の基準・次回確認日）、入札14日、予算92日、計画183日、仮説31日。年末年始（12/29〜1/3）をまたぐ期限は5日後ろ倒しします。期限超過＝赤、接近（残り7日以内または基準の2割以下）＝黄、正常＝通常、日付未取得＝未確認として表示します。</p>
+      </div>
     </section>
   </main>
 

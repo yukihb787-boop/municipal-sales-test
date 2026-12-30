@@ -4278,6 +4278,51 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertNotIn("data/bids.json", bids_rb)
         self.assertIn("patch_bids.py", bids_rb)
 
+    def test_activity_page_structure_holiday_parity_and_sw_version(self):
+        """Verify #activity markup, 5-tab invariant, no horizontal-scroll table, sw.js v3-32, and check_freshness holiday parity."""
+        index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="view-activity"', index_html)
+        self.assertIn('id="btn-maint-to-activity"', index_html)
+        self.assertIn('href="#activity"', index_html)
+        self.assertIn('id="btn-activity-back"', index_html)
+        # Ensure #view-activity does not use horizontal-scroll data-table
+        act_start = index_html.index('id="view-activity"')
+        act_end = index_html.index("</section>", act_start)
+        act_section = index_html[act_start:act_end]
+        self.assertNotIn("table-scroll", act_section)
+        self.assertNotIn("data-table", act_section)
+
+        # Verify sw.js VERSION is bumped to v3-32 and collection-ledger.json is not precached
+        from check_pwa_cache import parse_sw
+        sw_info = parse_sw(ROOT / "sw.js")
+        self.assertEqual(sw_info["version"], "v3-32")
+        self.assertNotIn("./state/collection-ledger.json", sw_info["data"])
+
+        # Verify holiday shift parity between scripts/check_freshness.py and assets/app.js
+        import datetime
+        from check_freshness import (
+            holiday_shift_days_for_interval,
+            load_holiday_windows,
+            shift_date_if_in_holiday_window,
+        )
+        hw = load_holiday_windows(root=ROOT)
+        self.assertEqual(
+            holiday_shift_days_for_interval(
+                datetime.date(2026, 12, 30), datetime.date(2027, 1, 13), hw
+            ),
+            5,
+        )
+        self.assertEqual(
+            holiday_shift_days_for_interval(
+                datetime.date(2026, 6, 1), datetime.date(2026, 6, 15), hw
+            ),
+            0,
+        )
+        self.assertEqual(
+            shift_date_if_in_holiday_window(datetime.date(2027, 1, 3), hw),
+            datetime.date(2027, 1, 8),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

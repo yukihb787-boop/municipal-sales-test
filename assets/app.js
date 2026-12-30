@@ -18,6 +18,37 @@
 
   const COUNCIL_STATUS_ORDER = APP_META.councilStatusOrder;
   const COUNCIL_SORT_DEFAULT = "confirmed_first";
+  const ACTIVITY_SORT_DEFAULT = "oldest";
+  const ACTIVITY_DAY_MS = 86400000;
+  const ACTIVITY_DEFAULT_CADENCE_DAYS = {
+    bids: 14,
+    budgets: 92,
+    plans: 183,
+    proposals: 31
+  };
+  const ACTIVITY_HOLIDAY_WINDOWS = [
+    {
+      id: "year_end_new_year",
+      enabled: true,
+      monthDayStart: "12-29",
+      monthDayEnd: "01-03",
+      shiftDays: 5
+    }
+  ];
+  const ACTIVITY_LAYER_DEFS = [
+    { key: "council", label: "議会" },
+    { key: "bids", label: "入札" },
+    { key: "budgets", label: "予算" },
+    { key: "plans", label: "計画" },
+    { key: "proposals", label: "仮説" }
+  ];
+  const ACTIVITY_PLAN_SECTIONS = ["comprehensivePlan", "dxPlan", "mayorPolicy", "masterPlanPeriods"];
+  const ACTIVITY_ALERT_META = {
+    overdue: { label: "期限超過", cls: "badge-fail", rowCls: "activity-row-overdue", rank: 0 },
+    approaching: { label: "期限接近", cls: "badge-warn", rowCls: "activity-row-approaching", rank: 1 },
+    ok: { label: "正常", cls: "badge-ok", rowCls: "activity-row-ok", rank: 2 },
+    unknown: { label: "未確認", cls: "badge-unknown", rowCls: "activity-row-unknown", rank: 3 }
+  };
 
   const COUNCIL_STATUS_META = APP_META.councilStatusMeta;
   const POLICY_STATUS_META = APP_META.policyStatusMeta;
@@ -159,6 +190,7 @@
     bidFilter: { city: "", category: "", verification: "", q: "" },
     bidLimit: BID_PAGE_SIZE,
     bidFilterKey: "",
+    activityFilter: { city: "", sort: ACTIVITY_SORT_DEFAULT },
     notes: loadJsonStorage(STORAGE_KEYS.notes, {}),
     settings: loadJsonStorage(STORAGE_KEYS.settings, {}),
     pendingImport: null,
@@ -1779,6 +1811,8 @@
         ld.promise = null;
         if (state.route.view === "maintenance") {
           renderMaintenancePatrolSummary();
+        } else if (state.route.view === "activity") {
+          renderActivity();
         }
       }
       return state.data.ledger;
@@ -1995,7 +2029,7 @@
 
   function populateStaticFilterOptions() {
     const cityOpts = buildCityOptionsHtml("すべての自治体");
-    ["council-city", "prop-city", "bid-city"].forEach(function (id) {
+    ["council-city", "prop-city", "bid-city", "activity-city"].forEach(function (id) {
       const sel = document.getElementById(id);
       if (sel) {
         const prev = sel.value;
@@ -2161,6 +2195,7 @@
     if (pathPart === "proposals") return { view: "proposals", cityId: "", params: params };
     if (pathPart === "bids") return { view: "bids", cityId: "", params: params };
     if (pathPart === "maintenance") return { view: "maintenance", cityId: "", params: params };
+    if (pathPart === "activity") return { view: "activity", cityId: "", params: params };
     if (pathPart.indexOf("city/") === 0) {
       const cid = decodeURIComponent(pathPart.slice(5));
       return { view: "city", cityId: cid, params: params };
@@ -2176,7 +2211,10 @@
     if (!params) return base;
     const sp = new URLSearchParams();
     Object.keys(params).forEach(function (k) {
-      if (k === "sort" && (!params[k] || params[k] === COUNCIL_SORT_DEFAULT)) return;
+      if (k === "sort") {
+        const defaultSort = view === "activity" ? ACTIVITY_SORT_DEFAULT : COUNCIL_SORT_DEFAULT;
+        if (!params[k] || params[k] === defaultSort) return;
+      }
       if (params[k]) sp.set(k, params[k]);
     });
     const qs = sp.toString();
@@ -2240,13 +2278,15 @@
     state.nav.isRestoringScroll = true;
 
     // Sync view visibility & active tabs
-    const viewIds = ["home", "city", "council", "proposals", "bids", "maintenance"];
+    const viewIds = ["home", "city", "council", "proposals", "bids", "maintenance", "activity"];
     viewIds.forEach(function (v) {
       const el = document.getElementById("view-" + v);
       if (el) el.classList.toggle("hidden", parsed.view !== v);
     });
 
-    const activeTab = parsed.view === "city" ? "home" : parsed.view;
+    const activeTab = parsed.view === "city"
+      ? "home"
+      : (parsed.view === "activity" ? "maintenance" : parsed.view);
     document.querySelectorAll("[data-tab]").forEach(function (btn) {
       const isAct = btn.getAttribute("data-tab") === activeTab;
       btn.setAttribute("aria-selected", isAct ? "true" : "false");
@@ -2267,6 +2307,9 @@
       renderBids();
     } else if (parsed.view === "maintenance") {
       renderMaintenance();
+    } else if (parsed.view === "activity") {
+      applyActivityParamsToControls(parsed.params);
+      renderActivity();
     }
 
     updateHeaderHeightVar();
@@ -3534,6 +3577,10 @@
     const statusBox = document.getElementById("maint-council-status");
     const covTable = document.getElementById("maint-coverage-table");
     const notesCountEl = document.getElementById("maint-notes-count");
+    const actBadgeEl = document.getElementById("maint-activity-badge");
+    if (actBadgeEl) {
+      actBadgeEl.textContent = CITY_ORDER.length + "自治体 × " + ACTIVITY_LAYER_DEFS.length + "レイヤー";
+    }
 
     const manifest = state.data.manifest;
     const mLayers = (manifest && manifest.layers) || {};
@@ -3714,6 +3761,679 @@
 
     // Source URL specificity summary across all layers
     renderMaintenanceSpecificity();
+  }
+
+  /* ==========================================================================
+     12b. View 7: Update Activity (#activity - 点検タブから遷移)
+     ========================================================================== */
+  function parseIsoDateUtc(val) {
+    if (typeof val !== "string" || val.length < 10) return null;
+    const iso = val.slice(0, 10);
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if (!m) return null;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const d = Number(m[3]);
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+      return null;
+    }
+    return { y: y, m: mo, d: d, ms: dt.getTime(), iso: iso };
+  }
+
+  function formatUtcMsIso(ms) {
+    const dt = new Date(ms);
+    if (Number.isNaN(dt.getTime())) return null;
+    return String(dt.getUTCFullYear()).padStart(4, "0") + "-" +
+      String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" +
+      String(dt.getUTCDate()).padStart(2, "0");
+  }
+
+  function addDaysIso(isoStr, days) {
+    const parsed = parseIsoDateUtc(isoStr);
+    if (!parsed || typeof days !== "number" || !Number.isFinite(days)) return null;
+    return formatUtcMsIso(parsed.ms + Math.trunc(days) * ACTIVITY_DAY_MS);
+  }
+
+  function diffDaysIso(laterIso, earlierIso) {
+    const a = parseIsoDateUtc(laterIso);
+    const b = parseIsoDateUtc(earlierIso);
+    if (!a || !b) return null;
+    return Math.round((a.ms - b.ms) / ACTIVITY_DAY_MS);
+  }
+
+  function getActivityTodayIso() {
+    if (typeof window !== "undefined" && typeof window.__ACTIVITY_TODAY_OVERRIDE__ === "string") {
+      const ov = parseIsoDateUtc(window.__ACTIVITY_TODAY_OVERRIDE__);
+      if (ov) return ov.iso;
+    }
+    const now = new Date();
+    return String(now.getFullYear()).padStart(4, "0") + "-" +
+      String(now.getMonth() + 1).padStart(2, "0") + "-" +
+      String(now.getDate()).padStart(2, "0");
+  }
+
+  function parseMonthDayTuple(mdStr) {
+    if (typeof mdStr !== "string" || mdStr.length !== 5 || mdStr.charAt(2) !== "-") return null;
+    const mo = Number(mdStr.slice(0, 2));
+    const d = Number(mdStr.slice(3, 5));
+    if (!Number.isInteger(mo) || !Number.isInteger(d)) return null;
+    const probe = new Date(Date.UTC(2024, mo - 1, d));
+    if (probe.getUTCMonth() !== mo - 1 || probe.getUTCDate() !== d) return null;
+    return [mo, d];
+  }
+
+  function buildHolidaySpansMs(win, yearMin, yearMax) {
+    const s = parseMonthDayTuple(win && win.monthDayStart);
+    const e = parseMonthDayTuple(win && win.monthDayEnd);
+    if (!s || !e) return [];
+    const spans = [];
+    const sameYear = s[0] < e[0] || (s[0] === e[0] && s[1] <= e[1]);
+    if (sameYear) {
+      for (let y = yearMin; y <= yearMax; y += 1) {
+        spans.push([Date.UTC(y, s[0] - 1, s[1]), Date.UTC(y, e[0] - 1, e[1])]);
+      }
+    } else {
+      for (let y = yearMin - 1; y <= yearMax; y += 1) {
+        spans.push([Date.UTC(y, s[0] - 1, s[1]), Date.UTC(y + 1, e[0] - 1, e[1])]);
+      }
+    }
+    return spans;
+  }
+
+  function holidayShiftDaysForInterval(startIso, rawDueIso, holidayWindows) {
+    const windows = Array.isArray(holidayWindows) ? holidayWindows : ACTIVITY_HOLIDAY_WINDOWS;
+    const start = parseIsoDateUtc(startIso);
+    const rawDue = parseIsoDateUtc(rawDueIso);
+    if (!windows.length || !start || !rawDue || rawDue.ms <= start.ms) return 0;
+    const intervalStartMs = start.ms + ACTIVITY_DAY_MS;
+    const intervalStartYear = new Date(intervalStartMs).getUTCFullYear();
+    let totalShift = 0;
+    windows.forEach(function (w) {
+      if (!w || typeof w !== "object" || w.enabled === false) return;
+      const sd = w.shiftDays;
+      if (typeof sd !== "number" || !Number.isInteger(sd) || sd <= 0) return;
+      const spans = buildHolidaySpansMs(w, intervalStartYear, rawDue.y);
+      spans.forEach(function (span) {
+        if (Math.max(intervalStartMs, span[0]) <= Math.min(rawDue.ms, span[1])) {
+          totalShift += sd;
+        }
+      });
+    });
+    return totalShift;
+  }
+
+  function shiftDateIfInHolidayWindow(targetIso, holidayWindows) {
+    const windows = Array.isArray(holidayWindows) ? holidayWindows : ACTIVITY_HOLIDAY_WINDOWS;
+    const target = parseIsoDateUtc(targetIso);
+    if (!windows.length || !target) return target ? target.iso : null;
+    for (let i = 0; i < windows.length; i += 1) {
+      const w = windows[i];
+      if (!w || typeof w !== "object" || w.enabled === false) continue;
+      const sd = w.shiftDays;
+      if (typeof sd !== "number" || !Number.isInteger(sd) || sd <= 0) continue;
+      const spans = buildHolidaySpansMs(w, target.y, target.y);
+      for (let j = 0; j < spans.length; j += 1) {
+        if (spans[j][0] <= target.ms && target.ms <= spans[j][1]) {
+          return formatUtcMsIso(target.ms + sd * ACTIVITY_DAY_MS);
+        }
+      }
+    }
+    return target.iso;
+  }
+
+  function classifyActivityAlert(opts) {
+    const hasCheckDate = Boolean(opts && opts.lastCheckedAt);
+    const hasDueDate = Boolean(opts && opts.effectiveDueDate);
+    const daysRemaining = opts && typeof opts.daysRemaining === "number" ? opts.daysRemaining : null;
+    const cadenceDays = opts && typeof opts.cadenceDays === "number" && opts.cadenceDays > 0 ? opts.cadenceDays : null;
+
+    if (!hasCheckDate && !hasDueDate) return "unknown";
+    if (hasDueDate && daysRemaining !== null) {
+      if (daysRemaining < 0) return "overdue";
+      const ratioThreshold = cadenceDays !== null ? cadenceDays * 0.2 : 0;
+      if (daysRemaining <= 7 || (ratioThreshold > 0 && daysRemaining <= ratioThreshold)) {
+        return "approaching";
+      }
+      return "ok";
+    }
+    return hasCheckDate ? "ok" : "unknown";
+  }
+
+  function buildActivityRowForCityLayer(cityObj, layerDef, todayIso, ctx) {
+    const cityId = cityObj.cityId;
+    const cityName = getCityName(cityId);
+    const layerKey = layerDef.key;
+    const ledger = ctx.ledger;
+    const ledgerLayers = (ledger && ledger.layers && typeof ledger.layers === "object") ? ledger.layers : {};
+    const ledgerLayerObj = ledgerLayers[layerKey] && typeof ledgerLayers[layerKey] === "object" ? ledgerLayers[layerKey] : null;
+
+    let lastCheckedAt = null;
+    let rawNextCheckAt = null;
+    let effectiveDueDate = null;
+    let cadenceDays = null;
+    let holidayShiftDays = 0;
+    let effectiveCadenceDays = null;
+    let dueNoneLabel = "";
+    const notes = [];
+
+    if (layerKey === "council") {
+      const ledgerCad = ledgerLayerObj && typeof ledgerLayerObj.cadenceDays === "number" && ledgerLayerObj.cadenceDays > 0
+        ? ledgerLayerObj.cadenceDays
+        : null;
+      cadenceDays = ledgerCad;
+      const cityCells = ctx.councilCellsByCity.get(cityId) || [];
+      if (cityCells.length > 0) {
+        const checkedDates = cityCells
+          .map(function (c) { const p = parseIsoDateUtc(c && c.lastCheckedAt); return p ? p.iso : null; })
+          .filter(Boolean)
+          .sort();
+        if (checkedDates.length > 0) {
+          lastCheckedAt = checkedDates[checkedDates.length - 1];
+        }
+        const nextDates = cityCells
+          .map(function (c) { const p = parseIsoDateUtc(c && c.nextCheckAt); return p ? p.iso : null; })
+          .filter(Boolean)
+          .sort();
+        if (nextDates.length > 0) {
+          rawNextCheckAt = nextDates[0];
+          effectiveDueDate = shiftDateIfInHolidayWindow(rawNextCheckAt, ACTIVITY_HOLIDAY_WINDOWS);
+          if (effectiveDueDate && effectiveDueDate !== rawNextCheckAt) {
+            holidayShiftDays = diffDaysIso(effectiveDueDate, rawNextCheckAt) || 0;
+          }
+        } else {
+          dueNoneLabel = "予定なし";
+        }
+        const fetchErrCnt = cityCells.filter(function (c) { return c && c.state === "fetch_error"; }).length;
+        const pendingCnt = cityCells.filter(function (c) {
+          return c && (c.state === "partial" || c.state === "pending_publication" || c.state === "not_attempted");
+        }).length;
+        if (fetchErrCnt > 0) {
+          notes.push("取得エラー " + fetchErrCnt + "会期");
+        }
+        if (pendingCnt > 0) {
+          notes.push("再確認待ち " + pendingCnt + "/" + cityCells.length + "会期");
+        } else if (fetchErrCnt === 0) {
+          notes.push("全" + cityCells.length + "会期確認済");
+        }
+        if (cadenceDays) {
+          notes.push("基準" + cadenceDays + "日（収集台帳）");
+        }
+      } else {
+        notes.push(state.ledgerLoad.status === "loading" ? "収集台帳を読込中" : "収集台帳の自治体セル未取得");
+      }
+    } else if (layerKey === "bids") {
+      cadenceDays = (ledgerLayerObj && typeof ledgerLayerObj.cadenceDays === "number" && ledgerLayerObj.cadenceDays > 0)
+        ? ledgerLayerObj.cadenceDays
+        : ACTIVITY_DEFAULT_CADENCE_DAYS.bids;
+      const bidsData = state.data.bids;
+      const rawCheck =
+        (ledgerLayerObj && (ledgerLayerObj.reconciledAt || ledgerLayerObj.updatedAt)) ||
+        (bidsData && (bidsData.reconciledAt || bidsData.updatedAt)) ||
+        null;
+      const parsedCheck = parseIsoDateUtc(rawCheck);
+      lastCheckedAt = parsedCheck ? parsedCheck.iso : null;
+      const cityBidLedger = ctx.bidsLedgerByCity.get(cityId) || null;
+      const cityBids = ctx.bidsByCity.get(cityId) || [];
+      let latestOpen = cityBidLedger && cityBidLedger.latestOpenDate ? cityBidLedger.latestOpenDate : null;
+      if (!latestOpen && cityBids.length > 0) {
+        latestOpen = cityBids[0] && cityBids[0].openDate ? cityBids[0].openDate : null;
+      }
+      if (lastCheckedAt) {
+        const rawDue = addDaysIso(lastCheckedAt, cadenceDays);
+        rawNextCheckAt = rawDue;
+        holidayShiftDays = holidayShiftDaysForInterval(lastCheckedAt, rawDue, ACTIVITY_HOLIDAY_WINDOWS);
+        effectiveCadenceDays = cadenceDays + holidayShiftDays;
+        effectiveDueDate = addDaysIso(lastCheckedAt, effectiveCadenceDays);
+      }
+      notes.push("全自治体共通照合日" + (latestOpen ? "／最新開札 " + latestOpen : ""));
+    } else if (layerKey === "budgets") {
+      cadenceDays = (ledgerLayerObj && typeof ledgerLayerObj.cadenceDays === "number" && ledgerLayerObj.cadenceDays > 0)
+        ? ledgerLayerObj.cadenceDays
+        : ACTIVITY_DEFAULT_CADENCE_DAYS.budgets;
+      const budgetObj = ctx.budgetsByCity.get(cityId) || null;
+      const ledgerBudgetCity = ctx.budgetsLedgerByCity.get(cityId) || null;
+      const rawCheck =
+        (budgetObj && budgetObj.updatedAt) ||
+        (ledgerBudgetCity && ledgerBudgetCity.lastCheckedAt) ||
+        null;
+      const parsedCheck = parseIsoDateUtc(rawCheck);
+      lastCheckedAt = parsedCheck ? parsedCheck.iso : null;
+      if (lastCheckedAt) {
+        const rawDue = addDaysIso(lastCheckedAt, cadenceDays);
+        rawNextCheckAt = rawDue;
+        holidayShiftDays = holidayShiftDaysForInterval(lastCheckedAt, rawDue, ACTIVITY_HOLIDAY_WINDOWS);
+        effectiveCadenceDays = cadenceDays + holidayShiftDays;
+        effectiveDueDate = addDaysIso(lastCheckedAt, effectiveCadenceDays);
+      }
+      if (budgetObj && budgetObj.status && BUDGET_STATUS_META[budgetObj.status]) {
+        notes.push("資料状況: " + BUDGET_STATUS_META[budgetObj.status].label);
+      }
+    } else if (layerKey === "plans") {
+      cadenceDays = (ledgerLayerObj && typeof ledgerLayerObj.cadenceDays === "number" && ledgerLayerObj.cadenceDays > 0)
+        ? ledgerLayerObj.cadenceDays
+        : ACTIVITY_DEFAULT_CADENCE_DAYS.plans;
+      const planObj = ctx.plansByCity.get(cityId) || null;
+      const ledgerPlanCity = ctx.plansLedgerByCity.get(cityId) || null;
+      const secDates = [];
+      if (planObj && typeof planObj === "object") {
+        ACTIVITY_PLAN_SECTIONS.forEach(function (sk) {
+          const sec = planObj[sk];
+          if (sec && typeof sec === "object" && sec.retrievedAt) {
+            const p = parseIsoDateUtc(sec.retrievedAt);
+            if (p) secDates.push(p.iso);
+          }
+        });
+      }
+      secDates.sort();
+      let newestSecDate = null;
+      if (secDates.length > 0) {
+        lastCheckedAt = secDates[0];
+        newestSecDate = secDates[secDates.length - 1];
+      } else if (ledgerPlanCity && ledgerPlanCity.oldestRetrievedAt) {
+        const pOld = parseIsoDateUtc(ledgerPlanCity.oldestRetrievedAt);
+        const pNew = parseIsoDateUtc(ledgerPlanCity.newestRetrievedAt);
+        lastCheckedAt = pOld ? pOld.iso : null;
+        newestSecDate = pNew ? pNew.iso : null;
+      }
+      if (lastCheckedAt) {
+        const rawDue = addDaysIso(lastCheckedAt, cadenceDays);
+        rawNextCheckAt = rawDue;
+        holidayShiftDays = holidayShiftDaysForInterval(lastCheckedAt, rawDue, ACTIVITY_HOLIDAY_WINDOWS);
+        effectiveCadenceDays = cadenceDays + holidayShiftDays;
+        effectiveDueDate = addDaysIso(lastCheckedAt, effectiveCadenceDays);
+      }
+      if (lastCheckedAt && newestSecDate && newestSecDate !== lastCheckedAt) {
+        notes.push("最古セクション基準（最新確認 " + newestSecDate + "）");
+      } else if (secDates.length > 0) {
+        notes.push("計画" + secDates.length + "区分確認済");
+      }
+    } else if (layerKey === "proposals") {
+      cadenceDays = (ledgerLayerObj && typeof ledgerLayerObj.cadenceDays === "number" && ledgerLayerObj.cadenceDays > 0)
+        ? ledgerLayerObj.cadenceDays
+        : ACTIVITY_DEFAULT_CADENCE_DAYS.proposals;
+      const cityProps = ctx.proposalsByCity.get(cityId) || [];
+      const verifiedDates = [];
+      let missingVerCount = 0;
+      cityProps.forEach(function (p) {
+        const parsed = parseIsoDateUtc(p && p.lastVerifiedAt);
+        if (parsed) verifiedDates.push(parsed.iso);
+        else missingVerCount += 1;
+      });
+      verifiedDates.sort();
+      if (verifiedDates.length > 0) {
+        lastCheckedAt = verifiedDates[0];
+        const newestPropDate = verifiedDates[verifiedDates.length - 1];
+        const rawDue = addDaysIso(lastCheckedAt, cadenceDays);
+        rawNextCheckAt = rawDue;
+        holidayShiftDays = holidayShiftDaysForInterval(lastCheckedAt, rawDue, ACTIVITY_HOLIDAY_WINDOWS);
+        effectiveCadenceDays = cadenceDays + holidayShiftDays;
+        effectiveDueDate = addDaysIso(lastCheckedAt, effectiveCadenceDays);
+        if (newestPropDate !== lastCheckedAt) {
+          notes.push("最古仮説基準（最新 " + newestPropDate + "／計" + cityProps.length + "件）");
+        } else {
+          notes.push("仮説 " + cityProps.length + "件");
+        }
+        if (missingVerCount > 0) {
+          notes.push("確認日未記載 " + missingVerCount + "件");
+        }
+      } else if (cityProps.length > 0) {
+        notes.push("仮説 " + cityProps.length + "件（確認日未記載）");
+      } else {
+        notes.push("該当自治体の仮説なし");
+      }
+    }
+
+    const ageDays = lastCheckedAt ? diffDaysIso(todayIso, lastCheckedAt) : null;
+    const daysRemaining = effectiveDueDate ? diffDaysIso(effectiveDueDate, todayIso) : null;
+    const alert = classifyActivityAlert({
+      lastCheckedAt: lastCheckedAt,
+      effectiveDueDate: effectiveDueDate,
+      daysRemaining: daysRemaining,
+      cadenceDays: cadenceDays
+    });
+
+    if (holidayShiftDays > 0) {
+      notes.push("年末年始+" + holidayShiftDays + "日反映");
+    }
+
+    return {
+      cityId: cityId,
+      cityName: cityName,
+      cityIndex: ctx.cityOrderIndex.get(cityId) || 0,
+      layerKey: layerKey,
+      layerLabel: layerDef.label,
+      layerIndex: ctx.layerOrderIndex.get(layerKey) || 0,
+      lastCheckedAt: lastCheckedAt,
+      ageDays: ageDays,
+      cadenceDays: cadenceDays,
+      holidayShiftDays: holidayShiftDays,
+      effectiveCadenceDays: effectiveCadenceDays,
+      rawNextCheckAt: rawNextCheckAt,
+      effectiveDueDate: effectiveDueDate,
+      daysRemaining: daysRemaining,
+      dueNoneLabel: dueNoneLabel,
+      alert: alert,
+      note: notes.join("・")
+    };
+  }
+
+  function buildActivityRows(todayIso) {
+    const today = parseIsoDateUtc(todayIso) ? todayIso.slice(0, 10) : getActivityTodayIso();
+    const ledger = state.data.ledger;
+    const ledgerLayers = (ledger && ledger.layers && typeof ledger.layers === "object") ? ledger.layers : {};
+
+    const councilCellsByCity = new Map();
+    if (ledger && Array.isArray(ledger.cells)) {
+      ledger.cells.forEach(function (cell) {
+        if (!cell || !cell.cityId) return;
+        if (!councilCellsByCity.has(cell.cityId)) councilCellsByCity.set(cell.cityId, []);
+        councilCellsByCity.get(cell.cityId).push(cell);
+      });
+    }
+
+    const bidsLedgerByCity = new Map();
+    if (ledgerLayers.bids && Array.isArray(ledgerLayers.bids.byCity)) {
+      ledgerLayers.bids.byCity.forEach(function (c) {
+        if (c && c.cityId) bidsLedgerByCity.set(c.cityId, c);
+      });
+    }
+
+    const budgetsLedgerByCity = new Map();
+    if (ledgerLayers.budgets && Array.isArray(ledgerLayers.budgets.byCity)) {
+      ledgerLayers.budgets.byCity.forEach(function (c) {
+        if (c && c.cityId) budgetsLedgerByCity.set(c.cityId, c);
+      });
+    }
+
+    const plansLedgerByCity = new Map();
+    if (ledgerLayers.plans && Array.isArray(ledgerLayers.plans.byCity)) {
+      ledgerLayers.plans.byCity.forEach(function (c) {
+        if (c && c.cityId) plansLedgerByCity.set(c.cityId, c);
+      });
+    }
+
+    const budgetsByCity = new Map();
+    ((state.data.budgets && state.data.budgets.items) || []).forEach(function (b) {
+      if (b && b.cityId) budgetsByCity.set(b.cityId, b);
+    });
+
+    const plansByCity = new Map();
+    ((state.data.plans && state.data.plans.items) || []).forEach(function (p) {
+      if (p && p.cityId) plansByCity.set(p.cityId, p);
+    });
+
+    const proposalsByCity = new Map();
+    ((state.data.proposals && state.data.proposals.items) || []).forEach(function (p) {
+      if (!p || !p.cityId) return;
+      if (!proposalsByCity.has(p.cityId)) proposalsByCity.set(p.cityId, []);
+      proposalsByCity.get(p.cityId).push(p);
+    });
+
+    const cityOrderIndex = new Map();
+    CITY_ORDER.forEach(function (c, idx) { cityOrderIndex.set(c.cityId, idx); });
+    const layerOrderIndex = new Map();
+    ACTIVITY_LAYER_DEFS.forEach(function (l, idx) { layerOrderIndex.set(l.key, idx); });
+
+    const ctx = {
+      ledger: ledger,
+      councilCellsByCity: councilCellsByCity,
+      bidsLedgerByCity: bidsLedgerByCity,
+      budgetsLedgerByCity: budgetsLedgerByCity,
+      plansLedgerByCity: plansLedgerByCity,
+      bidsByCity: state.searchCache.bidsByCity || new Map(),
+      budgetsByCity: budgetsByCity,
+      plansByCity: plansByCity,
+      proposalsByCity: proposalsByCity,
+      cityOrderIndex: cityOrderIndex,
+      layerOrderIndex: layerOrderIndex
+    };
+
+    const rows = [];
+    CITY_ORDER.forEach(function (c) {
+      ACTIVITY_LAYER_DEFS.forEach(function (ldef) {
+        rows.push(buildActivityRowForCityLayer(c, ldef, today, ctx));
+      });
+    });
+    return { todayIso: today, rows: rows };
+  }
+
+  function sortActivityRows(rows, sortMode) {
+    const mode = sortMode === "city" ? "city" : ACTIVITY_SORT_DEFAULT;
+    return rows.slice().sort(function (a, b) {
+      if (mode === "city") {
+        if (a.cityIndex !== b.cityIndex) return a.cityIndex - b.cityIndex;
+        return a.layerIndex - b.layerIndex;
+      }
+      // Default "oldest": ageDays descending (unknown placed at bottom)
+      const aHasAge = typeof a.ageDays === "number" && Number.isFinite(a.ageDays);
+      const bHasAge = typeof b.ageDays === "number" && Number.isFinite(b.ageDays);
+      if (aHasAge && !bHasAge) return -1;
+      if (!aHasAge && bHasAge) return 1;
+      if (aHasAge && bHasAge && a.ageDays !== b.ageDays) {
+        return b.ageDays - a.ageDays;
+      }
+      const aRank = (ACTIVITY_ALERT_META[a.alert] || ACTIVITY_ALERT_META.unknown).rank;
+      const bRank = (ACTIVITY_ALERT_META[b.alert] || ACTIVITY_ALERT_META.unknown).rank;
+      if (aRank !== bRank) return aRank - bRank;
+      if (a.cityIndex !== b.cityIndex) return a.cityIndex - b.cityIndex;
+      return a.layerIndex - b.layerIndex;
+    });
+  }
+
+  function summarizeActivityRows(rows) {
+    let overdueCount = 0;
+    let approachingCount = 0;
+    let okCount = 0;
+    let unknownCount = 0;
+    let oldest = null;
+    let oldestTieCount = 0;
+
+    rows.forEach(function (r) {
+      if (r.alert === "overdue") overdueCount += 1;
+      else if (r.alert === "approaching") approachingCount += 1;
+      else if (r.alert === "ok") okCount += 1;
+      else unknownCount += 1;
+
+      if (typeof r.ageDays === "number" && Number.isFinite(r.ageDays)) {
+        if (!oldest || r.ageDays > oldest.ageDays) {
+          oldest = r;
+          oldestTieCount = 1;
+        } else if (r.ageDays === oldest.ageDays) {
+          oldestTieCount += 1;
+        }
+      }
+    });
+
+    return {
+      total: rows.length,
+      overdueCount: overdueCount,
+      approachingCount: approachingCount,
+      okCount: okCount,
+      unknownCount: unknownCount,
+      oldest: oldest,
+      oldestTieCount: oldestTieCount
+    };
+  }
+
+  function applyActivityParamsToControls(params) {
+    const p = params || {};
+    const cityVal = p.city && CITY_ID_SET.has(p.city) ? p.city : "";
+    const sortVal = p.sort === "city" ? "city" : ACTIVITY_SORT_DEFAULT;
+    state.activityFilter = { city: cityVal, sort: sortVal };
+    const citySel = document.getElementById("activity-city");
+    if (citySel) citySel.value = cityVal;
+    syncActivitySortButtons();
+  }
+
+  function syncActivitySortButtons() {
+    const mode = state.activityFilter.sort === "city" ? "city" : ACTIVITY_SORT_DEFAULT;
+    document.querySelectorAll("[data-activity-sort]").forEach(function (btn) {
+      const isAct = btn.getAttribute("data-activity-sort") === mode;
+      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+    });
+  }
+
+  function readActivityControlsAndSyncUrl() {
+    const citySel = document.getElementById("activity-city");
+    state.activityFilter.city = citySel ? citySel.value : "";
+    syncActivitySortButtons();
+    const targetHash = buildHash("activity", state.activityFilter);
+    replaceCurrentHashState(targetHash);
+    renderActivity();
+  }
+
+  function formatActivityAgeText(ageDays) {
+    if (typeof ageDays !== "number" || !Number.isFinite(ageDays)) return "未確認";
+    if (ageDays < 0) return "未来日 (" + Math.abs(ageDays) + "日後)";
+    return ageDays + "日経過";
+  }
+
+  function formatActivityDueText(row) {
+    if (!row.effectiveDueDate) {
+      return row.dueNoneLabel || "未確認";
+    }
+    if (typeof row.daysRemaining !== "number" || !Number.isFinite(row.daysRemaining)) {
+      return row.effectiveDueDate;
+    }
+    if (row.daysRemaining < 0) {
+      return row.effectiveDueDate + "（" + Math.abs(row.daysRemaining) + "日超過）";
+    }
+    if (row.daysRemaining === 0) {
+      return row.effectiveDueDate + "（本日期限）";
+    }
+    return row.effectiveDueDate + "（残" + row.daysRemaining + "日）";
+  }
+
+  function renderActivityLedgerStatus() {
+    const statusEl = document.getElementById("activity-ledger-status");
+    if (!statusEl) return;
+    const ld = state.ledgerLoad;
+    if (ld.status === "loading") {
+      statusEl.className = "notice-card activity-ledger-notice";
+      statusEl.innerHTML = '<p class="notice-note">収集台帳（<code>state/collection-ledger.json</code>）を読み込んでいます...</p>';
+      return;
+    }
+    if (ld.status === "error" && !state.data.ledger) {
+      statusEl.className = "alert-box alert-warn activity-ledger-notice";
+      statusEl.innerHTML =
+        '<p class="alert-title">収集台帳（state/collection-ledger.json）を取得できませんでした</p>' +
+        '<p class="notice-note mb-8">議会レイヤーの確認日・次回確認期限など収集台帳に依存する項目は「未確認」と表示しています（推測で日付を補完していません）。</p>' +
+        '<button type="button" class="btn btn-secondary" id="btn-activity-ledger-retry">収集台帳を再取得</button>';
+      const retryBtn = document.getElementById("btn-activity-ledger-retry");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", function () {
+          loadCollectionLedger(true);
+          renderActivity();
+        });
+      }
+      return;
+    }
+    statusEl.className = "hidden";
+    statusEl.innerHTML = "";
+  }
+
+  function renderActivity() {
+    if (!state.data.ledger && state.ledgerLoad.status === "idle") {
+      loadCollectionLedger(false);
+    }
+
+    renderActivityLedgerStatus();
+    syncActivitySortButtons();
+
+    const built = buildActivityRows();
+    const filterCity = state.activityFilter.city;
+    const filtered = filterCity
+      ? built.rows.filter(function (r) { return r.cityId === filterCity; })
+      : built.rows;
+    const sorted = sortActivityRows(filtered, state.activityFilter.sort);
+    const summary = summarizeActivityRows(sorted);
+
+    const summaryEl = document.getElementById("activity-summary");
+    if (summaryEl) {
+      const oldestHtml = summary.oldest
+        ? '<p class="activity-summary-oldest-main">' +
+            escapeHtml(summary.oldest.cityName + "・" + summary.oldest.layerLabel) +
+          '</p>' +
+          '<p class="activity-summary-sub">' +
+            escapeHtml(summary.oldest.lastCheckedAt + "（" + formatActivityAgeText(summary.oldest.ageDays) + "）" +
+              (summary.oldestTieCount > 1 ? " ほか" + (summary.oldestTieCount - 1) + "件同日" : "")) +
+          '</p>'
+        : '<p class="activity-summary-oldest-main">未確認</p>' +
+          '<p class="activity-summary-sub">確認日が取得できた項目がありません</p>';
+
+      summaryEl.innerHTML =
+        '<div class="activity-summary-card activity-summary-card-overdue" data-activity-summary="overdue">' +
+          '<span class="activity-summary-label">期限超過（赤）</span>' +
+          '<span class="activity-summary-value' + (summary.overdueCount > 0 ? " has-alert" : "") + '">' +
+            escapeHtml(String(summary.overdueCount)) + '件' +
+          '</span>' +
+        '</div>' +
+        '<div class="activity-summary-card activity-summary-card-approaching" data-activity-summary="approaching">' +
+          '<span class="activity-summary-label">期限接近（黄）</span>' +
+          '<span class="activity-summary-value' + (summary.approachingCount > 0 ? " has-alert" : "") + '">' +
+            escapeHtml(String(summary.approachingCount)) + '件' +
+          '</span>' +
+        '</div>' +
+        '<div class="activity-summary-card activity-summary-card-oldest" data-activity-summary="oldest">' +
+          '<span class="activity-summary-label">最も古い項目</span>' +
+          oldestHtml +
+        '</div>';
+    }
+
+    const metaEl = document.getElementById("activity-result-meta");
+    if (metaEl) {
+      const scopeLabel = filterCity ? getCityName(filterCity) : "全" + CITY_ORDER.length + "自治体";
+      const sortLabel = state.activityFilter.sort === "city" ? "自治体順" : "古い順（経過日数降順）";
+      const unkPart = summary.unknownCount > 0 ? "／未確認 " + summary.unknownCount + "件" : "";
+      metaEl.textContent = scopeLabel + "：" + sorted.length + "項目（基準日 " + built.todayIso + "・" + sortLabel + unkPart + "）";
+    }
+
+    const listEl = document.getElementById("activity-list");
+    if (!listEl) return;
+
+    if (sorted.length === 0) {
+      listEl.innerHTML = '<div class="empty-state"><p>表示対象の項目がありません。</p></div>';
+      return;
+    }
+
+    listEl.innerHTML = sorted.map(function (row) {
+      const aMeta = ACTIVITY_ALERT_META[row.alert] || ACTIVITY_ALERT_META.unknown;
+      const checkedText = row.lastCheckedAt || "未確認";
+      const ageText = formatActivityAgeText(row.ageDays);
+      const dueText = formatActivityDueText(row);
+      return '<article class="activity-row ' + escapeHtml(aMeta.rowCls) + '" role="listitem"' +
+        ' data-activity-row="1"' +
+        ' data-city-id="' + escapeHtml(row.cityId) + '"' +
+        ' data-layer="' + escapeHtml(row.layerKey) + '"' +
+        ' data-alert="' + escapeHtml(row.alert) + '"' +
+        ' data-age-days="' + escapeHtml(row.ageDays !== null ? String(row.ageDays) : "") + '">' +
+        '<div class="activity-row-head">' +
+          '<div class="activity-row-id">' +
+            '<span class="activity-city-name">' + escapeHtml(row.cityName) + '</span>' +
+            '<span class="activity-layer-tag">' + escapeHtml(row.layerLabel) + '</span>' +
+          '</div>' +
+          '<span class="badge ' + escapeHtml(aMeta.cls) + '" data-activity-status-badge="' + escapeHtml(row.alert) + '">' +
+            escapeHtml(aMeta.label) +
+          '</span>' +
+        '</div>' +
+        '<div class="activity-row-metrics">' +
+          '<div class="activity-metric">' +
+            '<span class="activity-metric-label">最新確認日</span>' +
+            '<span class="activity-metric-val">' + escapeHtml(checkedText) + '</span>' +
+          '</div>' +
+          '<div class="activity-metric">' +
+            '<span class="activity-metric-label">経過日数</span>' +
+            '<span class="activity-metric-val">' + escapeHtml(ageText) + '</span>' +
+          '</div>' +
+          '<div class="activity-metric activity-metric-due">' +
+            '<span class="activity-metric-label">次回確認期限</span>' +
+            '<span class="activity-metric-val">' + escapeHtml(dueText) + '</span>' +
+          '</div>' +
+        '</div>' +
+        (row.note ? '<p class="activity-row-note">' + escapeHtml(row.note) + '</p>' : "") +
+      '</article>';
+    }).join("");
   }
 
   function renderMaintenancePatrolSummary() {
@@ -5954,6 +6674,40 @@
       });
     }
 
+    // Activity navigation & controls (点検タブ <-> 更新アクティビティ)
+    const maintToActivity = document.getElementById("btn-maint-to-activity");
+    if (maintToActivity) {
+      maintToActivity.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        navigateToHash(buildHash("activity", state.activityFilter), false);
+      });
+    }
+    const activityBack = document.getElementById("btn-activity-back");
+    if (activityBack) {
+      activityBack.addEventListener("click", function () {
+        if (state.nav.prevView === "maintenance" && state.nav.currentId > 1 && window.history && window.history.length > 1) {
+          window.history.back();
+        } else {
+          const savedMaintY = state.nav.scrollByRoute["#maintenance"] || 0;
+          navigateToHash("#maintenance", false, { scrollMode: "restore", scrollY: savedMaintY });
+        }
+      });
+    }
+    const activityCitySel = document.getElementById("activity-city");
+    if (activityCitySel) {
+      activityCitySel.addEventListener("change", readActivityControlsAndSyncUrl);
+    }
+    const activitySortGroup = document.getElementById("activity-sort-group");
+    if (activitySortGroup) {
+      activitySortGroup.addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-activity-sort]");
+        if (!btn) return;
+        const mode = btn.getAttribute("data-activity-sort");
+        state.activityFilter.sort = mode === "city" ? "city" : ACTIVITY_SORT_DEFAULT;
+        readActivityControlsAndSyncUrl();
+      });
+    }
+
     // Delegated clicks inside main content
     const mainEl = document.getElementById("main-content");
     if (mainEl) {
@@ -6424,6 +7178,16 @@
       updateOfflineBanner();
       showToast("オンラインに復帰しました");
     });
+    if (typeof window !== "undefined") {
+      window.PublicEyeActivity = {
+        holidayShiftDaysForInterval: holidayShiftDaysForInterval,
+        shiftDateIfInHolidayWindow: shiftDateIfInHolidayWindow,
+        classifyActivityAlert: classifyActivityAlert,
+        buildActivityRows: buildActivityRows,
+        sortActivityRows: sortActivityRows,
+        summarizeActivityRows: summarizeActivityRows
+      };
+    }
     loadInitialLayers(false);
   });
 })();
