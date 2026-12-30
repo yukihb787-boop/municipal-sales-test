@@ -2581,18 +2581,45 @@ async function runUiTests() {
       assert.equal(allRows.length, 45, `Activity page must render 9x5=45 rows (got ${allRows.length})`);
 
       // Verify summary values on 2026-12-30:
-      // overdue = 0, approaching = 1 (ageo council nextCheckAt=2027-01-05 -> 6d left <= 7d), oldest = 2026-12-27 (3d)
+      // overdue = 0, approaching = 1 (ageo council nextCheckAt=2027-01-05 -> 6d left <= 7d), focus = oldest approaching (2026-12-27, 3d)
       const ovText = actHarness.doc.querySelector('[data-activity-summary="overdue"]').textContent;
       const apText = actHarness.doc.querySelector('[data-activity-summary="approaching"]').textContent;
       const oldText = actHarness.doc.querySelector('[data-activity-summary="oldest"]').textContent;
       assert.ok(ovText.includes("0件"), `Expected 0 overdue on 2026-12-30, got: ${ovText}`);
       assert.ok(apText.includes("1件"), `Expected 1 approaching (Ageo council 6d left) on 2026-12-30, got: ${apText}`);
+      assert.ok(oldText.includes("最も古い接近項目"), `Expected approaching focus label on 2026-12-30, got: ${oldText}`);
       assert.ok(oldText.includes("2026-12-27") && oldText.includes("3日経過"), `Expected oldest 2026-12-27 (3日経過), got: ${oldText}`);
 
-      // Verify default sort is oldest first (ageDays descending: 3d council rows before 0d bids/proposals rows)
-      const firstAge = Number(allRows[0].getAttribute("data-age-days"));
-      const lastAge = Number(allRows[allRows.length - 1].getAttribute("data-age-days"));
-      assert.ok(firstAge >= lastAge && firstAge === 3 && lastAge === 0, `Default sort must be oldest-first (first=${firstAge}, last=${lastAge})`);
+      // Verify default sort is priority ("要対応順": overdue -> approaching -> unknown -> ok, then ageDays desc)
+      assert.equal(
+        actHarness.doc.querySelector('[data-activity-sort="priority"]').getAttribute("aria-pressed"),
+        "true",
+        "Default sort button must be 'priority' (要対応順)"
+      );
+      assert.equal(allRows[0].getAttribute("data-alert"), "approaching", "First row in default priority sort on 2026-12-30 must be approaching");
+      assert.equal(allRows[0].getAttribute("data-city-id"), "ageo", "First row on 2026-12-30 must be ageo council");
+      assert.equal(allRows[0].getAttribute("data-layer"), "council");
+
+      // Verify bids rows include real-data unverified counts ("未照合 N/M件") and sum to 705/844
+      const bidRows = allRows.filter((el) => el.getAttribute("data-layer") === "bids");
+      assert.equal(bidRows.length, 9, "All 9 cities must have a bids activity row");
+      let sumUnverified = 0;
+      let sumTotal = 0;
+      bidRows.forEach((el) => {
+        const cid = el.getAttribute("data-city-id");
+        const m = /未照合 (\d+)\/(\d+)件/.exec(el.textContent);
+        assert.ok(m, `Bids row for ${cid} must include '未照合 N/M件' note, got: ${el.textContent}`);
+        sumUnverified += Number(m[1]);
+        sumTotal += Number(m[2]);
+        if (cid === "tsurugashima") {
+          assert.ok(
+            el.textContent.includes("未照合 0/27件（全件照合済）"),
+            `Tsurugashima bids row must clearly indicate 0 unverified, got: ${el.textContent}`
+          );
+        }
+      });
+      assert.equal(sumUnverified, 705, `Total unverified bids across 9 cities must be 705 (got ${sumUnverified})`);
+      assert.equal(sumTotal, 844, `Total bids across 9 cities must be 844 (got ${sumTotal})`);
 
       // Verify Ageo council row has approaching badge with text label (not color-only)
       const ageoCouncilRow = allRows.find(
@@ -2602,6 +2629,20 @@ async function runUiTests() {
       assert.equal(ageoCouncilRow.getAttribute("data-alert"), "approaching");
       assert.ok(ageoCouncilRow.textContent.includes("期限接近"), "Approaching row must include text label '期限接近'");
       assert.ok(ageoCouncilRow.textContent.includes("2027-01-05"), "Ageo council row must display nextCheckAt 2027-01-05");
+
+      // Switch sort to oldest order
+      actHarness.doc.querySelector('[data-activity-sort="oldest"]').click();
+      await actHarness.flushMicrotasks();
+      assert.equal(actHarness.win.location.hash, "#activity?sort=oldest", "Oldest sort must sync hash");
+      const oldestSortedRows = actHarness.doc.querySelectorAll("#activity-list [data-activity-row]");
+      const firstAge = Number(oldestSortedRows[0].getAttribute("data-age-days"));
+      const lastAge = Number(oldestSortedRows[oldestSortedRows.length - 1].getAttribute("data-age-days"));
+      assert.ok(firstAge >= lastAge && firstAge === 3 && lastAge === 0, `Oldest sort must be ageDays desc (first=${firstAge}, last=${lastAge})`);
+
+      // Switch back to priority order -> omits default sort from hash
+      actHarness.doc.querySelector('[data-activity-sort="priority"]').click();
+      await actHarness.flushMicrotasks();
+      assert.equal(actHarness.win.location.hash, "#activity", "Default priority sort must omit ?sort from hash");
 
       // Switch sort to city order
       actHarness.doc.querySelector('[data-activity-sort="city"]').click();
@@ -2683,6 +2724,53 @@ async function runUiTests() {
       const planMay20 = builtMay20.rows.find((r) => r.cityId === "kasukabe" && r.layerKey === "plans");
       assert.equal(planMay20.daysRemaining, 45);
       assert.equal(planMay20.alert, "ok", "Plans with 45d remaining (>20% of 183d) must be ok");
+
+      // 2027-02-15 scenario (R-02 regression): overdue (red) bids/proposals/council MUST appear above
+      // all 18 healthy (ok) plans & budgets even though plans/budgets have higher ageDays (48-49d vs bids 47d)
+      actDirectHarness.win.__ACTIVITY_TODAY_OVERRIDE__ = "2027-02-15";
+      const builtFeb15 = helper.buildActivityRows("2027-02-15");
+      const sortedFeb15 = helper.sortActivityRows(builtFeb15.rows, "priority");
+      const alertOrder = { overdue: 0, approaching: 1, unknown: 2, ok: 3 };
+      for (let i = 1; i < sortedFeb15.length; i += 1) {
+        const prevRank = alertOrder[sortedFeb15[i - 1].alert];
+        const currRank = alertOrder[sortedFeb15[i].alert];
+        assert.ok(
+          prevRank <= currRank,
+          `Priority sort must keep overdue->approaching->unknown->ok order at index ${i} (${sortedFeb15[i - 1].alert} before ${sortedFeb15[i].alert})`
+        );
+        if (prevRank === currRank && sortedFeb15[i - 1].ageDays !== null && sortedFeb15[i].ageDays !== null) {
+          assert.ok(
+            sortedFeb15[i - 1].ageDays >= sortedFeb15[i].ageDays,
+            `Within same alert (${sortedFeb15[i].alert}), ageDays must be descending`
+          );
+        }
+      }
+      const lastOverdueIdx = sortedFeb15.map((r) => r.alert).lastIndexOf("overdue");
+      const firstHealthyPlanBudgetIdx = sortedFeb15.findIndex(
+        (r) => r.alert === "ok" && (r.layerKey === "plans" || r.layerKey === "budgets")
+      );
+      const healthyPlanBudgetCount = sortedFeb15.filter(
+        (r) => r.alert === "ok" && (r.layerKey === "plans" || r.layerKey === "budgets")
+      ).length;
+      const overdueBidsCount = sortedFeb15.filter((r) => r.alert === "overdue" && r.layerKey === "bids").length;
+      assert.equal(healthyPlanBudgetCount, 18, "All 18 plans/budgets rows must be healthy (ok) on 2027-02-15");
+      assert.equal(overdueBidsCount, 9, "All 9 bids rows must be overdue (red) on 2027-02-15");
+      assert.ok(
+        lastOverdueIdx >= 0 && firstHealthyPlanBudgetIdx > lastOverdueIdx,
+        `All overdue rows (lastIdx=${lastOverdueIdx}) must appear before healthy plans/budgets (firstIdx=${firstHealthyPlanBudgetIdx})`
+      );
+      // Verify rendered DOM summary on 2027-02-15 points to an overdue item (not a healthy plan/budget)
+      actDirectHarness.doc.querySelector('[data-activity-sort="priority"]').click();
+      await actDirectHarness.flushMicrotasks();
+      const feb15OldestText = actDirectHarness.doc.querySelector('[data-activity-summary="oldest"]').textContent;
+      assert.ok(
+        feb15OldestText.includes("最も古い超過項目"),
+        `On 2027-02-15 with overdue items, summary card must highlight overdue focus, got: ${feb15OldestText}`
+      );
+      assert.ok(
+        !feb15OldestText.includes("・計画") && !feb15OldestText.includes("・予算"),
+        `On 2027-02-15 summary focus must not point to healthy plan/budget, got: ${feb15OldestText}`
+      );
     } finally {
       actDirectHarness.cleanup();
     }
