@@ -1,0 +1,3109 @@
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "hidaka",
+ "name": "日高市",
+ "updatedAt": "2026-12-30",
+ "counts": {
+  "total": 70
+ },
+ "templates": {
+  "verificationNotes": {
+   "vn_0": "【補完・旧由来未照合】Phase4統合JSON（旧由来）から補完。2026-12-30時点は埼玉県電子入札共同システムの年末年始メンテナンス（12/29〜1/3停止）のため個別原票の再検索は未実施（同由来の層化サンプル49件は自治体公式PDFで100%一致を確認済）。",
+   "vn_1": "【補完・原票照合済（Phase4監査）】Phase4統合JSON（work-20261031・2026-10-31取得）から補完。Phase4監査で県電子入札共同システム原票と番号・名称・開札日・落札者・金額・全応札行を照合済（2026-12-30は年末年始停止中のため再検索未実施）。"
+  },
+  "directLinkReasons": {
+   "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
+   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
+  },
+  "sources": {
+   "src_0": {
+    "kind": "portal",
+    "specificity": "portal",
+    "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+    "label": "埼玉県電子入札総合案内"
+   }
+  }
+ },
+ "items": [
+  {
+   "recordKey": "物品|日高市|173811",
+   "controlNo": "173811",
+   "participants": [
+    {
+     "name": "株式会社アイタック",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ユーコム",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本情報システム株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ブロードリンク",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社細村",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東京センチュリー株式会社",
+     "amount": 21800,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ピーシーテレコム",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "FLCS株式会社 関東信越支店",
+     "amount": 20650,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "NECキャピタルソリューション株式会社 関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|日高市|173916",
+   "controlNo": "173916",
+   "participants": [
+    {
+     "name": "フクダ電子西関東販売株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エムシー 埼玉オフィス",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "セントラル警備保障株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本光電工業株式会社 北関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "セコム株式会社",
+     "amount": 28750,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東京センチュリー株式会社",
+     "amount": 28500,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本メガケア株式会社 川越営業部",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ALSOK株式会社 埼玉西支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "総合メディカル株式会社 関東地域統括部",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "キヤノンメディカルシステムズ株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|386639",
+   "controlNo": "386639",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 川越支店",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 5450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 5620000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "埼玉県電子入札情報公開システムより2026-12-28公式取得",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|385368",
+   "controlNo": "385368",
+   "projectNo": "R08125",
+   "participants": [
+    {
+     "name": "株式会社未央測地設計　本店",
+     "amount": 4700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量　本店",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社　本店",
+     "amount": 4640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社　日高支店",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成　本店",
+     "amount": 4500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|385369",
+   "controlNo": "385369",
+   "projectNo": "R08126",
+   "participants": [
+    {
+     "name": "基礎地盤コンサルタンツ株式会社　北関東支店",
+     "amount": 22320000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社　埼玉事務所",
+     "amount": 23700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アイテックコンサルタント株式会社　北関東支店",
+     "amount": 22350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント　本店",
+     "amount": 22600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アサノ大成基礎エンジニアリング　北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央設計技術研究所　所沢事務所",
+     "amount": 23100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社　本店",
+     "amount": 23000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|383553",
+   "controlNo": "383553",
+   "projectNo": "R08112",
+   "participants": [
+    {
+     "name": "大日本ダイヤコンサルタント株式会社 関東支社",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "基礎地盤コンサルタンツ株式会社 北関東支店",
+     "amount": 11400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 11550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 11800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 11300000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|381957",
+   "controlNo": "381957",
+   "projectNo": "R08100",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 5900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 6250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|381958",
+   "controlNo": "381958",
+   "projectNo": "R08101",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 8780000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 9200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 8980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 9250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|日高市|171482",
+   "controlNo": "171482",
+   "projectNo": "R08077",
+   "participants": [
+    {
+     "name": "株式会社まち研",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 6460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ぎょうせい 関東支社",
+     "amount": 3490000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "応用地質株式会社 東京支社",
+     "amount": 5470000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|378409",
+   "controlNo": "378409",
+   "projectNo": "R08071",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 25180000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 27500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 26500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 28800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 27500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 27800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|378411",
+   "controlNo": "378411",
+   "projectNo": "R08073",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 7000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 9300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 埼玉営業所",
+     "amount": 7700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 8270000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|376960",
+   "controlNo": "376960",
+   "projectNo": "R08044",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 6520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 6430000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 6510000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 6550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|375751",
+   "controlNo": "375751",
+   "projectNo": "R08025",
+   "participants": [
+    {
+     "name": "株式会社千代田コンサルタント 埼玉営業所",
+     "amount": 5270000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "復建調査設計株式会社 埼玉事務所",
+     "amount": 5000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ニュージェック 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 5550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 5270000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|375395",
+   "controlNo": "375395",
+   "projectNo": "R08014",
+   "participants": [
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社熊谷環境分析センター 本店",
+     "amount": 9450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 8550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "内藤環境管理株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 8828000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|375396",
+   "controlNo": "375396",
+   "projectNo": "R08015",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 1380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1300000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|368914",
+   "controlNo": "368914",
+   "projectNo": "R07184",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 3700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 埼玉営業所",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|368166",
+   "controlNo": "368166",
+   "projectNo": "R07164",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 川越支店",
+     "amount": 4700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 4500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 4800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|367205",
+   "controlNo": "367205",
+   "projectNo": "R07142",
+   "participants": [
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 5500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 6150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社間瀬コンサルタント 北関東営業所",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 6800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 4750000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|363114",
+   "controlNo": "363114",
+   "projectNo": "R07098",
+   "participants": [
+    {
+     "name": "株式会社ＧＩＳ関東 川越支店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 8150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 7800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|362230",
+   "controlNo": "362230",
+   "projectNo": "R07087",
+   "participants": [
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 24000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 14700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 24000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 14400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 関東支店",
+     "amount": 21000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|日高市|116998",
+   "controlNo": "116998",
+   "projectNo": "R07080",
+   "participants": [
+    {
+     "name": "株式会社文化財保存計画協会",
+     "amount": 6840000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際文化財株式会社 東日本支店",
+     "amount": 6390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京航業研究所",
+     "amount": 13200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社フジヤマ 埼玉営業所",
+     "amount": 5980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社歴史環境研究所",
+     "amount": 9600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|361222",
+   "controlNo": "361222",
+   "projectNo": "R07069",
+   "participants": [
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 28800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 27200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 27000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 26750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 24500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本土地評価システム株式会社 東京本社",
+     "amount": 30000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|359907",
+   "controlNo": "359907",
+   "projectNo": "R07056",
+   "participants": [
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 7240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社福山コンサルタント 埼玉営業所",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "復建調査設計株式会社 埼玉事務所",
+     "amount": 5010000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|359686",
+   "controlNo": "359686",
+   "projectNo": "R07014",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 5300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＵＲリンケージ 埼玉事務所",
+     "amount": 3450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社総合環境計画 北関東事務所",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "都市開発設計株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 4650000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|359690",
+   "controlNo": "359690",
+   "projectNo": "R07019",
+   "participants": [
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 8280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東邦化研株式会社 本店",
+     "amount": 8900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 8220000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 8481000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高見沢分析化学研究所 本店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|353184",
+   "controlNo": "353184",
+   "projectNo": "R06185",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 7800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エイト日本技術開発 北関東支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 8930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|352545",
+   "controlNo": "352545",
+   "projectNo": "R06178",
+   "participants": [
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 3550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 3240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 本店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "基礎地盤コンサルタンツ株式会社 北関東支店",
+     "amount": 3200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社復建エンジニヤリング 北関東事務所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|351840",
+   "controlNo": "351840",
+   "projectNo": "R06173",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 4550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 4250000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|350050",
+   "controlNo": "350050",
+   "projectNo": "R06159",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 3800000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|346395",
+   "controlNo": "346395",
+   "projectNo": "R06126",
+   "participants": [
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 7600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 7250000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 7650000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|345461",
+   "controlNo": "345461",
+   "projectNo": "R06107",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 22000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 22000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 20400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 21000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 18500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本土地評価システム株式会社 東京本社",
+     "amount": 21000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|345465",
+   "controlNo": "345465",
+   "projectNo": "R06110",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 2750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 2750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 2600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社未央測地設計 本店",
+     "amount": 2750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 2800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|345441",
+   "controlNo": "345441",
+   "projectNo": "R06098",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 6220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 6240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 6100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社未央測地設計 本店",
+     "amount": 6420000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|345452",
+   "controlNo": "345452",
+   "projectNo": "R06099",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 2550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 2680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|345453",
+   "controlNo": "345453",
+   "projectNo": "R06100",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 3120000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 3110000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 3050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 3000000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|343864",
+   "controlNo": "343864",
+   "projectNo": "R06083",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7710000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 4450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日研コンサル 埼玉支店",
+     "amount": 4580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|342789",
+   "controlNo": "342789",
+   "projectNo": "R06066",
+   "participants": [
+    {
+     "name": "株式会社総合環境分析 埼玉営業所",
+     "amount": 1460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 1370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 1187000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 1170000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社高見沢分析化学研究所 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|340262",
+   "controlNo": "340262",
+   "projectNo": "R06035",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 9630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 9700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 9600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 9300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|340251",
+   "controlNo": "340251",
+   "projectNo": "R06016",
+   "participants": [
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 8370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 7800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 8410000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高見沢分析化学研究所 本店",
+     "amount": 8600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社熊谷環境分析センター 本店",
+     "amount": 8150000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|334559",
+   "controlNo": "334559",
+   "projectNo": "R05175",
+   "participants": [
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 4180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 3900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|326928",
+   "controlNo": "326928",
+   "projectNo": "R05110",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 3320000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 2850000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|326927",
+   "controlNo": "326927",
+   "projectNo": "R05111",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 8350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 8600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|325768",
+   "controlNo": "325768",
+   "projectNo": "R05096",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 2650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 2500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社未央測地設計 本店",
+     "amount": 2710000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|325770",
+   "controlNo": "325770",
+   "projectNo": "R05098",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 22400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 25000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 22700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 23900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 22000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本土地評価システム株式会社 東京本社",
+     "amount": 24100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|324118",
+   "controlNo": "324118",
+   "projectNo": "R05083",
+   "participants": [
+    {
+     "name": "株式会社新日本コンサルタント 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 7900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 17000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|322790",
+   "controlNo": "322790",
+   "projectNo": "R05069",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京建設コンサルタント 埼玉事務所",
+     "amount": 2900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 5600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|319404",
+   "controlNo": "319404",
+   "projectNo": "R05017",
+   "participants": [
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 7700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "山根技研株式会社 本店",
+     "amount": 7880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高見沢分析化学研究所 本店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社伊藤公害調査研究所 埼玉支社",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|314174",
+   "controlNo": "314174",
+   "projectNo": "R04163",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 3850000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|309893",
+   "controlNo": "309893",
+   "projectNo": "R04126",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 2050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 2030000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 2050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1950000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|308584",
+   "controlNo": "308584",
+   "projectNo": "R04113",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 22100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 23000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 23000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 22000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 23100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 21500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本土地評価システム株式会社 東京本社",
+     "amount": 21900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|307653",
+   "controlNo": "307653",
+   "projectNo": "R04105",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 1720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 1650000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大成 本店",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 1850000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|306747",
+   "controlNo": "306747",
+   "projectNo": "R04086",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 11500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 11400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 11200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 11500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 10900000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|303277",
+   "controlNo": "303277",
+   "projectNo": "R04040",
+   "participants": [
+    {
+     "name": "株式会社住宅・都市問題研究所 本店",
+     "amount": 2250000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社地域総合計画研究所 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 7800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|301952",
+   "controlNo": "301952",
+   "projectNo": "R04030",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 13700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 13400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 14300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 13900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 13750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|300895",
+   "controlNo": "300895",
+   "projectNo": "R04016",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 4490000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 本店",
+     "amount": 4400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 4440000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 4460000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|300896",
+   "controlNo": "300896",
+   "projectNo": "R04015",
+   "participants": [
+    {
+     "name": "株式会社静環検査センター 埼玉営業所",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社総合環境計画 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 7300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 8450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中外テクノス株式会社 埼玉営業所",
+     "amount": 14800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|295563",
+   "controlNo": "295563",
+   "projectNo": "R03153",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 4000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 3600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|294069",
+   "controlNo": "294069",
+   "projectNo": "R03141",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 日高営業所",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|292540",
+   "controlNo": "292540",
+   "projectNo": "R03130",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 日高営業所",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1030000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 1040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 1000000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|289849",
+   "controlNo": "289849",
+   "projectNo": "R03112",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 19800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 20100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 19000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 19800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 19250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 17700000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|286795",
+   "controlNo": "286795",
+   "projectNo": "R03078",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 日高営業所",
+     "amount": 1200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1080000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 1150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 1140000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社未央測地設計 本店",
+     "amount": 1190000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|286797",
+   "controlNo": "286797",
+   "projectNo": "R03080",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 日高営業所",
+     "amount": 1700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 1600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|286798",
+   "controlNo": "286798",
+   "projectNo": "R03081",
+   "participants": [
+    {
+     "name": "関東地質株式会社 埼玉営業所",
+     "amount": 7480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和地質コンサルタント 西埼玉事務所",
+     "amount": 7470000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社トーコー地質 埼玉営業所",
+     "amount": 7480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社地研コンサルタンツ 本店",
+     "amount": 7100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日研コンサル 埼玉支店",
+     "amount": 7750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|285949",
+   "controlNo": "285949",
+   "projectNo": "R03066",
+   "participants": [
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 1080000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 1019000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 1370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ユーロフィン日本環境株式会社 埼玉支店",
+     "amount": 1250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|285951",
+   "controlNo": "285951",
+   "projectNo": "R03067",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3430000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ナカノアイシステム 東京支店",
+     "amount": 3460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 3470000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 3440000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|285953",
+   "controlNo": "285953",
+   "projectNo": "R03069",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 11200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 日高営業所",
+     "amount": 11400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 11100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社ランド･スケール社 日高支店",
+     "amount": 11100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 10800000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|284397",
+   "controlNo": "284397",
+   "projectNo": "R03048",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社総合環境計画 北関東事務所",
+     "amount": 1200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社住宅・都市問題研究所 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|282996",
+   "controlNo": "282996",
+   "projectNo": "R03019",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 日高営業所",
+     "amount": 2500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 2590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|282997",
+   "controlNo": "282997",
+   "projectNo": "R03018",
+   "participants": [
+    {
+     "name": "株式会社日本構造橋梁研究所 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 6900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 6700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三井共同建設コンサルタント株式会社 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|日高市|282998",
+   "controlNo": "282998",
+   "projectNo": "R03017",
+   "participants": [
+    {
+     "name": "株式会社静環検査センター 埼玉営業所",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "環境計測株式会社 埼玉サービスセンター",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 8020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 7800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 8600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  }
+ ]
+}

@@ -124,6 +124,16 @@
  "note": "公式情報源の台帳。minutesまたはquestionListがnullの自治体は次回巡回で入口URLを確認して埋める（推測でURLを作らない）。会議録システムはJS必須のため公式画面で確認する。",
  "updatedAt": "2026-12-30",
  "version": 2,
+ "freshnessHolidayWindows": [
+  {
+   "id": "year_end_new_year",
+   "enabled": true,
+   "monthDayStart": "12-29",
+   "monthDayEnd": "01-03",
+   "shiftDays": 5,
+   "note": "年末年始閉庁期間（12/29〜1/3）の5日分を鮮度期限・次回確認日から後ろ倒しする恒常ルール（enabled: false で無効化可）"
+  }
+ ],
  "bidSources": {
   "portal": {
    "name": "埼玉県電子入札共同システム",
@@ -134,55 +144,94 @@
    {
     "cityId": "kasukabe",
     "name": "春日部市",
+    "indexUrl": null,
     "cityResultPage": "https://www.city.kasukabe.lg.jp/jigyoshamuke/nyusatsu_keiyaku/nyusatsukekkaichiran/42/39120.html",
-    "note": "埼玉県電子入札と併用して市公式HPの入札結果ページを確認"
+    "coversCategories": [
+     "設計・調査・測量",
+     "物品"
+    ],
+    "note": "埼玉県電子入札と併用して市公式HPの入札結果ページを確認（cityResultPageは令和8年度固有ページ、親一覧URLは未確認）"
    },
    {
     "cityId": "ageo",
     "name": "上尾市",
+    "indexUrl": null,
     "cityResultPage": null,
+    "coversCategories": [],
     "note": "競争入札結果一覧の公式ページなし（2026-12-30確認）。基本は埼玉県電子入札システムで確認。参考: 随意契約の公表 https://www.city.ageo.lg.jp/page/019119092501.html / プロポーザル方式選定結果の公表 https://www.city.ageo.lg.jp/page/349199.html"
    },
    {
     "cityId": "iruma",
     "name": "入間市",
+    "indexUrl": null,
     "cityResultPage": "https://www.city.iruma.saitama.jp/soshiki/kanzaika/nyusatsu_keiyaku/9/2/14881.html",
-    "note": "埼玉県電子入札と併用して市公式HPの入札結果ページを確認"
+    "coversCategories": [
+     "設計・調査・測量",
+     "物品"
+    ],
+    "note": "埼玉県電子入札と併用して市公式HPの入札結果ページを確認（cityResultPageは令和8年度固有ページ、親一覧URLは未確認）"
    },
    {
     "cityId": "tokorozawa",
     "name": "所沢市",
+    "indexUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/jigyo/nyusatu/kouji/hattyukekka/keiyak20160511134316062.html",
     "cityResultPage": "https://www.city.tokorozawa.saitama.jp/shiseijoho/jigyo/nyusatu/kouji/hattyukekka/keiyak20160511134316062.html",
+    "coversCategories": [
+     "工事"
+    ],
     "note": "埼玉県電子入札と併用して市公式HPの入札結果ページを確認。ただし建設工事のみで業務委託（設計・調査・測量）は含まれない（2026-12-30確認）"
    },
    {
     "cityId": "hanno",
     "name": "飯能市",
+    "indexUrl": "https://www.city.hanno.lg.jp/sangyo_jigyoshamuke/nyusatsu_keiyaku_saikenshatoroku/nyusatsukekka_hatchumitooshi/3296.html",
     "cityResultPage": "https://www.city.hanno.lg.jp/sangyo_jigyoshamuke/nyusatsu_keiyaku_saikenshatoroku/nyusatsukekka_hatchumitooshi/3296.html",
+    "coversCategories": [
+     "設計・調査・測量",
+     "業務委託"
+    ],
     "note": "埼玉県電子入札と併用して市公式HPの業務委託入札結果ページを確認（電子入札以外の業務委託結果PDF一覧。工事・物品は別ページ）"
    },
    {
     "cityId": "sayama",
     "name": "狭山市",
+    "indexUrl": "https://www.city.sayama.saitama.jp/jigyo/nyusatsu/hacchukeiyaku/nyusaturesult/nyusatukeka/itaku_nyuusatsu.html",
     "cityResultPage": "https://www.city.sayama.saitama.jp/jigyo/nyusatsu/hacchukeiyaku/nyusaturesult/nyusatukeka/itaku_nyuusatsu.html",
+    "coversCategories": [
+     "設計・調査・測量",
+     "業務委託"
+    ],
     "note": "埼玉県電子入札と併用して市公式HPの入札結果ページを確認"
    },
    {
     "cityId": "tsurugashima",
     "name": "鶴ヶ島市",
+    "indexUrl": null,
     "cityResultPage": "https://www.city.tsurugashima.lg.jp/shigoto-sangyou/nyusatsu-keiyaku/kekka/r08/page012667.html",
-    "note": "埼玉県電子入札と併用して市公式HPの入札結果ページを確認"
+    "coversCategories": [
+     "設計・調査・測量",
+     "物品"
+    ],
+    "note": "埼玉県電子入札と併用して市公式HPの入札結果ページを確認（cityResultPageは令和8年度固有ページ、親一覧URLは未確認）"
    },
    {
     "cityId": "hidaka",
     "name": "日高市",
+    "indexUrl": null,
     "cityResultPage": null,
+    "coversCategories": [],
     "note": "令和7年度以降は全区分を埼玉県電子入札共同システムへ誘導し、市公式の入札結果一覧ページなし（2026-12-30確認）。基本は埼玉県電子入札システムで確認"
    },
    {
     "cityId": "kawajima",
     "name": "川島町",
+    "indexUrl": "https://www.town.kawajima.saitama.jp/2195.htm",
     "cityResultPage": "https://www.town.kawajima.saitama.jp/2195.htm",
+    "coversCategories": [
+     "工事",
+     "設計・調査・測量",
+     "業務委託"
+    ],
     "note": "埼玉県電子入札と併用して町公式HPの入札結果親一覧を確認（年度別ページへ遷移。建設工事・設計調査業務委託を含む）"
    }
   ]
@@ -191,6 +240,7 @@
   {
    "cityId": "kasukabe",
    "name": "春日部市",
+   "indexUrl": "https://www.city.kasukabe.lg.jp/shiseijoho/yosan_kessan_zaiseijokyo/yosan/index.html",
    "officialUrl": "https://www.city.kasukabe.lg.jp/shiseijoho/yosan_kessan_zaiseijokyo/yosan/index.html",
    "fiscalYear": "2026",
    "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認"
@@ -198,58 +248,66 @@
   {
    "cityId": "ageo",
    "name": "上尾市",
+   "indexUrl": null,
    "officialUrl": "https://www.city.ageo.lg.jp/page/424535.html",
    "fiscalYear": "2026",
-   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認"
+   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認（親一覧URLは未確認）"
   },
   {
    "cityId": "iruma",
    "name": "入間市",
+   "indexUrl": null,
    "officialUrl": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/hosei/14512.html",
    "fiscalYear": "2026",
-   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認"
+   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認（親一覧URLは未確認）"
   },
   {
    "cityId": "tokorozawa",
    "name": "所沢市",
+   "indexUrl": null,
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/zaisei/yosan/R8toushoyosan.html",
    "fiscalYear": "2026",
-   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認"
+   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認（親一覧URLは未確認）"
   },
   {
    "cityId": "hanno",
    "name": "飯能市",
+   "indexUrl": null,
    "officialUrl": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/zaiseika/yosan/13184.html",
    "fiscalYear": "2026",
-   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認"
+   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認（親一覧URLは未確認）"
   },
   {
    "cityId": "sayama",
    "name": "狭山市",
+   "indexUrl": null,
    "officialUrl": "https://www.city.sayama.saitama.jp/shisei/zaisei/yosan/r8yosansyo.html",
    "fiscalYear": "2026",
-   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認"
+   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認（親一覧URLは未確認）"
   },
   {
    "cityId": "tsurugashima",
    "name": "鶴ヶ島市",
+   "indexUrl": null,
    "officialUrl": "https://www.city.tsurugashima.lg.jp/gyousei/zaiei/yosan/page012042.html",
    "fiscalYear": "2026",
-   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認"
+   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認（親一覧URLは未確認）"
   },
   {
    "cityId": "hidaka",
    "name": "日高市",
+   "indexUrl": null,
    "officialUrl": "https://www.city.hidaka.lg.jp/information/79/84/r8_zaisei/34519.html",
    "fiscalYear": "2026",
-   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認"
+   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認（親一覧URLは未確認）"
   },
   {
    "cityId": "kawajima",
    "name": "川島町",
+   "indexUrl": null,
    "officialUrl": "https://www.town.kawajima.saitama.jp/9166.htm",
    "fiscalYear": "2026",
-   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認"
+   "cadenceNote": "当初予算（2〜3月）および補正予算（6月・9月・12月）の公表時に確認（親一覧URLは未確認）"
   }
  ],
  "planSources": [
@@ -259,7 +317,8 @@
    "officialUrl": "https://www.city.kasukabe.lg.jp/",
    "comprehensivePlanUrl": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/sogoshinkokeikaku/38380.html",
    "dxPlanUrl": "https://www.city.kasukabe.lg.jp/shiseijoho/shisaku_keikaku/kakushukeikaku/20563.html",
-   "mayorPolicyUrl": "https://www.city.kasukabe.lg.jp/shiseijoho/shinogaiyo/shichoshitsuheyokoso/14511.html"
+   "mayorPolicyUrl": "https://www.city.kasukabe.lg.jp/shiseijoho/shinogaiyo/shichoshitsuheyokoso/14511.html",
+   "mayorPolicyIndexUrl": null
   },
   {
    "cityId": "ageo",
@@ -267,7 +326,8 @@
    "officialUrl": "https://www.city.ageo.lg.jp/",
    "comprehensivePlanUrl": "https://www.city.ageo.lg.jp/page/416387.html",
    "dxPlanUrl": "https://www.city.ageo.lg.jp/page/434513.html",
-   "mayorPolicyUrl": "https://www.city.ageo.lg.jp/page/414562.html"
+   "mayorPolicyUrl": "https://www.city.ageo.lg.jp/page/414562.html",
+   "mayorPolicyIndexUrl": null
   },
   {
    "cityId": "iruma",
@@ -275,7 +335,8 @@
    "officialUrl": "https://www.city.iruma.saitama.jp/",
    "comprehensivePlanUrl": "https://www.city.iruma.saitama.jp/soshiki/kikakukamiraikyososeisakusuisinsitsu/sougoukeikaku/sogokeikaku/3199.html",
    "dxPlanUrl": "https://www.city.iruma.saitama.jp/soshiki/digitalgyosesuishinshitsu/10/3201.html",
-   "mayorPolicyUrl": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html"
+   "mayorPolicyUrl": "https://www.city.iruma.saitama.jp/soshiki/zaiseka/gyozaisei/yosan/r8/tosyo/14506.html",
+   "mayorPolicyIndexUrl": null
   },
   {
    "cityId": "tokorozawa",
@@ -283,7 +344,8 @@
    "officialUrl": "https://www.city.tokorozawa.saitama.jp/",
    "comprehensivePlanUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/5sogokeikaku/6sogokeikaku/kihonkousou-kouki/6jikouki.html",
    "dxPlanUrl": "https://www.city.tokorozawa.saitama.jp/shiseijoho/keikaku/jisshi/itsui20220331171617442.html",
-   "mayorPolicyUrl": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.html"
+   "mayorPolicyUrl": "https://www.city.tokorozawa.saitama.jp/mayor/message/r8/r8shiseihoushin.html",
+   "mayorPolicyIndexUrl": null
   },
   {
    "cityId": "hanno",
@@ -291,7 +353,8 @@
    "officialUrl": "https://www.city.hanno.lg.jp/",
    "comprehensivePlanUrl": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/kikakuka/sougouseisakugyoukaku/13370.html",
    "dxPlanUrl": "https://www.city.hanno.lg.jp/soshikikarasagasu/sogoseisakubu/johosystem/145.html",
-   "mayorPolicyUrl": "https://www.city.hanno.lg.jp/shiseijoho/shichoshitsu/shichoshitsuheyokoso/5105.html"
+   "mayorPolicyUrl": "https://www.city.hanno.lg.jp/shiseijoho/shichoshitsu/shichoshitsuheyokoso/5105.html",
+   "mayorPolicyIndexUrl": null
   },
   {
    "cityId": "sayama",
@@ -299,7 +362,8 @@
    "officialUrl": "https://www.city.sayama.saitama.jp/",
    "comprehensivePlanUrl": "https://www.city.sayama.saitama.jp/shisei/shisaku/sougoukeikaku/5shinko/index.html",
    "dxPlanUrl": "https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/SayamaDXPlan.html",
-   "mayorPolicyUrl": "https://www.city.sayama.saitama.jp/shisei/shicho/shiseihoushin/R8_shiseihoushin.html"
+   "mayorPolicyUrl": "https://www.city.sayama.saitama.jp/shisei/shicho/shiseihoushin/R8_shiseihoushin.html",
+   "mayorPolicyIndexUrl": null
   },
   {
    "cityId": "tsurugashima",
@@ -307,7 +371,8 @@
    "officialUrl": "https://www.city.tsurugashima.lg.jp/",
    "comprehensivePlanUrl": "https://www.city.tsurugashima.lg.jp/gyousei/seisaku-keikaku/keikaku/sougoukeikaku6/page009975.html",
    "dxPlanUrl": "https://www.city.tsurugashima.lg.jp/gyousei/ict/page008957.html",
-   "mayorPolicyUrl": "https://www.city.tsurugashima.lg.jp/gyousei/mayors-room/hatsugen/page012048.html"
+   "mayorPolicyUrl": "https://www.city.tsurugashima.lg.jp/gyousei/mayors-room/hatsugen/page012048.html",
+   "mayorPolicyIndexUrl": null
   },
   {
    "cityId": "hidaka",
@@ -315,7 +380,8 @@
    "officialUrl": "https://www.city.hidaka.lg.jp/",
    "comprehensivePlanUrl": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/seisakuhisho/kikakuchosei/seisakuzaisei/sogokeikaku/dai6jisougoukeikaku/34626.html",
    "dxPlanUrl": "https://www.city.hidaka.lg.jp/soshiki/sogoseisaku/shiseijoho/jyouhoukasuisinn/seisakuzaisei/johoseisaku/28062.html",
-   "mayorPolicyUrl": "https://www.city.hidaka.lg.jp/information/43/67/34720.html"
+   "mayorPolicyUrl": "https://www.city.hidaka.lg.jp/information/43/67/34720.html",
+   "mayorPolicyIndexUrl": null
   },
   {
    "cityId": "kawajima",
@@ -323,7 +389,8 @@
    "officialUrl": "https://www.town.kawajima.saitama.jp/",
    "comprehensivePlanUrl": "https://www.town.kawajima.saitama.jp/6618.htm",
    "dxPlanUrl": "https://www.town.kawajima.saitama.jp/6618.htm",
-   "mayorPolicyUrl": "https://www.town.kawajima.saitama.jp/1798.htm"
+   "mayorPolicyUrl": "https://www.town.kawajima.saitama.jp/1798.htm",
+   "mayorPolicyIndexUrl": null
   }
  ],
  "scheduledEvents": [

@@ -1,0 +1,2078 @@
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "tokorozawa",
+ "name": "所沢市",
+ "updatedAt": "2026-12-30",
+ "counts": {
+  "total": 44
+ },
+ "templates": {
+  "verificationNotes": {
+   "vn_0": "【補完・旧由来未照合】Phase4統合JSON（旧由来）から補完。2026-12-30時点は埼玉県電子入札共同システムの年末年始メンテナンス（12/29〜1/3停止）のため個別原票の再検索は未実施（同由来の層化サンプル49件は自治体公式PDFで100%一致を確認済）。",
+   "vn_1": "【補完・原票照合済（Phase4監査）】Phase4統合JSON（work-20261031・2026-10-31取得）から補完。Phase4監査で県電子入札共同システム原票と番号・名称・開札日・落札者・金額・全応札行を照合済（2026-12-30は年末年始停止中のため再検索未実施）。",
+   "vn_2": "埼玉県電子入札情報公開システムより2026-12-28公式取得"
+  },
+  "directLinkReasons": {
+   "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
+   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
+  },
+  "sources": {
+   "src_0": {
+    "kind": "portal",
+    "specificity": "portal",
+    "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+    "label": "埼玉県電子入札総合案内"
+   }
+  }
+ },
+ "items": [
+  {
+   "recordKey": "設計・調査・測量|所沢市|388832",
+   "controlNo": "388832",
+   "participants": [
+    {
+     "name": "株式会社ダイヤシティプランニング 本店",
+     "amount": 800000,
+     "status": "決定",
+     "isWinner": true
+    },
+    {
+     "name": "サツキエンジニアリング株式会社 本店",
+     "amount": 820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|388349",
+   "controlNo": "388349",
+   "participants": [
+    {
+     "name": "有限会社イリタ 本店",
+     "amount": 2380000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "サツキエンジニアリング株式会社 本店",
+     "amount": 2460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 2460000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|388352",
+   "controlNo": "388352",
+   "participants": [
+    {
+     "name": "株式会社三測社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ダイヤシティプランニング 本店",
+     "amount": 2300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大雄測量設計 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|388356",
+   "controlNo": "388356",
+   "participants": [
+    {
+     "name": "株式会社角田測量 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ランド測地設計 本店",
+     "amount": 2450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社原測量 本店",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|387224",
+   "controlNo": "387224",
+   "participants": [
+    {
+     "name": "荏原実業株式会社 関東支社",
+     "amount": 11400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "高杉商事株式会社 埼玉営業所",
+     "amount": 5500000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "新明和アクアテクサービス株式会社 北関東センター",
+     "amount": 5500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ウォーターエージェンシー 埼玉オペレーションセンター",
+     "amount": 6950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社 本店",
+     "amount": 6820000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "埼玉県電子入札情報公開システムにて法人番号・落札者表記を公式確認済。",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|386310",
+   "controlNo": "386310",
+   "projectNo": "2621000057",
+   "participants": [
+    {
+     "name": "株式会社オール　本店",
+     "amount": 19500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社創成　本店",
+     "amount": 19620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ワイ・イー・ピー株式会社　本店",
+     "amount": 19850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社タカヤマ　本店",
+     "amount": 19900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社　本店",
+     "amount": 19650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社パイプ環境サービス　所沢営業所",
+     "amount": 19870000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|386315",
+   "controlNo": "386315",
+   "projectNo": "2621000058",
+   "participants": [
+    {
+     "name": "株式会社オール　本店",
+     "amount": 21000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創成　本店",
+     "amount": 19800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ワイ・イー・ピー株式会社　本店",
+     "amount": 20910000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社タカヤマ　本店",
+     "amount": 21100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社　本店",
+     "amount": 20000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社パイプ環境サービス　所沢営業所",
+     "amount": 20870000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|386320",
+   "controlNo": "386320",
+   "projectNo": "2621000059",
+   "participants": [
+    {
+     "name": "中日本建設コンサルタント株式会社　北関東事務所",
+     "amount": 18500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ　関東事務所",
+     "amount": 6200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社　埼玉営業所",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社　関東事務所",
+     "amount": 13500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント　埼玉事務所",
+     "amount": 5800000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|385737",
+   "controlNo": "385737",
+   "projectNo": "2621000054",
+   "participants": [
+    {
+     "name": "サンコーコンサルタント株式会社　北関東支店",
+     "amount": 17300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社　北関東事務所",
+     "amount": 17280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント　埼玉支店",
+     "amount": 17000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新都市設計株式会社　本店",
+     "amount": 16900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シーエスエンジニアズ　本店",
+     "amount": 16200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本水工コンサルタント　所沢営業所",
+     "amount": 17200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|385389",
+   "controlNo": "385389",
+   "projectNo": "2621000049",
+   "participants": [
+    {
+     "name": "株式会社オール　本店",
+     "amount": 29420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創成　本店",
+     "amount": 29100000,
+     "status": "決定",
+     "isWinner": true
+    },
+    {
+     "name": "ワイ・イー・ピー株式会社　本店",
+     "amount": 29402000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社タカヤマ　本店",
+     "amount": 30280000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社　本店",
+     "amount": 29353000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社パイプ環境サービス　所沢営業所",
+     "amount": 29200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|385217",
+   "controlNo": "385217",
+   "projectNo": "2621000053",
+   "participants": [
+    {
+     "name": "株式会社オール　本店",
+     "amount": 25900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創成　本店",
+     "amount": 26200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ワイ・イー・ピー株式会社　本店",
+     "amount": 25980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社タカヤマ　本店",
+     "amount": 26000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社　本店",
+     "amount": 26125000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社パイプ環境サービス　所沢営業所",
+     "amount": 25000000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|385222",
+   "controlNo": "385222",
+   "projectNo": "2621000051",
+   "participants": [
+    {
+     "name": "株式会社オール　本店",
+     "amount": 16950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創成　本店",
+     "amount": 17100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ワイ・イー・ピー株式会社　本店",
+     "amount": 17340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社タカヤマ　本店",
+     "amount": 17020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社　本店",
+     "amount": 16910000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社パイプ環境サービス　所沢営業所",
+     "amount": 17250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|382040",
+   "controlNo": "382040",
+   "projectNo": "2621000045",
+   "participants": [
+    {
+     "name": "トーカイテック株式会社 所沢営業所",
+     "amount": 19900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 35100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 関東支店",
+     "amount": 15878000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ジェーエステック 本店",
+     "amount": 20044000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 30000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 19500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|380112",
+   "controlNo": "380112",
+   "projectNo": "2621000039",
+   "participants": [
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 19364000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 33000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 25700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 事業本部",
+     "amount": 20466000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東朋エンジニアリング 所沢営業所",
+     "amount": 29000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 19600000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNote": "【補完・原票照合済（県電子入札）】Phase4統合JSON（旧由来）から補完。2026-12-28に埼玉県電子入札共同システムで所沢市案件として実在・開札日を確認済。",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|380115",
+   "controlNo": "380115",
+   "projectNo": "2620000139",
+   "participants": [
+    {
+     "name": "株式会社三測社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ランド測地設計 本店",
+     "amount": 8200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ダイヤシティプランニング 本店",
+     "amount": 8110000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社原測量 本店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大雄測量設計 本店",
+     "amount": 7950000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|379272",
+   "controlNo": "379272",
+   "projectNo": "2621000031",
+   "participants": [
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 19200000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 30000000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 32480000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 30000000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 23996000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 30500000,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|379146",
+   "controlNo": "379146",
+   "projectNo": "2621000032",
+   "participants": [
+    {
+     "name": "株式会社オール 本店",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社創成 本店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ワイ・イー・ピー株式会社 本店",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社タカヤマ 本店",
+     "amount": 5800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "加藤商事株式会社 本店",
+     "amount": 5900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社パイプ環境サービス 所沢営業所",
+     "amount": 6200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|378656",
+   "controlNo": "378656",
+   "projectNo": "2621000038",
+   "participants": [
+    {
+     "name": "株式会社日本海コンサルタント 関東支店",
+     "amount": 26900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 27000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 所沢営業所",
+     "amount": 26800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 26300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 27000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 本店",
+     "amount": 25086000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 21846000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 27300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|377957",
+   "controlNo": "377957",
+   "projectNo": "5082000015",
+   "participants": [
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社近代設計 埼玉営業所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 関東支店",
+     "amount": 6260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ピーシー技研株式会社 本店",
+     "amount": 6000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社復建エンジニヤリング 北関東事務所",
+     "amount": 6250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|375832",
+   "controlNo": "375832",
+   "projectNo": "2621000014",
+   "participants": [
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 35000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ＰｗＣアドバイザリー合同会社 本店",
+     "amount": 39500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 53820000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|375521",
+   "controlNo": "375521",
+   "projectNo": "2621000002",
+   "participants": [
+    {
+     "name": "高杉商事株式会社 埼玉営業所",
+     "amount": 3400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "山陽電機株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "加藤商事株式会社 本店",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|370682",
+   "controlNo": "370682",
+   "projectNo": "2521000081",
+   "participants": [
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 19500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 22300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 28310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 27000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 26000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計事務所 埼玉出張所",
+     "amount": 28000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|368134",
+   "controlNo": "368134",
+   "projectNo": "2521000063",
+   "participants": [
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 17500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 17550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 16500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 19170000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 17600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 17500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|366839",
+   "controlNo": "366839",
+   "projectNo": "2521000056",
+   "participants": [
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 24820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新都市設計株式会社 本店",
+     "amount": 24600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 25570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 25300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 事業本部",
+     "amount": 25000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 25500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|365822",
+   "controlNo": "365822",
+   "projectNo": "2521000051",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 13200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 13600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計事務所 埼玉出張所",
+     "amount": 13800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 12650000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 13100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 14240000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|361606",
+   "controlNo": "361606",
+   "projectNo": "2521000037",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 28170000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 24500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 29800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 33000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 22900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 27660000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|359356",
+   "controlNo": "359356",
+   "projectNo": "2521000020",
+   "participants": [
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 36500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 36100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 40000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 35200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 36300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新都市設計株式会社 本店",
+     "amount": 35800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 35200000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "トーカイテック株式会社 所沢営業所",
+     "amount": 35800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|359057",
+   "controlNo": "359057",
+   "projectNo": "2521000018",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 40900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計事務所 埼玉出張所",
+     "amount": 40000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 36000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 48000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 39000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 27500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 47660000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央設計技術研究所 所沢事務所",
+     "amount": 49300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|352105",
+   "controlNo": "352105",
+   "projectNo": "2421000071",
+   "participants": [
+    {
+     "name": "株式会社ダイヤシティプランニング 本店",
+     "amount": 1290000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 1260000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 所沢支店",
+     "amount": 1320000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|348947",
+   "controlNo": "348947",
+   "projectNo": "2421000065",
+   "participants": [
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 14300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 20540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 15500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 16500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 13300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 16000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|348878",
+   "controlNo": "348878",
+   "projectNo": "2421000064",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 14400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 16000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 15500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 14650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水道設計社 さいたま営業所",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 16000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|347991",
+   "controlNo": "347991",
+   "projectNo": "2421000054",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 31090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 22600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 30000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 29500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 21000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 26250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|347998",
+   "controlNo": "347998",
+   "projectNo": "2421000051",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計事務所 埼玉出張所",
+     "amount": 13500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 13500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 12500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 12800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|346128",
+   "controlNo": "346128",
+   "projectNo": "2421000042",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 24470000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 23000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 25000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 22000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 18800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 19830000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|329934",
+   "controlNo": "329934",
+   "projectNo": "2321000065",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 14300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 13500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東洋設計事務所 埼玉出張所",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 14500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 13900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 14500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|329859",
+   "controlNo": "329859",
+   "projectNo": "2321000064",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 12800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 13500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 13500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 13600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 13400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|329781",
+   "controlNo": "329781",
+   "projectNo": "2321000063",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 12500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計事務所 埼玉出張所",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 12100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "新都市設計株式会社 本店",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|327523",
+   "controlNo": "327523",
+   "projectNo": "2321000058",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 35510000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 30900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 25000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 23000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 27260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 25000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|323845",
+   "controlNo": "323845",
+   "projectNo": "2321000038",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 29200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計事務所 埼玉出張所",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 15400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 16600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 13200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 17000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 17000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|311061",
+   "controlNo": "311061",
+   "projectNo": "2221000063",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 59780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 47000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 51000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 50000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 43000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 46000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 53000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 48000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|305514",
+   "controlNo": "305514",
+   "projectNo": "2221000031",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 17500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 17600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 18500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 18200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|294475",
+   "controlNo": "294475",
+   "projectNo": "2121000060",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ダイヤシティプランニング 本店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社角田測量 本店",
+     "amount": 800000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|292579",
+   "controlNo": "292579",
+   "projectNo": "2111000016",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 17300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 18500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 16000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 17100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新都市設計株式会社 本店",
+     "amount": 16500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|所沢市|281704",
+   "controlNo": "281704",
+   "projectNo": "2021000103",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東京技研設計株式会社 埼玉営業所",
+     "amount": 15500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 15600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 15800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 15700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水道設計社 さいたま営業所",
+     "amount": 15400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 14500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  }
+ ]
+}

@@ -51,6 +51,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import PLAN_KEYS, VALID_LEDGER_STATES  # noqa: E402
 from atomic_io import FileLock, atomic_write_json  # noqa: E402
+from bids_loader import load_bids_index_only  # noqa: E402
+from check_freshness import (  # noqa: E402
+    holiday_shift_days_for_interval,
+    load_holiday_windows,
+    shift_date_if_in_holiday_window,
+)
 
 KNOWN_GAPS_PATH = ROOT / "config" / "known-gaps.json"
 SESSIONS_CONFIG_REL = pathlib.Path("config") / "sessions.json"
@@ -218,17 +224,23 @@ def _apply_maintenance_window(candidate, window):
     return None
 
 
-def default_next_check_at(city_id, last_checked_str, maintenance_windows=None):
+def default_next_check_at(city_id, last_checked_str, maintenance_windows=None, holiday_windows=None):
     base = datetime.date.fromisoformat(last_checked_str)
     candidate = base + datetime.timedelta(days=DEFAULT_RECHECK_DAYS)
     mw_map = maintenance_windows if maintenance_windows is not None else MAINTENANCE_WINDOWS
     raw = mw_map.get(city_id)
     windows = raw if isinstance(raw, list) else ([raw] if raw else [])
+    matched_city_window = False
     for window in windows:
         shifted = _apply_maintenance_window(candidate, window)
         if shifted is not None:
             candidate = shifted
+            matched_city_window = True
             break
+    if not matched_city_window and holiday_windows:
+        shift_days = holiday_shift_days_for_interval(base, candidate, holiday_windows)
+        if shift_days > 0:
+            candidate = candidate + datetime.timedelta(days=shift_days)
     return candidate.isoformat()
 
 
@@ -325,7 +337,7 @@ def _build_all_layer_summaries(root, cities, index, cells):
     }
 
     # 2. bids
-    bids_data = _read_json_optional(root / "data" / "bids.json")
+    bids_data = load_bids_index_only(root)
     bids_summary = None
     if isinstance(bids_data, dict):
         b_updated = bids_data.get("updatedAt")
@@ -391,14 +403,17 @@ def _build_all_layer_summaries(root, cities, index, cells):
             c_state = "complete" if status == "VERIFIED" else (
                 "partial" if status in ("UNVERIFIED_CANDIDATE", "NEEDS_REVALIDATION") else "pending_publication"
             )
+            city_bu_upd = obj.get("updatedAt") or bu_updated
+            city_bu_next = _add_days_iso(city_bu_upd, cadences["budgets"]) or bu_next
             by_city.append({
                 "cityId": cid,
                 "name": city_name_map.get(cid, cid),
                 "fiscalYear": obj.get("fiscalYear"),
                 "status": status,
                 "itemCount": len(obj.get("items") or []),
-                "lastCheckedAt": bu_updated,
-                "nextCheckAt": bu_next,
+                "archiveCount": len(obj.get("archives") or []),
+                "lastCheckedAt": city_bu_upd,
+                "nextCheckAt": city_bu_next,
                 "state": c_state,
             })
         budgets_summary = {
@@ -482,6 +497,7 @@ def _build_all_layer_summaries(root, cities, index, cells):
         lv_dates = sorted(p["lastVerifiedAt"] for p in pr_items if isinstance(p, dict) and p.get("lastVerifiedAt"))
 
         pl_by_cid = {x.get("cityId"): x for x in ((plans_data or {}).get("items") or []) if isinstance(x, dict)}
+        bu_by_cid = {x.get("cityId"): x for x in ((budgets_data or {}).get("items") or []) if isinstance(x, dict)}
         bi_by_cno = {x.get("controlNo"): x for x in ((bids_data or {}).get("items") or []) if isinstance(x, dict)}
         c_ret_by_id = {}
         for c in cities:
@@ -509,9 +525,11 @@ def _build_all_layer_summaries(root, cities, index, cells):
                     if pr_date and pr_date > lv:
                         is_stale = True
             if refs.get("budgets") and isinstance(budgets_data, dict):
-                bu_d = budgets_data.get("updatedAt")
-                if bu_d and bu_d > lv:
-                    is_stale = True
+                for bref in refs.get("budgets") or []:
+                    b_city = bu_by_cid.get(bref) or bu_by_cid.get(p.get("cityId"))
+                    bu_d = (b_city.get("updatedAt") if isinstance(b_city, dict) else None) or budgets_data.get("updatedAt")
+                    if bu_d and bu_d > lv:
+                        is_stale = True
             for cno in refs.get("bids") or []:
                 bo = bi_by_cno.get(cno)
                 if bo and bo.get("openDate") and bo["openDate"] > lv:
@@ -557,7 +575,7 @@ def _build_all_layer_summaries(root, cities, index, cells):
     return layers_summary, all_dates
 
 
-def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessions=None):
+def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessions=None, apply_holiday_shift=True):
     root = pathlib.Path(root)
     index = json.loads(
         (root / "data" / "council" / "index.json").read_text(encoding="utf-8"))
@@ -565,6 +583,7 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
     existing_cells = load_existing_ledger(root)
     planned_sessions = load_planned_sessions(root)
     maintenance_windows = load_maintenance_windows(root)
+    holiday_windows = load_holiday_windows(root=root, apply_holiday_shift=apply_holiday_shift)
     items = index["items"]
     valid_cities = {c["cityId"] for c in index["cities"]}
 
@@ -671,12 +690,25 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
                     explicit_next_check = True
                 elif fetch_error is not None:
                     next_check_at = default_next_check_at(
-                        city_id, last_checked_at, maintenance_windows=maintenance_windows
+                        city_id,
+                        last_checked_at,
+                        maintenance_windows=maintenance_windows,
+                        holiday_windows=holiday_windows,
                     )
 
             # Final consistency guard even without explicit update
             if fetched_count < len(sub):
                 fetched_count = len(sub)
+
+            # Shift preserved nextCheckAt out of active holiday windows (idempotent)
+            if next_check_at and not explicit_next_check and holiday_windows:
+                try:
+                    nc_date = datetime.date.fromisoformat(next_check_at)
+                    shifted_nc = shift_date_if_in_holiday_window(nc_date, holiday_windows)
+                    if shifted_nc != nc_date:
+                        next_check_at = shifted_nc.isoformat()
+                except ValueError:
+                    pass
 
             # Determine cell state: never clear fetch_error silently and never
             # mark complete without verified populationCount >= fetchedCount.
@@ -684,7 +716,10 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
                 state = "fetch_error"
                 if not next_check_at:
                     next_check_at = default_next_check_at(
-                        city_id, last_checked_at, maintenance_windows=maintenance_windows
+                        city_id,
+                        last_checked_at,
+                        maintenance_windows=maintenance_windows,
+                        holiday_windows=holiday_windows,
                     )
             elif not sub:
                 if confirmed_zero and (population_count is None or population_count == 0):
@@ -695,13 +730,19 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
                     state = "partial"
                     if not next_check_at:
                         next_check_at = default_next_check_at(
-                            city_id, last_checked_at, maintenance_windows=maintenance_windows
+                            city_id,
+                            last_checked_at,
+                            maintenance_windows=maintenance_windows,
+                            holiday_windows=holiday_windows,
                         )
                 else:
                     state = "not_attempted"
                     if not next_check_at:
                         next_check_at = default_next_check_at(
-                            city_id, last_checked_at, maintenance_windows=maintenance_windows
+                            city_id,
+                            last_checked_at,
+                            maintenance_windows=maintenance_windows,
+                            holiday_windows=holiday_windows,
                         )
             elif unconfirmed == 0:
                 if population_count is None:
@@ -712,7 +753,10 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
                     state = "partial"
                     if not next_check_at:
                         next_check_at = default_next_check_at(
-                            city_id, last_checked_at, maintenance_windows=maintenance_windows
+                            city_id,
+                            last_checked_at,
+                            maintenance_windows=maintenance_windows,
+                            holiday_windows=holiday_windows,
                         )
                 else:
                     state = "complete"
@@ -722,19 +766,28 @@ def build_ledger(root=ROOT, attempt_update=None, attempt_updates=None, add_sessi
                 state = gap_state
                 if not next_check_at:
                     next_check_at = default_next_check_at(
-                        city_id, last_checked_at, maintenance_windows=maintenance_windows
+                        city_id,
+                        last_checked_at,
+                        maintenance_windows=maintenance_windows,
+                        holiday_windows=holiday_windows,
                     )
             elif session == latest_data_session:
                 state = "pending_publication"
                 if not next_check_at:
                     next_check_at = default_next_check_at(
-                        city_id, last_checked_at, maintenance_windows=maintenance_windows
+                        city_id,
+                        last_checked_at,
+                        maintenance_windows=maintenance_windows,
+                        holiday_windows=holiday_windows,
                     )
             else:
                 state = "partial"
                 if not next_check_at:
                     next_check_at = default_next_check_at(
-                        city_id, last_checked_at, maintenance_windows=maintenance_windows
+                        city_id,
+                        last_checked_at,
+                        maintenance_windows=maintenance_windows,
+                        holiday_windows=holiday_windows,
                     )
 
             cells.append({
@@ -812,6 +865,8 @@ def parse_args(argv):
                         help="Pre-generate cells for YYYY-MM session (repeatable)")
     parser.add_argument("--batch-attempts", help="JSON file with list of attempt updates")
     parser.add_argument("--merge-attempts-dir", help="Directory of per-city attempt JSON files")
+    parser.add_argument("--no-holiday-shift", action="store_true",
+                        help="Disable year-end/holiday window nextCheckAt shift")
     return parser.parse_args(argv)
 
 
@@ -851,6 +906,7 @@ def main(argv=None):
                 root=root,
                 attempt_updates=attempt_updates or None,
                 add_sessions=args.add_session or None,
+                apply_holiday_shift=not args.no_holiday_shift,
             )
             atomic_write_json(out, ledger, indent=1)
     except (ValueError, json.JSONDecodeError, FileNotFoundError) as exc:

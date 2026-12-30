@@ -1,0 +1,5264 @@
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "sayama",
+ "name": "狭山市",
+ "updatedAt": "2026-12-30",
+ "counts": {
+  "total": 100
+ },
+ "templates": {
+  "verificationNotes": {
+   "vn_0": "【補完・旧由来未照合】Phase4統合JSON（旧由来）から補完。2026-12-30時点は埼玉県電子入札共同システムの年末年始メンテナンス（12/29〜1/3停止）のため個別原票の再検索は未実施（同由来の層化サンプル49件は自治体公式PDFで100%一致を確認済）。",
+   "vn_1": "埼玉県電子入札情報公開システムより2026-12-28公式取得",
+   "vn_2": "【補完・原票照合済（Phase4監査）】Phase4統合JSON（work-20261031・2026-10-31取得）から補完。Phase4監査で県電子入札共同システム原票と番号・名称・開札日・落札者・金額・全応札行を照合済（2026-12-30は年末年始停止中のため再検索未実施）。"
+  },
+  "directLinkReasons": {
+   "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
+   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
+  },
+  "sources": {
+   "src_0": {
+    "kind": "portal",
+    "specificity": "portal",
+    "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+    "label": "埼玉県電子入札総合案内"
+   }
+  }
+ },
+ "items": [
+  {
+   "recordKey": "設計・調査・測量|狭山市|388941",
+   "controlNo": "388941",
+   "participants": [
+    {
+     "name": "株式会社極東技工コンサルタント 埼玉事務所",
+     "amount": 9300000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|388370",
+   "controlNo": "388370",
+   "participants": [
+    {
+     "name": "グリーン・コンサルタント株式会社 関東営業所",
+     "amount": 1400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ティーアール・コンサルタント株式会社 本店",
+     "amount": 2410000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|狭山市|174341",
+   "controlNo": "174341",
+   "participants": [
+    {
+     "name": "荏原実業株式会社 関東支社",
+     "amount": 4550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アクアイースト株式会社",
+     "amount": 4140000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協工業株式会社 北関東営業所",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "矢澤フェロマイト株式会社",
+     "amount": 4100000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|387431",
+   "controlNo": "387431",
+   "participants": [
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 4350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 4200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 4250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 4350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|387432",
+   "controlNo": "387432",
+   "participants": [
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 4200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 4350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|387389",
+   "controlNo": "387389",
+   "participants": [
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 11000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ジオ・サーチ株式会社 埼玉事務所",
+     "amount": 9000000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社地研コンサルタンツ 狭山営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日さく 東日本支社",
+     "amount": 9800000,
+     "status": "失格",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|386566",
+   "controlNo": "386566",
+   "participants": [
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 11330000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "NTTインフラネット株式会社 埼玉支店",
+     "amount": 7700000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|386636",
+   "controlNo": "386636",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 7500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 7720000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|385377",
+   "controlNo": "385377",
+   "projectNo": "8-374",
+   "participants": [
+    {
+     "name": "グリーン・コンサルタント株式会社　関東営業所",
+     "amount": 900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜道路工業株式会社　北関東支店",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高島テクノロジーセンター　埼玉営業所",
+     "amount": 1670000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社　埼玉営業所",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|385378",
+   "controlNo": "385378",
+   "projectNo": "8-375",
+   "participants": [
+    {
+     "name": "グリーン・コンサルタント株式会社　関東営業所",
+     "amount": 900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜道路工業株式会社　北関東支店",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ティーアール・コンサルタント株式会社　本店",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社　埼玉営業所",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|385050",
+   "controlNo": "385050",
+   "projectNo": "8-372",
+   "participants": [
+    {
+     "name": "高橋設計　本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社永塚建築設備設計事務所　本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計　本店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所　本店",
+     "amount": 1250000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|383836",
+   "controlNo": "383836",
+   "projectNo": "8-370",
+   "participants": [
+    {
+     "name": "高橋設計 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 2400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 2800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|383225",
+   "controlNo": "383225",
+   "projectNo": "8-367",
+   "participants": [
+    {
+     "name": "高橋設計 本店",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 2300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サン設計 本店",
+     "amount": 1900000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|383477",
+   "controlNo": "383477",
+   "projectNo": "8-366",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 2600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 2750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|381912",
+   "controlNo": "381912",
+   "projectNo": "8-354",
+   "participants": [
+    {
+     "name": "株式会社セリオス 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社スリーエスコンサルタンツ 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "富士コンサルタンツ株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本品質株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社キミコン 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三和建設コンサルタンツ株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社明友技建 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計 埼玉支店",
+     "amount": 13500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社橋梁コンサルタント さいたま事務所",
+     "amount": 13560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本海コンサルタント 関東支店",
+     "amount": 11553000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社福山コンサルタント 埼玉営業所",
+     "amount": 14488000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 16953000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 18568000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 12717000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＣＥＣ 北関東支店",
+     "amount": 13973000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サンテックインターナショナル 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＫＳＫ 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "大日コンサルタント株式会社 埼玉事務所",
+     "amount": 12682000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東コンサルタント 埼玉営業所",
+     "amount": 12349000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術センター 本店",
+     "amount": 12737000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本設計株式会社 埼玉営業所",
+     "amount": 14950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 12634000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "応用地質株式会社 東京支社",
+     "amount": 12712000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "キタイ設計株式会社 埼玉事務所",
+     "amount": 12377000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社トーニチコンサルタント 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|382170",
+   "controlNo": "382170",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 13800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 11128000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 10949000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 14070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 13850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大洋画地 本店",
+     "amount": 12464000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 16220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 13980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 10980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "NiXJAPAN株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "法人番号6011501002206を公式補完",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|381920",
+   "controlNo": "381920",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 23700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 24600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 24000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 25100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|狭山市|172203",
+   "controlNo": "172203",
+   "participants": [
+    {
+     "name": "大日本ダイヤコンサルタント株式会社 関東支社",
+     "amount": 24100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社URリンケージ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ランドブレイン株式会社 埼玉事務所",
+     "amount": 14800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東日本総合計画株式会社",
+     "amount": 18880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファインコラボレート研究所",
+     "amount": 17590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社長大 北関東支店",
+     "amount": 16000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 29970000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "埼玉県電子入札情報公開システム（物品等区分）にて2026-12-28公式確認済（法人番号9010001031943）。",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|380679",
+   "controlNo": "380679",
+   "projectNo": "8-345",
+   "participants": [
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 8900000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|379710",
+   "controlNo": "379710",
+   "projectNo": "8-806",
+   "participants": [
+    {
+     "name": "株式会社オリンピアコンサルタント 埼玉営業所",
+     "amount": 63753000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "中央コンサルタンツ株式会社 北関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社井沢設計 埼玉営業所",
+     "amount": 67816000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央設計技術研究所 所沢事務所",
+     "amount": 67342000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "シーエスコンサルタント株式会社 川越営業所",
+     "amount": 74022000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 75620000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 72980000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 66407000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|379003",
+   "controlNo": "379003",
+   "projectNo": "8-339",
+   "participants": [
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 9550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 9300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 9380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 9720000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|375408",
+   "controlNo": "375408",
+   "projectNo": "8-307",
+   "participants": [
+    {
+     "name": "株式会社総合環境分析 埼玉営業所",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 2284000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|375154",
+   "controlNo": "375154",
+   "projectNo": "8-801",
+   "participants": [
+    {
+     "name": "株式会社土木管理総合試験所 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 7800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社テイコク さいたま営業所",
+     "amount": 2400000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|371029",
+   "controlNo": "371029",
+   "projectNo": "7-398",
+   "participants": [
+    {
+     "name": "グリーン・コンサルタント株式会社 関東営業所",
+     "amount": 2150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 1450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社高島テクノロジーセンター 埼玉営業所",
+     "amount": 2301000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|368245",
+   "controlNo": "368245",
+   "projectNo": "7-369",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 7150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 8400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 8710000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 8330000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社弘洋第一コンサルタンツ 東京支社さいたま営業所",
+     "amount": 9200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|368060",
+   "controlNo": "368060",
+   "projectNo": "7-373",
+   "participants": [
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 1950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 1500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社サン設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|365876",
+   "controlNo": "365876",
+   "projectNo": "7-358",
+   "participants": [
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 2600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|365879",
+   "controlNo": "365879",
+   "projectNo": "7-359",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "高橋設計 本店",
+     "amount": 1900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|364741",
+   "controlNo": "364741",
+   "projectNo": "7-354",
+   "participants": [
+    {
+     "name": "高橋設計 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 3750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 2250000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|363932",
+   "controlNo": "363932",
+   "projectNo": "7-350",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 24300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セリオス 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 23600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 24000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 22100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 24800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|362490",
+   "controlNo": "362490",
+   "projectNo": "7-347",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 21700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 21000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 20600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 19500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|362127",
+   "controlNo": "362127",
+   "projectNo": "7-343",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 20070000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 20770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 20420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 20588000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|狭山市|118507",
+   "controlNo": "118507",
+   "projectNo": "7-204",
+   "participants": [
+    {
+     "name": "株式会社ＪＥＣＣ",
+     "amount": 183300,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三菱ＨＣキャピタル株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "リコーリース株式会社 関東支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ＦＬＣＳ株式会社 関東信越支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本情報システム株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ＮＴＴ・ＴＣリース株式会社 関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "みずほ東芝リース株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ＮＥＣキャピタルソリューション株式会社 関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ＮＸ・ＴＣリース＆ファイナンス株式会社 関東信越支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|359184",
+   "controlNo": "359184",
+   "projectNo": "7-336",
+   "participants": [
+    {
+     "name": "ティーアール・コンサルタント株式会社 本店",
+     "amount": 1060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "グリーン・コンサルタント株式会社 関東営業所",
+     "amount": 1000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|360127",
+   "controlNo": "360127",
+   "projectNo": "7-803",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 76200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 入間出張所",
+     "amount": 56600000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "シーエスコンサルタント株式会社 川越営業所",
+     "amount": 72535000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央設計技術研究所 所沢事務所",
+     "amount": 65694000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "新都市設計株式会社 狭山営業所",
+     "amount": 74763000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "冨洋設計株式会社 さいたま営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 68656000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 55470000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社極東技工コンサルタント 埼玉事務所",
+     "amount": 85000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリンピアコンサルタント 所沢営業所",
+     "amount": 62737000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 75100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|358893",
+   "controlNo": "358893",
+   "projectNo": "7-326",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 18300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 18800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 19200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 18950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 19000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 19000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|357906",
+   "controlNo": "357906",
+   "projectNo": "7-323",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 7700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 7800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 7850000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|357486",
+   "controlNo": "357486",
+   "projectNo": "7-303",
+   "participants": [
+    {
+     "name": "株式会社総合環境分析 埼玉営業所",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 2284000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "エヌエス環境株式会社 東京支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|351260",
+   "controlNo": "351260",
+   "projectNo": "6-396",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社弘洋第一コンサルタンツ 東京支社さいたま営業所",
+     "amount": 10900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 9830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8400000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|351267",
+   "controlNo": "351267",
+   "projectNo": "6-395",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 2980000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "高橋設計 本店",
+     "amount": 3000000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 2050000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 2300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2100000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サン設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建物保全支援機構 本店",
+     "amount": 1500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|349495",
+   "controlNo": "349495",
+   "projectNo": "6-387",
+   "participants": [
+    {
+     "name": "高橋設計 本店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 1350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|348111",
+   "controlNo": "348111",
+   "projectNo": "6-382",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 2670000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 2400000,
+     "status": "採用",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2900000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 2650000,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|348112",
+   "controlNo": "348112",
+   "projectNo": "6-383",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 1600000,
+     "status": "採用",
+     "isWinner": true
+    },
+    {
+     "name": "高橋設計 本店",
+     "amount": 1900000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 1900000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 1900000,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|347329",
+   "controlNo": "347329",
+   "projectNo": "6-380",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 3230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 3350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 3200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|346751",
+   "controlNo": "346751",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 20800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 21000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 20580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 18800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 23000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "2026-12-28再調査で埼玉県電子入札（管理番号346751・案件番号6-373・一般競争入札）および狭山市公式HP「業務委託入札結果」一覧にて実在確認・応札者5者を公式確認済。",
+   "directLinkReason": "狭山市公式HP「業務委託入札結果」一覧ページおよび埼玉県電子入札システムで確認済。",
+   "sourceRefs": [
+    {
+     "kind": "list_page",
+     "specificity": "list",
+     "url": "https://www.city.sayama.saitama.jp/jigyo/nyusatsu/hacchukeiyaku/nyusaturesult/nyusatukeka/itaku_nyuusatsu.html",
+     "label": "狭山市公式入札結果一覧"
+    },
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|344926",
+   "controlNo": "344926",
+   "projectNo": "6-704",
+   "participants": [
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 27800000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|343236",
+   "controlNo": "343236",
+   "projectNo": "6-362",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 3350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 3300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 340,
+     "status": "無効",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|342583",
+   "controlNo": "342583",
+   "projectNo": "6-357",
+   "participants": [
+    {
+     "name": "ティーアール・コンサルタント株式会社 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "グリーン・コンサルタント株式会社 関東営業所",
+     "amount": 1060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 950000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|342513",
+   "controlNo": "342513",
+   "projectNo": "6-355",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 1720000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 1770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 1780000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|341801",
+   "controlNo": "341801",
+   "projectNo": "6-333",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 14200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 14650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 14500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 14420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 14350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 14500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|341853",
+   "controlNo": "341853",
+   "projectNo": "6-323",
+   "participants": [
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 14077000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 15000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮｉＸＪＡＰＡＮ株式会社 埼玉営業所",
+     "amount": 14140000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 14110000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 17000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 14100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 17200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サンワコン 埼玉営業所",
+     "amount": 13990000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 14150000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|339425",
+   "controlNo": "339425",
+   "projectNo": "6-331",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 970000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 1010000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 1010000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|338259",
+   "controlNo": "338259",
+   "projectNo": "6-304",
+   "participants": [
+    {
+     "name": "株式会社総合環境分析 埼玉営業所",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 2410000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 1978000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "エヌエス環境株式会社 東京支社",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|335601",
+   "controlNo": "335601",
+   "projectNo": "5-413",
+   "participants": [
+    {
+     "name": "ティーアール・コンサルタント株式会社 本店",
+     "amount": 1700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高島テクノロジーセンター 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "グリーン・コンサルタント株式会社 関東営業所",
+     "amount": 1300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 1100000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|333305",
+   "controlNo": "333305",
+   "projectNo": "5-391",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社弘洋第一コンサルタンツ 東京支社さいたま営業所",
+     "amount": 8550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 6950000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|329548",
+   "controlNo": "329548",
+   "projectNo": "5-380",
+   "participants": [
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 2400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|329549",
+   "controlNo": "329549",
+   "projectNo": "5-381",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 1800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "高橋設計 本店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 1900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|326752",
+   "controlNo": "326752",
+   "projectNo": "5-358",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 20200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 21400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 20900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 18800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 23150000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|325583",
+   "controlNo": "325583",
+   "projectNo": "5-359",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 920000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|325584",
+   "controlNo": "325584",
+   "projectNo": "5-360",
+   "participants": [
+    {
+     "name": "ティーアール・コンサルタント株式会社 本店",
+     "amount": 1700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 2150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "グリーン・コンサルタント株式会社 関東営業所",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 1200000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|325172",
+   "controlNo": "325172",
+   "projectNo": "5-352",
+   "participants": [
+    {
+     "name": "株式会社ピーシーレールウェイコンサルタント 埼玉営業所",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アイテックコンサルタント株式会社 北関東支店",
+     "amount": 8959000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 本店",
+     "amount": 9014000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 9058000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 11600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 9057000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アサノ大成基礎エンジニアリング 北関東事務所",
+     "amount": 9048000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 11290000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社道路建設コンサルタント 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 9774000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本設計株式会社 埼玉営業所",
+     "amount": 11050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "通信土木コンサルタント株式会社 埼玉事務所",
+     "amount": 8632000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 9380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東洋技研コンサルタント株式会社 埼玉営業所",
+     "amount": 9014000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社吹上技研コンサルタント さいたま営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "京葉シビルエンジニアリング株式会社 埼玉営業所",
+     "amount": 9013000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本海コンサルタント 関東支店",
+     "amount": 8632000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 本店",
+     "amount": 8539000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジャスト 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 9013000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社キミコン 埼玉営業所",
+     "amount": 9161000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 9450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 9013000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社スリーエスコンサルタンツ 埼玉営業所",
+     "amount": 9118000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サンテックインターナショナル 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社福山コンサルタント 埼玉営業所",
+     "amount": 17500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和建設コンサルタンツ株式会社 埼玉事務所",
+     "amount": 8919000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "日本データーサービス株式会社 さいたま事務所",
+     "amount": 12724000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "開発虎ノ門コンサルタント株式会社 埼玉事務所",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社帝国コンサルタント 北関東営業所",
+     "amount": 9050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社保全工学研究所 埼玉事務所",
+     "amount": 8950000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央技術コンサルタンツ 北関東支店",
+     "amount": 8955000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "ＮＥテクノ株式会社 本店",
+     "amount": 8632000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営都市空間株式会社 埼玉事務所",
+     "amount": 9013000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日設計コンサルタント株式会社 北関東支店",
+     "amount": 8775000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "中央開発株式会社 関東支店",
+     "amount": 9209000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社明友技建 東京事務所",
+     "amount": 10666000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋シビル 本店",
+     "amount": 9203000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 9013000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ジェーエステック 本店",
+     "amount": 8947000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本コンサルタント 埼玉営業所",
+     "amount": 12500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "伸栄開発株式会社 関東支店",
+     "amount": 9014000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 埼玉営業所",
+     "amount": 8852000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エービーコンサルタント 埼玉営業所",
+     "amount": 11931000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|323390",
+   "controlNo": "323390",
+   "projectNo": "5-332",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 8900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 9400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 10560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 9100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 9480000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|319960",
+   "controlNo": "319960",
+   "projectNo": "5-302",
+   "participants": [
+    {
+     "name": "株式会社総合環境分析 埼玉営業所",
+     "amount": 2060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 2430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 2430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 2038000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|315462",
+   "controlNo": "315462",
+   "projectNo": "4-401",
+   "participants": [
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 1200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|314819",
+   "controlNo": "314819",
+   "projectNo": "4-383",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 8150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 6950000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|313854",
+   "controlNo": "313854",
+   "projectNo": "4-386",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 2650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 2200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 2300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|313855",
+   "controlNo": "313855",
+   "projectNo": "4-387",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 1550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|313852",
+   "controlNo": "313852",
+   "projectNo": "4-385",
+   "participants": [
+    {
+     "name": "高橋設計 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建物保全支援機構 本店",
+     "amount": 1490000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|312831",
+   "controlNo": "312831",
+   "projectNo": "4-382",
+   "participants": [
+    {
+     "name": "ティーアール・コンサルタント株式会社 本店",
+     "amount": 1220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高島テクノロジーセンター 埼玉営業所",
+     "amount": 1980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 860000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|312177",
+   "controlNo": "312177",
+   "projectNo": "4-367",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アサノ大成基礎エンジニアリング 北関東事務所",
+     "amount": 8950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉営業所",
+     "amount": 7721000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本設計株式会社 埼玉営業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本海コンサルタント 関東支店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 本店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジャスト 埼玉営業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "通信土木コンサルタント株式会社 埼玉事務所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術センター 本店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サンテックインターナショナル 埼玉営業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和建設コンサルタンツ株式会社 埼玉事務所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本データーサービス株式会社 さいたま事務所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイ・ディー・エー 埼玉営業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社帝国コンサルタント 北関東営業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社保全工学研究所 埼玉事務所",
+     "amount": 9082600,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "明治コンサルタント株式会社 埼玉営業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央技術コンサルタンツ 北関東支店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮＥテクノ株式会社 本店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日設計コンサルタント株式会社 埼玉営業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央開発株式会社 関東支店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋シビル 本店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セリオス 埼玉営業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 本店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｔ・テクノリサーチ株式会社 埼玉事業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "伸栄開発株式会社 関東支店",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 埼玉営業所",
+     "amount": 7052000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アイテックコンサルタント株式会社 北関東支店",
+     "amount": 7052000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|310917",
+   "controlNo": "310917",
+   "projectNo": "4-365",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 20350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 20800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 21000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 19000000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|309548",
+   "controlNo": "309548",
+   "projectNo": "4-364",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 1380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 1300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|309201",
+   "controlNo": "309201",
+   "projectNo": "4-356",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 埼玉営業所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アイテックコンサルタント株式会社 北関東支店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 本店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エフウォーターマネジメント 埼玉事務所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 7973000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 10024000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉営業所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本設計株式会社 埼玉営業所",
+     "amount": 8203000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 8212000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東洋技研コンサルタント株式会社 埼玉営業所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社間瀬コンサルタント 北関東営業所",
+     "amount": 10100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本海コンサルタント 関東支店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 11000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社キミコン 埼玉営業所",
+     "amount": 7971000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社建設技術センター 本店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＣＰＣ 埼玉事務所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "太洋エンジニアリング株式会社 北関東営業所",
+     "amount": 7990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "通信土木コンサルタント株式会社 埼玉事務所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 7972000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サンテックインターナショナル 埼玉営業所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和建設コンサルタンツ株式会社 埼玉事務所",
+     "amount": 8203000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本データーサービス株式会社 さいたま事務所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイ・ディー・エー 埼玉営業所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社帝国コンサルタント 北関東営業所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社保全工学研究所 埼玉事務所",
+     "amount": 7968000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "明治コンサルタント株式会社 埼玉営業所",
+     "amount": 11024000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日設計コンサルタント株式会社 埼玉営業所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央開発株式会社 関東支店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本シビックコンサルタント株式会社 北関東営業所",
+     "amount": 7659000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋シビル 本店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セリオス 埼玉営業所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 本店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｏ・Ｔ・テクノリサーチ株式会社 埼玉事業所",
+     "amount": 8227000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "第一復建株式会社 埼玉事務所",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "伸栄開発株式会社 関東支店",
+     "amount": 7971000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|309901",
+   "controlNo": "309901",
+   "projectNo": "4-355",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 9622000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 本店",
+     "amount": 9443000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エフウォーターマネジメント 埼玉事務所",
+     "amount": 9950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 7654000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 8117000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 7684000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 11807000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉営業所",
+     "amount": 8194000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 9384000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本設計株式会社 埼玉営業所",
+     "amount": 10400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 9671000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "通信土木コンサルタント株式会社 埼玉事務所",
+     "amount": 7684000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "東洋技研コンサルタント株式会社 埼玉営業所",
+     "amount": 7684000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社間瀬コンサルタント 北関東営業所",
+     "amount": 12266000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高島テクノロジーセンター 埼玉営業所",
+     "amount": 13970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本海コンサルタント 関東支店",
+     "amount": 7684000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジャスト 埼玉営業所",
+     "amount": 8400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社キミコン 埼玉営業所",
+     "amount": 7657000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術センター 本店",
+     "amount": 9113000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＣＰＣ 埼玉事務所",
+     "amount": 9443000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 9110000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サンテックインターナショナル 埼玉営業所",
+     "amount": 7684000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 8214000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和建設コンサルタンツ株式会社 埼玉事務所",
+     "amount": 10046000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本データーサービス株式会社 さいたま事務所",
+     "amount": 9440000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイ・ディー・エー 埼玉営業所",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社帝国コンサルタント 北関東営業所",
+     "amount": 9445000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社保全工学研究所 埼玉事務所",
+     "amount": 9470000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "明治コンサルタント株式会社 埼玉営業所",
+     "amount": 7552000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "東日設計コンサルタント株式会社 埼玉営業所",
+     "amount": 9712000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中央開発株式会社 関東支店",
+     "amount": 11805000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本シビックコンサルタント株式会社 北関東営業所",
+     "amount": 8620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋シビル 本店",
+     "amount": 9443000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セリオス 埼玉営業所",
+     "amount": 9443000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 7684000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 本店",
+     "amount": 7656000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "第一復建株式会社 埼玉事務所",
+     "amount": 9113000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "伸栄開発株式会社 関東支店",
+     "amount": 7684000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 埼玉営業所",
+     "amount": 9472000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アイテックコンサルタント株式会社 北関東支店",
+     "amount": 7657000,
+     "status": "失格",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|306499",
+   "controlNo": "306499",
+   "projectNo": "4-337",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 5500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 5750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 6105000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|304414",
+   "controlNo": "304414",
+   "projectNo": "4-338",
+   "participants": [
+    {
+     "name": "ティーアール・コンサルタント株式会社 本店",
+     "amount": 1360000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 2470000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社地研コンサルタンツ 狭山営業所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 1560000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|304356",
+   "controlNo": "304356",
+   "projectNo": "4-302",
+   "participants": [
+    {
+     "name": "株式会社総合環境分析 埼玉営業所",
+     "amount": 2060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 2300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 1980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "エヌエス環境株式会社 東京支社",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|300409",
+   "controlNo": "300409",
+   "projectNo": "3-425",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 2520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 2450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|300416",
+   "controlNo": "300416",
+   "projectNo": "3-401",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 1560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 1080000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 1200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サン設計 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|300430",
+   "controlNo": "300430",
+   "projectNo": "3-402",
+   "participants": [
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ティーアール・コンサルタント株式会社 本店",
+     "amount": 749000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 480000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|300431",
+   "controlNo": "300431",
+   "projectNo": "3-398",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 930000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 980000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|300469",
+   "controlNo": "300469",
+   "projectNo": "3-388",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アクリーグ株式会社 埼玉営業所",
+     "amount": 9900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8450000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|300439",
+   "controlNo": "300439",
+   "projectNo": "3-392",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "高橋設計 本店",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建物保全支援機構 本店",
+     "amount": 1500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|300457",
+   "controlNo": "300457",
+   "projectNo": "3-377",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 13000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 11500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|300447",
+   "controlNo": "300447",
+   "projectNo": "3-383",
+   "participants": [
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "Ｍｓ建築設計事務所 本店",
+     "amount": 2100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|300449",
+   "controlNo": "300449",
+   "projectNo": "3-382",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 1500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|293054",
+   "controlNo": "293054",
+   "projectNo": "3-378",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 705000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 680000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 705000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 720000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|291948",
+   "controlNo": "291948",
+   "projectNo": "3-368",
+   "participants": [
+    {
+     "name": "株式会社ＵＲリンケージ 埼玉事務所",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社テイコク さいたま営業所",
+     "amount": 7680000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|291949",
+   "controlNo": "291949",
+   "projectNo": "3-372",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 23500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 21500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 27300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|290959",
+   "controlNo": "290959",
+   "projectNo": "3-374",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 640000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|290749",
+   "controlNo": "290749",
+   "projectNo": "3-806",
+   "participants": [
+    {
+     "name": "株式会社中央設計技術研究所 埼玉事務所",
+     "amount": 19000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 関東支店",
+     "amount": 14700000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 14500000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本コンサルタント 埼玉営業所",
+     "amount": 14448000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 16500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 11784000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建技術コンサルタント 埼玉事務所",
+     "amount": 11256000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 17375000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社極東技工コンサルタント 埼玉事務所",
+     "amount": 18190000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社データ設計 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|292632",
+   "controlNo": "292632",
+   "projectNo": "3-364",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 8100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 8120000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 8200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 9650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "玉野総合コンサルタント株式会社 埼玉事務所",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本コンサルタント 埼玉営業所",
+     "amount": 7992000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 8150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千代田コンサルタント 埼玉営業所",
+     "amount": 7761000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 8013000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|287685",
+   "controlNo": "287685",
+   "projectNo": "3-358",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東亜道路工業株式会社 北関東支店",
+     "amount": 350000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|287692",
+   "controlNo": "287692",
+   "projectNo": "3-347",
+   "participants": [
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 6800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 7050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 6890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 狭山支店",
+     "amount": 6900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|287717",
+   "controlNo": "287717",
+   "projectNo": "3-802",
+   "participants": [
+    {
+     "name": "新都市設計株式会社 狭山営業所",
+     "amount": 10674000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "山晃測量設計株式会社 本店",
+     "amount": 10673000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 10672000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ファースト設計 本店",
+     "amount": 12400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水道設計社 狭山営業所",
+     "amount": 12300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社宇賀神測量 本店",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "山田・エンジニアリング株式会社 埼玉支店",
+     "amount": 10672000,
+     "status": "落札（くじ）",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 12600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 狭山営業所",
+     "amount": 10671000,
+     "status": "失格",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|287693",
+   "controlNo": "287693",
+   "projectNo": "3-306",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8260000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 9350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本コンサルタント 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|287645",
+   "controlNo": "287645",
+   "projectNo": "3-305",
+   "participants": [
+    {
+     "name": "日本調査株式会社 埼玉支店",
+     "amount": 8081000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 8068000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "サンコーコンサルタント株式会社 北関東支店",
+     "amount": 8121000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 8505000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社道路建設コンサルタント 埼玉営業所",
+     "amount": 8180000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東陽都市計画 本店",
+     "amount": 8131000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東北構造社 さいたま営業所",
+     "amount": 8083000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 7938000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "日本設計株式会社 埼玉営業所",
+     "amount": 7930000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 8072000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "東洋技研コンサルタント株式会社 埼玉営業所",
+     "amount": 8071000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ピーシーレールウェイコンサルタント 埼玉営業所",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社間瀬コンサルタント 北関東営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社高島テクノロジーセンター 埼玉営業所",
+     "amount": 8690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "京葉シビルエンジニアリング株式会社 埼玉営業所",
+     "amount": 8018000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 本店",
+     "amount": 9718000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジャスト 埼玉営業所",
+     "amount": 8018000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 8038000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社キミコン 埼玉営業所",
+     "amount": 8218000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "三陽技術コンサルタンツ株式会社 埼玉支店",
+     "amount": 8077000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社スリーエスコンサルタンツ 埼玉営業所",
+     "amount": 8450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社福山コンサルタント 埼玉営業所",
+     "amount": 14173000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7979000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "ピーシー技研株式会社 本店",
+     "amount": 8506000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和建設コンサルタンツ株式会社 埼玉事務所",
+     "amount": 8572000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本データーサービス株式会社 さいたま事務所",
+     "amount": 8797000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイ・ディー・エー 埼玉営業所",
+     "amount": 8516000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "明治コンサルタント株式会社 埼玉営業所",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ＮＥテクノ株式会社 本店",
+     "amount": 8071000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 8420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "通信土木コンサルタント株式会社 埼玉事務所",
+     "amount": 8072000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ジェーエステック 本店",
+     "amount": 8505000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "伸栄開発株式会社 関東支店",
+     "amount": 8068000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社エース 埼玉営業所",
+     "amount": 8418000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本設計コンサルタント 本店",
+     "amount": 8710000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アジア共同設計コンサルタント 埼玉支店",
+     "amount": 8068000,
+     "status": "失格",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|287652",
+   "controlNo": "287652",
+   "projectNo": "3-319",
+   "participants": [
+    {
+     "name": "株式会社双葉 埼玉営業所",
+     "amount": 2800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＵＲリンケージ 埼玉事務所",
+     "amount": 2500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社国際開発コンサルタンツ 北関東事務所",
+     "amount": 2520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 2650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 2800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|287625",
+   "controlNo": "287625",
+   "projectNo": "3-302",
+   "participants": [
+    {
+     "name": "株式会社総合環境分析 埼玉営業所",
+     "amount": 2060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 2240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 1940000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "エヌエス環境株式会社 東京支社",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|狭山市|280559",
+   "controlNo": "280559",
+   "projectNo": "2-432",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "高橋設計 本店",
+     "amount": 950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サン設計 本店",
+     "amount": 760000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  }
+ ]
+}

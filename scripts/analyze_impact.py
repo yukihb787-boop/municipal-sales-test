@@ -31,6 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import PLAN_KEYS  # noqa: E402
 from atomic_io import atomic_write_json, atomic_write_text  # noqa: E402
+from bids_loader import load_bids_from_git, load_bids_merged  # noqa: E402
 from council_loader import merge_council_maps  # noqa: E402
 from sync_source_snapshots import (  # noqa: E402
     DEFAULT_SNAPSHOTS_REL,
@@ -51,12 +52,15 @@ from validate_data import (  # noqa: E402
 SOURCE_FILES = {
     "plans": "data/plans.json",
     "budgets": "data/budgets.json",
-    "bids": "data/bids.json",
+    "bids": "data/bids/index.json",
     "proposals": "data/proposals.json",
     "council_index": "data/council/index.json",
     "product_keywords": str(DEFAULT_PRODUCT_KEYWORDS_REL.as_posix()),
     "proposal_source_snapshots": str(DEFAULT_SNAPSHOTS_REL.as_posix()),
 }
+DEFAULT_REVIEW_SUMMARY_REL = pathlib.Path("state") / "proposal-review-summary.json"
+DEFAULT_BID_WINDOW_DAYS = 365
+UNVERIFIED_BID_STATUSES = frozenset({"UNVERIFIED", "NOT_FOUND_DELETE_RECOMMENDED", "SIMILAR_ONLY_HOLD"})
 
 TRAILING_HASH_RE = re.compile(r":([0-9a-f]{8})$")
 
@@ -122,6 +126,43 @@ CHECK_FIELDS_MATRIX = {
 def _canon_hash(obj):
     raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def _normalize_council_for_hash(item):
+    """Normalize omitted council defaults (category='general-question', closed=None) before hashing."""
+    if not isinstance(item, dict):
+        return item
+    out = {}
+    for k, v in item.items():
+        if k == "category" and v in (None, "", "general-question"):
+            continue
+        if k == "closed" and v is None:
+            continue
+        out[k] = v
+    return out
+
+
+def _normalize_bid_for_hash(item):
+    """Normalize omitted bid defaults (participantsIncomplete=False, etc.) before hashing."""
+    if not isinstance(item, dict):
+        return item
+    out = {}
+    for k, v in item.items():
+        if k == "participantsCount":
+            continue
+        if k in ("participantsIncomplete", "dataQualityFlag", "deletionRecommended") and not v:
+            continue
+        out[k] = v
+    return out
+
+
+def _parse_iso_date_safe(val):
+    if not isinstance(val, str) or len(val) < 10:
+        return None
+    try:
+        return datetime.date.fromisoformat(val[:10])
+    except ValueError:
+        return None
 
 
 def _source_hash(payload):
@@ -202,7 +243,12 @@ def _read_json_from_git(ref, rel_path, repo_root):
 
 def load_snapshot_from_dir(root_dir):
     root = pathlib.Path(root_dir)
-    snap = {k: _read_json_if_exists(root / rel) for k, rel in SOURCE_FILES.items()}
+    snap = {}
+    for k, rel in SOURCE_FILES.items():
+        if k == "bids":
+            snap[k] = load_bids_merged(root)
+        else:
+            snap[k] = _read_json_if_exists(root / rel)
     details = {}
     ci = snap.get("council_index") or {}
     for city in ci.get("cities") or []:
@@ -216,7 +262,12 @@ def load_snapshot_from_dir(root_dir):
 
 
 def load_snapshot_from_git(ref, repo_root=ROOT):
-    snap = {k: _read_json_from_git(ref, rel, repo_root) for k, rel in SOURCE_FILES.items()}
+    snap = {}
+    for k, rel in SOURCE_FILES.items():
+        if k == "bids":
+            snap[k] = load_bids_from_git(ref, repo_root)
+        else:
+            snap[k] = _read_json_from_git(ref, rel, repo_root)
     details = {}
     ci = snap.get("council_index") or {}
     for city in ci.get("cities") or []:
@@ -241,6 +292,21 @@ def _budget_item_key(city_id, item):
     return f"{city_id}:{item.get('name') or ''}"
 
 
+def _iter_budget_all_items(budget_obj):
+    """Yield every budget item across current items[] and archives[].items[]."""
+    if not isinstance(budget_obj, dict):
+        return
+    for it in budget_obj.get("items") or []:
+        if isinstance(it, dict):
+            yield it
+    for arch in budget_obj.get("archives") or []:
+        if not isinstance(arch, dict):
+            continue
+        for it in arch.get("items") or []:
+            if isinstance(it, dict):
+                yield it
+
+
 def _extract_source_changes(before, after):
     changes = {
         "bids": {"added": [], "removed": [], "modified": []},
@@ -257,10 +323,10 @@ def _extract_source_changes(before, after):
     for cno in sorted(set(b_bids) - set(a_bids)):
         changes["bids"]["removed"].append(b_bids[cno])
     for cno in sorted(set(b_bids) & set(a_bids)):
-        if _canon_hash(b_bids[cno]) != _canon_hash(a_bids[cno]):
+        if _canon_hash(_normalize_bid_for_hash(b_bids[cno])) != _canon_hash(_normalize_bid_for_hash(a_bids[cno])):
             changes["bids"]["modified"].append({"before": b_bids[cno], "after": a_bids[cno]})
 
-    # Budgets
+    # Budgets (current + archives[] items so archiving FY does not appear as item deletion)
     b_bud = {b.get("cityId"): b for b in (before.get("budgets") or {}).get("items") or [] if b.get("cityId")}
     a_bud = {b.get("cityId"): b for b in (after.get("budgets") or {}).get("items") or [] if b.get("cityId")}
     for cid in sorted(set(a_bud)):
@@ -268,8 +334,8 @@ def _extract_source_changes(before, after):
         ai = a_bud[cid]
         if bi is None or _canon_hash(bi) != _canon_hash(ai):
             changes["budgets"]["modified_cities"].append({"cityId": cid, "before": bi, "after": ai})
-        b_items = {_budget_item_key(cid, it): it for it in (bi or {}).get("items") or []}
-        a_items = {_budget_item_key(cid, it): it for it in (ai or {}).get("items") or []}
+        b_items = {_budget_item_key(cid, it): it for it in _iter_budget_all_items(bi)}
+        a_items = {_budget_item_key(cid, it): it for it in _iter_budget_all_items(ai)}
         for k in sorted(set(a_items) - set(b_items)):
             changes["budgets"]["added_items"].append({"cityId": cid, "item": a_items[k]})
         for k in sorted(set(b_items) - set(a_items)):
@@ -300,7 +366,7 @@ def _extract_source_changes(before, after):
                     "after": as_,
                 })
 
-    # Council
+    # Council (normalize omitted defaults before hashing to avoid format-only false positives)
     b_cou = _build_council_map(before)
     a_cou = _build_council_map(after)
     for cid in sorted(set(a_cou) - set(b_cou)):
@@ -312,7 +378,7 @@ def _extract_source_changes(before, after):
         ac = a_cou[cid]
         if bc.get("status") != "confirmed" and ac.get("status") == "confirmed":
             changes["council"]["promoted_confirmed"].append({"before": bc, "after": ac})
-        elif _canon_hash(bc) != _canon_hash(ac):
+        elif _canon_hash(_normalize_council_for_hash(bc)) != _canon_hash(_normalize_council_for_hash(ac)):
             changes["council"]["modified"].append({"before": bc, "after": ac})
 
     return changes
@@ -424,16 +490,22 @@ def scan_embedded_references(after_snap):
                     ref_bid_amounts.add(sum(combo))
 
         ref_budget_amounts = set()
-        if pcity in ev_budgets:
-            bud_city_obj = budgets_by_city.get(pcity)
-            if bud_city_obj:
+        bud_city_obj = budgets_by_city.get(pcity)
+        if bud_city_obj and ev_budgets:
+            if pcity in ev_budgets:
                 for field in ("title", "amount", "note"):
                     for _, yen in extract_amounts(str(bud_city_obj.get(field) or "")):
                         ref_budget_amounts.add(yen)
-                for bit in bud_city_obj.get("items") or []:
-                    if pid in (bit.get("proposalIds") or []):
-                        for _, yen in extract_amounts(str(bit.get("amount") or "")):
-                            ref_budget_amounts.add(yen)
+                for arch in bud_city_obj.get("archives") or []:
+                    if isinstance(arch, dict):
+                        for field in ("title", "amount", "note"):
+                            for _, yen in extract_amounts(str(arch.get(field) or "")):
+                                ref_budget_amounts.add(yen)
+            for bit in _iter_budget_all_items(bud_city_obj):
+                bit_id = bit.get("id")
+                if pid in (bit.get("proposalIds") or []) or (bit_id and bit_id in ev_budgets):
+                    for _, yen in extract_amounts(str(bit.get("amount") or "")):
+                        ref_budget_amounts.add(yen)
 
         known_amounts = ref_bid_amounts | ref_budget_amounts
         # Compare bid-specific amounts and budget-specific amounts in visible text
@@ -496,8 +568,26 @@ def scan_embedded_references(after_snap):
     }
 
 
-def analyze_impact(before, after, today=None, product_keywords=None):
+def analyze_impact(
+    before,
+    after,
+    today=None,
+    product_keywords=None,
+    since_open_date=None,
+    bid_window_days=DEFAULT_BID_WINDOW_DAYS,
+    include_unverified_bids=False,
+):
     today_str = today or datetime.date.today().isoformat()
+    today_date = _parse_iso_date_safe(today_str) or datetime.date.today()
+
+    # Resolve openDate lower bound for candidate/product_keyword bid screening (default: last 365 days)
+    bid_cutoff_date = None
+    if isinstance(since_open_date, str) and since_open_date.strip():
+        if since_open_date.strip().lower() != "all":
+            bid_cutoff_date = datetime.date.fromisoformat(since_open_date.strip())
+    elif bid_window_days is not None and bid_window_days > 0:
+        bid_cutoff_date = today_date - datetime.timedelta(days=int(bid_window_days))
+
     changes = _extract_source_changes(before, after)
     proposals = (after.get("proposals") or {}).get("items") or []
     proposals_by_city = collections.defaultdict(list)
@@ -533,11 +623,11 @@ def analyze_impact(before, after, today=None, product_keywords=None):
         pm = match_product_keywords(ptxt, pk_items) if pk_items else []
         prop_pk_by_id[pid] = {m["id"]: m for m in pm if m.get("id")}
 
-    # Reverse index for budgets.items[].proposalIds
+    # Reverse index for budgets.items[].proposalIds (across current + archives[])
     budget_item_proposals = collections.defaultdict(set)
     for b in (after.get("budgets") or {}).get("items") or []:
         cid = b.get("cityId")
-        for bit in b.get("items") or []:
+        for bit in _iter_budget_all_items(b):
             for pid in bit.get("proposalIds") or []:
                 budget_item_proposals[cid].add(pid)
 
@@ -545,6 +635,12 @@ def analyze_impact(before, after, today=None, product_keywords=None):
     candidate_impacts = []
     seen_direct = set()
     seen_cand = set()
+    filter_stats = {
+        "bidCutoffDate": bid_cutoff_date.isoformat() if bid_cutoff_date else None,
+        "includeUnverifiedBids": bool(include_unverified_bids),
+        "skippedOldBids": 0,
+        "skippedUnverifiedBids": 0,
+    }
 
     def add_direct(prop, source_layer, source_id, trigger, reason, priority="high", ordered_risk=False,
                    source_hash=None, product_matches=None):
@@ -575,7 +671,7 @@ def analyze_impact(before, after, today=None, product_keywords=None):
         direct_impacts.append(entry)
 
     def add_candidate(prop, source_layer, source_id, trigger, score, matched, reason, ordered_risk=False,
-                      source_hash=None, product_matches=None):
+                      source_hash=None, product_matches=None, priority_override=None):
         pid = prop.get("id")
         if any(d["proposalId"] == pid and d["sourceLayer"] == source_layer and d["sourceId"] == source_id for d in direct_impacts):
             return
@@ -584,7 +680,7 @@ def analyze_impact(before, after, today=None, product_keywords=None):
         if key in seen_cand:
             return
         seen_cand.add(key)
-        priority = "high" if ordered_risk or score >= 5 else ("medium" if score >= 3 else "low")
+        priority = priority_override or ("high" if ordered_risk or score >= 5 else ("medium" if score >= 3 else "low"))
         entry = {
             "queueId": f"cand:{pid}:{source_layer}:{source_id}:{trigger}:{sh}",
             "kind": "candidate_ordered_risk" if ordered_risk else "candidate",
@@ -608,7 +704,7 @@ def analyze_impact(before, after, today=None, product_keywords=None):
         candidate_impacts.append(entry)
 
     def add_product_keyword_match(city_id, source_layer, source_id, trigger, pk_matches, reason,
-                                  source_hash, ordered_risk=False):
+                                  source_hash, ordered_risk=False, priority_override=None):
         key = (None, source_layer, source_id, trigger, source_hash)
         if key in seen_cand:
             return
@@ -626,7 +722,7 @@ def analyze_impact(before, after, today=None, product_keywords=None):
             "sourceId": source_id,
             "trigger": trigger,
             "sourceHash": source_hash,
-            "priority": "high" if has_focus else "medium",
+            "priority": priority_override or ("high" if has_focus else "medium"),
             "orderedRisk": bool(ordered_risk),
             "score": score,
             "matchedTerms": terms,
@@ -640,12 +736,13 @@ def analyze_impact(before, after, today=None, product_keywords=None):
     for b in changes["bids"]["added"]:
         cno = b.get("controlNo")
         bc = b.get("cityId")
-        bid_hash = _source_hash(b)
+        bid_hash = _source_hash(_normalize_bid_for_hash(b))
         match_text = f"{b.get('title') or ''} {b.get('office') or ''} {b.get('category') or ''}"
         pk_matches = match_product_keywords(b.get("title") or "", pk_items) if pk_items else []
+
+        # Direct evidence links are always evaluated regardless of openDate/verificationStatus
         matched_any_proposal = False
         for prop in proposals_by_city.get(bc, []):
-            pid = prop.get("id")
             ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
             visible = extract_proposal_visible_text(prop)
             is_ordered = bool(prop.get("isAlreadyOrdered") or prop.get("aiState") == "ordered_follow")
@@ -659,30 +756,52 @@ def analyze_impact(before, after, today=None, product_keywords=None):
                     product_matches=pk_matches or None,
                 )
                 matched_any_proposal = True
-            else:
-                score, matched = _match_score(match_text, prop)
-                pk_bonus, pk_terms, shared_pk = _product_overlap(pk_matches, prop_pk_by_id.get(pid))
-                score += pk_bonus
-                if pk_terms:
-                    matched = sorted(set(matched) | set(pk_terms))
-                if score >= 2:
-                    ordered_risk = not is_ordered
-                    pk_note = f" / 商材一致: {_format_pk_summary(shared_pk)}" if shared_pk else ""
-                    add_candidate(
-                        prop, "bids", cno, "bid_new", score, matched,
-                        f"同一自治体の新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')} / 一致語: {', '.join(matched)}{pk_note}）。"
-                        + ("既発注化要注意。" if ordered_risk else "関連既発注案件の可能性。"),
-                        ordered_risk=ordered_risk,
-                        source_hash=bid_hash,
-                        product_matches=(shared_pk or pk_matches or None),
-                    )
-                    matched_any_proposal = True
+
+        # Candidate & product_keyword_match screening applies openDate lower bound and UNVERIFIED guard
+        open_date = _parse_iso_date_safe(b.get("openDate"))
+        if bid_cutoff_date is not None and open_date is not None and open_date < bid_cutoff_date:
+            filter_stats["skippedOldBids"] += 1
+            continue
+
+        is_unverified = b.get("verificationStatus") in UNVERIFIED_BID_STATUSES
+        if is_unverified and not include_unverified_bids:
+            filter_stats["skippedUnverifiedBids"] += 1
+            continue
+
+        for prop in proposals_by_city.get(bc, []):
+            pid = prop.get("id")
+            ev_bids = set((prop.get("evidenceRefs") or {}).get("bids") or [])
+            visible = extract_proposal_visible_text(prop)
+            if cno in ev_bids or cno in extract_bid_control_nos(visible):
+                continue
+            is_ordered = bool(prop.get("isAlreadyOrdered") or prop.get("aiState") == "ordered_follow")
+            score, matched = _match_score(match_text, prop)
+            pk_bonus, pk_terms, shared_pk = _product_overlap(pk_matches, prop_pk_by_id.get(pid))
+            score += pk_bonus
+            if pk_terms:
+                matched = sorted(set(matched) | set(pk_terms))
+            if score >= 2:
+                ordered_risk = False if is_unverified else (not is_ordered)
+                pk_note = f" / 商材一致: {_format_pk_summary(shared_pk)}" if shared_pk else ""
+                unver_note = "（原票未照合・低優先）" if is_unverified else ""
+                add_candidate(
+                    prop, "bids", cno, "bid_new", score, matched,
+                    f"同一自治体の新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')} / 一致語: {', '.join(matched)}{pk_note}）{unver_note}。"
+                    + ("既発注化要注意。" if ordered_risk else "関連案件の確認候補。"),
+                    ordered_risk=ordered_risk,
+                    source_hash=bid_hash,
+                    product_matches=(shared_pk or pk_matches or None),
+                    priority_override="low" if is_unverified else None,
+                )
+                matched_any_proposal = True
         if not matched_any_proposal and pk_matches and bc:
+            unver_note = "（原票未照合・低優先）" if is_unverified else ""
             add_product_keyword_match(
                 bc, "bids", cno, "bid_new", pk_matches,
-                f"既存仮説に未紐付けの新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')}）が商材台帳に一致（{_format_pk_summary(pk_matches)}）。新規仮説化または既発注化を確認。",
+                f"既存仮説に未紐付けの新規落札 {cno}（{b.get('title')} / 落札: {b.get('winner')}）が商材台帳に一致（{_format_pk_summary(pk_matches)}）{unver_note}。新規仮説候補として確認。",
                 source_hash=bid_hash,
-                ordered_risk=True,
+                ordered_risk=False,
+                priority_override="low" if is_unverified else None,
             )
 
     for pair in changes["bids"]["modified"]:
@@ -960,6 +1079,7 @@ def analyze_impact(before, after, today=None, product_keywords=None):
 
     return {
         "generatedAt": today_str,
+        "filterStats": filter_stats,
         "sourceChanges": {
             "bids": {k: len(v) for k, v in changes["bids"].items()},
             "budgets": {k: len(v) for k, v in changes["budgets"].items()},
@@ -973,11 +1093,49 @@ def analyze_impact(before, after, today=None, product_keywords=None):
         "summary": {
             "directCount": len(direct_impacts),
             "candidateCount": len(candidate_impacts),
+            "productKeywordMatchCount": sum(
+                1 for x in candidate_impacts if x.get("kind") == "product_keyword_match"
+            ),
             "orderedRiskCount": sum(1 for x in direct_impacts + candidate_impacts if x.get("orderedRisk")),
             "controlIssueCount": len(embedded["controlIssues"]),
             "amountDriftCount": len(embedded["amountDrifts"]),
             "snapshotDriftCount": len(snapshot_drifts),
         },
+    }
+
+
+def build_review_queue_summary(queue_payload):
+    """Build lightweight frontend summary from full state/proposal-review-queue.json.
+
+    Includes only aggregate counts and active (open/in_review) items tied to an
+    existing proposalId, keeping frontend/SW payload tiny even if queue history grows.
+    """
+    items = (queue_payload or {}).get("items") or []
+    summary = _recompute_queue_summary(items)
+    active_proposal_items = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        if it.get("status") not in ("open", "in_review"):
+            continue
+        pid = it.get("proposalId")
+        if not isinstance(pid, str) or not pid.strip():
+            continue
+        active_proposal_items.append({
+            "queueId": it.get("queueId"),
+            "proposalId": pid,
+            "cityId": it.get("cityId"),
+            "status": it.get("status"),
+            "priority": it.get("priority"),
+            "sourceLayer": it.get("sourceLayer"),
+            "sourceId": it.get("sourceId"),
+            "orderedRisk": bool(it.get("orderedRisk")),
+        })
+    return {
+        "schemaVersion": 1,
+        "updatedAt": (queue_payload or {}).get("updatedAt") or datetime.date.today().isoformat(),
+        "summary": summary,
+        "items": active_proposal_items,
     }
 
 
@@ -1226,6 +1384,22 @@ def parse_args(argv):
         "--write-queue", nargs="?", const=str(DEFAULT_REVIEW_QUEUE_REL), default=None,
         help="Merge detected review items into queue JSON (default: state/proposal-review-queue.json)",
     )
+    parser.add_argument(
+        "--write-summary", nargs="?", const=str(DEFAULT_REVIEW_SUMMARY_REL), default=None,
+        help="Write lightweight frontend review summary JSON (auto-written alongside --write-queue)",
+    )
+    parser.add_argument(
+        "--since-open-date",
+        help="Lower bound ISO date (YYYY-MM-DD) or 'all' for candidate bid screening (overrides --bid-window-days)",
+    )
+    parser.add_argument(
+        "--bid-window-days", type=int, default=DEFAULT_BID_WINDOW_DAYS,
+        help=f"Rolling openDate window in days for candidate bid screening (default: {DEFAULT_BID_WINDOW_DAYS}, 0=unlimited)",
+    )
+    parser.add_argument(
+        "--include-unverified-bids", action="store_true",
+        help="Include UNVERIFIED bids as low-priority non-orderedRisk candidates (excluded by default)",
+    )
     parser.add_argument("--today", default=datetime.date.today().isoformat())
     return parser.parse_args(argv)
 
@@ -1253,7 +1427,14 @@ def main(argv=None):
         base_label = args.base
         queue_root = ROOT
 
-    report = analyze_impact(before, after, today=args.today)
+    report = analyze_impact(
+        before,
+        after,
+        today=args.today,
+        since_open_date=args.since_open_date,
+        bid_window_days=args.bid_window_days,
+        include_unverified_bids=args.include_unverified_bids,
+    )
 
     if args.write_queue:
         q_arg = pathlib.Path(args.write_queue)
@@ -1261,6 +1442,19 @@ def main(argv=None):
         existing = _read_json_if_exists(q_path)
         merged = merge_review_queue(existing, report, base_label, target_label, args.today)
         atomic_write_json(q_path, merged, indent=1)
+        summary_target = args.write_summary
+        if summary_target is None:
+            summary_path = q_path.parent / DEFAULT_REVIEW_SUMMARY_REL.name
+        else:
+            s_arg = pathlib.Path(summary_target)
+            summary_path = s_arg if s_arg.is_absolute() else (queue_root / s_arg)
+        atomic_write_json(summary_path, build_review_queue_summary(merged), indent=1)
+    elif args.write_summary:
+        q_path = queue_root / DEFAULT_REVIEW_QUEUE_REL
+        existing = migrate_review_queue(_read_json_if_exists(q_path))
+        s_arg = pathlib.Path(args.write_summary)
+        summary_path = s_arg if s_arg.is_absolute() else (queue_root / s_arg)
+        atomic_write_json(summary_path, build_review_queue_summary(existing), indent=1)
 
     out_text = (
         json.dumps(report, ensure_ascii=False, indent=2) + "\n"

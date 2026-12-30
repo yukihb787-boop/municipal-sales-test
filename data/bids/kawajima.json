@@ -1,0 +1,2540 @@
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "kawajima",
+ "name": "川島町",
+ "updatedAt": "2026-12-30",
+ "counts": {
+  "total": 60
+ },
+ "templates": {
+  "verificationNotes": {
+   "vn_0": "【補完・旧由来未照合】Phase4統合JSON（旧由来）から補完。2026-12-30時点は埼玉県電子入札共同システムの年末年始メンテナンス（12/29〜1/3停止）のため個別原票の再検索は未実施（同由来の層化サンプル49件は自治体公式PDFで100%一致を確認済）。",
+   "vn_1": "【補完・原票照合済（自治体公式PDF）】Phase4統合JSON（旧由来）から補完。2026-12-30に自治体公式入札結果PDFで案件名・落札者・落札額の一致を確認済。",
+   "vn_2": "埼玉県電子入札情報公開システムより2026-12-28公式取得"
+  },
+  "directLinkReasons": {
+   "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
+   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
+  },
+  "sources": {
+   "src_0": {
+    "kind": "portal",
+    "specificity": "portal",
+    "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+    "label": "埼玉県電子入札総合案内"
+   },
+   "src_1": {
+    "kind": "result_pdf",
+    "specificity": "direct",
+    "url": "https://www.town.kawajima.saitama.jp/secure/13207/R604.pdf",
+    "label": "自治体公式入札結果PDF"
+   },
+   "src_2": {
+    "kind": "result_pdf",
+    "specificity": "direct",
+    "url": "https://www.town.kawajima.saitama.jp/secure/14248/R704.pdf",
+    "label": "自治体公式入札結果PDF"
+   },
+   "src_3": {
+    "kind": "result_pdf",
+    "specificity": "direct",
+    "url": "https://www.town.kawajima.saitama.jp/secure/15658/R811.pdf",
+    "label": "自治体公式入札結果PDF"
+   },
+   "src_4": {
+    "kind": "result_pdf",
+    "specificity": "direct",
+    "url": "https://www.town.kawajima.saitama.jp/secure/9065/202104nyuusatukekka.pdf",
+    "label": "自治体公式入札結果PDF"
+   }
+  }
+ },
+ "items": [
+  {
+   "recordKey": "設計・調査・測量|川島町|388086",
+   "controlNo": "388086",
+   "participants": [
+    {
+     "name": "フジ地中情報株式会社 東京支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2390000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|388087",
+   "controlNo": "388087",
+   "participants": [
+    {
+     "name": "フジ地中情報株式会社 東京支店",
+     "amount": 5500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コスモリサーチ 埼玉営業所",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 6440000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "地中エンジニアリング株式会社 本店",
+     "amount": 6150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "物品|川島町|173983",
+   "controlNo": "173983",
+   "participants": [
+    {
+     "name": "有限会社小高印刷",
+     "amount": 1432500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "たつみ印刷株式会社",
+     "amount": 1162500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アサヒコミュニケーションズ",
+     "amount": 1148000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "朝日印刷工業株式会社 埼玉営業所",
+     "amount": 1575000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|386747",
+   "controlNo": "386747",
+   "participants": [
+    {
+     "name": "高瀬測量設計株式会社 本店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 本店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 1490000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 1450000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReason": "川島町公式入札執行結果表PDF（R811.pdf p.4）で案件記載を確認済。",
+   "sourceRefs": [
+    "src_3",
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|387217",
+   "controlNo": "387217",
+   "participants": [
+    {
+     "name": "大日コンサルタント株式会社 埼玉事務所",
+     "amount": 8600000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNote": "埼玉県電子入札情報公開システムにて法人番号・落札者表記を公式確認済。",
+   "directLinkReason": "川島町公式入札執行結果表PDF（R811.pdf p.2）で案件記載を確認済。",
+   "sourceRefs": [
+    "src_3",
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|383580",
+   "controlNo": "383580",
+   "projectNo": "20260902-1",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 3180000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|383582",
+   "controlNo": "383582",
+   "projectNo": "20260902-6",
+   "participants": [
+    {
+     "name": "株式会社オリンピアコンサルタント 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 本店",
+     "amount": 12271000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 10500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社協和コンサルタンツ 関東営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|383636",
+   "controlNo": "383636",
+   "projectNo": "20260902-5",
+   "participants": [
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 5000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 5300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 鴻巣営業所",
+     "amount": 6200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|382173",
+   "controlNo": "382173",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 29500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNote": "2026-12-28再調査で埼玉県電子入札（管理番号382173・案件番号20260729-01・一般競争入札）および川島町公式HP令和8年度入札結果（7月執行分PDF R807_2.pdf、担当課:上下水道課）にて実在確認済。",
+   "directLinkReason": "川島町公式入札結果PDF（R807_2.pdf）で案件記載を確認済。",
+   "sourceRefs": [
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.town.kawajima.saitama.jp/secure/15658/R807_2.pdf",
+     "label": "川島町公式入札結果PDF"
+    },
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|379293",
+   "controlNo": "379293",
+   "projectNo": "20260619-08",
+   "participants": [
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 3500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 4120000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 4460000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.town.kawajima.saitama.jp/secure/15658/R806.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|370755",
+   "controlNo": "370755",
+   "projectNo": "20251204-02",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 3750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 3720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 3790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 3730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 3640000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|368978",
+   "controlNo": "368978",
+   "projectNo": "20251031-06",
+   "participants": [
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 3050000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|367898",
+   "controlNo": "367898",
+   "projectNo": "20251010-02",
+   "participants": [
+    {
+     "name": "アイテックコンサルタント株式会社 北関東支店",
+     "amount": 2650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4583000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 2900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 2350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日研コンサル 埼玉支店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|368200",
+   "controlNo": "368200",
+   "projectNo": "20251010-01",
+   "participants": [
+    {
+     "name": "株式会社オリンピアコンサルタント 埼玉営業所",
+     "amount": 12277000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 9490000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "有限会社下水管理興業 川越支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "冨洋設計株式会社 さいたま営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|364161",
+   "controlNo": "364161",
+   "projectNo": "20250730-08",
+   "participants": [
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 4100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 4900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建技術コンサルタント 埼玉事務所",
+     "amount": 9630000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|364461",
+   "controlNo": "364461",
+   "projectNo": "20250730-01",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 10410000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|360207",
+   "controlNo": "360207",
+   "projectNo": "20250603-09",
+   "participants": [
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 836000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 957000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社熊谷環境分析センター 本店",
+     "amount": 1038000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社水文環境 さいたま技術センター",
+     "amount": 925000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "エヌエス環境株式会社 東京支社",
+     "amount": 1550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|360683",
+   "controlNo": "360683",
+   "projectNo": "20250603-03",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 30040000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 36894000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 31720000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央設計技術研究所 埼玉事務所",
+     "amount": 22721000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 36743000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリンピアコンサルタント 埼玉営業所",
+     "amount": 36896000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ニュージェック 埼玉事務所",
+     "amount": 36980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 31874000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 29368000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "ジーアンドエスエンジニアリング株式会社 埼玉営業所",
+     "amount": 25054000,
+     "status": "失格",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|357608",
+   "controlNo": "357608",
+   "projectNo": "20250430-02",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 3020000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_2"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|357612",
+   "controlNo": "357612",
+   "projectNo": "20250430-03",
+   "participants": [
+    {
+     "name": "フジ地中情報株式会社 東京支店",
+     "amount": 5600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コスモリサーチ 埼玉営業所",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "地中エンジニアリング株式会社 本店",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東北漏水 さいたま営業所",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_2"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|357640",
+   "controlNo": "357640",
+   "projectNo": "20250430-04",
+   "participants": [
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 8800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 本店",
+     "amount": 8717000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 鴻巣営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 8600000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|349581",
+   "controlNo": "349581",
+   "projectNo": "20241002-04",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2670000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 3240000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|349833",
+   "controlNo": "349833",
+   "projectNo": "20241002-02",
+   "participants": [
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 15500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリンピアコンサルタント 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 12950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日新技術コンサルタント 埼玉出張所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|338937",
+   "controlNo": "338937",
+   "projectNo": "20240425-02",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3360000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2740000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 3430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 2802000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_1"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|338952",
+   "controlNo": "338952",
+   "projectNo": "20240425-03",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東松山営業所",
+     "amount": 5300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 5150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 事業本部",
+     "amount": 5300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計 比企営業所",
+     "amount": 5300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 5100000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|339003",
+   "controlNo": "339003",
+   "projectNo": "20240425-05",
+   "participants": [
+    {
+     "name": "フジ地中情報株式会社 東京支店",
+     "amount": 5350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コスモリサーチ 埼玉営業所",
+     "amount": 5400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 5600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東北漏水 さいたま営業所",
+     "amount": 5750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_1"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|338447",
+   "controlNo": "338447",
+   "projectNo": "20240418-02",
+   "participants": [
+    {
+     "name": "株式会社総合環境分析 埼玉営業所",
+     "amount": 1580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 1491000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境テクノ 本店",
+     "amount": 1660000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "エヌエス環境株式会社 東京支社",
+     "amount": 1630000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|330962",
+   "controlNo": "330962",
+   "projectNo": "20231005-03",
+   "participants": [
+    {
+     "name": "株式会社オール 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 11300000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|330979",
+   "controlNo": "330979",
+   "projectNo": "20231005-10",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 1950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 2040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 1990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社未央測地設計 本店",
+     "amount": 2074000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|329385",
+   "controlNo": "329385",
+   "projectNo": "20230906-06",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東松山営業所",
+     "amount": 7670000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 7500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 7650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 7650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建技術コンサルタント 埼玉事務所",
+     "amount": 7835000,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|329329",
+   "controlNo": "329329",
+   "projectNo": "20230906-07",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 2990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2620000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3140000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 3170000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|327151",
+   "controlNo": "327151",
+   "projectNo": "20230802-08",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 2350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 2350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 2360000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 2300000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|325205",
+   "controlNo": "325205",
+   "projectNo": "20230630-09",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 4850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 4750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "高瀬測量設計株式会社 本店",
+     "amount": 4800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 4820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 4700000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|320632",
+   "controlNo": "320632",
+   "projectNo": "20230502-06",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東松山営業所",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社光エンジニアリング 事業本部",
+     "amount": 6360000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 6250000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|320635",
+   "controlNo": "320635",
+   "projectNo": "20230502-07",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3010000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 3160000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2490000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2760000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 2560000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|320647",
+   "controlNo": "320647",
+   "projectNo": "20230502-08",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東松山営業所",
+     "amount": 6590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "フジ地中情報株式会社 東京支店",
+     "amount": 5900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コスモリサーチ 埼玉営業所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 6470000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 7600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|319690",
+   "controlNo": "319690",
+   "projectNo": "20230420-01",
+   "participants": [
+    {
+     "name": "株式会社総合環境分析 埼玉営業所",
+     "amount": 1466400,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本公害管理センター 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社江東微生物研究所 さいたま岩槻営業所",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 1410000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東邦化研株式会社 本店",
+     "amount": 1784000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.town.kawajima.saitama.jp/secure/11509/202304kekka.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|310495",
+   "controlNo": "310495",
+   "projectNo": "20220906-04",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3360000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 3380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 3570000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|310500",
+   "controlNo": "310500",
+   "projectNo": "20220906-05",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 2240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 2250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 2280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 本店",
+     "amount": 2270000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 2200000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|308664",
+   "controlNo": "308664",
+   "projectNo": "20220802-05",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 1100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "フジ地中情報株式会社 東京支店",
+     "amount": 1420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 1290000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 1180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 1250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|306921",
+   "controlNo": "306921",
+   "projectNo": "20220706-03",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東松山営業所",
+     "amount": 8800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 4650000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 18000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社復建技術コンサルタント 埼玉事務所",
+     "amount": 8100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 9100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 8100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|306944",
+   "controlNo": "306944",
+   "projectNo": "20220706-05",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 3150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "玉野総合コンサルタント株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 5078000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|301359",
+   "controlNo": "301359",
+   "projectNo": "20220425-02",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東松山営業所",
+     "amount": 6800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 9200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 6500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|301384",
+   "controlNo": "301384",
+   "projectNo": "20220425-03",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東松山営業所",
+     "amount": 6540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "フジ地中情報株式会社 東京支店",
+     "amount": 6000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 6830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|301388",
+   "controlNo": "301388",
+   "projectNo": "20220425-04",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3210000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2680000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2960000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 3390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 2750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|300723",
+   "controlNo": "300723",
+   "projectNo": "20220413-03",
+   "participants": [
+    {
+     "name": "株式会社環境技研 埼玉支店",
+     "amount": 1548000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本公害管理センター 埼玉支店",
+     "amount": 1438500,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社江東微生物研究所 さいたま岩槻営業所",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 1346000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "エヌエス環境株式会社 東京支社",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.town.kawajima.saitama.jp/secure/10337/202204nyuusatukekka.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|294971",
+   "controlNo": "294971",
+   "projectNo": "20211102-04",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 3350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 3630000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|294974",
+   "controlNo": "294974",
+   "projectNo": "20211102-05",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 4150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "高瀬測量設計株式会社 本店",
+     "amount": 4250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 4250000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|293685",
+   "controlNo": "293685",
+   "projectNo": "20211008-06",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 本店",
+     "amount": 1400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|290064",
+   "controlNo": "290064",
+   "projectNo": "20210805-11",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 9550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 9400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 9600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|290072",
+   "controlNo": "290072",
+   "projectNo": "20210805-12",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 1400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "高瀬測量設計株式会社 本店",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|288274",
+   "controlNo": "288274",
+   "projectNo": "20210707-01",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東松山営業所",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "フジ地中情報株式会社 東京支店",
+     "amount": 6000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 6350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東北漏水 さいたま営業所",
+     "amount": 6560000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|288337",
+   "controlNo": "288337",
+   "projectNo": "20210707-06",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 4030000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 4380000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|285364",
+   "controlNo": "285364",
+   "projectNo": "20210601-05",
+   "participants": [
+    {
+     "name": "太平洋航業株式会社 本店",
+     "amount": 3240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2850000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 2980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|285397",
+   "controlNo": "285397",
+   "projectNo": "20210601-09",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 1740000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三協測量設計株式会社 本店",
+     "amount": 1840000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|285403",
+   "controlNo": "285403",
+   "projectNo": "20210601-10",
+   "participants": [
+    {
+     "name": "武州測量株式会社 川島営業所",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "光和測量株式会社 本店",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 本店",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 川島支店",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "吉田測量設計株式会社 本店",
+     "amount": 2150000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|282821",
+   "controlNo": "282821",
+   "projectNo": "20210426-01",
+   "participants": [
+    {
+     "name": "株式会社日本水工コンサルタント 東松山営業所",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋設計 埼玉支店",
+     "amount": 8600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 7950000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|282312",
+   "controlNo": "282312",
+   "projectNo": "20210416-02",
+   "participants": [
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 1550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社江東微生物研究所 埼玉営業所",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 1330000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社高見沢分析化学研究所 本店",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "エヌエス環境株式会社 東京支社",
+     "amount": 1458000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_4"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|282140",
+   "controlNo": "282140",
+   "projectNo": "20210414-01",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 5970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 5100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "玉野総合コンサルタント株式会社 埼玉事務所",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社国際開発コンサルタンツ 北関東事務所",
+     "amount": 5810000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "八千代エンジニヤリング株式会社 関東センター",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    "src_4"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|川島町|279261",
+   "controlNo": "279261",
+   "projectNo": "20210108-02",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本設計株式会社 埼玉営業所",
+     "amount": 4250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本海コンサルタント 関東支店",
+     "amount": 4150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "基礎地盤コンサルタンツ株式会社 北関東支店",
+     "amount": 4100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社中央技術コンサルタンツ 北関東支店",
+     "amount": 4180000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  }
+ ]
+}

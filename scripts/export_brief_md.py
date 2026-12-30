@@ -38,6 +38,7 @@ from app_meta import (  # noqa: E402
     classify_url_specificity as _meta_classify_url_specificity,
 )
 from atomic_io import atomic_write_text  # noqa: E402
+from bids_loader import load_bids_merged  # noqa: E402
 from council_loader import merge_council_maps  # noqa: E402
 
 MD_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
@@ -279,7 +280,7 @@ def load_repo_data(root=ROOT, city_id=None):
         "manifest": _load_json(root / "data" / "manifest.json"),
         "plans": _load_json(root / "data" / "plans.json"),
         "budgets": _load_json(root / "data" / "budgets.json"),
-        "bids": _load_json(root / "data" / "bids.json"),
+        "bids": load_bids_merged(root),
         "proposals": _load_json(root / "data" / "proposals.json"),
         "councilIndex": _load_json(root / "data" / "council" / "index.json"),
         "councilDetails": council_details,
@@ -372,6 +373,19 @@ def _render_plan_budget_block(city_id, city_name, plan_obj, budget_obj, budget_i
                 for s in direct_pdfs
             ]
             lines.append(f"  - 関連公式PDF（直リンク）: " + " / ".join(pdf_links))
+        archives = [a for a in (budget_obj.get("archives") or []) if isinstance(a, dict)]
+        for arch in archives:
+            a_fy = _single_line(arch.get("fiscalYear"), "過年度")
+            a_st = BUDGET_STATUS_LABELS.get(arch.get("status"), f"予算: {arch.get('status') or '未確認'}")
+            a_title = _single_line(arch.get("title"), "予算概要未記載")
+            a_amt = _single_line(arch.get("amount"), "未確認")
+            a_link = ""
+            if _safe_http_url(arch.get("officialUrl")):
+                a_link = (
+                    f" — {_md_link(arch['officialUrl'], f'FY{a_fy}公式予算ページ')}"
+                    f"（{_spec_label(arch['officialUrl'], 'budgets', item=arch, budget_items=budget_items_all)}）"
+                )
+            lines.append(f"  - 過年度予算アーカイブ（FY{a_fy}・{a_st}）: {a_title} / 金額記載: {a_amt}{a_link}")
     else:
         lines.append("- 予算情報: 未収録")
 
@@ -547,11 +561,18 @@ def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_
             lines.append(
                 f"  - {bst}｜{_single_line(budget_obj.get('title'))}（金額記載: {_single_line(budget_obj.get('amount'), '未確認')}）{b_link}"
             )
-            linked_items = [
-                it for it in (budget_obj.get("items") or [])
+            linked_entries = [
+                (None, it) for it in (budget_obj.get("items") or [])
                 if isinstance(it, dict) and pid in (it.get("proposalIds") or [])
             ]
-            for it in linked_items:
+            for arch in (budget_obj.get("archives") or []):
+                if not isinstance(arch, dict):
+                    continue
+                a_fy = arch.get("fiscalYear") or "過年度"
+                for it in (arch.get("items") or []):
+                    if isinstance(it, dict) and pid in (it.get("proposalIds") or []):
+                        linked_entries.append((a_fy, it))
+            for a_fy, it in linked_entries:
                 src_url = _safe_http_url(it.get("sourceUrl"))
                 pg = it.get("pdfPage")
                 if src_url and isinstance(pg, int) and not isinstance(pg, bool) and pg >= 1:
@@ -561,8 +582,9 @@ def _render_proposal_block(prop, plan_obj, budget_obj, budget_items_all, bid_by_
                     item_link = _md_link(src_url, "原典資料")
                 else:
                     item_link = "出典URL未確認"
+                fy_prefix = f"［FY{a_fy}アーカイブ］" if a_fy else ""
                 lines.append(
-                    f"    - 事業明細: {_single_line(it.get('name'))}｜{_single_line(it.get('amount'), '金額未確認')} — {item_link}"
+                    f"    - 事業明細{fy_prefix}: {_single_line(it.get('name'))}｜{_single_line(it.get('amount'), '金額未確認')} — {item_link}"
                 )
 
     # Bids

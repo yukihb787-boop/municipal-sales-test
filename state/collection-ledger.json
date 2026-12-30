@@ -22,13 +22,13 @@
     "pending_publication": 10
    },
    "fetchErrorCount": 0,
-   "nextCheckEarliest": "2027-01-03"
+   "nextCheckEarliest": "2027-01-05"
   },
   "bids": {
-   "updatedAt": "2026-12-29",
+   "updatedAt": "2026-12-30",
    "reconciledAt": "2026-12-30",
    "cadenceDays": 14,
-   "nextCheckAt": "2027-01-12",
+   "nextCheckAt": "2027-01-13",
    "totalItems": 844,
    "exceptionsCount": 10,
    "byCity": [
@@ -118,6 +118,7 @@
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemCount": 4,
+     "archiveCount": 0,
      "lastCheckedAt": "2026-12-29",
      "nextCheckAt": "2027-03-31",
      "state": "complete"
@@ -128,6 +129,7 @@
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemCount": 3,
+     "archiveCount": 0,
      "lastCheckedAt": "2026-12-29",
      "nextCheckAt": "2027-03-31",
      "state": "complete"
@@ -138,6 +140,7 @@
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemCount": 4,
+     "archiveCount": 0,
      "lastCheckedAt": "2026-12-29",
      "nextCheckAt": "2027-03-31",
      "state": "complete"
@@ -148,6 +151,7 @@
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemCount": 2,
+     "archiveCount": 0,
      "lastCheckedAt": "2026-12-29",
      "nextCheckAt": "2027-03-31",
      "state": "complete"
@@ -158,6 +162,7 @@
      "fiscalYear": "2026",
      "status": "UNKNOWN",
      "itemCount": 0,
+     "archiveCount": 0,
      "lastCheckedAt": "2026-12-29",
      "nextCheckAt": "2027-03-31",
      "state": "pending_publication"
@@ -168,6 +173,7 @@
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemCount": 1,
+     "archiveCount": 0,
      "lastCheckedAt": "2026-12-29",
      "nextCheckAt": "2027-03-31",
      "state": "complete"
@@ -178,6 +184,7 @@
      "fiscalYear": "2026",
      "status": "UNVERIFIED_CANDIDATE",
      "itemCount": 0,
+     "archiveCount": 0,
      "lastCheckedAt": "2026-12-29",
      "nextCheckAt": "2027-03-31",
      "state": "partial"
@@ -188,6 +195,7 @@
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemCount": 4,
+     "archiveCount": 0,
      "lastCheckedAt": "2026-12-29",
      "nextCheckAt": "2027-03-31",
      "state": "complete"
@@ -198,6 +206,7 @@
      "fiscalYear": "2026",
      "status": "VERIFIED",
      "itemCount": 2,
+     "archiveCount": 0,
      "lastCheckedAt": "2026-12-29",
      "nextCheckAt": "2027-03-31",
      "state": "complete"
@@ -519,7 +528,7 @@
    "closedWithdrawn": 0,
    "state": "pending_publication",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null
@@ -674,7 +683,7 @@
    "closedWithdrawn": 0,
    "state": "pending_publication",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null
@@ -752,7 +761,7 @@
    "closedWithdrawn": 0,
    "state": "pending_publication",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null
@@ -828,7 +837,7 @@
    "closedWithdrawn": 0,
    "state": "pending_publication",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null
@@ -886,7 +895,7 @@
    "closedWithdrawn": 0,
    "state": "pending_publication",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null
@@ -905,7 +914,7 @@
    "closedWithdrawn": 0,
    "state": "pending_publication",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null
@@ -944,7 +953,7 @@
    "closedWithdrawn": 0,
    "state": "partial",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null
@@ -982,7 +991,7 @@
    "closedWithdrawn": 0,
    "state": "pending_publication",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null
@@ -1058,7 +1067,7 @@
    "closedWithdrawn": 0,
    "state": "pending_publication",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null
@@ -1134,7 +1143,7 @@
    "closedWithdrawn": 0,
    "state": "pending_publication",
    "lastCheckedAt": "2026-12-27",
-   "nextCheckAt": "2027-01-03",
+   "nextCheckAt": "2027-01-08",
    "attempts": 1,
    "fetchError": null,
    "lastAttemptKey": null

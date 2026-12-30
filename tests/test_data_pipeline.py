@@ -23,6 +23,7 @@ def _has_pdf_text_extractor():
 sys.path.insert(0, str(ROOT / "scripts"))
 from analyze_impact import (  # noqa: E402
     analyze_impact,
+    build_review_queue_summary,
     load_snapshot_from_dir as load_impact_snapshot,
     merge_review_queue,
     migrate_review_queue,
@@ -35,6 +36,16 @@ from app_meta import (  # noqa: E402
     classify_url_specificity,
 )
 from atomic_io import StagingBatch, atomic_write_text  # noqa: E402
+from bids_loader import (  # noqa: E402
+    BIDS_DETAIL_FORMAT,
+    BIDS_DETAIL_SCHEMA_VERSION,
+    BIDS_INDEX_FORMAT,
+    DETAIL_STORAGE_FIELDS as BID_DETAIL_STORAGE_FIELDS,
+    INDEX_FIELDS_SET as BID_INDEX_FIELDS_SET,
+    load_bids_index_only,
+    load_bids_merged,
+    split_bids_payload,
+)
 from build_app_meta import build_app_meta  # noqa: E402
 from build_council_data import (  # noqa: E402
     INDEX_FIELDS,
@@ -65,6 +76,7 @@ from export_brief_md import (  # noqa: E402
     load_repo_data,
     render_brief_markdown,
 )
+from patch_bids import patch_bids  # noqa: E402
 from patch_council_session import patch_council_session  # noqa: E402
 from sync_manifest import build_manifest, sync_manifest  # noqa: E402
 from validate_data import (  # noqa: E402
@@ -787,11 +799,15 @@ class CommittedDataTest(unittest.TestCase):
     def test_manifest_and_baseline_consistency(self):
         manifest = json.loads((ROOT / "data/manifest.json").read_text(encoding="utf-8"))
         baseline = json.loads((ROOT / "state/validation-baseline.json").read_text(encoding="utf-8"))
-        for name in ("plans", "budgets", "bids", "proposals"):
+        for name in ("plans", "budgets", "proposals"):
             data = json.loads((ROOT / f"data/{name}.json").read_text(encoding="utf-8"))
             self.assertEqual(len(data["items"]), manifest["layers"][name]["count"], name)
             self.assertGreaterEqual(len(data["items"]), baseline["layers"][name], name)
             self.assertEqual(data["updatedAt"], manifest["layers"][name]["updatedAt"], name)
+        bids_idx = load_bids_index_only(ROOT)
+        self.assertEqual(len(bids_idx["items"]), manifest["layers"]["bids"]["count"], "bids")
+        self.assertGreaterEqual(len(bids_idx["items"]), baseline["layers"]["bids"], "bids")
+        self.assertEqual(bids_idx["updatedAt"], manifest["layers"]["bids"]["updatedAt"], "bids")
         index = json.loads((ROOT / "data/council/index.json").read_text(encoding="utf-8"))
         self.assertEqual(len(index["items"]), manifest["layers"]["council"]["count"])
         self.assertGreaterEqual(len(index["items"]), baseline["layers"]["council"])
@@ -831,7 +847,7 @@ class CommittedDataTest(unittest.TestCase):
     def test_proposals_evidence_refs_and_invariants(self):
         bids = {
             b["controlNo"]: b
-            for b in json.loads((ROOT / "data/bids.json").read_text(encoding="utf-8"))["items"]
+            for b in load_bids_merged(ROOT)["items"]
         }
         proposals = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))
         bid_flags = collections.defaultdict(set)
@@ -917,7 +933,7 @@ class CommittedDataTest(unittest.TestCase):
                     self.assertNotIn(tok, text, qid)
 
     def test_committed_bids_plans_budgets_sources_council_invariants(self):
-        bids = json.loads((ROOT / "data/bids.json").read_text(encoding="utf-8"))
+        bids = load_bids_merged(ROOT)
         manifest = json.loads((ROOT / "data/manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(bids["updatedAt"], manifest["layers"]["bids"]["updatedAt"])
         for b in bids["items"]:
@@ -980,7 +996,7 @@ class CommittedDataTest(unittest.TestCase):
         prio_counts = collections.Counter(it["priority"] for it in items)
         for prio in VALID_PRODUCT_PRIORITIES:
             self.assertGreater(prio_counts[prio], 0, f"expected at least one {prio} item")
-        bids = json.loads((ROOT / "data/bids.json").read_text(encoding="utf-8"))["items"]
+        bids = load_bids_index_only(ROOT)["items"]
         manifest = json.loads((ROOT / "data/manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(len(bids), manifest["layers"]["bids"]["count"])
         matched = sum(1 for b in bids if match_product_keywords(b["title"], items))
@@ -1000,7 +1016,7 @@ class CommittedDataTest(unittest.TestCase):
         ledger = json.loads((ROOT / "state/collection-ledger.json").read_text(encoding="utf-8"))
         self.assertNotIn("knownGaps", ledger)
 
-        bids = json.loads((ROOT / "data/bids.json").read_text(encoding="utf-8"))
+        bids = load_bids_merged(ROOT)
         self.assertNotIn("sourceRunId", bids)
         for b in bids["items"]:
             self.assertNotIn("caseNo", b)
@@ -1359,7 +1375,7 @@ class SyntheticValidationLogicTest(unittest.TestCase):
         self.assertEqual(errors, [])
         w_line = next((w for w in warnings if "kasukabe_road_ordered" in w and "要再確認" in w), "")
         self.assertTrue(w_line, warnings)
-        for marker in ("plan kasukabe:", "budgets", "bids", "council"):
+        for marker in ("plan kasukabe:", "budgets", "bid 900001", "council"):
             self.assertIn(marker, w_line)
 
     def test_ledger_record_attempt_fetch_error_and_clear(self):
@@ -1715,7 +1731,7 @@ class SyntheticValidationLogicTest(unittest.TestCase):
         self.assertIsNotNone(bid_pk, cands)
         self.assertEqual(bid_pk["kind"], "product_keyword_match")
         self.assertIsNone(bid_pk["proposalId"])
-        self.assertTrue(bid_pk["orderedRisk"])
+        self.assertFalse(bid_pk["orderedRisk"])
         self.assertEqual(bid_pk["priority"], "high")
         self.assertTrue(bid_pk["queueId"].startswith("pk:kasukabe:bids:900101:bid_new:"))
         self.assertTrue(any(m["id"] == "pk_002" for m in bid_pk["productMatches"]))
@@ -3143,6 +3159,391 @@ class CliScriptsExitCodeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             r_missing = self._run("build_council_data.py", str(pathlib.Path(td) / "missing_source.json"))
             self.assertNotEqual(r_missing.returncode, 0)
+
+
+class Stage1AutomationFixTests(unittest.TestCase):
+    """Tests for Stage 1 fixes: A-01, A-02, A-03, A-04, A-07."""
+
+    def _make_repo(self):
+        tmp = build_synthetic_repo()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return tmp
+
+    def test_a01_analyze_impact_open_date_unverified_council_norm_and_summary(self):
+        before_dir = self._make_repo()
+        after_dir = self._make_repo()
+
+        # Add: (1) old 2022 VERIFIED bid, (2) recent UNVERIFIED bid, (3) recent VERIFIED unlinked PK bid
+        bp = after_dir / "data/bids.json"
+        bids = json.loads(bp.read_text(encoding="utf-8"))
+        bids["items"].extend([
+            {
+                "recordKey": "設計・調査・測量|春日部市|910001",
+                "controlNo": "910001",
+                "cityId": "kasukabe",
+                "category": "設計・調査・測量",
+                "openDate": "2022-06-15",
+                "title": "市道ハザードマップ作成業務",
+                "office": "防災課",
+                "winner": "テスト航測株式会社",
+                "amount": 3000000,
+                "amountBasis": "total",
+                "contractStatus": "UNKNOWN",
+                "directLinkStatus": "portal_only",
+                "verificationStatus": "VERIFIED",
+                "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+            },
+            {
+                "recordKey": "設計・調査・測量|春日部市|910002",
+                "controlNo": "910002",
+                "cityId": "kasukabe",
+                "category": "設計・調査・測量",
+                "openDate": "2026-12-20",
+                "title": "市道ハザードマップ未照合案件",
+                "office": "防災課",
+                "winner": "テスト航測株式会社",
+                "amount": 4000000,
+                "amountBasis": "total",
+                "contractStatus": "UNKNOWN",
+                "directLinkStatus": "portal_only",
+                "verificationStatus": "UNVERIFIED",
+                "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+            },
+            {
+                "recordKey": "設計・調査・測量|春日部市|910003",
+                "controlNo": "910003",
+                "cityId": "kasukabe",
+                "category": "設計・調査・測量",
+                "openDate": "2026-12-25",
+                "title": "路面下空洞調査業務（新規商材候補）",
+                "office": "維持課",
+                "winner": "テスト航測株式会社",
+                "amount": 5000000,
+                "amountBasis": "total",
+                "contractStatus": "UNKNOWN",
+                "directLinkStatus": "portal_only",
+                "verificationStatus": "VERIFIED",
+                "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+            },
+        ])
+        bp.write_text(json.dumps(bids, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        # Omit default council category/closed in after_dir (must NOT cause spurious directImpacts)
+        kp = after_dir / "data/council/kasukabe.json"
+        kdata = json.loads(kp.read_text(encoding="utf-8"))
+        for it in kdata["items"]:
+            it.pop("category", None)
+            if it.get("closed") is None:
+                it.pop("closed", None)
+        kp.write_text(json.dumps(kdata, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        before_snap = load_impact_snapshot(before_dir)
+        after_snap = load_impact_snapshot(after_dir)
+
+        # Default: 365-day window & UNVERIFIED excluded & product_keyword_match orderedRisk=False
+        rep = analyze_impact(before_snap, after_snap, today="2026-12-30")
+        self.assertEqual(rep["sourceChanges"]["council"]["modified"], 0)
+        self.assertEqual(rep["summary"]["directCount"], 0)
+        self.assertEqual(rep["filterStats"]["skippedOldBids"], 1)
+        self.assertEqual(rep["filterStats"]["skippedUnverifiedBids"], 1)
+        cand_sids = {c["sourceId"] for c in rep["candidateImpacts"]}
+        self.assertNotIn("910001", cand_sids)
+        self.assertNotIn("910002", cand_sids)
+        self.assertIn("910003", cand_sids)
+        pk_hit = next(c for c in rep["candidateImpacts"] if c["sourceId"] == "910003")
+        self.assertEqual(pk_hit["kind"], "product_keyword_match")
+        self.assertFalse(pk_hit["orderedRisk"])
+        self.assertEqual(rep["summary"]["orderedRiskCount"], 0)
+
+        # With include_unverified_bids=True: 910002 included as low priority with orderedRisk=False
+        rep_unv = analyze_impact(before_snap, after_snap, today="2026-12-30", include_unverified_bids=True)
+        unv_hit = next((c for c in rep_unv["candidateImpacts"] if c["sourceId"] == "910002"), None)
+        self.assertIsNotNone(unv_hit)
+        self.assertEqual(unv_hit["priority"], "low")
+        self.assertFalse(unv_hit["orderedRisk"])
+
+        # Summary separation excludes product_keyword_match (proposalId=None) and resolved items
+        merged_q = merge_review_queue(None, rep_unv, "before", "after", "2026-12-30")
+        summary_obj = build_review_queue_summary(merged_q)
+        self.assertEqual(summary_obj["schemaVersion"], 1)
+        self.assertEqual(summary_obj["summary"], merged_q["summary"])
+        self.assertTrue(all(it.get("proposalId") for it in summary_obj["items"]))
+        self.assertFalse(any(it.get("sourceId") == "910003" for it in summary_obj["items"]))
+
+    def test_a02_committed_split_bids_structure_size_and_lossless_merge(self):
+        idx_path = ROOT / "data/bids/index.json"
+        self.assertTrue(idx_path.exists())
+        self.assertFalse((ROOT / "data/bids.json").exists())
+        self.assertLess(idx_path.stat().st_size, 750_000, "bids/index.json should be slim (<750KB)")
+
+        idx = json.loads(idx_path.read_text(encoding="utf-8"))
+        self.assertEqual(idx.get("schemaVersion"), BIDS_DETAIL_SCHEMA_VERSION)
+        self.assertEqual(idx.get("format"), BIDS_INDEX_FORMAT)
+        self.assertEqual(len(idx["items"]), idx["counts"]["total"])
+        for it in idx["items"]:
+            self.assertTrue(set(it).issubset(BID_INDEX_FIELDS_SET), set(it) - BID_INDEX_FIELDS_SET)
+            for detail_only in ("participants", "verificationNote", "directLinkReason", "sources"):
+                self.assertNotIn(detail_only, it)
+
+        detail_total = 0
+        for c in idx["cities"]:
+            det_path = ROOT / f"data/bids/{c['cityId']}.json"
+            self.assertTrue(det_path.exists())
+            det = json.loads(det_path.read_text(encoding="utf-8"))
+            self.assertEqual(det.get("schemaVersion"), BIDS_DETAIL_SCHEMA_VERSION)
+            self.assertEqual(det.get("format"), BIDS_DETAIL_FORMAT)
+            self.assertEqual(len(det["items"]), det["counts"]["total"])
+            for dit in det["items"]:
+                self.assertTrue(set(dit).issubset(BID_DETAIL_STORAGE_FIELDS), set(dit) - BID_DETAIL_STORAGE_FIELDS)
+            detail_total += len(det["items"])
+        self.assertEqual(detail_total, len(idx["items"]))
+
+        merged = load_bids_merged(ROOT)
+        self.assertEqual(len(merged["items"]), len(idx["items"]))
+        self.assertTrue(any(isinstance(b.get("participants"), list) and len(b["participants"]) > 0 for b in merged["items"]))
+        self.assertTrue(any(b.get("verificationNote") for b in merged["items"]))
+        self.assertTrue(any(b.get("sources") for b in merged["items"]))
+
+    def test_a03_patch_bids_dry_run_idempotent_guards_and_cross_channel_merge(self):
+        tmp = self._make_repo()
+        # Convert synthetic repo bids to split format to test split-mode patch_bids
+        orig_bids = json.loads((tmp / "data/bids.json").read_text(encoding="utf-8"))
+        # Set 900001 to portal_only / UNKNOWN initially so we verify cross-channel promotion
+        orig_bids["items"][0]["directLinkStatus"] = "portal_only"
+        orig_bids["items"][0]["officialUrl"] = "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html"
+        orig_bids["items"][0]["contractStatus"] = "UNKNOWN"
+        orig_bids["items"][0]["sources"] = [{
+            "kind": "portal",
+            "specificity": "portal",
+            "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+            "label": "埼玉県電子入札総合案内",
+        }]
+        cities = [("kasukabe", "春日部市"), ("ageo", "上尾市")]
+        idx_p, city_ps = split_bids_payload(orig_bids, cities)
+        (tmp / "data/bids").mkdir(parents=True, exist_ok=True)
+        (tmp / "data/bids/index.json").write_text(json.dumps(idx_p, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        for cid, cp in city_ps.items():
+            (tmp / f"data/bids/{cid}.json").write_text(json.dumps(cp, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        (tmp / "data/bids.json").unlink()
+
+        # 1. VERIFIED downgrade guard blocks VERIFIED -> UNVERIFIED
+        with self.assertRaises(ValueError):
+            patch_bids(
+                root=tmp,
+                patch_data={"items": [{
+                    "controlNo": "900001",
+                    "cityId": "kasukabe",
+                    "category": "設計・調査・測量",
+                    "openDate": "2026-12-10",
+                    "title": "春日部市道路台帳更新業務委託",
+                    "winner": "サンプル航測株式会社",
+                    "amount": 22000000,
+                    "amountBasis": "total",
+                    "contractStatus": "UNKNOWN",
+                    "directLinkStatus": "portal_only",
+                    "verificationStatus": "UNVERIFIED",
+                    "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+                }]},
+            )
+
+        # 2. Cross-channel merge: channel ② city HP PDF matches ①-channel 900001 by (cityId, openDate, amount, winner)
+        #    and promotes officialUrl/directLinkStatus/sources without creating duplicate
+        cross_patch = {
+            "updatedAt": "2026-12-30",
+            "reconciledAt": "2026-12-30",
+            "items": [
+                {
+                    "controlNo": "市HP-20261210-01",
+                    "cityId": "kasukabe",
+                    "category": "設計・調査・測量",
+                    "openDate": "2026-12-10",
+                    "title": "春日部市道路台帳更新業務委託",
+                    "winner": "（株）サンプル航測 支店",
+                    "amount": 22000000,
+                    "amountBasis": "total",
+                    "contractStatus": "CONTRACT_AMOUNT_RECORDED",
+                    "directLinkStatus": "direct_pdf_verified",
+                    "directLinkReason": "春日部市公式HP入札結果PDFを確認済",
+                    "verificationStatus": "VERIFIED",
+                    "officialUrl": "https://www.city.kasukabe.lg.jp/material/files/test_900001.pdf",
+                    "sources": [{
+                        "kind": "city_hp",
+                        "specificity": "direct",
+                        "url": "https://www.city.kasukabe.lg.jp/material/files/test_900001.pdf",
+                        "label": "春日部市公式PDF",
+                    }],
+                },
+                {
+                    "controlNo": "900999",
+                    "cityId": "ageo",
+                    "category": "設計・調査・測量",
+                    "openDate": "2026-12-28",
+                    "title": "上尾市GIS更新業務",
+                    "office": "情報政策課",
+                    "winner": "テストGIS株式会社",
+                    "amount": 6000000,
+                    "amountBasis": "total",
+                    "contractStatus": "UNKNOWN",
+                    "directLinkStatus": "portal_only",
+                    "verificationStatus": "VERIFIED",
+                    "officialUrl": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+                    "participants": [{"name": "テストGIS株式会社", "amount": 6000000, "status": "落札", "isWinner": True}],
+                },
+            ],
+        }
+        before_idx_txt = (tmp / "data/bids/index.json").read_text(encoding="utf-8")
+        res_dry = patch_bids(root=tmp, patch_data=cross_patch, dry_run=True)
+        self.assertTrue(res_dry["dryRun"])
+        self.assertEqual(res_dry["crossChannelMerged"], 1)
+        self.assertEqual(res_dry["added"], 1)
+        self.assertEqual((tmp / "data/bids/index.json").read_text(encoding="utf-8"), before_idx_txt)
+
+        res_apply = patch_bids(root=tmp, patch_data=cross_patch, dry_run=False)
+        self.assertFalse(res_apply["dryRun"])
+        self.assertTrue(res_apply["changed"])
+        self.assertEqual(res_apply["crossChannelMerged"], 1)
+        self.assertEqual(res_apply["added"], 1)
+        self.assertIn("data/manifest.json", res_apply["writtenFiles"])
+
+        merged_after = load_bids_merged(tmp)
+        b900001 = next(b for b in merged_after["items"] if b["controlNo"] == "900001")
+        self.assertEqual(b900001["directLinkStatus"], "direct_pdf_verified")
+        self.assertEqual(b900001["officialUrl"], "https://www.city.kasukabe.lg.jp/material/files/test_900001.pdf")
+        self.assertEqual(b900001["contractStatus"], "CONTRACT_AMOUNT_RECORDED")
+        self.assertFalse(any(b["controlNo"] == "市HP-20261220-01" for b in merged_after["items"]))
+        self.assertGreaterEqual(len(b900001["sources"]), 2)
+
+        # 3. Idempotency: re-applying identical patch yields changed=False
+        snap_idx = (tmp / "data/bids/index.json").read_text(encoding="utf-8")
+        res_again = patch_bids(root=tmp, patch_data=cross_patch, dry_run=False)
+        self.assertFalse(res_again["changed"])
+        self.assertEqual(res_again["added"], 0)
+        self.assertEqual(res_again["updated"], 0)
+        self.assertEqual(res_again["crossChannelMerged"], 0)
+        self.assertEqual((tmp / "data/bids/index.json").read_text(encoding="utf-8"), snap_idx)
+
+        # 4. Manifest stays synced and validate passes
+        sync_source_snapshots(root=tmp, write=True)
+        errs, _, _ = validate(root=tmp)
+        self.assertEqual(errs, [], errs)
+
+    def test_a04_budgets_archives_cross_reference_and_per_city_updated_at(self):
+        tmp = self._make_repo()
+        bp = tmp / "data/budgets.json"
+        bud = json.loads(bp.read_text(encoding="utf-8"))
+        # Rollover kasukabe from FY2026 -> FY2027, archiving FY2026 items (referenced by kasukabe_road_ordered)
+        old_kasukabe = dict(bud["items"][0])
+        bud["updatedAt"] = "2027-02-15"
+        bud["items"][0] = {
+            "cityId": "kasukabe",
+            "fiscalYear": "2027",
+            "status": "VERIFIED",
+            "budgetType": "当初予算",
+            "title": "令和9年度当初予算テスト",
+            "amount": "950億円",
+            "updatedAt": "2027-02-15",
+            "officialUrl": "https://www.city.kasukabe.lg.jp/budget/r9.html",
+            "sources": [{"kind": "budget_book", "specificity": "list", "url": "https://www.city.kasukabe.lg.jp/budget/r9.html", "title": "R9予算"}],
+            "items": [],
+            "archives": [{
+                "fiscalYear": "2026",
+                "status": "VERIFIED",
+                "budgetType": "当初予算",
+                "title": old_kasukabe["title"],
+                "amount": old_kasukabe["amount"],
+                "updatedAt": "2026-12-29",
+                "officialUrl": old_kasukabe["officialUrl"],
+                "sources": old_kasukabe["sources"],
+                "items": old_kasukabe["items"],
+            }],
+        }
+        bud["items"][1]["updatedAt"] = "2026-12-29"
+        bud["items"][1]["archives"] = []
+        bp.write_text(json.dumps(bud, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        sync_manifest(root=tmp)
+        sync_source_snapshots(root=tmp, write=True)
+
+        # 1. validate_data passes bidirectional check via archives[]
+        errs, warns, _ = validate(root=tmp)
+        self.assertEqual(errs, [], errs)
+        # Per-city updatedAt: kasukabe proposal warns, ageo proposal does NOT warn
+        self.assertTrue(any("kasukabe_road_ordered" in w and "budgets/kasukabe" in w for w in warns), warns)
+        self.assertFalse(any("ageo_urban_nurture" in w and "budgets" in w for w in warns), warns)
+
+        # 2. analyze_impact sees archived items (0 false removed_items)
+        before_dir = self._make_repo()
+        rep = analyze_impact(load_impact_snapshot(before_dir), load_impact_snapshot(tmp), today="2027-02-15")
+        self.assertEqual(rep["sourceChanges"]["budgets"]["removed_items"], 0)
+
+        # 3. export_brief_md renders archive summary and archived linked item
+        md = render_brief_markdown(load_repo_data(tmp), generated_at="2027-02-15 10:00:00 +09:00")
+        self.assertIn("過年度予算アーカイブ（FY2026", md)
+        self.assertIn("事業明細［FY2026アーカイブ］", md)
+
+        # 4. Invalid archive (duplicate fiscalYear) fails validation
+        bud["items"][0]["archives"].append(dict(bud["items"][0]["archives"][0]))
+        bp.write_text(json.dumps(bud, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        errs_dup, _, _ = validate(root=tmp)
+        self.assertTrue(any("duplicate fiscalYear" in e for e in errs_dup), errs_dup)
+
+    def test_a07_holiday_window_2027_01_04_strict_pass_and_disable_option(self):
+        # 1. Real repo simulation on 2027-01-04 must pass strict freshness
+        rep_0104 = check_freshness(root=ROOT, today="2027-01-04")
+        self.assertTrue(rep_0104["ok"], rep_0104["strictIssues"])
+        self.assertTrue(rep_0104["holidayShiftEnabled"])
+
+        # 2. Synthetic repo with 2027-01-03 nextCheckAt: passes with holiday shift, fails when disabled
+        tmp = self._make_repo()
+        led_p = tmp / "state/collection-ledger.json"
+        led = json.loads(led_p.read_text(encoding="utf-8"))
+        for c in led["cells"]:
+            if c.get("nextCheckAt"):
+                c["nextCheckAt"] = "2027-01-03"
+        led_p.write_text(json.dumps(led, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+        rep_shifted = check_freshness(root=tmp, today="2027-01-04", apply_holiday_shift=True)
+        self.assertEqual(rep_shifted["ledger"]["overdueCells"], [])
+
+        rep_disabled = check_freshness(root=tmp, today="2027-01-04", apply_holiday_shift=False)
+        self.assertTrue(rep_disabled["ledger"]["overdueCells"])
+
+        # Disabling via config/sources.json also disables holiday shift
+        src_p = tmp / "config/sources.json"
+        src = json.loads(src_p.read_text(encoding="utf-8"))
+        src["freshnessHolidayWindows"] = [{
+            "id": "year_end_new_year",
+            "enabled": False,
+            "monthDayStart": "12-29",
+            "monthDayEnd": "01-03",
+            "shiftDays": 5,
+        }]
+        src_p.write_text(json.dumps(src, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        rep_cfg_off = check_freshness(root=tmp, today="2027-01-04")
+        self.assertFalse(rep_cfg_off["holidayShiftEnabled"])
+        self.assertTrue(rep_cfg_off["ledger"]["overdueCells"])
+
+        # 3. Indiscriminate bids.updatedAt / council.updatedAt per-proposal WARN is removed
+        tmp2 = self._make_repo()
+        bp = tmp2 / "data/bids.json"
+        bids = json.loads(bp.read_text(encoding="utf-8"))
+        bids["updatedAt"] = "2026-12-30"
+        bids["reconciledAt"] = "2026-12-30"
+        bp.write_text(json.dumps(bids, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        pp = tmp2 / "data/proposals.json"
+        props = json.loads(pp.read_text(encoding="utf-8"))
+        props["updatedAt"] = "2026-12-30"
+        pp.write_text(json.dumps(props, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        sync_manifest(root=tmp2)
+        errs2, warns2, _ = validate(root=tmp2)
+        self.assertEqual(errs2, [])
+        # Unrelated proposals with lastVerifiedAt=2026-12-29 must NOT get indiscriminate bids WARN
+        self.assertFalse(any("ageo_urban_nurture" in w and "要再確認" in w for w in warns2), warns2)
+
+        # reconciledAt > updatedAt emits a dedicated WARN
+        bids["reconciledAt"] = "2026-12-31"
+        bp.write_text(json.dumps(bids, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        _, warns3, _ = validate(root=tmp2)
+        self.assertTrue(any("reconciledAt" in w and "updatedAt" in w for w in warns3), warns3)
 
 
 if __name__ == "__main__":

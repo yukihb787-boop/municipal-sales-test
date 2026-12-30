@@ -720,15 +720,17 @@ async function runServiceWorkerTests() {
   const versionMatch = /const\s+VERSION\s*=\s*"([^"]+)"/.exec(swCode);
   assert.ok(versionMatch, "sw.js must define VERSION");
   assert.match(versionMatch[1], /^v\d+-\d+$/, `sw.js VERSION must match v<major>-<minor>, got ${versionMatch[1]}`);
-  assert.equal(versionMatch[1], "v3-27", `sw.js VERSION must be bumped to v3-27, got ${versionMatch[1]}`);
+  assert.equal(versionMatch[1], "v3-28", `sw.js VERSION must be bumped to v3-28, got ${versionMatch[1]}`);
   const shellMatch = /const\s+SHELL\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   const dataMatch = /const\s+DATA\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   assert.ok(shellMatch && dataMatch, "sw.js must define SHELL and DATA");
   assert.ok(!shellMatch[1].includes('"./"'), "sw.js SHELL must not duplicate './' alongside './index.html'");
   assert.ok(shellMatch[1].includes('"./index.html"'), "sw.js SHELL must cache ./index.html");
+  assert.ok(dataMatch[1].includes('"./data/bids/index.json"'), "sw.js DATA must precache ./data/bids/index.json");
+  assert.ok(!dataMatch[1].includes('"./data/bids.json"'), "sw.js DATA must NOT precache monolithic ./data/bids.json");
   assert.ok(!dataMatch[1].includes('"./config/product-keywords.json"'), "sw.js DATA must NOT precache ./config/product-keywords.json (runtime cached)");
   assert.ok(!dataMatch[1].includes('"./state/collection-ledger.json"'), "sw.js DATA must NOT precache ./state/collection-ledger.json (runtime cached)");
-  assert.ok(dataMatch[1].includes('"./state/proposal-review-queue.json"'), "sw.js DATA must cache ./state/proposal-review-queue.json");
+  assert.ok(dataMatch[1].includes('"./state/proposal-review-summary.json"'), "sw.js DATA must cache ./state/proposal-review-summary.json");
   assert.ok(swCode.includes('url.pathname.includes("/state/")'), "sw.js fetch handler must treat /state/ as data");
   assert.ok(swCode.includes('url.pathname.endsWith("/config/product-keywords.json")'), "sw.js fetch handler must runtime-cache product-keywords.json");
   assert.ok(shellMatch[1].includes('"./assets/app-meta.js"'), "sw.js SHELL must cache ./assets/app-meta.js");
@@ -881,7 +883,7 @@ async function runServiceWorkerTests() {
   assert.ok(await fakeCaches.match(ledgerUrl), "collection-ledger.json 200 JSON must be runtime-cached");
 
   // 4d. Navigation fallback: './' serves cached './index.html' offline
-  const idxBucket = await fakeCaches.open("v3-27");
+  const idxBucket = await fakeCaches.open(versionMatch[1]);
   await idxBucket.put("./index.html", new Response("<!doctype html><title>cached</title>", {
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" }
@@ -959,7 +961,7 @@ async function runUiTests() {
     const dataManifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/manifest.json"), "utf8"));
     const baselineJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "state/validation-baseline.json"), "utf8"));
     const proposalsJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/proposals.json"), "utf8"));
-    const bidsJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/bids.json"), "utf8"));
+    const bidsJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/bids/index.json"), "utf8"));
     const budgetsData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/budgets.json"), "utf8"));
     const councilIndexJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/council/index.json"), "utf8"));
     const cityNameById = new Map(councilIndexJson.cities.map((c) => [c.cityId, c.name]));
@@ -1232,6 +1234,10 @@ async function runUiTests() {
       !app.fetchCalls.some((u) => String(u).includes("state/collection-ledger.json")),
       "collection-ledger.json must NOT be fetched during initial boot on #home"
     );
+    assert.ok(
+      !app.fetchCalls.some((u) => /data\/bids\/(?!index\.json)[a-z]+\.json/.test(String(u))),
+      "Per-city bid detail JSONs must NOT be fetched during initial boot"
+    );
 
     const offlineBoot = createAppHarness({ storageMap: new Map(), online: false, failFetchWhenOffline: true });
     try {
@@ -1254,15 +1260,21 @@ async function runUiTests() {
     const saveAllBtn = doc.getElementById("btn-maint-offline-save");
     assert.ok(saveAllBtn, "Maintenance page should have offline save all button");
     assert.match(saveAllBtn.textContent, /^全9自治体をオフライン保存（約\d+(?:\.\d+)?MB）$/);
-    assert.equal(saveAllBtn.textContent, "全9自治体をオフライン保存（約1.5MB）");
+    assert.equal(saveAllBtn.textContent, "全9自治体をオフライン保存（約2.5MB）");
     saveAllBtn.click();
-    await app.flushMicrotasks(15);
+    await app.flushMicrotasks(20);
     const maintBadge = doc.getElementById("maint-offline-badge");
     assert.ok(maintBadge.textContent.includes("保存済み (9/9)"), "Maintenance badge should show all 9 cities saved");
     assert.equal(maintBadge.classList.contains("meta-pill-ok"), true, "Maintenance badge should have meta-pill-ok class");
     assert.ok(doc.getElementById("maint-offline-status").textContent.includes("全9自治体の議会詳細を保存済み"), "Maintenance status should show all 9 cities saved");
     const savedSettings = JSON.parse(sharedStorage.get("msl_v254_settings") || "{}");
     assert.equal(savedSettings.offlineCache.cities.length, 9, "Offline saved metadata should persist 9 cities in msl_v254_settings");
+    for (const c of councilIndexJson.cities) {
+      assert.ok(
+        app.fetchCalls.some((u) => String(u).includes(`data/bids/${c.cityId}.json`)),
+        `Offline save all must fetch data/bids/${c.cityId}.json`
+      );
+    }
     assert.ok(
       app.fetchCalls.some((u) => String(u).includes("config/product-keywords.json")),
       "Offline save all must fetch config/product-keywords.json for SW caching"
@@ -1400,17 +1412,19 @@ async function runUiTests() {
     app.win.history.back();
     await app.flushMicrotasks();
 
-    // 3. Bid modal: Japanese headings + verificationNote folded & initially closed
+    // 3. Bid modal: Japanese headings + lazy-loaded participants & verificationNote folded & initially closed
     doc.querySelector('[data-tab="bids"]').click();
     await app.flushMicrotasks();
     const bidBtnWithNote = doc.querySelector('#bids-list [data-open-bid]');
     assert.ok(bidBtnWithNote, "Should find bid detail button");
     bidBtnWithNote.click();
-    await app.flushMicrotasks();
+    await app.flushMicrotasks(12);
     const bidModalText = doc.getElementById("modal-body").textContent;
     assert.ok(!bidModalText.includes("RecordKey"), "Bid modal must not show English label RecordKey");
     assert.ok(!bidModalText.includes("priceBasis"), "Bid modal must not show English label priceBasis");
+    assert.ok(bidModalText.includes("応札参加者"), "Bid modal must display lazy-loaded participants section");
     const bidNoteDisclosures = doc.querySelectorAll("#modal-body details.verification-note-disclosure");
+    assert.ok(bidNoteDisclosures.length >= 1, "Bid modal must expand lazy-loaded verificationNote disclosure");
     for (const d of bidNoteDisclosures) {
       assert.equal(d.open, false, "Bid modal verification note disclosures must be initially closed");
     }
@@ -2176,19 +2190,16 @@ async function runUiTests() {
             d.items[0].evidenceRefs.budgets = [d.items[0].cityId];
           }
         },
-        "state/proposal-review-queue.json": (q) => {
+        "state/proposal-review-summary.json": (q) => {
           q.items = [{
             queueId: `cand:${stalePropId}:bids:999:bid_new:deadbeef`,
-            sourceHash: "deadbeef",
             status: "open",
             priority: "high",
             proposalId: stalePropId,
             cityId: freshnessPropsJson.items[0].cityId,
             sourceLayer: "bids",
             sourceId: "999",
-            trigger: "bid_new",
-            orderedRisk: true,
-            reason: "テスト既発注化要注意"
+            orderedRisk: true
           }];
           q.summary = { total: 1, open: 1, in_review: 0, resolved: 0, dismissed: 0, orderedRiskOpen: 1 };
         }
@@ -2214,6 +2225,74 @@ async function runUiTests() {
       freshnessHarness.cleanup();
     }
     console.log("PASS [M-03 UI freshness]: per-proposal 4-source freshness, orderedRisk badge, 5-layer ledger & queue summary");
+
+    // -----------------------------------------------------------------------
+    // A-02 Lazy bid detail load + A-04 Budget archives rendering (isolated harness)
+    // -----------------------------------------------------------------------
+    const stage1Harness = createAppHarness({
+      storageMap: new Map(),
+      overrideJson: {
+        "data/budgets.json": (d) => {
+          const hk = d.items.find((x) => x.cityId === "hidaka");
+          if (hk) {
+            hk.archives = [{
+              fiscalYear: "2025",
+              status: "VERIFIED",
+              budgetType: "当初予算",
+              title: "令和7年度アーカイブ予算テスト",
+              amount: "10,000千円",
+              officialUrl: "https://www.city.hidaka.lg.jp/information/79/84/r8_zaisei/34519.html",
+              sources: [],
+              items: [{
+                id: "bud_hidaka_2025_archive_test",
+                name: "アーカイブ事業明細テスト",
+                amount: "5,000千円",
+                sourceUrl: "https://www.city.hidaka.lg.jp/material/files/group/6/R8_ippan.pdf",
+                pdfPage: 1,
+                proposalIds: ["hidaka_komasho_gis"]
+              }]
+            }];
+          }
+        }
+      }
+    });
+    try {
+      await stage1Harness.flushMicrotasks();
+      assert.ok(
+        !stage1Harness.fetchCalls.some((u) => /data\/bids\/(?!index\.json)[a-z]+\.json/.test(String(u))),
+        "Initial boot must not fetch per-city bid detail files"
+      );
+      stage1Harness.doc.querySelector('[data-tab="bids"]').click();
+      await stage1Harness.flushMicrotasks();
+      const firstBidOpen = stage1Harness.doc.querySelector('#bids-list [data-open-bid]');
+      assert.ok(firstBidOpen, "Expected bid detail button in bids list");
+      firstBidOpen.click();
+      await stage1Harness.flushMicrotasks(12);
+      assert.ok(
+        stage1Harness.fetchCalls.some((u) => /data\/bids\/(?!index\.json)[a-z]+\.json/.test(String(u))),
+        "Opening bid detail modal must lazy-load per-city bid detail JSON"
+      );
+      stage1Harness.win.history.back();
+      await stage1Harness.flushMicrotasks();
+
+      // Verify A-04 budget archives disclosure on city detail and proposal modal
+      stage1Harness.doc.querySelector('[data-tab="home"]').click();
+      await stage1Harness.flushMicrotasks();
+      stage1Harness.doc.querySelector('[data-open-city="hidaka"]').click();
+      await stage1Harness.flushMicrotasks();
+      const archDisc = stage1Harness.doc.querySelector('[data-budget-archives="1"]');
+      assert.ok(archDisc, "City detail must render collapsible budget archives disclosure when archives[] is non-empty");
+      assert.ok(archDisc.textContent.includes("令和7年度アーカイブ予算テスト"));
+
+      stage1Harness.doc.querySelector('[data-open-proposal="hidaka_komasho_gis"]').click();
+      await stage1Harness.flushMicrotasks();
+      const propBudEv = stage1Harness.doc.querySelector('#modal-evidence-section [data-evidence-category="budgets"]');
+      assert.ok(propBudEv && propBudEv.textContent.includes("アーカイブ事業明細テスト"), "Proposal modal must render linked archived budget items");
+      assert.ok(propBudEv.textContent.includes("FY2025アーカイブ"), "Archived budget item must show FY archive tag");
+    } finally {
+      stage1Harness.cleanup();
+    }
+    console.log("PASS [Stage1 A-02/A-04 UI]: lazy bid detail fetch & budget archives rendering");
 
     // -----------------------------------------------------------------------
     // Invariant check: C-2 NOT implemented & 検討≠実施決定 preserved

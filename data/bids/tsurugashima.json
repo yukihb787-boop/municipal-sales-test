@@ -1,0 +1,1704 @@
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "tsurugashima",
+ "name": "鶴ヶ島市",
+ "updatedAt": "2026-12-30",
+ "counts": {
+  "total": 27
+ },
+ "templates": {
+  "verificationNotes": {
+   "vn_0": "【補完・原票照合済（自治体公式PDF）】Phase4統合JSON（旧由来）から補完。2026-12-30に自治体公式入札結果PDFで案件名・落札者・落札額の一致を確認済。",
+   "vn_1": "埼玉県電子入札情報公開システムにて開札日・法人番号を公式確認済。"
+  },
+  "directLinkReasons": {
+   "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
+   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
+  },
+  "sources": {
+   "src_0": {
+    "kind": "portal",
+    "specificity": "portal",
+    "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+    "label": "埼玉県電子入札総合案内"
+   }
+  }
+ },
+ "items": [
+  {
+   "recordKey": "物品|鶴ヶ島市|市HP-20261207-PC",
+   "controlNo": "市HP-20261207-PC",
+   "participants": [
+    {
+     "name": "SMTBリース株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "NECキャピタルソリューション株式会社 関東支店",
+     "amount": 1612000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "NTT・TCリース株式会社 関東支店",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "FLCS株式会社 関東信越支店",
+     "amount": 1607300,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社JECC",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東京センチュリー株式会社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "みずほ東芝リース株式会社",
+     "amount": 1578700,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "三菱HCキャピタル株式会社",
+     "amount": 1635000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "リコーリース株式会社 関東支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "りそなリース株式会社",
+     "amount": 1594100,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "鶴ヶ島市公式HP「令和8年12月7日入札結果」PDFより2026-12-28公式取得",
+   "directLinkReason": "鶴ヶ島市公式HP「令和8年12月7日入札結果」ページで確認済。",
+   "sources": [
+    {
+     "kind": "list_page",
+     "specificity": "list",
+     "url": "https://www.city.tsurugashima.lg.jp/shigoto-sangyou/nyusatsu-keiyaku/kekka/r08/page012667.html",
+     "label": "鶴ヶ島市公式入札結果ページ"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|386090",
+   "controlNo": "386090",
+   "projectNo": "20260100049",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 4380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 4350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 4290000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 4420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 4330000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNote": "埼玉県電子入札情報公開システムにて管理番号386090・案件番号20260100049として2026-12-28公式確認済。",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|380943",
+   "controlNo": "380943",
+   "projectNo": "20260100032",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 6140000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 6150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 6160000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 6070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 6200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 6120000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 5990000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1783905821_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|380944",
+   "controlNo": "380944",
+   "participants": [
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 4450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 3190000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNote": "埼玉県電子入札情報公開システムにて開札日・件名・落札額・法人番号・落札者表記を公式確認済。",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|378609",
+   "controlNo": "378609",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 5580000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 5730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 5720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 5680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 5710000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|375481",
+   "controlNo": "375481",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 3620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 3650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 3630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 3630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 3660000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 3540000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|375487",
+   "controlNo": "375487",
+   "participants": [
+    {
+     "name": "大日本ダイヤコンサルタント株式会社 関東支社",
+     "amount": 17055000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 16920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 16500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 16150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社国際開発コンサルタンツ 北関東事務所",
+     "amount": 16900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 16797000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オリエンタルコンサルタンツ 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|375488",
+   "controlNo": "375488",
+   "projectNo": "20260100006",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東洋測地調査株式会社 本店",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "ニチレキ株式会社 埼玉営業所",
+     "amount": 4600000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1777258595_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|368680",
+   "controlNo": "368680",
+   "projectNo": "20250100044",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 13980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 14200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 14500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 14150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社椿測量 本店",
+     "amount": 14600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 14140000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 14350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 14200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1761618594_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|360981",
+   "controlNo": "360981",
+   "projectNo": "20250100027",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 4650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社双葉 埼玉営業所",
+     "amount": 4640000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本都市技術株式会社 埼玉事務所",
+     "amount": 4670000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 4620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 4550000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1749610333_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|360990",
+   "controlNo": "360990",
+   "projectNo": "20250100025",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 3790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 3650000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 3750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 3770000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1749610345_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|358767",
+   "controlNo": "358767",
+   "projectNo": "20250100013",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 3360000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 3250000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 3290000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 3350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社椿測量 本店",
+     "amount": 3320000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1747628832_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|342751",
+   "controlNo": "342751",
+   "projectNo": "20240100048",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "公共地研株式会社 本店",
+     "amount": 1197450,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ゼンリン 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 1596600,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 1596600,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1718176372_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|342752",
+   "controlNo": "342752",
+   "projectNo": "20240100037",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 23800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 23600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 23950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 23620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 23500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 23800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 24000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 24000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1718176376_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|342753",
+   "controlNo": "342753",
+   "projectNo": "20240100038",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 4530000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 4570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 4450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 4560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 4630000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1718176379_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|340467",
+   "controlNo": "340467",
+   "projectNo": "20240100020",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 10990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 11240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 10610000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10710000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 10740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 11200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 10100000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1716199445_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|340472",
+   "controlNo": "340472",
+   "projectNo": "20240100030",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 15560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 15500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 15370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 15290000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 15630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 15580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社椿測量 本店",
+     "amount": 15600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 15800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1716199465_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|327347",
+   "controlNo": "327347",
+   "projectNo": "20230100074",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 10740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 10500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 10430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 10270000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 10570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 10550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 10650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社椿測量 本店",
+     "amount": 10590000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1691130891_doc_165_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|327348",
+   "controlNo": "327348",
+   "projectNo": "20230100073",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 3720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 3590000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 3620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 3690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 3750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 3720000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1691130895_doc_165_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|323248",
+   "controlNo": "323248",
+   "projectNo": "20230100053",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 12320000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 12100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 12130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 12050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 11950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 12180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 12250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 12300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1686113336_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|307407",
+   "controlNo": "307407",
+   "projectNo": "22000000936",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 29300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 29000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 29180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 28850000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 29200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 29080000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 29500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "有限会社椿測量 本店",
+     "amount": 29200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 29800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1657710306_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|304886",
+   "controlNo": "304886",
+   "projectNo": "22000000282",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 4340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 4300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 4430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1654756260_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|303237",
+   "controlNo": "303237",
+   "projectNo": "22000000276",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 6780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 6530000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 6400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 6630000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 6540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 6730000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1653037618_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|301455",
+   "controlNo": "301455",
+   "projectNo": "22000000008",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 10960000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 10900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 10800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 10850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 10900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日野 本店",
+     "amount": 10100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 10550000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1650860096_doc_291_0.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|286108",
+   "controlNo": "286108",
+   "projectNo": "21000000574",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 6190000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 6300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 6250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 6230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 6250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 6350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1623223137_doc_291_2.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|286111",
+   "controlNo": "286111",
+   "projectNo": "21000000426",
+   "participants": [
+    {
+     "name": "司測量設計調査株式会社 鶴ヶ島支店",
+     "amount": 7380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社セントラル測量 鶴ヶ島営業所",
+     "amount": 7300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "測技テラノ株式会社 本店",
+     "amount": 7300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 鶴ヶ島支店",
+     "amount": 7150000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 鶴ヶ島営業所",
+     "amount": 7250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社神田測量設計 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1623223137_doc_291_4.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|鶴ヶ島市|284662",
+   "controlNo": "284662",
+   "projectNo": "21000000394",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 9550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 9200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 9600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8650000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0",
+    {
+     "kind": "result_pdf",
+     "specificity": "direct",
+     "url": "https://www.city.tsurugashima.lg.jp/data/doc/1621580123_doc_291_4.pdf",
+     "label": "自治体公式入札結果PDF"
+    }
+   ]
+  }
+ ]
+}

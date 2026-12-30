@@ -27,7 +27,7 @@
     { "key": "manifest", "label": "マニフェスト", "path": "data/manifest.json", "manifestKey": null },
     { "key": "plans", "label": "計画・施政方針", "path": "data/plans.json", "manifestKey": "plans" },
     { "key": "budgets", "label": "予算", "path": "data/budgets.json", "manifestKey": "budgets" },
-    { "key": "bids", "label": "入札", "path": "data/bids.json", "manifestKey": "bids" },
+    { "key": "bids", "label": "入札", "path": "data/bids/index.json", "manifestKey": "bids" },
     { "key": "proposals", "label": "営業仮説", "path": "data/proposals.json", "manifestKey": "proposals" },
     { "key": "councilIndex", "label": "議会一覧", "path": "data/council/index.json", "manifestKey": "council" }
   ],

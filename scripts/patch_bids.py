@@ -1,0 +1,697 @@
+#!/usr/bin/env python3
+"""Differential updater and cross-channel merger for public bids data.
+
+Supports both the canonical split format (``data/bids/index.json`` +
+``data/bids/<cityId>.json``) and legacy monolithic ``data/bids.json``.
+
+Features:
+  - ``--dry-run`` validation without modifying any file
+  - Strict idempotency (re-applying the same patch yields zero file changes)
+  - ``VERIFIED`` / ``VERIFIED_CORRECTED`` downgrade guard (override with
+    ``--allow-status-downgrade``)
+  - Existing non-empty ``participants`` protection against accidental wipe
+  - Cross-channel deduplication & promotion merge between channel ① (Saitama
+    e-bid portal) and channel ② (municipality HP result PDF/page): matches by
+    ``(cityId, openDate, amount, normalized_winner)`` or
+    ``(cityId, openDate, normalized_title)``, preserving the existing ①-channel
+    ``controlNo`` / ``recordKey`` while promoting direct PDF URL,
+    ``directLinkStatus``, ``sources[]``, ``verificationStatus``, and
+    ``contractStatus``.
+  - Atomic multi-file update via ``StagingBatch`` + automatic
+    ``data/manifest.json`` synchronization.
+
+Usage:
+    python3 scripts/patch_bids.py --input patch.json [--dry-run] [--format text|json]
+    python3 scripts/patch_bids.py --rebuild-index-only [--dry-run]
+"""
+import argparse
+import datetime
+import json
+import pathlib
+import re
+import sys
+import unicodedata
+from urllib.parse import urlparse
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from app_meta import (  # noqa: E402
+    CITIES,
+    CITY_NAMES,
+    FORBIDDEN_BID_URL_TOKENS,
+    FORBIDDEN_LEGACY_NOTE_TOKENS,
+    VALID_BID_AMOUNT_BASES,
+    VALID_BID_CATEGORIES,
+    VALID_BID_CONTRACT_STATUSES,
+    VALID_BID_DIRECT_LINK_STATUSES,
+    VALID_BID_VERIFICATION_STATUSES,
+    VALID_CITY_IDS,
+)
+from atomic_io import StagingBatch  # noqa: E402
+from bids_loader import (  # noqa: E402
+    BIDS_INDEX_REL,
+    BIDS_LEGACY_REL,
+    build_bids_index_payload,
+    build_delta_bid_city_payload,
+    has_split_bids,
+    load_bids_merged,
+    split_bids_payload,
+)
+from sync_manifest import build_manifest  # noqa: E402
+
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+VERIFICATION_RANK = {
+    "NOT_FOUND_DELETE_RECOMMENDED": 0,
+    "SIMILAR_ONLY_HOLD": 0,
+    "UNVERIFIED": 1,
+    "VERIFIED": 2,
+    "VERIFIED_CORRECTED": 3,
+}
+
+DIRECT_LINK_RANK = {
+    "portal_only": 0,
+    "list_page_verified": 1,
+    "direct_page_verified": 2,
+    "direct_pdf_verified": 3,
+}
+
+CONTRACT_STATUS_RANK = {
+    "UNKNOWN": 0,
+    "CONTRACT_AMOUNT_RECORDED": 1,
+    "CONTRACTED": 2,
+    "COMPLETED": 3,
+}
+
+CORP_DESIGNATOR_RE = re.compile(
+    r"(株式会社|\(株\)|（株）|有限会社|\(有\)|（有）|合同会社|合資会社|合名会社|一般社団法人|公益社団法人|一般財団法人|公益財団法人)"
+)
+BRANCH_SUFFIX_RE = re.compile(
+    r"(北関東支店|関東支店|埼玉支店|東京支店|さいたま支店|本店|本社|支店|営業所|事務所|出張所)$"
+)
+TITLE_NOISE_RE = re.compile(r"[\s\u3000・、。，．,./／\-―－‐（）()「」『』【】\[\]<>＜＞:：;；]+")
+WINNER_NOISE_RE = re.compile(r"[\s\u3000・、。，．,./／\-―－‐（）()「」『』【】]+")
+EBID_CONTROL_NO_RE = re.compile(r"^\d{6}$|^\d{10,12}$")
+
+
+def _is_valid_http_url(url):
+    if not isinstance(url, str):
+        return False
+    trimmed = url.strip()
+    if not trimmed or trimmed != url or any(ch.isspace() for ch in trimmed):
+        return False
+    try:
+        parsed = urlparse(trimmed)
+    except ValueError:
+        return False
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc) and "." in parsed.netloc
+
+
+def _validate_iso_date(val, label):
+    if not isinstance(val, str) or not ISO_DATE_RE.match(val.strip()):
+        raise ValueError(f"invalid ISO date for {label}: {val!r}")
+    try:
+        return datetime.date.fromisoformat(val.strip()).isoformat()
+    except ValueError as exc:
+        raise ValueError(f"invalid ISO date for {label}: {val!r}") from exc
+
+
+def normalize_bid_title(title):
+    """Normalize a bid title for cross-channel matching (NFKC, lower, strip punctuation)."""
+    norm = unicodedata.normalize("NFKC", str(title or "")).lower()
+    return TITLE_NOISE_RE.sub("", norm)
+
+
+def normalize_bid_winner(winner):
+    """Normalize a winner company name for cross-channel matching."""
+    norm = unicodedata.normalize("NFKC", str(winner or "")).strip().lower()
+    norm = CORP_DESIGNATOR_RE.sub("", norm)
+    norm = WINNER_NOISE_RE.sub("", norm)
+    norm = BRANCH_SUFFIX_RE.sub("", norm)
+    return norm
+
+
+def _is_ebid_control_no(cno):
+    return isinstance(cno, str) and bool(EBID_CONTROL_NO_RE.match(cno.strip()))
+
+
+def _detect_channel(item, channel_hint="auto"):
+    if channel_hint in ("ebid", "city_hp"):
+        return channel_hint
+    cno = str(item.get("controlNo") or "")
+    dls = item.get("directLinkStatus") or ""
+    url = str(item.get("officialUrl") or "")
+    if cno.startswith("市HP-") or cno.startswith("契第"):
+        return "city_hp"
+    if dls in ("direct_pdf_verified", "direct_page_verified", "list_page_verified"):
+        return "city_hp"
+    if url and "pref.saitama.lg.jp" not in url and "ebid2.pref.saitama.lg.jp" not in url:
+        return "city_hp"
+    return "ebid"
+
+
+def _merge_sources_union(existing_sources, incoming_sources):
+    merged = []
+    seen_urls = set()
+    for src_list in (existing_sources or [], incoming_sources or []):
+        if not isinstance(src_list, list):
+            continue
+        for src in src_list:
+            if not isinstance(src, dict):
+                continue
+            u = str(src.get("url") or "").strip()
+            key = u.lower() if u else json.dumps(src, ensure_ascii=False, sort_keys=True)
+            if key in seen_urls:
+                continue
+            seen_urls.add(key)
+            merged.append(dict(src))
+    return merged
+
+
+def _sort_bids_items(items):
+    def _key(b):
+        od = str(b.get("openDate") or "")
+        has_od = 0 if ISO_DATE_RE.match(od) else 1
+        inv_od = "".join(chr(ord("9") - ord(c)) if c.isdigit() else c for c in od) if not has_od else ""
+        return (has_od, inv_od, str(b.get("cityId") or ""), str(b.get("recordKey") or b.get("controlNo") or ""))
+
+    return sorted(items, key=_key)
+
+
+def _canon_bid(item):
+    return json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def _validate_bids_items(items):
+    seen_cno = set()
+    seen_rkey = set()
+    for idx, b in enumerate(items):
+        ctx = f"bids[{idx}]({b.get('controlNo') or b.get('recordKey')})"
+        cno = b.get("controlNo")
+        if not isinstance(cno, str) or not cno.strip() or cno != cno.strip():
+            raise ValueError(f"{ctx}: invalid or missing controlNo {cno!r}")
+        if cno in seen_cno:
+            raise ValueError(f"{ctx}: duplicate controlNo {cno!r}")
+        seen_cno.add(cno)
+
+        rkey = b.get("recordKey")
+        if not isinstance(rkey, str) or not rkey.strip():
+            raise ValueError(f"{ctx}: invalid or missing recordKey {rkey!r}")
+        if rkey in seen_rkey:
+            raise ValueError(f"{ctx}: duplicate recordKey {rkey!r}")
+        seen_rkey.add(rkey)
+
+        cid = b.get("cityId")
+        if cid not in VALID_CITY_IDS:
+            raise ValueError(f"{ctx}: invalid cityId {cid!r}")
+
+        _validate_iso_date(b.get("openDate"), f"{ctx}.openDate")
+
+        if b.get("category") not in VALID_BID_CATEGORIES:
+            raise ValueError(f"{ctx}: invalid category {b.get('category')!r}")
+        if b.get("amountBasis") not in VALID_BID_AMOUNT_BASES:
+            raise ValueError(f"{ctx}: invalid amountBasis {b.get('amountBasis')!r}")
+        amt = b.get("amount")
+        if amt is None:
+            if b.get("amountBasis") != "unknown":
+                raise ValueError(f"{ctx}: amount is null but amountBasis={b.get('amountBasis')!r}")
+        elif isinstance(amt, bool) or not isinstance(amt, (int, float)) or amt < 0:
+            raise ValueError(f"{ctx}: invalid amount {amt!r}")
+        if b.get("contractStatus") not in VALID_BID_CONTRACT_STATUSES:
+            raise ValueError(f"{ctx}: invalid contractStatus {b.get('contractStatus')!r}")
+        if b.get("directLinkStatus") not in VALID_BID_DIRECT_LINK_STATUSES:
+            raise ValueError(f"{ctx}: invalid directLinkStatus {b.get('directLinkStatus')!r}")
+        if b.get("verificationStatus") not in VALID_BID_VERIFICATION_STATUSES:
+            raise ValueError(f"{ctx}: invalid verificationStatus {b.get('verificationStatus')!r}")
+
+        url = b.get("officialUrl")
+        if not _is_valid_http_url(url):
+            raise ValueError(f"{ctx}: invalid officialUrl {url!r}")
+        for tok in FORBIDDEN_BID_URL_TOKENS:
+            if tok in url:
+                raise ValueError(f"{ctx}: officialUrl contains forbidden action token {tok!r}")
+        vn = str(b.get("verificationNote") or "")
+        for tok in FORBIDDEN_LEGACY_NOTE_TOKENS:
+            if tok in vn:
+                raise ValueError(f"{ctx}: verificationNote contains forbidden legacy token {tok!r}")
+        for s_idx, s in enumerate(b.get("sources") or []):
+            if isinstance(s, dict) and s.get("url") and not _is_valid_http_url(s.get("url")):
+                raise ValueError(f"{ctx}.sources[{s_idx}]: invalid URL {s.get('url')!r}")
+
+
+def _find_cross_channel_match(incoming, existing_items):
+    """Find an existing record matching ``incoming`` across channels ① and ②."""
+    cid = incoming.get("cityId")
+    od = incoming.get("openDate")
+    if not cid or not od:
+        return None
+    inc_amt = incoming.get("amount")
+    inc_win = normalize_bid_winner(incoming.get("winner"))
+    inc_title = normalize_bid_title(incoming.get("title"))
+
+    for ex in existing_items:
+        if ex.get("cityId") != cid or ex.get("openDate") != od:
+            continue
+        # Rule 1: (cityId, openDate, amount, normalized_winner)
+        ex_amt = ex.get("amount")
+        ex_win = normalize_bid_winner(ex.get("winner"))
+        if (
+            inc_amt is not None
+            and ex_amt is not None
+            and inc_amt == ex_amt
+            and inc_win
+            and ex_win
+            and (inc_win == ex_win or (min(len(inc_win), len(ex_win)) >= 4 and (inc_win in ex_win or ex_win in inc_win)))
+        ):
+            return ex
+        # Rule 2: (cityId, openDate, normalized_title)
+        ex_title = normalize_bid_title(ex.get("title"))
+        if len(inc_title) >= 6 and inc_title == ex_title:
+            return ex
+    return None
+
+
+def _merge_bid_records(
+    prev,
+    incoming,
+    *,
+    is_cross_channel=False,
+    allow_status_downgrade=False,
+    allow_overwrite_participants=False,
+):
+    """Merge ``incoming`` into ``prev`` respecting downgrade & participant guards."""
+    prev_vs = prev.get("verificationStatus")
+    inc_vs = incoming.get("verificationStatus")
+    if (
+        not allow_status_downgrade
+        and prev_vs in VERIFICATION_RANK
+        and inc_vs in VERIFICATION_RANK
+        and VERIFICATION_RANK[prev_vs] >= 2
+        and VERIFICATION_RANK[inc_vs] < VERIFICATION_RANK[prev_vs]
+    ):
+        raise ValueError(
+            f"verificationStatus downgrade blocked for {prev.get('controlNo')}: "
+            f"{prev_vs!r} -> {inc_vs!r} (use --allow-status-downgrade if intentional)"
+        )
+
+    merged = dict(prev)
+
+    if is_cross_channel:
+        # Preserve existing ①-channel identity (controlNo, recordKey, projectNo)
+        # Promote direct link, sources[], verificationStatus, contractStatus, and fill missing fields.
+        prev_dls_rank = DIRECT_LINK_RANK.get(prev.get("directLinkStatus"), 0)
+        inc_dls_rank = DIRECT_LINK_RANK.get(incoming.get("directLinkStatus"), 0)
+
+        prev_sources = list(prev.get("sources") or [])
+        if prev.get("officialUrl") and not any(
+            isinstance(s, dict) and s.get("url") == prev.get("officialUrl") for s in prev_sources
+        ):
+            prev_sources.append({
+                "kind": "portal" if prev_dls_rank == 0 else "official",
+                "specificity": "portal" if prev_dls_rank == 0 else "direct",
+                "url": prev["officialUrl"],
+                "label": "埼玉県電子入札総合案内" if prev_dls_rank == 0 else "公式出典",
+            })
+        inc_sources = list(incoming.get("sources") or [])
+        if incoming.get("officialUrl") and not any(
+            isinstance(s, dict) and s.get("url") == incoming.get("officialUrl") for s in inc_sources
+        ):
+            inc_spec = "direct" if inc_dls_rank >= 2 else ("list" if inc_dls_rank == 1 else "portal")
+            inc_sources.append({
+                "kind": "city_hp",
+                "specificity": inc_spec,
+                "url": incoming["officialUrl"],
+                "label": incoming.get("directLinkLabel") or "自治体公式入札結果",
+            })
+        merged["sources"] = _merge_sources_union(prev_sources, inc_sources)
+
+        if inc_dls_rank > prev_dls_rank and incoming.get("officialUrl"):
+            merged["officialUrl"] = incoming["officialUrl"]
+            merged["directLinkStatus"] = incoming["directLinkStatus"]
+            if incoming.get("directLinkReason"):
+                merged["directLinkReason"] = incoming["directLinkReason"]
+
+        if (
+            inc_vs in VERIFICATION_RANK
+            and VERIFICATION_RANK[inc_vs] > VERIFICATION_RANK.get(prev_vs, -1)
+        ):
+            merged["verificationStatus"] = inc_vs
+            if incoming.get("verificationNote"):
+                merged["verificationNote"] = incoming["verificationNote"]
+        elif incoming.get("verificationNote") and not prev.get("verificationNote"):
+            merged["verificationNote"] = incoming["verificationNote"]
+
+        inc_cs = incoming.get("contractStatus")
+        if (
+            inc_cs in CONTRACT_STATUS_RANK
+            and CONTRACT_STATUS_RANK[inc_cs] > CONTRACT_STATUS_RANK.get(prev.get("contractStatus"), -1)
+        ):
+            merged["contractStatus"] = inc_cs
+
+        # Upgrade participants only if incoming provides strictly richer data
+        prev_pts = prev.get("participants") if isinstance(prev.get("participants"), list) else []
+        inc_pts = incoming.get("participants") if isinstance(incoming.get("participants"), list) else []
+        if inc_pts and (not prev_pts or (prev.get("participantsIncomplete") and len(inc_pts) > len(prev_pts))):
+            merged["participants"] = inc_pts
+            if "participantsIncomplete" in incoming:
+                merged["participantsIncomplete"] = incoming["participantsIncomplete"]
+            elif len(inc_pts) > len(prev_pts):
+                merged.pop("participantsIncomplete", None)
+
+        # Fill blank metadata fields without overwriting confirmed e-bid fields
+        for opt_k in ("winnerCorpNo", "office", "priceBasis"):
+            if not merged.get(opt_k) and incoming.get(opt_k):
+                merged[opt_k] = incoming[opt_k]
+        return merged
+
+    # Same-key update: field-level merge with protections
+    for k, v in incoming.items():
+        if k == "sources":
+            merged["sources"] = _merge_sources_union(prev.get("sources"), v)
+        elif k == "participants":
+            prev_pts = prev.get("participants") if isinstance(prev.get("participants"), list) else []
+            if isinstance(v, list) and len(v) == 0 and len(prev_pts) > 0 and not allow_overwrite_participants:
+                continue
+            if (
+                incoming.get("participantsIncomplete")
+                and not prev.get("participantsIncomplete")
+                and len(prev_pts) > len(v or [])
+                and not allow_overwrite_participants
+            ):
+                continue
+            merged["participants"] = v
+        elif k == "verificationStatus":
+            merged["verificationStatus"] = v
+        elif k in ("recordKey", "controlNo"):
+            merged[k] = prev.get(k) or v
+        else:
+            merged[k] = v
+    return merged
+
+
+def _load_patch_payload(input_path):
+    raw = json.loads(pathlib.Path(input_path).read_text(encoding="utf-8"))
+    if isinstance(raw, list):
+        return {"items": raw}
+    if isinstance(raw, dict) and isinstance(raw.get("items"), list):
+        return raw
+    raise ValueError("patch input must be a JSON list of bid items or an object with 'items' list")
+
+
+def _resolve_cities(root, existing_bids):
+    raw_cities = (existing_bids or {}).get("cities")
+    if isinstance(raw_cities, list) and raw_cities:
+        return [(c["cityId"], c["name"]) for c in raw_cities if isinstance(c, dict) and c.get("cityId")]
+    return list(CITIES)
+
+
+def patch_bids(
+    root=ROOT,
+    patch_data=None,
+    updated_at=None,
+    reconciled_at=None,
+    channel="auto",
+    allow_status_downgrade=False,
+    allow_overwrite_participants=False,
+    rebuild_index_only=False,
+    dry_run=False,
+):
+    """Apply a differential patch to bids data (split or legacy) with StagingBatch."""
+    root = pathlib.Path(root)
+    split_mode = has_split_bids(root)
+    existing_bids = load_bids_merged(root)
+    if not isinstance(existing_bids, dict):
+        raise FileNotFoundError(f"bids data not found under {root}")
+
+    cities = _resolve_cities(root, existing_bids)
+    existing_items = list(existing_bids.get("items") or [])
+    existing_exceptions = list(existing_bids.get("exceptions") or [])
+
+    requested_updated_at = _validate_iso_date(updated_at, "updatedAt") if updated_at else (
+        _validate_iso_date(patch_data["updatedAt"], "patch.updatedAt")
+        if isinstance(patch_data, dict) and patch_data.get("updatedAt") else None
+    )
+    requested_reconciled_at = _validate_iso_date(reconciled_at, "reconciledAt") if reconciled_at else (
+        _validate_iso_date(patch_data["reconciledAt"], "patch.reconciledAt")
+        if isinstance(patch_data, dict) and patch_data.get("reconciledAt") else None
+    )
+
+    added_keys = []
+    updated_keys = []
+    cross_channel_merged = []
+    unchanged_keys = []
+
+    if not rebuild_index_only:
+        if not isinstance(patch_data, dict) or not isinstance(patch_data.get("items"), list):
+            raise ValueError("patch_data must contain an 'items' list")
+
+        items_list = [dict(it) for it in existing_items]
+        by_rkey = {it["recordKey"]: idx for idx, it in enumerate(items_list) if it.get("recordKey")}
+        by_cno = {it["controlNo"]: idx for idx, it in enumerate(items_list) if it.get("controlNo")}
+
+        for p_idx, raw_item in enumerate(patch_data["items"]):
+            if not isinstance(raw_item, dict):
+                raise ValueError(f"patch.items[{p_idx}]: must be an object")
+            inc = dict(raw_item)
+            cid = inc.get("cityId")
+            if cid not in VALID_CITY_IDS:
+                raise ValueError(f"patch.items[{p_idx}]: invalid cityId {cid!r}")
+            cno = inc.get("controlNo")
+            if not isinstance(cno, str) or not cno.strip():
+                raise ValueError(f"patch.items[{p_idx}]: missing controlNo")
+            cno = cno.strip()
+            inc["controlNo"] = cno
+            if not inc.get("recordKey"):
+                cat = inc.get("category") or "その他"
+                inc["recordKey"] = f"{cat}|{CITY_NAMES.get(cid, cid)}|{cno}"
+
+            rkey = inc["recordKey"]
+            match_idx = by_rkey.get(rkey)
+            if match_idx is None:
+                match_idx = by_cno.get(cno)
+
+            is_cross = False
+            if match_idx is None:
+                cross_hit = _find_cross_channel_match(inc, items_list)
+                if cross_hit is not None:
+                    match_idx = by_rkey.get(cross_hit.get("recordKey"))
+                    if match_idx is None:
+                        match_idx = by_cno.get(cross_hit.get("controlNo"))
+                    is_cross = True
+
+            if match_idx is not None:
+                prev = items_list[match_idx]
+                merged = _merge_bid_records(
+                    prev,
+                    inc,
+                    is_cross_channel=is_cross,
+                    allow_status_downgrade=allow_status_downgrade,
+                    allow_overwrite_participants=allow_overwrite_participants,
+                )
+                if _canon_bid(merged) == _canon_bid(prev):
+                    unchanged_keys.append(prev.get("controlNo") or prev.get("recordKey"))
+                    continue
+                items_list[match_idx] = merged
+                if is_cross:
+                    cross_channel_merged.append({
+                        "incomingControlNo": cno,
+                        "mergedIntoControlNo": prev.get("controlNo"),
+                        "cityId": cid,
+                        "channel": _detect_channel(inc, channel),
+                    })
+                else:
+                    updated_keys.append(merged.get("controlNo") or merged.get("recordKey"))
+            else:
+                inc.setdefault("participants", [])
+                inc.setdefault("sources", [])
+                inc.setdefault("contractStatus", "UNKNOWN")
+                inc.setdefault("amountBasis", "unknown" if inc.get("amount") is None else "total")
+                inc.setdefault("verificationStatus", "UNVERIFIED")
+                inc.setdefault("directLinkStatus", "portal_only")
+                if not inc.get("sources") and inc.get("officialUrl"):
+                    dls_rank = DIRECT_LINK_RANK.get(inc.get("directLinkStatus"), 0)
+                    inc["sources"] = [{
+                        "kind": "portal" if dls_rank == 0 else "city_hp",
+                        "specificity": "direct" if dls_rank >= 2 else ("list" if dls_rank == 1 else "portal"),
+                        "url": inc["officialUrl"],
+                        "label": "埼玉県電子入札総合案内" if dls_rank == 0 else "自治体公式入札結果",
+                    }]
+                new_idx = len(items_list)
+                items_list.append(inc)
+                by_rkey[inc["recordKey"]] = new_idx
+                by_cno[inc["controlNo"]] = new_idx
+                added_keys.append(inc["controlNo"])
+
+        # Optional exceptions merge (if explicitly provided in patch)
+        if isinstance(patch_data.get("exceptions"), list):
+            ex_seen = {
+                (e.get("cityId"), e.get("category"), e.get("status"), e.get("recordKey"))
+                for e in existing_exceptions
+                if isinstance(e, dict)
+            }
+            for ex in patch_data["exceptions"]:
+                if not isinstance(ex, dict):
+                    continue
+                ek = (ex.get("cityId"), ex.get("category"), ex.get("status"), ex.get("recordKey"))
+                if ek not in ex_seen:
+                    existing_exceptions.append(ex)
+                    ex_seen.add(ek)
+
+        final_items = _sort_bids_items(items_list)
+    else:
+        final_items = _sort_bids_items(existing_items)
+
+    _validate_bids_items(final_items)
+
+    has_data_changes = bool(added_keys or updated_keys or cross_channel_merged)
+    prev_updated = existing_bids.get("updatedAt")
+    prev_reconciled = existing_bids.get("reconciledAt")
+
+    if requested_reconciled_at:
+        new_reconciled = requested_reconciled_at
+    elif has_data_changes and requested_updated_at:
+        new_reconciled = max(x for x in (prev_reconciled, requested_updated_at) if x)
+    else:
+        new_reconciled = prev_reconciled
+
+    if requested_updated_at and (has_data_changes or updated_at or rebuild_index_only):
+        new_updated = requested_updated_at
+    else:
+        new_updated = prev_updated
+    # A-07 invariant: updatedAt must not lag behind reconciledAt when updating
+    if new_reconciled and new_updated and new_reconciled > new_updated and (has_data_changes or requested_reconciled_at or requested_updated_at):
+        new_updated = new_reconciled
+
+    final_payload = {
+        "updatedAt": new_updated,
+        "reconciledAt": new_reconciled,
+        "exceptions": existing_exceptions,
+        "items": final_items,
+    }
+
+    staged_files = []
+    files_to_stage = {}
+
+    if split_mode:
+        index_payload, city_payloads = split_bids_payload(final_payload, cities)
+        new_index_text = json.dumps(index_payload, ensure_ascii=False, indent=1) + "\n"
+        idx_path = root / BIDS_INDEX_REL
+        old_index_text = idx_path.read_text(encoding="utf-8") if idx_path.exists() else None
+        if new_index_text != old_index_text:
+            files_to_stage[BIDS_INDEX_REL.as_posix()] = new_index_text
+        for cid, cpayload in city_payloads.items():
+            crel = f"data/bids/{cid}.json"
+            cpath = root / crel
+            old_ctext = cpath.read_text(encoding="utf-8") if cpath.exists() else None
+            new_ctext = json.dumps(cpayload, ensure_ascii=False, indent=1) + "\n"
+            if new_ctext != old_ctext:
+                files_to_stage[crel] = new_ctext
+        manifest_bids_index = index_payload
+    else:
+        new_bids_text = json.dumps(final_payload, ensure_ascii=False, indent=1) + "\n"
+        bpath = root / BIDS_LEGACY_REL
+        old_bids_text = bpath.read_text(encoding="utf-8") if bpath.exists() else None
+        if new_bids_text != old_bids_text:
+            files_to_stage[BIDS_LEGACY_REL.as_posix()] = new_bids_text
+        manifest_bids_index = final_payload
+
+    staged_manifest = build_manifest(root=root, bids_index=manifest_bids_index)
+    manifest_path = root / "data" / "manifest.json"
+    old_manifest_text = manifest_path.read_text(encoding="utf-8") if manifest_path.exists() else None
+    new_manifest_text = json.dumps(staged_manifest, ensure_ascii=False, indent=1) + "\n"
+    if new_manifest_text != old_manifest_text:
+        files_to_stage["data/manifest.json"] = new_manifest_text
+
+    staged_files = sorted(files_to_stage.keys())
+
+    with StagingBatch(root) as batch:
+        for rel, text in files_to_stage.items():
+            batch.stage_text(rel, text)
+        if not dry_run and staged_files:
+            batch.commit()
+
+    return {
+        "mode": "rebuild_index_only" if rebuild_index_only else "patch_bids",
+        "format": "split" if split_mode else "legacy",
+        "dryRun": dry_run,
+        "changed": bool(staged_files),
+        "added": len(added_keys),
+        "updated": len(updated_keys),
+        "crossChannelMerged": len(cross_channel_merged),
+        "unchanged": len(unchanged_keys),
+        "total": len(final_items),
+        "addedControlNos": added_keys,
+        "updatedControlNos": updated_keys,
+        "crossChannelMergedDetails": cross_channel_merged,
+        "stagedFiles": staged_files,
+        "writtenFiles": [] if dry_run else staged_files,
+        "updatedAt": new_updated,
+        "reconciledAt": new_reconciled,
+        "manifestGeneratedAt": staged_manifest["generatedAt"],
+    }
+
+
+def parse_args(argv):
+    parser = argparse.ArgumentParser(description="Differentially patch public bids data with cross-channel dedup.")
+    parser.add_argument("--root", default=str(ROOT), help="Repository root path")
+    parser.add_argument("--input", help="Patch JSON file path")
+    parser.add_argument("--updated-at", help="Override updatedAt ISO date (YYYY-MM-DD)")
+    parser.add_argument("--reconciled-at", help="Override reconciledAt ISO date (YYYY-MM-DD)")
+    parser.add_argument("--channel", choices=("auto", "ebid", "city_hp"), default="auto",
+                        help="Source channel hint for cross-channel merge")
+    parser.add_argument("--allow-status-downgrade", action="store_true",
+                        help="Allow downgrading VERIFIED/VERIFIED_CORRECTED verificationStatus")
+    parser.add_argument("--allow-overwrite-participants", action="store_true",
+                        help="Allow replacing non-empty participants with empty/incomplete list")
+    parser.add_argument("--rebuild-index-only", action="store_true",
+                        help="Rebuild bids index/details and manifest.json deterministically")
+    parser.add_argument("--dry-run", action="store_true", help="Validate and stage without writing files")
+    parser.add_argument("--format", choices=("text", "json"), default="text")
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    try:
+        if args.rebuild_index_only:
+            res = patch_bids(
+                root=pathlib.Path(args.root),
+                updated_at=args.updated_at,
+                reconciled_at=args.reconciled_at,
+                rebuild_index_only=True,
+                dry_run=args.dry_run,
+            )
+        else:
+            if not args.input:
+                print("--input is required unless --rebuild-index-only is set", file=sys.stderr)
+                return 2
+            patch_data = _load_patch_payload(args.input)
+            res = patch_bids(
+                root=pathlib.Path(args.root),
+                patch_data=patch_data,
+                updated_at=args.updated_at,
+                reconciled_at=args.reconciled_at,
+                channel=args.channel,
+                allow_status_downgrade=args.allow_status_downgrade,
+                allow_overwrite_participants=args.allow_overwrite_participants,
+                dry_run=args.dry_run,
+            )
+    except (ValueError, json.JSONDecodeError, FileNotFoundError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    if args.format == "json":
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        tag = "DRY-RUN" if res["dryRun"] else ("UPDATED" if res["changed"] else "OK (unchanged)")
+        print(
+            f"{tag} {res['mode']} total={res['total']} "
+            f"added={res['added']} updated={res['updated']} "
+            f"crossChannelMerged={res['crossChannelMerged']} unchanged={res['unchanged']} "
+            f"files={res['stagedFiles']}"
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

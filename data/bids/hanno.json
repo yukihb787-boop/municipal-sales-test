@@ -1,0 +1,7558 @@
+{
+ "schemaVersion": 2,
+ "format": "delta",
+ "cityId": "hanno",
+ "name": "飯能市",
+ "updatedAt": "2026-12-30",
+ "counts": {
+  "total": 165
+ },
+ "templates": {
+  "verificationNotes": {
+   "vn_0": "【補完・旧由来未照合】Phase4統合JSON（旧由来）から補完。2026-12-30時点は埼玉県電子入札共同システムの年末年始メンテナンス（12/29〜1/3停止）のため個別原票の再検索は未実施（同由来の層化サンプル49件は自治体公式PDFで100%一致を確認済）。",
+   "vn_1": "【補完・原票照合済（Phase4監査）】Phase4統合JSON（work-20261031・2026-10-31取得）から補完。Phase4監査で県電子入札共同システム原票と番号・名称・開札日・落札者・金額・全応札行を照合済（2026-12-30は年末年始停止中のため再検索未実施）。",
+   "vn_2": "埼玉県電子入札情報公開システムにて2026-12-28公式確認。応札参加者一覧のうち落札者のみ収録（他応札者は電子入札システムで再確認待ち）。",
+   "vn_3": "埼玉県電子入札情報公開システムより2026-12-28公式取得"
+  },
+  "directLinkReasons": {
+   "dlr_0": "埼玉県電子入札共同システムは個別案件への恒久直リンク不可のため、ポータル入口と管理番号で再検索する運用。",
+   "dlr_1": "埼玉県電子入札システムは個別案件への直接リンク不可のため、ポータル検索用の管理番号コピー導線を表示。"
+  },
+  "sources": {
+   "src_0": {
+    "kind": "portal",
+    "specificity": "portal",
+    "url": "https://www.pref.saitama.lg.jp/a0212/densinyusatsu/index.html",
+    "label": "埼玉県電子入札総合案内"
+   }
+  }
+ },
+ "items": [
+  {
+   "recordKey": "設計・調査・測量|飯能市|388278",
+   "controlNo": "388278",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 1390000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 1430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 1420000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_3",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|388124",
+   "controlNo": "388124",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 3040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 2920000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 2980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 2990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 2980000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_3",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|386252",
+   "controlNo": "386252",
+   "projectNo": "202600155291",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社　飯能営業所",
+     "amount": 1540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社　埼玉支社",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社　埼玉支店",
+     "amount": 1480000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社チーム関東　本店",
+     "amount": 1610000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社　本店",
+     "amount": 1521000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社　本店",
+     "amount": 1540000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|385872",
+   "controlNo": "385872",
+   "projectNo": "202600155171",
+   "participants": [
+    {
+     "name": "基礎地盤コンサルタンツ株式会社　北関東支店",
+     "amount": 2000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社　本店",
+     "amount": 1860000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社　飯能支店",
+     "amount": 1820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "池邉地質コンサルタント株式会社　本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント　所沢営業所",
+     "amount": 1900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日研コンサル　埼玉支店",
+     "amount": 1780000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|385873",
+   "controlNo": "385873",
+   "projectNo": "202600155101",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社　埼玉支店",
+     "amount": 7980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社　埼玉支社",
+     "amount": 5750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社　本店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム　埼玉営業所",
+     "amount": 5550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ　さいたま支店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社　埼玉営業所",
+     "amount": 5920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント　本店",
+     "amount": 5500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社　本店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|385007",
+   "controlNo": "385007",
+   "projectNo": "202600155031",
+   "participants": [
+    {
+     "name": "株式会社パスコ　さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝　埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社　埼玉営業所",
+     "amount": 1380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント　本店",
+     "amount": 990000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "ランドブレイン株式会社　埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_1",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|383985",
+   "controlNo": "383985",
+   "projectNo": "202600154901",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 2570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 2580000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 2490000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 2580000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|383597",
+   "controlNo": "383597",
+   "projectNo": "202600154881",
+   "participants": [
+    {
+     "name": "株式会社カトウ建築事務所 埼玉事務所",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社サイボウ 本店",
+     "amount": 1950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社亦野建築設計事務所 さいたま支社",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本設計 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|383600",
+   "controlNo": "383600",
+   "projectNo": "202600154861",
+   "participants": [
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 4420000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|382957",
+   "controlNo": "382957",
+   "projectNo": "202600154621",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 4880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 4900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 4700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 4780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 4850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 4900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|382174",
+   "controlNo": "382174",
+   "projectNo": "202600154531",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 8070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 8220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 7312000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 7490000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 6200000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|381586",
+   "controlNo": "381586",
+   "projectNo": "202600154191",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 5540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 5600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 5380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 5400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 5100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 5300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|381012",
+   "controlNo": "381012",
+   "projectNo": "202600154181",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1840000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 1750000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 1830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 1840000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|379038",
+   "controlNo": "379038",
+   "projectNo": "202600153861",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 1040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 997000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 1130000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|379039",
+   "controlNo": "379039",
+   "projectNo": "202600153851",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 1040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中庭測量コンサルタント 本店",
+     "amount": 1020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|379040",
+   "controlNo": "379040",
+   "projectNo": "202600153841",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 998000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 1060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 1130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|379041",
+   "controlNo": "379041",
+   "projectNo": "202600153831",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中庭測量コンサルタント 本店",
+     "amount": 950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 970000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|378485",
+   "controlNo": "378485",
+   "projectNo": "202600153911",
+   "participants": [
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 21500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社利根設計事務所 埼玉営業所",
+     "amount": 22800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 22220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社英設計事務所 入間営業所",
+     "amount": 24100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央設計技術研究所 所沢事務所",
+     "amount": 23340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社関東工社 本店",
+     "amount": 22180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 23000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社極東技工コンサルタント 埼玉事務所",
+     "amount": 23000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水道設計社 さいたま営業所",
+     "amount": 22500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建技術コンサルタント 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 22400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|375181",
+   "controlNo": "375181",
+   "projectNo": "202600153301",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 3900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 4000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|372197",
+   "controlNo": "372197",
+   "projectNo": "202500151541",
+   "participants": [
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 1700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 1740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 1740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 1730000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|371819",
+   "controlNo": "371819",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 880000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|371300",
+   "controlNo": "371300",
+   "projectNo": "202500151141",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 1180000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 1250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 1220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 1220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 1200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|368703",
+   "controlNo": "368703",
+   "projectNo": "202500150411",
+   "participants": [
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 3340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 3340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3220000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|368704",
+   "controlNo": "368704",
+   "projectNo": "202500150471",
+   "participants": [
+    {
+     "name": "エアロトヨタ株式会社 埼玉支店",
+     "amount": 9200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 8900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 8500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|368705",
+   "controlNo": "368705",
+   "projectNo": "202500150601",
+   "participants": [
+    {
+     "name": "株式会社カトウ建築事務所 埼玉事務所",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイシーエス 本店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 3500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社新日本設計 本店",
+     "amount": 3850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドブレイン株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社武蔵野建築研究所 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|368706",
+   "controlNo": "368706",
+   "projectNo": "202500150541",
+   "participants": [
+    {
+     "name": "基礎地盤コンサルタンツ株式会社 北関東支店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 本店",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 1600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 1700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日研コンサル 埼玉支店",
+     "amount": 1550000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|368707",
+   "controlNo": "368707",
+   "projectNo": "202500150641",
+   "participants": [
+    {
+     "name": "株式会社カトウ建築事務所 埼玉事務所",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社フケタ設計 さいたま事務所",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本設計 本店",
+     "amount": 4230000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社平安設計 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|368708",
+   "controlNo": "368708",
+   "projectNo": "202500150611",
+   "participants": [
+    {
+     "name": "株式会社第一建築設計事務所 本店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社カトウ建築事務所 埼玉事務所",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイシーエス 本店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 2000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社新日本設計 本店",
+     "amount": 2050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドブレイン株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|368260",
+   "controlNo": "368260",
+   "projectNo": "202500150291",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 埼玉営業所",
+     "amount": 7670000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大輝 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "三和航測株式会社 埼玉営業所",
+     "amount": 7720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 7400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 7600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|366366",
+   "controlNo": "366366",
+   "projectNo": "202500149491",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 4980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社塩崎テクノブレイン 西部支店",
+     "amount": 4980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 5050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 4850000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|365904",
+   "controlNo": "365904",
+   "projectNo": "202500150041",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中央設計技術研究所 所沢事務所",
+     "amount": 39710000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 32150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 27500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 25000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 26774000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社極東技工コンサルタント 埼玉事務所",
+     "amount": 38000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 32940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|365482",
+   "controlNo": "365482",
+   "projectNo": "202500150001",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9165000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|365487",
+   "controlNo": "365487",
+   "projectNo": "202500149831",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 518000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|365488",
+   "controlNo": "365488",
+   "projectNo": "202500149811",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 4530000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 4550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 4560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 4520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 4400000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|364694",
+   "controlNo": "364694",
+   "projectNo": "202500149581",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 11100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 6270000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 10700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|363534",
+   "controlNo": "363534",
+   "projectNo": "202500149181",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 2020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 2080000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 2060000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 2020000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|362064",
+   "controlNo": "362064",
+   "projectNo": "202500149021",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 7610000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 7600000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 7700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 7800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 7750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|361347",
+   "controlNo": "361347",
+   "projectNo": "202500148811",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1660000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 1880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 1700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 1890000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|360632",
+   "controlNo": "360632",
+   "projectNo": "202500148611",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4370000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 4700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 4540000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 4650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 4470000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|359384",
+   "controlNo": "359384",
+   "projectNo": "202500148441",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 3590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 3550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|358618",
+   "controlNo": "358618",
+   "projectNo": "202500148151",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 2550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 2450000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 2520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社清和測量 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 2580000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|358614",
+   "controlNo": "358614",
+   "projectNo": "202500148581",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 920000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社中庭測量コンサルタント 本店",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 976000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 990000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|357909",
+   "controlNo": "357909",
+   "projectNo": "202500148141",
+   "participants": [
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 2710000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社江東微生物研究所 さいたま岩槻営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 2840000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東邦化研株式会社 本店",
+     "amount": 2850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 2850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "内藤環境管理株式会社 本店",
+     "amount": 4433200,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|357766",
+   "controlNo": "357766",
+   "projectNo": "202500148191",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 13770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 13850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 13500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 13400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 16900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 13700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|357323",
+   "controlNo": "357323",
+   "projectNo": "202500147961",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 0,
+     "status": "無効",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 850000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|357325",
+   "controlNo": "357325",
+   "projectNo": "202500147971",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1030000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 1080000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 985000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 977000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|357327",
+   "controlNo": "357327",
+   "projectNo": "202500147991",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中庭測量コンサルタント 本店",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 995000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 978000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|352613",
+   "controlNo": "352613",
+   "projectNo": "202400145011",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2990000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 3120000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 3080000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 3130000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|352399",
+   "controlNo": "352399",
+   "projectNo": "202400144851",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 1270000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 1240000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 1280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 1310000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 1290000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|352071",
+   "controlNo": "352071",
+   "projectNo": "202400144831",
+   "participants": [
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "旭工榮株式会社 本店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日研コンサル 埼玉支店",
+     "amount": 1380000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|351336",
+   "controlNo": "351336",
+   "projectNo": "202400144751",
+   "participants": [
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 2220000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 2260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 2300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 2280000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|350208",
+   "controlNo": "350208",
+   "projectNo": "202400144591",
+   "participants": [
+    {
+     "name": "株式会社アイシーエス 本店",
+     "amount": 3650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社カトウ建築事務所 埼玉事務所",
+     "amount": 4000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本設計 本店",
+     "amount": 2050000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|350209",
+   "controlNo": "350209",
+   "projectNo": "2024144581",
+   "participants": [
+    {
+     "name": "株式会社アイシーエス 本店",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "ランドブレイン株式会社 埼玉事務所",
+     "amount": 5150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社カトウ建築事務所 埼玉事務所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新日本設計 本店",
+     "amount": 3550000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ノア建築研究所 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|350210",
+   "controlNo": "350210",
+   "projectNo": "202400144531",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 8500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 8800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|350077",
+   "controlNo": "350077",
+   "projectNo": "202400144431",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 埼玉営業所",
+     "amount": 7460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 7800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 7000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|349901",
+   "controlNo": "349901",
+   "projectNo": "202400144391",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 2110000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 2220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 2120000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 2090000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 2070000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|349492",
+   "controlNo": "349492",
+   "projectNo": "202400144221",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 6980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社塩崎テクノブレイン 西部支店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 7300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 6940000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 6980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 7050000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|348981",
+   "controlNo": "348981",
+   "projectNo": "202400144271",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 15500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 15430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 15300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 15500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 15520000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 15850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 15500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "武州測量株式会社 本店",
+     "amount": 15700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|347864",
+   "controlNo": "347864",
+   "projectNo": "202400144081",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 670000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 650000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|347353",
+   "controlNo": "347353",
+   "projectNo": "202400143861",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4937000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国土防災技術株式会社 東京支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社テイコク さいたま営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|346993",
+   "controlNo": "346993",
+   "projectNo": "202400143801",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 4010000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 所沢営業所",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|346994",
+   "controlNo": "346994",
+   "projectNo": "202400143731",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 2450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2030000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 2600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 2230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 2140000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|346996",
+   "controlNo": "346996",
+   "participants": [
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 5396000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_2",
+   "directLinkReasonRef": "dlr_1",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|345965",
+   "controlNo": "345965",
+   "projectNo": "202400143421",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "司測量設計調査株式会社 日高支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 6450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 6430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 6320000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|344326",
+   "controlNo": "344326",
+   "projectNo": "202400143221",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 7700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 7600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 7650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 7400000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|343874",
+   "controlNo": "343874",
+   "projectNo": "202400142851",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 5950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 6250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 6140000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 6200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 6150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 6150000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|342895",
+   "controlNo": "342895",
+   "projectNo": "202400142741",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 6610000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 6820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 7600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 7450000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|340831",
+   "controlNo": "340831",
+   "projectNo": "202400142411",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1680000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 1690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1580000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 1650000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|340834",
+   "controlNo": "340834",
+   "projectNo": "202400142461",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2840000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 2740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 2800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 2850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 2700000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|340848",
+   "controlNo": "340848",
+   "projectNo": "202400142551",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 18920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 11900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 12800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本インシーク 埼玉支店",
+     "amount": 13697000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 15500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 10750000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 17200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 13700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|340214",
+   "controlNo": "340214",
+   "projectNo": "202400142211",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1650000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 1770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|339270",
+   "controlNo": "339270",
+   "projectNo": "202400142111",
+   "participants": [
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 2590000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 2620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東邦化研株式会社 本店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 2700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "内藤環境管理株式会社 本店",
+     "amount": 5655000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|339273",
+   "controlNo": "339273",
+   "projectNo": "202400141861",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 790000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中庭測量コンサルタント 本店",
+     "amount": 820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 860000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|339274",
+   "controlNo": "339274",
+   "projectNo": "202400141911",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中庭測量コンサルタント 本店",
+     "amount": 960000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 920000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|339275",
+   "controlNo": "339275",
+   "projectNo": "202400141941",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 870000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 950000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|339276",
+   "controlNo": "339276",
+   "projectNo": "202400141931",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 970000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 922000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|334767",
+   "controlNo": "334767",
+   "projectNo": "202300139061",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 3220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 3200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 3260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 3290000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 3280000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|334768",
+   "controlNo": "334768",
+   "projectNo": "202300139081",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 3460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 3570000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 3400000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|333559",
+   "controlNo": "333559",
+   "projectNo": "202300138691",
+   "participants": [
+    {
+     "name": "株式会社アイシーエス 本店",
+     "amount": 5500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 本店",
+     "amount": 5600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "カツミテクノ株式会社 本店",
+     "amount": 5600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社カトウ建築事務所 埼玉事務所",
+     "amount": 4500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 4600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|333561",
+   "controlNo": "333561",
+   "projectNo": "202300138701",
+   "participants": [
+    {
+     "name": "株式会社アイシーエス 本店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 本店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社第一建築設計事務所 本店",
+     "amount": 6900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "カツミテクノ株式会社 本店",
+     "amount": 3250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社金子設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 2700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|333562",
+   "controlNo": "333562",
+   "projectNo": "202300138711",
+   "participants": [
+    {
+     "name": "高橋設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社カクシン 本店",
+     "amount": 4750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社久慈設計 埼玉事務所",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 4900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 3200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "塩川設計測量株式会社 本店",
+     "amount": 5040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|333114",
+   "controlNo": "333114",
+   "projectNo": "202300138591",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 7250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 6900000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|331640",
+   "controlNo": "331640",
+   "projectNo": "202300138081",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 埼玉営業所",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 7350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 6800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "中央航業株式会社 本店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|330855",
+   "controlNo": "330855",
+   "projectNo": "202300138121",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 5760000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 5990000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 5820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 5880000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|330856",
+   "controlNo": "330856",
+   "projectNo": "202300136681",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 5050000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国土情報開発株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|330857",
+   "controlNo": "330857",
+   "projectNo": "202300138061",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 9100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 9050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 8950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "長坂測量株式会社 本店",
+     "amount": 9100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 9030000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 8900000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|329959",
+   "controlNo": "329959",
+   "projectNo": "202300137841",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 6690000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 6640000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 6980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 6660000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 6720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 6800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 6690000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|329439",
+   "controlNo": "329439",
+   "projectNo": "202300137551",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 8500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 8850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|328116",
+   "controlNo": "328116",
+   "projectNo": "202300137601",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 25460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 17500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 20500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "中日本建設コンサルタント株式会社 北関東事務所",
+     "amount": 22500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 16900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 19000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 19650000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|327582",
+   "controlNo": "327582",
+   "projectNo": "202300137401",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 7280000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 6900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "パシフィックコンサルタンツ株式会社 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|327076",
+   "controlNo": "327076",
+   "projectNo": "202300137341",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 2820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 2900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 2820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 2770000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 2830000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|326768",
+   "controlNo": "326768",
+   "projectNo": "202300137191",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 6980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 7250000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 7130000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|326772",
+   "controlNo": "326772",
+   "projectNo": "202300137111",
+   "participants": [
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 5950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "長坂測量株式会社 本店",
+     "amount": 5900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 5980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 5800000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|325877",
+   "controlNo": "325877",
+   "projectNo": "202300136861",
+   "participants": [
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 4900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 4960000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 4940000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 4980000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 5050000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|323895",
+   "controlNo": "323895",
+   "projectNo": "202300136521",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 7600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 7560000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 7890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 7700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 7400000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|323896",
+   "controlNo": "323896",
+   "projectNo": "202300136531",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3040000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 3150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 3180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|320784",
+   "controlNo": "320784",
+   "projectNo": "202300135491",
+   "participants": [
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 1920000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 2160000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東邦化研株式会社 本店",
+     "amount": 2200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 2220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "内藤環境管理株式会社 本店",
+     "amount": 2750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|320377",
+   "controlNo": "320377",
+   "projectNo": "202300135161",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 778000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 810000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|320378",
+   "controlNo": "320378",
+   "projectNo": "202300135171",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 870000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 860000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|320379",
+   "controlNo": "320379",
+   "projectNo": "202300135181",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 856000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 870000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|320381",
+   "controlNo": "320381",
+   "projectNo": "202300135191",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 862000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|320102",
+   "controlNo": "320102",
+   "projectNo": "202300135561",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "セントラルコンサルタント株式会社 北関東営業所",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社国際開発コンサルタンツ 北関東事務所",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 2520000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 2900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大日本コンサルタント株式会社 関東支社",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|317375",
+   "controlNo": "317375",
+   "projectNo": "202200133101",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 1500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 1480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 1670000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1400000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|317377",
+   "controlNo": "317377",
+   "projectNo": "202200133091",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 822000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 810000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|315180",
+   "controlNo": "315180",
+   "projectNo": "202200132341",
+   "participants": [
+    {
+     "name": "株式会社東洋設計 埼玉支店",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 8100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 7800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "山田・エンジニアリング株式会社 埼玉支店",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社利根設計事務所 埼玉営業所",
+     "amount": 4963000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東朋エンジニアリング 所沢営業所",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|315181",
+   "controlNo": "315181",
+   "projectNo": "202200132351",
+   "participants": [
+    {
+     "name": "株式会社シーエスエンジニアズ 本店",
+     "amount": 6200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 7300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社新東京技研 本店",
+     "amount": 6900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "山田・エンジニアリング株式会社 埼玉支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新都市設計株式会社 本店",
+     "amount": 5200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 関東支店",
+     "amount": 7100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東朋エンジニアリング 所沢営業所",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松尾設計 入間事務所",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|314017",
+   "controlNo": "314017",
+   "projectNo": "202200132011",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 4230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 4200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 4350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|313710",
+   "controlNo": "313710",
+   "projectNo": "202200131891",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 2900000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|313328",
+   "controlNo": "313328",
+   "projectNo": "202200131811",
+   "participants": [
+    {
+     "name": "株式会社宮原設計測量 本店",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社カクシン 本店",
+     "amount": 5850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 2400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "カツミテクノ株式会社 本店",
+     "amount": 5850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "塩川設計測量株式会社 本店",
+     "amount": 5900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 5500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千葉構造設計コンサルタント 本店",
+     "amount": 11800000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|313330",
+   "controlNo": "313330",
+   "projectNo": "202200131611",
+   "participants": [
+    {
+     "name": "株式会社ジェーエステック 本店",
+     "amount": 14400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社建設技術研究所 関東事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東京建設コンサルタント 埼玉事務所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社間瀬コンサルタント 北関東営業所",
+     "amount": 16000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "三井共同建設コンサルタント株式会社 北関東事務所",
+     "amount": 21300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 12493000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 関東支店",
+     "amount": 17000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 関東支店",
+     "amount": 14120000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|312868",
+   "controlNo": "312868",
+   "projectNo": "202200131681",
+   "participants": [
+    {
+     "name": "株式会社アイシーエス 本店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社宮原設計測量 本店",
+     "amount": 6200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "高橋設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "カツミテクノ株式会社 本店",
+     "amount": 6100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "塩川設計測量株式会社 本店",
+     "amount": 6150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 5800000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|312696",
+   "controlNo": "312696",
+   "projectNo": "202200131591",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 8900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 8500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 8930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|312507",
+   "controlNo": "312507",
+   "projectNo": "202200131551",
+   "participants": [
+    {
+     "name": "オリジナル設計株式会社 埼玉営業所",
+     "amount": 3800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 2700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社東京設計事務所 関東事務所",
+     "amount": 4040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社三水コンサルタント 埼玉事務所",
+     "amount": 14000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|312508",
+   "controlNo": "312508",
+   "projectNo": "202200131561",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 東京支店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 5500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "第一航業株式会社 さいたま営業所",
+     "amount": 6170000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|310138",
+   "controlNo": "310138",
+   "projectNo": "202200130871",
+   "participants": [
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 6100000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 6260000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 6400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|310139",
+   "controlNo": "310139",
+   "projectNo": "202200130881",
+   "participants": [
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 4000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 4230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 4100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 3850000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|309643",
+   "controlNo": "309643",
+   "projectNo": "202200131061",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 2980000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|309644",
+   "controlNo": "309644",
+   "projectNo": "202200131051",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 3400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 3300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3200000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 3900000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|309092",
+   "controlNo": "309092",
+   "projectNo": "202200130841",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 4300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 4360000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 4380000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 4400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|308705",
+   "controlNo": "308705",
+   "projectNo": "202200130451",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 3700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 2700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 3100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|308710",
+   "controlNo": "308710",
+   "projectNo": "202200130721",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 8300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 8350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 8450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 8400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 8490000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 8450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 8450000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|308711",
+   "controlNo": "308711",
+   "projectNo": "202200130731",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 8180000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 8350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 8330000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 8340000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 8400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 8300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|307714",
+   "controlNo": "307714",
+   "projectNo": "202200130421",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 7550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 7650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 7480000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 7550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 7400000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|307049",
+   "controlNo": "307049",
+   "projectNo": "202200130161",
+   "participants": [
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 6620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 6780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "長坂測量株式会社 本店",
+     "amount": 6720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 6650000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 6550000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|306880",
+   "controlNo": "306880",
+   "projectNo": "202200130081",
+   "participants": [
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 6550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "長坂測量株式会社 本店",
+     "amount": 6600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 6600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 6500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|306585",
+   "controlNo": "306585",
+   "projectNo": "202200130251",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 本店",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 3600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本工営株式会社 北関東事務所",
+     "amount": 3250000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|302418",
+   "controlNo": "302418",
+   "projectNo": "202200129031",
+   "participants": [
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 4950000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|301971",
+   "controlNo": "301971",
+   "projectNo": "202200128681",
+   "participants": [
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 1900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 2110000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東邦化研株式会社 本店",
+     "amount": 2030000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 2220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "内藤環境管理株式会社 本店",
+     "amount": 2500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|301972",
+   "controlNo": "301972",
+   "projectNo": "202200128931",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 760000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 730000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 760000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|301973",
+   "controlNo": "301973",
+   "projectNo": "202200128941",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 840000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 835000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 810000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|301975",
+   "controlNo": "301975",
+   "projectNo": "202200128951",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 830000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 815000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 880000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|301976",
+   "controlNo": "301976",
+   "projectNo": "202200128961",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 810000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 795000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 799000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 820000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|298217",
+   "controlNo": "298217",
+   "projectNo": "202100126561",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3070000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社エース 埼玉営業所",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アジア共同設計コンサルタント 埼玉支店",
+     "amount": 3200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社千代田コンサルタント 埼玉営業所",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東洋技研コンサルタント株式会社 埼玉営業所",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水工コンサルタント 関東支店",
+     "amount": 3500000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|296846",
+   "controlNo": "296846",
+   "projectNo": "202100126241",
+   "participants": [
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 1370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 1390000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 1370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1400000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|296074",
+   "controlNo": "296074",
+   "projectNo": "202100126021",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 7300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 7500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 7350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 7400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 7430000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|294605",
+   "controlNo": "294605",
+   "projectNo": "202100125751",
+   "participants": [
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 8300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 8400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 8320000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 8400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 8430000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|294049",
+   "controlNo": "294049",
+   "projectNo": "202100125621",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 9090000,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "共和コンサルタント株式会社 本店",
+     "amount": 6600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 関東支店",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水道設計社 さいたま営業所",
+     "amount": 6620000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 6300000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|293997",
+   "controlNo": "293997",
+   "projectNo": "202100125611",
+   "participants": [
+    {
+     "name": "株式会社日水コン 埼玉事務所",
+     "amount": 11070000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 6000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "トーカイテック株式会社 飯能営業所",
+     "amount": 5600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社コーセツコンサルタント 関東支店",
+     "amount": 3737000,
+     "status": "失格",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東朋エンジニアリング 所沢営業所",
+     "amount": 5000000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|293995",
+   "controlNo": "293995",
+   "projectNo": "202100125431",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 6600000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ナカノアイシステム 東京支店",
+     "amount": 6860000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 5500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "第一航業株式会社 さいたま営業所",
+     "amount": 6370000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|291420",
+   "controlNo": "291420",
+   "projectNo": "202100124991",
+   "participants": [
+    {
+     "name": "日本水工設計株式会社 関東事務所",
+     "amount": 6900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 6350000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ＮＪＳ 関東事務所",
+     "amount": 12000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社東洋コンサルタント 埼玉支店",
+     "amount": 7100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日本水道設計社 さいたま営業所",
+     "amount": 6500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 6200000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|291421",
+   "controlNo": "291421",
+   "projectNo": "202100124921",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4180000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 3750000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 4700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 4000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|290898",
+   "controlNo": "290898",
+   "projectNo": "202100124801",
+   "participants": [
+    {
+     "name": "平和フィールド株式会社 飯能支店",
+     "amount": 6700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 6550000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 6780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "長坂測量株式会社 本店",
+     "amount": 0,
+     "status": "辞退",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 6590000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 6500000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|290901",
+   "controlNo": "290901",
+   "projectNo": "202100124871",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 9700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 9200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 10000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 8500000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 8850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 9000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|289919",
+   "controlNo": "289919",
+   "projectNo": "202100124751",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 5400000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 5900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 7000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 5870000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 5900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "アジア航測株式会社 埼玉支店",
+     "amount": 5800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|288697",
+   "controlNo": "288697",
+   "projectNo": "202100124371",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 4430000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平和フィールド株式会社 本店",
+     "amount": 4500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 4450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 4700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 4350000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|288245",
+   "controlNo": "288245",
+   "projectNo": "202100124341",
+   "participants": [
+    {
+     "name": "株式会社永塚建築設備設計事務所 本店",
+     "amount": 5460000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社松下設計 本店",
+     "amount": 1450000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社藤原耐震設計 本店",
+     "amount": 720000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "カツミテクノ株式会社 本店",
+     "amount": 1420000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "塩川設計測量株式会社 本店",
+     "amount": 1440000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社古田設計 本店",
+     "amount": 1350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|287366",
+   "controlNo": "287366",
+   "projectNo": "202100124011",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4650000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 4730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 4740000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 4820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 4730000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|286697",
+   "controlNo": "286697",
+   "projectNo": "202100123961",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 7200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 7160000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 7240000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 7300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 7270000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|286694",
+   "controlNo": "286694",
+   "projectNo": "202100123861",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 4050000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 4300000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|285976",
+   "controlNo": "285976",
+   "projectNo": "202100123741",
+   "participants": [
+    {
+     "name": "株式会社北武蔵調査測量設計事務所 飯能営業所",
+     "amount": 4760000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 4720000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 4770000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 4790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 4850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 4690000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|285978",
+   "controlNo": "285978",
+   "projectNo": "202100123671",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 5500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 5500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 5300000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 5400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 5700000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|285983",
+   "controlNo": "285983",
+   "projectNo": "202100123811",
+   "participants": [
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 1170000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 1230000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 1200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 1100000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|284705",
+   "controlNo": "284705",
+   "projectNo": "202100123131",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 5200000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 5000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 4920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 4750000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|284088",
+   "controlNo": "284088",
+   "projectNo": "202100123111",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 2370000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 2400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 2200000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|284083",
+   "controlNo": "284083",
+   "projectNo": "202100123041",
+   "participants": [
+    {
+     "name": "株式会社日建補償設計 飯能営業所",
+     "amount": 5020000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 5150000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 5400000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 5050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 4950000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 飯能営業所",
+     "amount": 5070000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|283397",
+   "controlNo": "283397",
+   "projectNo": "202100122831",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 802000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 783000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 790000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 791000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 810000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|283398",
+   "controlNo": "283398",
+   "projectNo": "202100122821",
+   "participants": [
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 810000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 790000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "大和測量株式会社 本店",
+     "amount": 820000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社アイコンサルタント 本店",
+     "amount": 860000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 820000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|283399",
+   "controlNo": "283399",
+   "projectNo": "202100122761",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 802000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 810000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 810000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社中庭測量コンサルタント 埼玉営業所",
+     "amount": 827000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 790000,
+     "status": "落札",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|283400",
+   "controlNo": "283400",
+   "projectNo": "202100122751",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 780000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 750000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 720000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 730000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 750000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|283401",
+   "controlNo": "283401",
+   "projectNo": "202100122741",
+   "participants": [
+    {
+     "name": "株式会社環境管理センター 北関東技術センター",
+     "amount": 1900000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "株式会社環境総合研究所 本店",
+     "amount": 2040000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東邦化研株式会社 本店",
+     "amount": 1960000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "一般社団法人埼玉県環境検査研究協会 本店",
+     "amount": 2220000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "内藤環境管理株式会社 本店",
+     "amount": 2455000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|283395",
+   "controlNo": "283395",
+   "projectNo": "202100122491",
+   "participants": [
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 2800000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社日測 埼玉支店",
+     "amount": 3050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 3000000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|283396",
+   "controlNo": "283396",
+   "projectNo": "20210012266",
+   "participants": [
+    {
+     "name": "株式会社オオバ 北関東支店",
+     "amount": 9100000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 8950000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "国際航業株式会社 埼玉支店",
+     "amount": 9800000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社八州 北関東支社",
+     "amount": 8700000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "東日本総合計画株式会社 関東支店",
+     "amount": 8350000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "朝日航洋株式会社 埼玉支店",
+     "amount": 8500000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "新日本設計株式会社 関東事務所",
+     "amount": 9350000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|280393",
+   "controlNo": "280393",
+   "projectNo": "202000120271",
+   "participants": [
+    {
+     "name": "株式会社パスコ さいたま支店",
+     "amount": 2500000,
+     "status": "採用",
+     "isWinner": true
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|279680",
+   "controlNo": "279680",
+   "projectNo": "202000119851",
+   "participants": [
+    {
+     "name": "画地測量設計株式会社 埼玉営業所",
+     "amount": 1130000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 1000000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "平成都市技研株式会社 本店",
+     "amount": 1050000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "日本測地設計株式会社 埼玉支店",
+     "amount": 1100000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  },
+  {
+   "recordKey": "設計・調査・測量|飯能市|279406",
+   "controlNo": "279406",
+   "projectNo": "202000119781",
+   "participants": [
+    {
+     "name": "昭和株式会社 埼玉支社",
+     "amount": 7700000,
+     "status": "落札",
+     "isWinner": true
+    },
+    {
+     "name": "日南技術株式会社 本店",
+     "amount": 7900000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社ミカミ・アイエヌジー 本店",
+     "amount": 7920000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "西武測量設計株式会社 飯能営業所",
+     "amount": 7850000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "赤沢測量設計株式会社 本店",
+     "amount": 7890000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社大成 飯能営業所",
+     "amount": 8000000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "長坂測量株式会社 本店",
+     "amount": 7930000,
+     "status": "応札",
+     "isWinner": false
+    },
+    {
+     "name": "株式会社チーム関東 本店",
+     "amount": 7950000,
+     "status": "応札",
+     "isWinner": false
+    }
+   ],
+   "verificationNoteRef": "vn_0",
+   "directLinkReasonRef": "dlr_0",
+   "sourceRefs": [
+    "src_0"
+   ]
+  }
+ ]
+}

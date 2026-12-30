@@ -176,6 +176,19 @@
             return link(s.url, s.title || s.label || s.url);
           }).join(" / "));
         }
+        const archives = (Array.isArray(budgetObj.archives) ? budgetObj.archives : []).filter(function (a) {
+          return a && typeof a === "object";
+        });
+        archives.forEach(function (arch) {
+          const aFy = mdSingleLine(arch.fiscalYear, "過年度");
+          const aSt = (budgetStatusMeta[arch.status] && budgetStatusMeta[arch.status].label) || ("予算: " + (arch.status || "未確認"));
+          const aTitle = mdSingleLine(arch.title, "予算概要未記載");
+          const aAmt = mdSingleLine(arch.amount, "未確認");
+          const aLink = safeHttpUrl(arch.officialUrl)
+            ? " — " + link(arch.officialUrl, "FY" + aFy + "公式予算ページ") + "（" + specLabel(arch.officialUrl, "budgets", arch) + "）"
+            : "";
+          lines.push("  - 過年度予算アーカイブ（FY" + aFy + "・" + aSt + "）: " + aTitle + " / 金額記載: " + aAmt + aLink);
+        });
       } else {
         lines.push("- 予算情報: 未収録");
       }
@@ -326,10 +339,23 @@
             "  - " + bst + "｜" + mdSingleLine(budgetObj.title) +
             "（金額記載: " + mdSingleLine(budgetObj.amount, "未確認") + "）" + bLink
           );
-          const linkedItems = (Array.isArray(budgetObj.items) ? budgetObj.items : []).filter(function (it) {
-            return it && Array.isArray(it.proposalIds) && it.proposalIds.indexOf(pid) !== -1;
+          const linkedEntries = [];
+          (Array.isArray(budgetObj.items) ? budgetObj.items : []).forEach(function (it) {
+            if (it && Array.isArray(it.proposalIds) && it.proposalIds.indexOf(pid) !== -1) {
+              linkedEntries.push({ fy: "", item: it });
+            }
           });
-          linkedItems.forEach(function (it) {
+          (Array.isArray(budgetObj.archives) ? budgetObj.archives : []).forEach(function (arch) {
+            if (!arch || typeof arch !== "object") return;
+            const aFy = arch.fiscalYear || "過年度";
+            (Array.isArray(arch.items) ? arch.items : []).forEach(function (it) {
+              if (it && Array.isArray(it.proposalIds) && it.proposalIds.indexOf(pid) !== -1) {
+                linkedEntries.push({ fy: aFy, item: it });
+              }
+            });
+          });
+          linkedEntries.forEach(function (entry) {
+            const it = entry.item;
             const srcUrl = safeHttpUrl(it.sourceUrl);
             const pg = it.pdfPage;
             let itemLink = "出典URL未確認";
@@ -338,8 +364,9 @@
             } else if (srcUrl) {
               itemLink = link(srcUrl, "原典資料");
             }
+            const fyPrefix = entry.fy ? ("［FY" + entry.fy + "アーカイブ］") : "";
             lines.push(
-              "    - 事業明細: " + mdSingleLine(it.name) + "｜" + mdSingleLine(it.amount, "金額未確認") + " — " + itemLink
+              "    - 事業明細" + fyPrefix + ": " + mdSingleLine(it.name) + "｜" + mdSingleLine(it.amount, "金額未確認") + " — " + itemLink
             );
           });
         });

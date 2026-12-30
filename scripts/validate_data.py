@@ -26,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_meta import (  # noqa: E402
     BLOCKED_BID_VERIFICATION_STATUSES,
+    BUDGET_STATUS_LABELS,
     FORBIDDEN_LEGACY_NOTE_TOKENS,
     FORBIDDEN_BID_URL_TOKENS,
     FORBIDDEN_VISIBLE_TOKENS,
@@ -45,6 +46,17 @@ from app_meta import (  # noqa: E402
     VALID_PROPOSAL_AI_STATES,
 )
 from atomic_io import atomic_write_json  # noqa: E402
+from bids_loader import (  # noqa: E402
+    BIDS_DETAIL_SCHEMA_VERSION,
+    BIDS_INDEX_REL,
+    DETAIL_STORAGE_FIELDS as BID_DETAIL_STORAGE_FIELDS,
+    INDEX_FIELDS_SET as BID_INDEX_FIELDS_SET,
+    compute_bids_counts,
+    has_split_bids,
+    is_delta_bids_city_payload,
+    is_split_bids_index,
+    merge_bid_item,
+)
 from build_app_meta import OUT_REL as APP_META_JS_REL, SRC_REL as APP_META_JSON_REL, build_app_meta  # noqa: E402
 from build_council_data import (  # noqa: E402
     CITY_NAMES,
@@ -69,6 +81,7 @@ from sync_source_snapshots import (  # noqa: E402
 
 FISCAL_YEAR_RE = re.compile(r"^\d{4}$")
 BUDGET_ITEM_ID_RE = re.compile(r"^[a-z0-9_]+$")
+VALID_BUDGET_STATUSES = set(BUDGET_STATUS_LABELS.keys())
 VALID_EVENT_STATUSES = {"upcoming", "done", "cancelled"}
 
 VALID_PROGRESS_BUCKETS = set(PROGRESS_BUCKETS.values())
@@ -90,6 +103,7 @@ REVIEW_QUEUE_STATUSES = {"open", "in_review", "resolved", "dismissed"}
 REVIEW_QUEUE_PRIORITIES = {"high", "medium", "low"}
 DEFAULT_BASELINE_REL = pathlib.Path("state") / "validation-baseline.json"
 DEFAULT_REVIEW_QUEUE_REL = pathlib.Path("state") / "proposal-review-queue.json"
+DEFAULT_REVIEW_SUMMARY_REL = pathlib.Path("state") / "proposal-review-summary.json"
 DEFAULT_PRODUCT_KEYWORDS_REL = pathlib.Path("config") / "product-keywords.json"
 VALID_PRODUCT_CATEGORIES = {
     "都市計画・まちづくり",
@@ -609,13 +623,22 @@ def _validate_sources_config(sources_path, errors, expected_city_ids=None):
                         continue
                     if row.get("cityId") not in VALID_CITY_IDS:
                         errors.append(f"{ctx}: invalid cityId {row.get('cityId')!r}")
-                    rp = row.get("cityResultPage")
-                    if rp is not None and not is_valid_http_url(rp):
-                        errors.append(f"{ctx}.cityResultPage: invalid http/https URL {rp!r}")
+                    for ufield in ("cityResultPage", "indexUrl"):
+                        uv = row.get(ufield)
+                        if uv is not None and not is_valid_http_url(uv):
+                            errors.append(f"{ctx}.{ufield}: invalid http/https URL {uv!r}")
+                    cats = row.get("coversCategories")
+                    if cats is not None:
+                        if not isinstance(cats, list):
+                            errors.append(f"{ctx}.coversCategories: must be a list")
+                        else:
+                            for cat in cats:
+                                if cat not in VALID_BID_CATEGORIES:
+                                    errors.append(f"{ctx}.coversCategories: invalid category {cat!r}")
 
     for list_key, url_fields in (
-        ("budgetSources", ("officialUrl",)),
-        ("planSources", ("officialUrl", "comprehensivePlanUrl", "dxPlanUrl", "mayorPolicyUrl")),
+        ("budgetSources", ("officialUrl", "indexUrl")),
+        ("planSources", ("officialUrl", "comprehensivePlanUrl", "dxPlanUrl", "mayorPolicyUrl", "mayorPolicyIndexUrl")),
     ):
         entries = data.get(list_key)
         if entries is None:
@@ -634,6 +657,33 @@ def _validate_sources_config(sources_path, errors, expected_city_ids=None):
                 uv = row.get(uf)
                 if uv is not None and not is_valid_http_url(uv):
                     errors.append(f"{ctx}.{uf}: invalid http/https URL {uv!r}")
+
+    holiday_windows = data.get("freshnessHolidayWindows")
+    if holiday_windows is not None:
+        if not isinstance(holiday_windows, list):
+            errors.append("sources_config.freshnessHolidayWindows: must be a list")
+        else:
+            seen_hw_ids = set()
+            for idx, hw in enumerate(holiday_windows):
+                ctx = f"sources_config.freshnessHolidayWindows[{idx}]"
+                if not isinstance(hw, dict):
+                    errors.append(f"{ctx}: must be an object")
+                    continue
+                hid = hw.get("id")
+                if not isinstance(hid, str) or not hid.strip():
+                    errors.append(f"{ctx}: missing or invalid id {hid!r}")
+                elif hid in seen_hw_ids:
+                    errors.append(f"{ctx}: duplicate id {hid!r}")
+                else:
+                    seen_hw_ids.add(hid)
+                if not isinstance(hw.get("enabled"), bool):
+                    errors.append(f"{ctx}.enabled: must be boolean, got {hw.get('enabled')!r}")
+                for mk in ("monthDayStart", "monthDayEnd"):
+                    if not isinstance(hw.get(mk), str) or not MONTH_DAY_RE.match(hw.get(mk)):
+                        errors.append(f"{ctx}.{mk}: invalid MM-DD {hw.get(mk)!r}")
+                sd = hw.get("shiftDays")
+                if isinstance(sd, bool) or not isinstance(sd, int) or sd < 0:
+                    errors.append(f"{ctx}.shiftDays: must be non-negative int, got {sd!r}")
 
     sched_events = data.get("scheduledEvents")
     if sched_events is not None:
@@ -913,7 +963,7 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         errors.append(f"manifest: invalid or missing generatedAt {manifest_generated_at!r}")
     layer_updated_dates = []
     layers = {}
-    for name in ["plans", "budgets", "bids", "proposals"]:
+    for name in ["plans", "budgets", "proposals"]:
         data = load(root / "data" / f"{name}.json")
         layers[name] = data
         actual = len(data.get("items", []))
@@ -931,6 +981,170 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         elif parse_iso_date(data_updated) and data_updated != manifest_updated:
             errors.append(
                 f"{name}: updatedAt ({data_updated!r}) != manifest.layers.{name}.updatedAt ({manifest_updated!r})"
+            )
+
+    # Bids layer: split data/bids/index.json + data/bids/<cityId>.json (or legacy data/bids.json)
+    split_bids = has_split_bids(root)
+    if root.resolve() == ROOT.resolve() and not split_bids:
+        errors.append("bids: expected split format data/bids/index.json + data/bids/<cityId>.json")
+    if split_bids:
+        bids_index = load(root / BIDS_INDEX_REL)
+        if not is_split_bids_index(bids_index):
+            errors.append("bids/index: expected format='index'")
+        if bids_index.get("schemaVersion") != BIDS_DETAIL_SCHEMA_VERSION:
+            errors.append(
+                f"bids/index: schemaVersion ({bids_index.get('schemaVersion')!r}) != {BIDS_DETAIL_SCHEMA_VERSION}"
+            )
+        bids_idx_items = bids_index.get("items") or []
+        bids_idx_by_rk = {}
+        for idx_i, it in enumerate(bids_idx_items):
+            if not isinstance(it, dict):
+                errors.append(f"bids/index.items[{idx_i}]: must be an object")
+                continue
+            extra = set(it) - BID_INDEX_FIELDS_SET
+            if extra:
+                errors.append(f"bids/index {it.get('controlNo') or idx_i}: non-allowlisted index fields {sorted(extra)}")
+            rk = it.get("recordKey")
+            if isinstance(rk, str) and rk.strip():
+                bids_idx_by_rk[rk] = it
+        b_counts = bids_index.get("counts")
+        b_cities = bids_index.get("cities") or []
+        b_city_ids = [c["cityId"] for c in b_cities if isinstance(c, dict) and c.get("cityId")]
+        if isinstance(b_counts, dict):
+            expected_b_counts = compute_bids_counts(bids_idx_items, city_ids=b_city_ids or None)
+            if b_counts.get("total") != expected_b_counts["total"]:
+                errors.append(f"bids/index: counts.total ({b_counts.get('total')!r}) != actual ({expected_b_counts['total']})")
+            if b_counts.get("byCity") is not None and b_counts.get("byCity") != expected_b_counts["byCity"]:
+                errors.append(f"bids/index: counts.byCity ({b_counts.get('byCity')!r}) != actual ({expected_b_counts['byCity']!r})")
+            if (
+                b_counts.get("byVerificationStatus") is not None
+                and b_counts.get("byVerificationStatus") != expected_b_counts["byVerificationStatus"]
+            ):
+                errors.append(
+                    f"bids/index: counts.byVerificationStatus ({b_counts.get('byVerificationStatus')!r}) "
+                    f"!= actual ({expected_b_counts['byVerificationStatus']!r})"
+                )
+
+        detail_by_rk = {}
+        dup_bid_det_rks = set()
+        bid_detail_total = 0
+        for c_entry in b_cities:
+            cid = c_entry.get("cityId") if isinstance(c_entry, dict) else None
+            if not cid:
+                continue
+            det_path = root / "data" / "bids" / f"{cid}.json"
+            if not det_path.exists():
+                errors.append(f"bids/{cid}: missing detail file {det_path}")
+                continue
+            det_payload = load(det_path)
+            if det_payload.get("cityId") != cid:
+                errors.append(f"bids/{cid}: payload cityId ({det_payload.get('cityId')!r}) != {cid!r}")
+            if not is_delta_bids_city_payload(det_payload):
+                errors.append(f"bids/{cid}: expected format='delta'")
+            if det_payload.get("schemaVersion") != BIDS_DETAIL_SCHEMA_VERSION:
+                errors.append(
+                    f"bids/{cid}: schemaVersion ({det_payload.get('schemaVersion')!r}) != {BIDS_DETAIL_SCHEMA_VERSION}"
+                )
+            templates = det_payload.get("templates") if isinstance(det_payload.get("templates"), dict) else {}
+            vn_tpl = templates.get("verificationNotes") if isinstance(templates.get("verificationNotes"), dict) else {}
+            dlr_tpl = templates.get("directLinkReasons") if isinstance(templates.get("directLinkReasons"), dict) else {}
+            src_tpl = templates.get("sources") if isinstance(templates.get("sources"), dict) else {}
+            det_items = det_payload.get("items") or []
+            bid_detail_total += len(det_items)
+            d_counts = det_payload.get("counts")
+            if isinstance(d_counts, dict) and d_counts.get("total") != len(det_items):
+                errors.append(f"bids/{cid}: counts.total ({d_counts.get('total')!r}) != actual ({len(det_items)})")
+            for dit in det_items:
+                if not isinstance(dit, dict):
+                    errors.append(f"bids/{cid}: detail item must be an object")
+                    continue
+                rk = dit.get("recordKey")
+                extra = set(dit) - BID_DETAIL_STORAGE_FIELDS
+                if extra:
+                    errors.append(f"bids/{cid} {rk or dit.get('controlNo')}: non-detail fields {sorted(extra)}")
+                if "verificationNoteRef" in dit and dit["verificationNoteRef"] not in vn_tpl:
+                    errors.append(f"bids/{cid} {rk}: unknown verificationNoteRef {dit['verificationNoteRef']!r}")
+                if "directLinkReasonRef" in dit and dit["directLinkReasonRef"] not in dlr_tpl:
+                    errors.append(f"bids/{cid} {rk}: unknown directLinkReasonRef {dit['directLinkReasonRef']!r}")
+                if "sourceRefs" in dit:
+                    if not isinstance(dit["sourceRefs"], list):
+                        errors.append(f"bids/{cid} {rk}: sourceRefs must be a list")
+                    else:
+                        for sr in dit["sourceRefs"]:
+                            if isinstance(sr, str) and sr not in src_tpl:
+                                errors.append(f"bids/{cid} {rk}: unknown sourceRefs entry {sr!r}")
+                if rk in detail_by_rk:
+                    dup_bid_det_rks.add(rk)
+                elif rk:
+                    detail_by_rk[rk] = (dit, templates, cid)
+
+        if dup_bid_det_rks:
+            errors.append(f"duplicate bid recordKeys in detail files: {sorted(dup_bid_det_rks)[:10]}")
+        if bid_detail_total != len(bids_idx_items):
+            errors.append(f"bids detail total {bid_detail_total} != index {len(bids_idx_items)}")
+        only_b_idx = sorted(set(bids_idx_by_rk) - set(detail_by_rk))
+        only_b_det = sorted(set(detail_by_rk) - set(bids_idx_by_rk))
+        if only_b_idx:
+            errors.append(f"bids index/detail mismatch: only in index {only_b_idx[:10]}")
+        if only_b_det:
+            errors.append(f"bids index/detail mismatch: only in detail {only_b_det[:10]}")
+
+        merged_bid_items = []
+        for idx_it in bids_idx_items:
+            rk = idx_it.get("recordKey")
+            if rk in detail_by_rk:
+                dit, tpl, det_cid = detail_by_rk[rk]
+                if idx_it.get("cityId") != det_cid:
+                    errors.append(f"bids/{det_cid} {rk}: index cityId ({idx_it.get('cityId')!r}) != {det_cid!r}")
+                if dit.get("controlNo") != idx_it.get("controlNo"):
+                    errors.append(f"bids/{det_cid} {rk}: controlNo mismatch between index and detail")
+                merged_b = merge_bid_item(idx_it, dit, templates=tpl)
+                pts = merged_b.get("participants")
+                expected_pc = len(pts) if isinstance(pts, list) and len(pts) > 0 else None
+                if idx_it.get("participantsCount") != expected_pc:
+                    errors.append(
+                        f"bids/{det_cid} {rk}: index participantsCount ({idx_it.get('participantsCount')!r}) != actual ({expected_pc!r})"
+                    )
+                merged_bid_items.append(merged_b)
+            else:
+                merged_bid_items.append(merge_bid_item(idx_it, None))
+
+        bids_data = {
+            "updatedAt": bids_index.get("updatedAt"),
+            "reconciledAt": bids_index.get("reconciledAt"),
+            "exceptions": bids_index.get("exceptions") or [],
+            "items": merged_bid_items,
+        }
+    else:
+        bids_data = load(root / "data" / "bids.json")
+
+    layers["bids"] = bids_data
+    actual_bids = len(bids_data.get("items", []))
+    declared_bids = manifest["layers"]["bids"]["count"]
+    if actual_bids != declared_bids:
+        errors.append(f"bids: manifest {declared_bids} != actual {actual_bids}")
+    bids_data_updated = bids_data.get("updatedAt")
+    manifest_bids_updated = manifest["layers"]["bids"].get("updatedAt")
+    if not parse_iso_date(bids_data_updated):
+        errors.append(f"bids: invalid or missing updatedAt {bids_data_updated!r}")
+    else:
+        layer_updated_dates.append(bids_data_updated)
+    if not parse_iso_date(manifest_bids_updated):
+        errors.append(f"manifest.layers.bids: invalid or missing updatedAt {manifest_bids_updated!r}")
+    elif parse_iso_date(bids_data_updated) and bids_data_updated != manifest_bids_updated:
+        errors.append(
+            f"bids: updatedAt ({bids_data_updated!r}) != manifest.layers.bids.updatedAt ({manifest_bids_updated!r})"
+        )
+    bids_reconciled_raw = bids_data.get("reconciledAt")
+    if bids_reconciled_raw is not None:
+        rec_date = parse_iso_date(bids_reconciled_raw)
+        upd_date = parse_iso_date(bids_data_updated)
+        if not rec_date:
+            errors.append(f"bids: invalid reconciledAt {bids_reconciled_raw!r}")
+        elif upd_date and rec_date > upd_date:
+            warnings.append(
+                f"bids: reconciledAt ({bids_reconciled_raw}) > updatedAt ({bids_data_updated}): "
+                "bids.updatedAt を同期してください"
             )
 
     index = load(root / "data" / "council" / "index.json")
@@ -1207,9 +1421,55 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
         fy = b.get("fiscalYear")
         if not isinstance(fy, str) or not FISCAL_YEAR_RE.match(fy):
             errors.append(f"budgets/{cid}: fiscalYear must be 4-digit string (e.g. '2026'), got {fy!r}")
+        if b.get("status") is not None:
+            if b.get("status") not in VALID_BUDGET_STATUSES:
+                errors.append(f"budgets/{cid}: invalid status {b.get('status')!r}")
+        elif root.resolve() == ROOT.resolve():
+            errors.append(f"budgets/{cid}: missing required status")
+        b_city_upd = b.get("updatedAt")
+        if b_city_upd is not None:
+            if not parse_iso_date(b_city_upd):
+                errors.append(f"budgets/{cid}: invalid updatedAt {b_city_upd!r}")
+        elif root.resolve() == ROOT.resolve():
+            errors.append(f"budgets/{cid}: missing required per-city updatedAt")
         archives = b.get("archives")
-        if archives is not None and not isinstance(archives, list):
-            errors.append(f"budgets/{cid}: archives must be a list")
+        seen_city_fys = {fy} if isinstance(fy, str) and FISCAL_YEAR_RE.match(fy) else set()
+        if archives is not None:
+            if not isinstance(archives, list):
+                errors.append(f"budgets/{cid}: archives must be a list")
+            else:
+                for a_idx, arch in enumerate(archives):
+                    actx = f"budgets/{cid}.archives[{a_idx}]"
+                    if not isinstance(arch, dict):
+                        errors.append(f"{actx}: must be an object")
+                        continue
+                    a_fy = arch.get("fiscalYear")
+                    if not isinstance(a_fy, str) or not FISCAL_YEAR_RE.match(a_fy):
+                        errors.append(f"{actx}: fiscalYear must be 4-digit string, got {a_fy!r}")
+                    elif a_fy in seen_city_fys:
+                        errors.append(f"{actx}: duplicate fiscalYear {a_fy!r} in city {cid}")
+                    else:
+                        seen_city_fys.add(a_fy)
+                    if arch.get("status") not in VALID_BUDGET_STATUSES:
+                        errors.append(f"{actx}: invalid status {arch.get('status')!r}")
+                    if not isinstance(arch.get("title"), str) or not arch.get("title").strip():
+                        errors.append(f"{actx}: title must be a non-empty string")
+                    if not isinstance(arch.get("amount"), str):
+                        errors.append(f"{actx}: amount must be a string")
+                    if arch.get("updatedAt") is not None and not parse_iso_date(arch.get("updatedAt")):
+                        errors.append(f"{actx}: invalid updatedAt {arch.get('updatedAt')!r}")
+                    if arch.get("officialUrl") and not is_valid_http_url(arch.get("officialUrl")):
+                        errors.append(f"{actx}: invalid officialUrl {arch.get('officialUrl')!r}")
+                    if not isinstance(arch.get("sources"), list):
+                        errors.append(f"{actx}: sources must be a list")
+                    else:
+                        _check_sources_urls(arch.get("sources"), actx, errors)
+                    if not isinstance(arch.get("items"), list):
+                        errors.append(f"{actx}: items must be a list")
+                    a_note = str(arch.get("note") or "")
+                    for tok in FORBIDDEN_LEGACY_NOTE_TOKENS:
+                        if tok in a_note:
+                            errors.append(f"{actx}: note contains legacy internal token {tok!r}")
         if b.get("officialUrl") and not is_valid_http_url(b.get("officialUrl")):
             errors.append(f"budgets/{cid}: invalid officialUrl {b.get('officialUrl')!r}")
         _check_sources_urls(b.get("sources"), f"budgets/{cid}", errors)
@@ -1309,15 +1569,17 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             pids_str = ", ".join(f"{pid}(ordered={flag})" for pid, flag in entries)
             errors.append(f"bids/{cno}: linked to both ordered and non-ordered proposals: {pids_str}")
 
-    # Budget items validation + collect reverse references (proposalId -> set of budget cityIds)
+    # Budget items validation across current items[] + archives[].items[]
     budget_item_cities_by_proposal = {}
+    budget_item_ids_by_proposal = {}
+    budget_items_by_id = {}
     seen_budget_item_ids = set()
-    for cid, b in budgets_by_city.items():
-        b_items = b.get("items")
+
+    def _validate_budget_items_list(cid, b_items, ctx_prefix):
         if not isinstance(b_items, list):
-            continue
+            return
         for idx, bit in enumerate(b_items):
-            ctx = f"budgets/{cid}.items[{idx}]"
+            ctx = f"{ctx_prefix}[{idx}]"
             if not isinstance(bit, dict):
                 errors.append(f"{ctx}: must be an object")
                 continue
@@ -1328,6 +1590,7 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                 errors.append(f"{ctx}: duplicate budget item id {bit_id!r}")
             else:
                 seen_budget_item_ids.add(bit_id)
+                budget_items_by_id[bit_id] = (cid, bit)
             if bit.get("sourceUrl") and not is_valid_http_url(bit.get("sourceUrl")):
                 errors.append(f"{ctx}: invalid sourceUrl {bit.get('sourceUrl')!r}")
             pids = bit.get("proposalIds")
@@ -1349,6 +1612,14 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                         f"{ctx}: proposalIds {pid!r} cityId={target_prop.get('cityId')!r} != {cid!r}"
                     )
                 budget_item_cities_by_proposal.setdefault(pid, set()).add(cid)
+                if isinstance(bit_id, str) and BUDGET_ITEM_ID_RE.match(bit_id):
+                    budget_item_ids_by_proposal.setdefault(pid, set()).add(bit_id)
+
+    for cid, b in budgets_by_city.items():
+        _validate_budget_items_list(cid, b.get("items"), f"budgets/{cid}.items")
+        for a_idx, arch in enumerate(b.get("archives") or []):
+            if isinstance(arch, dict):
+                _validate_budget_items_list(cid, arch.get("items"), f"budgets/{cid}.archives[{a_idx}].items")
 
     # Proposals URL + evidenceRefs referential integrity + date skew warning
     proposals_updated_raw = layers["proposals"].get("updatedAt")
@@ -1628,29 +1899,42 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
             for missing_ref in sorted(ev_plan_set - seen_ps_refs):
                 errors.append(f"proposals/{pid}: evidenceRefs.plans entry {missing_ref!r} missing from planSources")
 
+        ev_budget_set = set(refs.get("budgets", []))
+        covered_budget_cities = set()
         for bref in refs.get("budgets", []):
             if not isinstance(bref, str):
                 continue
-            if bref != pcity:
-                errors.append(f"proposals/{pid}: evidenceRefs.budgets {bref!r} cityId != {pcity!r}")
-            if bref not in budgets_by_city:
-                errors.append(f"proposals/{pid}: evidenceRefs.budgets missing city {bref!r}")
-            elif bref not in budget_item_cities_by_proposal.get(pid, set()):
-                errors.append(
-                    f"proposals/{pid}: evidenceRefs.budgets includes {bref!r} "
-                    f"but no budgets/{bref}.items[].proposalIds references {pid!r}"
-                )
+            if bref in budget_items_by_id:
+                item_cid, bit = budget_items_by_id[bref]
+                if item_cid != pcity:
+                    errors.append(f"proposals/{pid}: evidenceRefs.budgets item {bref!r} cityId={item_cid!r} != {pcity!r}")
+                if pid not in (bit.get("proposalIds") or []):
+                    errors.append(
+                        f"proposals/{pid}: evidenceRefs.budgets includes item {bref!r} "
+                        f"but budgets/{item_cid} item.proposalIds does not reference {pid!r}"
+                    )
+                covered_budget_cities.add(item_cid)
+            else:
+                if bref != pcity:
+                    errors.append(f"proposals/{pid}: evidenceRefs.budgets {bref!r} cityId != {pcity!r}")
+                if bref not in budgets_by_city:
+                    errors.append(f"proposals/{pid}: evidenceRefs.budgets missing city {bref!r}")
+                elif bref not in budget_item_cities_by_proposal.get(pid, set()):
+                    errors.append(
+                        f"proposals/{pid}: evidenceRefs.budgets includes {bref!r} "
+                        f"but no budgets/{bref}.items[].proposalIds references {pid!r}"
+                    )
+                covered_budget_cities.add(bref)
 
-        # Reverse bidirectional check: budgets.items[].proposalIds -> proposals.evidenceRefs.budgets
-        ev_budget_set = set(refs.get("budgets", []))
+        # Reverse bidirectional check: budgets (current + archives) items[].proposalIds -> proposals.evidenceRefs.budgets
         for item_cid in sorted(budget_item_cities_by_proposal.get(pid, set())):
-            if item_cid not in ev_budget_set:
+            if item_cid not in ev_budget_set and item_cid not in covered_budget_cities:
                 errors.append(
                     f"proposals/{pid}: budgets/{item_cid}.items[].proposalIds references {pid!r} "
                     f"but evidenceRefs.budgets does not include {item_cid!r}"
                 )
 
-        # Embedded bid control numbers in visible text must exist in bids.json and in evidenceRefs.bids
+        # Embedded bid control numbers in visible text must exist in bids and in evidenceRefs.bids
         visible_text = extract_proposal_visible_text(prop)
         ev_bid_set = set(refs.get("bids", []))
         for cno in extract_bid_control_nos(visible_text):
@@ -1661,7 +1945,8 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                     f"proposals/{pid}: text references bid controlNo {cno!r} missing from evidenceRefs.bids"
                 )
 
-        # Per-proposal freshness warnings across all 4 source layers vs lastVerifiedAt
+        # Per-proposal freshness warnings across all 4 referenced source layers vs lastVerifiedAt
+        # (A-07: no indiscriminate file-level bids/council updatedAt WARN; A-04: per-city budget updatedAt)
         if lv_date:
             stale_reasons = []
             # 1. plans
@@ -1675,23 +1960,25 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
                         stale_reasons.append(f"plan {pref} ({p_raw})")
             if not refs.get("plans") and plans_updated and plans_updated > lv_date:
                 stale_reasons.append(f"plans ({plans_updated_raw})")
-            # 2. budgets
-            if budgets_updated and budgets_updated > lv_date:
-                if refs.get("budgets"):
-                    stale_reasons.append(f"参照予算 budgets ({budgets_updated_raw})")
-                elif pcity in budgets_by_city:
-                    stale_reasons.append(f"予算レイヤー budgets ({budgets_updated_raw})")
-            # 3. bids
-            if bids_updated and bids_updated > lv_date:
-                stale_reasons.append(f"bids ({bids_updated_raw})")
+            # 2. budgets (referenced city's per-city updatedAt, falling back to file-level updatedAt)
+            seen_b_warn = set()
+            for bref in refs.get("budgets", []):
+                target_bcid = budget_items_by_id[bref][0] if bref in budget_items_by_id else bref
+                if target_bcid in seen_b_warn:
+                    continue
+                seen_b_warn.add(target_bcid)
+                b_obj = budgets_by_city.get(target_bcid)
+                b_raw = (b_obj.get("updatedAt") if isinstance(b_obj, dict) else None) or budgets_updated_raw
+                b_date = parse_iso_date(b_raw)
+                if b_date and b_date > lv_date:
+                    stale_reasons.append(f"参照予算 budgets/{target_bcid} ({b_raw})")
+            # 3. bids (referenced bid openDate only; no global bids.updatedAt indiscriminate WARN)
             for cno in refs.get("bids", []):
                 bid = bids_by_control.get(cno)
                 bd = parse_iso_date(bid.get("openDate")) if bid else None
                 if bd and bd > lv_date:
                     stale_reasons.append(f"bid {cno} openDate ({bid.get('openDate')})")
-            # 4. council
-            if council_updated and council_updated > lv_date:
-                stale_reasons.append(f"council ({council_updated_raw})")
+            # 4. council (referenced council retrievedAt only; no global council.updatedAt indiscriminate WARN)
             for cid in refs.get("councils", []):
                 ci = council_detail_by_id.get(cid) or council_by_id.get(cid)
                 ret = str(ci.get("retrievedAt") or "")[:10] if ci else ""
@@ -1772,6 +2059,32 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True):
     queue_path = root / DEFAULT_REVIEW_QUEUE_REL
     if queue_path.exists():
         _validate_review_queue(queue_path, proposals_by_id, errors, abolished_ids=abolished_proposal_ids)
+    summary_path = root / DEFAULT_REVIEW_SUMMARY_REL
+    if summary_path.exists():
+        rq_sum = load(summary_path)
+        if not isinstance(rq_sum, dict) or rq_sum.get("schemaVersion") != 1:
+            errors.append("review_summary: must be an object with schemaVersion=1")
+        elif queue_path.exists():
+            rq_full = load(queue_path)
+            if rq_sum.get("summary") != rq_full.get("summary"):
+                errors.append(
+                    f"review_summary.summary ({rq_sum.get('summary')!r}) != review_queue.summary ({rq_full.get('summary')!r})"
+                )
+            expected_active = sorted(
+                it.get("queueId")
+                for it in (rq_full.get("items") or [])
+                if isinstance(it, dict)
+                and it.get("status") in ("open", "in_review")
+                and isinstance(it.get("proposalId"), str)
+                and it.get("proposalId").strip()
+            )
+            actual_active = sorted(
+                it.get("queueId")
+                for it in (rq_sum.get("items") or [])
+                if isinstance(it, dict) and it.get("queueId")
+            )
+            if actual_active != expected_active:
+                errors.append("review_summary.items does not match active proposal items in review_queue")
 
     pk_path = root / DEFAULT_PRODUCT_KEYWORDS_REL
     pk_count = 0
