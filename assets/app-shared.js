@@ -316,7 +316,28 @@
         const id = typeof q.id === "string" && q.id.trim()
           ? q.id.trim()
           : pid + "_q" + String(idx + 1).padStart(2, "0");
-        out.push({ id: id, text: text });
+        const norm = { id: id, text: text };
+        if (typeof q.targetIssue === "string" && q.targetIssue.trim()) {
+          norm.targetIssue = q.targetIssue.trim();
+        }
+        if (Array.isArray(q.productIds)) {
+          const seenPids = new Set();
+          const pids = [];
+          q.productIds.forEach(function (rawPid) {
+            if (typeof rawPid === "string") {
+              const trimmed = rawPid.trim();
+              if (trimmed && !seenPids.has(trimmed)) {
+                seenPids.add(trimmed);
+                pids.push(trimmed);
+              }
+            }
+          });
+          if (pids.length) norm.productIds = pids;
+        }
+        if (typeof q.followUp === "string" && q.followUp.trim()) {
+          norm.followUp = q.followUp.trim();
+        }
+        out.push(norm);
       } else if (typeof q === "string" && q.trim()) {
         out.push({ id: pid + "_q" + String(idx + 1).padStart(2, "0"), text: q });
       }

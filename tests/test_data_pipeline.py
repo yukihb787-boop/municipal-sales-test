@@ -496,9 +496,27 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
                     "budgetBid": "令和8年度予算22,000千円、落札900001（22,000千円）。",
                 },
                 "checkQuestions": [
-                    {"id": "kasukabe_road_ordered_q01", "text": "次回台帳更新の仕様変更有無は？"},
-                    {"id": "kasukabe_road_ordered_q02", "text": "橋梁点検データとの連携予定は？"},
-                    {"id": "kasukabe_road_ordered_q03", "text": "来年度予算要求の見通しは？"},
+                    {
+                        "id": "kasukabe_road_ordered_q01",
+                        "text": "次回台帳更新の仕様変更はどの業務で負荷になりそうですか？",
+                        "targetIssue": "仕様変更に伴う台帳更新負荷",
+                        "productIds": ["pk_001"],
+                        "followUp": "「負荷が大きい」と言われたら → 対象業務と件数を確認する。／「問題ない」と言われたら → 更新時期を事実確認する。",
+                    },
+                    {
+                        "id": "kasukabe_road_ordered_q02",
+                        "text": "橋梁点検データとの照合は今どう進めていますか？",
+                        "targetIssue": "点検データと台帳の分断",
+                        "productIds": ["pk_001", "pk_002"],
+                        "followUp": "「手間がかかる」と言われたら → 受け渡し形式を確認する。／「問題ない」と言われたら → 次回点検時期を事実確認する。",
+                    },
+                    {
+                        "id": "kasukabe_road_ordered_q03",
+                        "text": "来年度予算要求の根拠資料作りで時間がかかる箇所はありますか？",
+                        "targetIssue": "予算要求資料の集計負荷",
+                        "productIds": ["pk_001"],
+                        "followUp": "「時間がかかる」と言われたら → どの資料を突合しているか確認する。／「回っている」と言われたら → 要求時期を事実確認する。",
+                    },
                 ],
                 "unknowns": ["次期発注時期"],
                 "internalNote": "検証メモテスト用ノート",
@@ -536,7 +554,13 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
                     "budgetBid": "令和8年度予算15,000千円。",
                 },
                 "checkQuestions": [
-                    {"id": "kasukabe_hazard_urgent_q01", "text": "内水シミュレーションの前提降雨は？"},
+                    {
+                        "id": "kasukabe_hazard_urgent_q01",
+                        "text": "内水シミュレーションの前提資料は今どう共有していますか？",
+                        "targetIssue": "前提資料の部署間共有負荷",
+                        "productIds": ["pk_002"],
+                        "followUp": "「共有が大変」と言われたら → 部署と形式を確認する。／「問題ない」と言われたら → 更新時期を事実確認する。",
+                    },
                 ],
                 "unknowns": ["公募時期"],
                 "internalNote": "",
@@ -573,7 +597,13 @@ def build_synthetic_repo(root=None, base_date="2026-12-29"):
                     "budgetBid": "予算明細12,000千円を確認。",
                 },
                 "checkQuestions": [
-                    {"id": "ageo_urban_nurture_q01", "text": "基礎調査データのGIS連携範囲は？"},
+                    {
+                        "id": "ageo_urban_nurture_q01",
+                        "text": "基礎調査データの受け渡しや更新は今どう進めていますか？",
+                        "targetIssue": "基礎調査データの受け渡し・更新負荷",
+                        "productIds": ["pk_003", "pk_004"],
+                        "followUp": "「手間がかかる」と言われたら → データ形式と件数を確認する。／「問題ない」と言われたら → 次回更新時期を事実確認する。",
+                    },
                 ],
                 "unknowns": ["庁内GISの更新時期"],
                 "internalNote": "",
@@ -919,9 +949,11 @@ class CommittedDataTest(unittest.TestCase):
                 self.assertNotIn(token, visible, f"{pid} contains {token!r}")
 
     def test_committed_check_questions_have_stable_unique_ids(self):
-        """Enforce stability rules (pattern, uniqueness, non-empty) without forcing contiguous indices."""
+        """Enforce stability rules (pattern, uniqueness, non-empty, 2-3 per proposal, metadata) without forcing contiguous indices."""
         proposals = json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8"))["items"]
         manifest = json.loads((ROOT / "data/manifest.json").read_text(encoding="utf-8"))
+        pk_items = json.loads((ROOT / "config/product-keywords.json").read_text(encoding="utf-8"))["items"]
+        valid_pk_ids = {it["id"] for it in pk_items}
         self.assertEqual(len(proposals), manifest["layers"]["proposals"]["count"])
         seen_ids = set()
         for p in proposals:
@@ -929,6 +961,7 @@ class CommittedDataTest(unittest.TestCase):
             pattern = re.compile(rf"^{re.escape(pid)}_q\d{{2,}}$")
             qs = p.get("checkQuestions")
             self.assertIsInstance(qs, list, pid)
+            self.assertTrue(2 <= len(qs) <= 3, f"{pid} expected 2-3 questions, got {len(qs)}")
             for q in qs:
                 self.assertIsInstance(q, dict, pid)
                 qid = q.get("id")
@@ -941,6 +974,18 @@ class CommittedDataTest(unittest.TestCase):
                 self.assertTrue(text.strip(), qid)
                 for tok in FORBIDDEN_VISIBLE_TOKENS:
                     self.assertNotIn(tok, text, qid)
+                target_issue = q.get("targetIssue")
+                self.assertIsInstance(target_issue, str, qid)
+                self.assertTrue(target_issue.strip(), qid)
+                follow_up = q.get("followUp")
+                self.assertIsInstance(follow_up, str, qid)
+                self.assertTrue(follow_up.strip(), qid)
+                product_ids = q.get("productIds")
+                self.assertIsInstance(product_ids, list, qid)
+                self.assertTrue(len(product_ids) >= 1, qid)
+                self.assertEqual(len(product_ids), len(set(product_ids)), qid)
+                for pk_id in product_ids:
+                    self.assertIn(pk_id, valid_pk_ids, f"{qid}: unknown {pk_id}")
 
     def test_committed_bids_plans_budgets_sources_council_invariants(self):
         bids = load_bids_merged(ROOT)
@@ -1338,6 +1383,10 @@ class SyntheticValidationLogicTest(unittest.TestCase):
         data["items"][0]["checkQuestions"][1]["id"] = ""
         data["items"][0]["checkQuestions"][2]["text"] = "   "
         data["items"][1]["checkQuestions"][0]["id"] = data["items"][2]["checkQuestions"][0]["id"]
+        data["items"][1]["checkQuestions"][0]["targetIssue"] = "   "
+        data["items"][1]["checkQuestions"][0]["followUp"] = ""
+        data["items"][1]["checkQuestions"][0]["productIds"] = []
+        data["items"][2]["checkQuestions"][0]["productIds"] = ["pk_001", "pk_001", "pk_999"]
         pp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
         errors, _, _ = validate(tmp)
@@ -1350,6 +1399,11 @@ class SyntheticValidationLogicTest(unittest.TestCase):
         self.assertIn("invalid or missing id", joined)
         self.assertIn("text must be a non-empty string", joined)
         self.assertIn("duplicate id", joined)
+        self.assertIn("targetIssue must be a non-empty string", joined)
+        self.assertIn("followUp must be a non-empty string", joined)
+        self.assertIn("productIds must be a non-empty list", joined)
+        self.assertIn("duplicate productId 'pk_001'", joined)
+        self.assertIn("unknown productId 'pk_999'", joined)
 
     def test_validate_bidirectional_budgets_policy_status_and_embedded_control_nos(self):
         tmp = self._make_repo()
@@ -1905,7 +1959,13 @@ class SyntheticValidationLogicTest(unittest.TestCase):
             "officialUrl": "https://www.city.kasukabe.lg.jp/plan/comp.pdf",
             "policyBasis": {"status": "CONFIRMED", "policySummary": "テスト", "connectionNote": "テスト"},
             "whyNow": {"planDx": "テスト", "budgetBid": "テスト"},
-            "checkQuestions": [{"id": "kasukabe_extra_nurture_q05", "text": "欠番連番IDを許容できるか？"}],
+            "checkQuestions": [{
+                "id": "kasukabe_extra_nurture_q05",
+                "text": "欠番連番IDを許容できるか？",
+                "targetIssue": "テスト用課題",
+                "productIds": ["pk_001"],
+                "followUp": "「あり」と言われたら → 詳細確認。／「なし」と言われたら → 時期確認。",
+            }],
             "unknowns": ["時期未確認"],
             "evidenceRefs": {"bids": [], "councils": [], "plans": [], "budgets": []},
             "planSources": [],
@@ -4319,10 +4379,10 @@ class TestStage4MinorDebtAndPermissions(unittest.TestCase):
         self.assertNotIn("table-scroll", act_section)
         self.assertNotIn("data-table", act_section)
 
-        # Verify sw.js VERSION is bumped to v3-38 and collection-ledger.json is not precached
+        # Verify sw.js VERSION is bumped to v3-39 and collection-ledger.json is not precached
         from check_pwa_cache import parse_sw
         sw_info = parse_sw(ROOT / "sw.js")
-        self.assertEqual(sw_info["version"], "v3-38")
+        self.assertEqual(sw_info["version"], "v3-39")
         self.assertNotIn("./state/collection-ledger.json", sw_info["data"])
 
         # Verify plan section parity between assets/app-data.js ACTIVITY_PLAN_SECTIONS and scripts/check_freshness.py PLAN_CHECK_SECTIONS

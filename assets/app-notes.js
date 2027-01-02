@@ -2193,6 +2193,49 @@
     return html;
   }
 
+  function buildLoadedProductNameMap() {
+    const map = new Map();
+    const pk = state.productKeywords;
+    if (!pk || pk.status !== "loaded" || !pk.data || !Array.isArray(pk.data.items)) {
+      return map;
+    }
+    pk.data.items.forEach(function (it) {
+      if (it && typeof it.id === "string" && it.id.trim() && typeof it.name === "string" && it.name.trim()) {
+        map.set(it.id.trim(), it.name.trim());
+      }
+    });
+    return map;
+  }
+
+  function renderCheckQuestionGuideHtml(q, productNameMap) {
+    const hasTarget = typeof q.targetIssue === "string" && q.targetIssue.trim() !== "";
+    const pids = Array.isArray(q.productIds) ? q.productIds : [];
+    const hasFollowUp = typeof q.followUp === "string" && q.followUp.trim() !== "";
+    if (!hasTarget && !pids.length && !hasFollowUp) return "";
+    let body = "";
+    if (hasTarget) {
+      body += '<div class="cq-guide-row"><span class="cq-guide-label">狙う課題</span>' +
+        '<p class="cq-guide-val">' + escapeHtml(q.targetIssue) + '</p></div>';
+    }
+    if (pids.length) {
+      body += '<div class="cq-guide-row"><span class="cq-guide-label">繋がる商材</span>' +
+        '<div class="cq-guide-products">' +
+        pids.map(function (pid) {
+          const resolved = productNameMap.get(pid);
+          return '<span class="tag" data-product-id="' + escapeHtml(pid) + '">' + escapeHtml(resolved || pid) + '</span>';
+        }).join("") +
+        '</div></div>';
+    }
+    if (hasFollowUp) {
+      body += '<div class="cq-guide-row"><span class="cq-guide-label">深掘り分岐</span>' +
+        '<p class="cq-guide-val">' + escapeHtml(q.followUp) + '</p></div>';
+    }
+    return '<details class="disclosure check-question-guide">' +
+      '<summary>ヒアリング補足（課題・商材・深掘り）</summary>' +
+      '<div class="disclosure-body check-question-guide-body">' + body + '</div>' +
+    '</details>';
+  }
+
   function openProposalDetailModal(proposalId, opts) {
     const options = opts || {};
     const wasOpen = state.modal.open;
@@ -2253,6 +2296,7 @@
     bodyHtml += '</div>';
 
     // ② ヒアリング確認事項
+    const productNameMap = buildLoadedProductNameMap();
     bodyHtml +=
       '<div class="modal-section" id="modal-questions-section" data-proposal-section="questions">' +
         '<h3 class="modal-section-title">ヒアリング確認事項（全' + escapeHtml(String(checkQuestions.length)) + '問・チェック自動保存）</h3>' +
@@ -2260,10 +2304,13 @@
           ? '<div id="modal-check-questions">' +
             checkQuestions.map(function (q, idx) {
               const checkedAttr = checkedSet.has(q.id) ? " checked" : "";
-              return '<label class="check-question-item">' +
-                '<input type="checkbox" data-q-id="' + escapeHtml(q.id) + '" data-q-idx="' + idx + '"' + checkedAttr + '>' +
-                '<span>' + escapeHtml(q.text) + '</span>' +
-              '</label>';
+              return '<div class="check-question-block" data-q-block-id="' + escapeHtml(q.id) + '">' +
+                '<label class="check-question-item">' +
+                  '<input type="checkbox" data-q-id="' + escapeHtml(q.id) + '" data-q-idx="' + idx + '"' + checkedAttr + '>' +
+                  '<span>' + escapeHtml(q.text) + '</span>' +
+                '</label>' +
+                renderCheckQuestionGuideHtml(q, productNameMap) +
+              '</div>';
             }).join("") +
             '</div>'
           : '<p class="muted-text">記載なし</p>') +

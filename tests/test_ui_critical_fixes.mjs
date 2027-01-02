@@ -1788,6 +1788,10 @@ async function runUiTests() {
     assert.deepEqual(extractCities(allDl.content), extractCities(cliAllMd), "Browser JS and Node CLI exports must contain identical city headings");
     assert.equal(jsLinkCount, cliLinkCount, "Browser JS and Node CLI exports must emit identical Markdown link counts");
     assert.deepEqual(extractSpecTags(allDl.content), extractSpecTags(cliAllMd), "Browser JS and Node CLI exports must emit identical URL specificity labels");
+    assert.ok(allDl.content.includes("狙う課題:"), "Browser JS MD export must include targetIssue");
+    assert.ok(allDl.content.includes("繋がる商材ID:"), "Browser JS MD export must include productIds");
+    assert.ok(allDl.content.includes("深掘り分岐:"), "Browser JS MD export must include followUp");
+    assert.ok(cliAllMd.includes("狙う課題:") && cliAllMd.includes("繋がる商材ID:") && cliAllMd.includes("深掘り分岐:"), "Node CLI MD export must include checkQuestion metadata");
     console.log(`PASS [Copilot MD Export]: ${propCount} proposals, ${jsLinkCount} links, ordered separation, no visit-note/internalNote leak, Browser/CLI parity`);
 
     // Lazy-load failure & retry test for assets/app-export.js
@@ -2228,6 +2232,62 @@ async function runUiTests() {
       reorderHarness.cleanup();
     }
     console.log("PASS [checkQuestions Stable ID]: legacy index->ID migration, dedupe/OOB, idempotency, reorder+text-change invariance, JSON import conversion");
+
+    // -----------------------------------------------------------------------
+    // checkQuestions guide metadata: zero extra fetch, initially closed, ID->name resolution
+    // -----------------------------------------------------------------------
+    const cqPropsJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/proposals.json"), "utf8"));
+    const cqPkJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "config/product-keywords.json"), "utf8"));
+    const cqPkNameById = new Map(cqPkJson.items.map((it) => [it.id, it.name]));
+    const cqTargetProp = cqPropsJson.items[0];
+    const cqFirstQ = cqTargetProp.checkQuestions[0];
+    const cqHarness = createAppHarness({ storageMap: new Map() });
+    try {
+      await cqHarness.flushMicrotasks();
+      const normQs = cqHarness.win.PublicEyeShared.normalizeCheckQuestions(cqTargetProp);
+      assert.equal(normQs[0].targetIssue, cqFirstQ.targetIssue, "normalizeCheckQuestions must preserve targetIssue");
+      assert.deepEqual(Array.from(normQs[0].productIds), cqFirstQ.productIds, "normalizeCheckQuestions must preserve productIds");
+      assert.equal(normQs[0].followUp, cqFirstQ.followUp, "normalizeCheckQuestions must preserve followUp");
+
+      const pkFetchesBefore = cqHarness.fetchCalls.filter((u) => String(u).includes("config/product-keywords.json")).length;
+      cqHarness.doc.querySelector(`[data-open-city="${cqTargetProp.cityId}"]`).click();
+      await cqHarness.flushMicrotasks();
+      cqHarness.doc.querySelector(`[data-open-proposal="${cqTargetProp.id}"]`).click();
+      await cqHarness.flushMicrotasks();
+      const pkFetchesAfterModal = cqHarness.fetchCalls.filter((u) => String(u).includes("config/product-keywords.json")).length;
+      assert.equal(pkFetchesAfterModal, pkFetchesBefore, "Opening proposal modal must NOT trigger product-keywords.json fetch");
+
+      const guideDisclosures = cqHarness.doc.querySelectorAll("#modal-check-questions details.check-question-guide");
+      assert.equal(guideDisclosures.length, cqTargetProp.checkQuestions.length, "Each rewritten question must render a collapsible guide disclosure");
+      for (const d of guideDisclosures) {
+        assert.equal(d.open, false, "Check question guide disclosures must be initially closed");
+      }
+      const firstBlock = cqHarness.doc.querySelector("#modal-check-questions .check-question-block");
+      assert.ok(firstBlock && firstBlock.textContent.includes(cqFirstQ.targetIssue), "Guide must contain targetIssue");
+      assert.ok(firstBlock.textContent.includes(cqFirstQ.followUp), "Guide must contain followUp");
+      const firstProdTag = firstBlock.querySelector("[data-product-id]");
+      assert.ok(firstProdTag, "Guide must render product tag with data-product-id");
+      assert.equal(firstProdTag.textContent, cqFirstQ.productIds[0], "When productKeywords not loaded, tag must fall back to product ID");
+
+      // Load product-keywords via Maintenance tab, then reopen proposal modal -> resolves to product name
+      cqHarness.win.history.back();
+      await cqHarness.flushMicrotasks();
+      cqHarness.doc.querySelector('[data-tab="maintenance"]').click();
+      await cqHarness.flushMicrotasks(12);
+      cqHarness.doc.querySelector(`[data-open-city="${cqTargetProp.cityId}"]`).click();
+      await cqHarness.flushMicrotasks();
+      cqHarness.doc.querySelector(`[data-open-proposal="${cqTargetProp.id}"]`).click();
+      await cqHarness.flushMicrotasks();
+      const resolvedTag = cqHarness.doc.querySelector("#modal-check-questions .check-question-block [data-product-id]");
+      assert.equal(
+        resolvedTag.textContent,
+        cqPkNameById.get(cqFirstQ.productIds[0]),
+        "When productKeywords is already loaded, tag must resolve productId to product name"
+      );
+      console.log("PASS [checkQuestions Guide UI]: metadata preserved, initially closed disclosure, zero extra fetch, ID fallback -> name resolution");
+    } finally {
+      cqHarness.cleanup();
+    }
 
     // Invariant: no new localStorage keys added
     const allowedKeys = new Set(["msl_v254_user_notes", "msl_v254_reports", "msl_v254_settings"]);
