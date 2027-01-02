@@ -270,11 +270,20 @@
       lines.push("- **なぜ今か（予算・入札）**: " + mdSingleLine(wn.budgetBid));
       lines.push("- **政策方針との接続**: " + mdSingleLine(pb.connectionNote));
 
-      const questions = normalizeCheckQuestions(prop).map(function (q) { return q.text; });
+      const questions = normalizeCheckQuestions(prop);
       lines.push("- **確認質問（ヒアリング項目）**:");
       if (questions.length) {
         questions.forEach(function (q, idx) {
-          lines.push("  " + (idx + 1) + ". " + mdSingleLine(q));
+          lines.push("  " + (idx + 1) + ". " + mdSingleLine(q.text));
+          if (q.targetIssue) {
+            lines.push("     - 狙う課題: " + mdSingleLine(q.targetIssue));
+          }
+          if (Array.isArray(q.productIds) && q.productIds.length) {
+            lines.push("     - 繋がる商材ID: " + q.productIds.join(", "));
+          }
+          if (q.followUp) {
+            lines.push("     - 深掘り分岐: " + mdSingleLine(q.followUp));
+          }
         });
       } else {
         lines.push("  - 記載なし");

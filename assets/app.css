@@ -1488,6 +1488,62 @@ textarea {
   accent-color: var(--accent);
 }
 
+.check-question-block {
+  border-bottom: 1px solid #edf2f7;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.check-question-block:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.check-question-guide {
+  margin: 2px 0 4px 32px;
+  padding: 2px 10px;
+  background: var(--surface-subtle);
+  border-radius: 6px;
+}
+
+.check-question-guide summary {
+  min-height: 44px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.check-question-guide-body {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.cq-guide-row {
+  display: grid;
+  gap: 2px;
+}
+
+.cq-guide-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.cq-guide-val {
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.cq-guide-products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 .import-box {
   padding-top: 8px;
   border-top: 1px solid var(--border);

@@ -200,8 +200,10 @@ def extract_proposal_visible_text(prop):
     check_qs = prop.get("checkQuestions")
     if isinstance(check_qs, list):
         for q in check_qs:
-            if isinstance(q, dict) and isinstance(q.get("text"), str):
-                parts.append(q["text"])
+            if isinstance(q, dict):
+                for q_key in ("text", "targetIssue", "followUp"):
+                    if isinstance(q.get(q_key), str):
+                        parts.append(q[q_key])
             elif isinstance(q, str):
                 parts.append(q)
     return "\n".join(parts)
@@ -1961,6 +1963,24 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True, strict_worktree
             "仮説データが最新入札より古い可能性があります"
         )
 
+    pk_path = root / DEFAULT_PRODUCT_KEYWORDS_REL
+    pk_count = 0
+    valid_product_ids = set()
+    if pk_path.exists():
+        pk_count = _validate_product_keywords(pk_path, errors)
+        try:
+            pk_data = load(pk_path)
+            if isinstance(pk_data, dict) and isinstance(pk_data.get("items"), list):
+                valid_product_ids = {
+                    it.get("id").strip()
+                    for it in pk_data["items"]
+                    if isinstance(it, dict) and isinstance(it.get("id"), str) and it.get("id").strip()
+                }
+        except json.JSONDecodeError:
+            valid_product_ids = set()
+    elif root.resolve() == ROOT.resolve():
+        errors.append(f"product-keywords file missing: {pk_path}")
+
     snap_path = root / DEFAULT_SNAPSHOTS_REL
     ext_snapshots_payload = None
     ext_snapshots_map = {}
@@ -2053,6 +2073,26 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True, strict_worktree
                     seen_check_q_ids.add(q_id)
                 if not isinstance(q_text, str) or not q_text.strip():
                     errors.append(f"{q_ctx}: text must be a non-empty string")
+                q_target = q_item.get("targetIssue")
+                if not isinstance(q_target, str) or not q_target.strip():
+                    errors.append(f"{q_ctx}: targetIssue must be a non-empty string")
+                q_follow = q_item.get("followUp")
+                if not isinstance(q_follow, str) or not q_follow.strip():
+                    errors.append(f"{q_ctx}: followUp must be a non-empty string")
+                q_pids = q_item.get("productIds")
+                if not isinstance(q_pids, list) or not q_pids:
+                    errors.append(f"{q_ctx}: productIds must be a non-empty list")
+                else:
+                    seen_q_pids = set()
+                    for p_idx, raw_pid in enumerate(q_pids):
+                        if not isinstance(raw_pid, str) or not raw_pid.strip() or raw_pid != raw_pid.strip():
+                            errors.append(f"{q_ctx}.productIds[{p_idx}]: invalid productId {raw_pid!r}")
+                        elif raw_pid in seen_q_pids:
+                            errors.append(f"{q_ctx}.productIds[{p_idx}]: duplicate productId {raw_pid!r}")
+                        else:
+                            seen_q_pids.add(raw_pid)
+                            if valid_product_ids and raw_pid not in valid_product_ids:
+                                errors.append(f"{q_ctx}.productIds[{p_idx}]: unknown productId {raw_pid!r}")
 
         summary30 = prop.get("summary30")
         if not isinstance(summary30, str) or len(summary30.strip()) < 20:
@@ -2419,13 +2459,6 @@ def validate(root=ROOT, baseline_path=None, check_baseline=True, strict_worktree
             )
             if actual_active != expected_active:
                 errors.append("review_summary.items does not match active proposal items in review_queue")
-
-    pk_path = root / DEFAULT_PRODUCT_KEYWORDS_REL
-    pk_count = 0
-    if pk_path.exists():
-        pk_count = _validate_product_keywords(pk_path, errors)
-    elif root.resolve() == ROOT.resolve():
-        errors.append(f"product-keywords file missing: {pk_path}")
 
     active_expected_city_ids = list(city_keys)
     app_meta_path = root / APP_META_JSON_REL
